@@ -1,0 +1,1605 @@
+{
+ "any_part": [
+  "design_actions_and_ctas",
+  "compose_feedback",
+  "compose_the_layout",
+  "write_the_interface"
+ ],
+ "any_product": [
+  "compose_sign_in"
+ ],
+ "containers": [
+  {
+   "id": "e_commerce",
+   "title": "E-commerce",
+   "parts": [
+    {
+     "id": "home",
+     "title": "Home",
+     "jobs": [
+      "orient_in_the_place",
+      "compose_search"
+     ]
+    },
+    {
+     "id": "category_and_results",
+     "title": "Category and results",
+     "jobs": [
+      "orient_in_the_place",
+      "compose_search",
+      "choose_an_overlay"
+     ]
+    },
+    {
+     "id": "product_page",
+     "title": "Product page",
+     "jobs": [
+      "design_a_form",
+      "choose_an_overlay"
+     ]
+    },
+    {
+     "id": "cart",
+     "title": "Cart",
+     "jobs": [
+      "design_a_form",
+      "protect_destructive_and_leave"
+     ]
+    },
+    {
+     "id": "checkout",
+     "title": "Checkout",
+     "jobs": [
+      "design_a_form",
+      "handle_form_errors",
+      "build_a_multi_step_flow"
+     ]
+    },
+    {
+     "id": "orders_and_delivery",
+     "title": "Orders and delivery",
+     "jobs": [
+      "orient_in_the_place",
+      "compose_a_data_display"
+     ]
+    },
+    {
+     "id": "returns",
+     "title": "Returns",
+     "jobs": [
+      "design_a_form",
+      "handle_form_errors",
+      "build_a_multi_step_flow"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "saas_and_internal_tools",
+   "title": "SaaS and internal tools",
+   "parts": [
+    {
+     "id": "home",
+     "title": "Home",
+     "jobs": [
+      "orient_in_the_place",
+      "compose_search",
+      "compose_a_data_display"
+     ]
+    },
+    {
+     "id": "list_of_records",
+     "title": "List of records",
+     "jobs": [
+      "compose_search",
+      "compose_a_data_display",
+      "protect_destructive_and_leave",
+      "choose_an_overlay"
+     ]
+    },
+    {
+     "id": "one_record",
+     "title": "One record",
+     "jobs": [
+      "design_a_form",
+      "handle_form_errors",
+      "protect_destructive_and_leave",
+      "choose_an_overlay"
+     ]
+    },
+    {
+     "id": "approvals_and_queues",
+     "title": "Approvals and queues",
+     "jobs": [
+      "compose_a_data_display",
+      "protect_destructive_and_leave"
+     ]
+    },
+    {
+     "id": "team_and_roles",
+     "title": "Team and roles",
+     "jobs": [
+      "design_a_form",
+      "handle_form_errors",
+      "protect_destructive_and_leave",
+      "compose_a_data_display"
+     ]
+    },
+    {
+     "id": "reports",
+     "title": "Reports",
+     "jobs": [
+      "compose_a_data_display"
+     ]
+    },
+    {
+     "id": "settings",
+     "title": "Settings",
+     "jobs": [
+      "design_a_form",
+      "handle_form_errors",
+      "protect_destructive_and_leave"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dashboards_and_monitoring",
+   "title": "Dashboards and monitoring",
+   "parts": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "jobs": [
+      "compose_a_data_display"
+     ]
+    },
+    {
+     "id": "drill_down",
+     "title": "Drill-down",
+     "jobs": [
+      "orient_in_the_place",
+      "compose_a_data_display"
+     ]
+    },
+    {
+     "id": "alerts",
+     "title": "Alerts",
+     "jobs": [
+      "compose_a_data_display"
+     ]
+    },
+    {
+     "id": "investigation",
+     "title": "Investigation",
+     "jobs": [
+      "compose_search",
+      "compose_a_data_display"
+     ]
+    },
+    {
+     "id": "sharing_a_finding",
+     "title": "Sharing a finding",
+     "jobs": [
+      "design_a_form",
+      "choose_an_overlay"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "marketing_sites",
+   "title": "Marketing sites",
+   "parts": [
+    {
+     "id": "landing_page",
+     "title": "Landing page",
+     "jobs": [
+      "orient_in_the_place"
+     ]
+    },
+    {
+     "id": "offer_and_pricing",
+     "title": "Offer and pricing",
+     "jobs": [
+      "compose_a_data_display"
+     ]
+    },
+    {
+     "id": "about",
+     "title": "About",
+     "jobs": [
+      "orient_in_the_place"
+     ]
+    },
+    {
+     "id": "contact",
+     "title": "Contact",
+     "jobs": [
+      "design_a_form",
+      "handle_form_errors"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "booking_and_services",
+   "title": "Booking and services",
+   "parts": [
+    {
+     "id": "availability",
+     "title": "Availability",
+     "jobs": [
+      "design_a_form",
+      "compose_search",
+      "compose_a_data_display"
+     ]
+    },
+    {
+     "id": "request_or_booking",
+     "title": "Request or booking",
+     "jobs": [
+      "design_a_form",
+      "handle_form_errors",
+      "build_a_multi_step_flow"
+     ]
+    },
+    {
+     "id": "manage_a_booking",
+     "title": "Manage a booking",
+     "jobs": [
+      "design_a_form",
+      "protect_destructive_and_leave"
+     ]
+    },
+    {
+     "id": "collect_or_attend",
+     "title": "Collect or attend",
+     "jobs": [
+      "orient_in_the_place",
+      "compose_a_data_display"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "government_and_applications",
+   "title": "Government and applications",
+   "parts": [
+    {
+     "id": "eligibility",
+     "title": "Eligibility",
+     "jobs": [
+      "design_a_form",
+      "build_a_multi_step_flow"
+     ]
+    },
+    {
+     "id": "application",
+     "title": "Application",
+     "jobs": [
+      "design_a_form",
+      "handle_form_errors",
+      "protect_destructive_and_leave",
+      "build_a_multi_step_flow"
+     ]
+    },
+    {
+     "id": "evidence",
+     "title": "Evidence",
+     "jobs": [
+      "design_a_form",
+      "handle_form_errors"
+     ]
+    },
+    {
+     "id": "submission",
+     "title": "Submission",
+     "jobs": [
+      "build_a_multi_step_flow"
+     ]
+    },
+    {
+     "id": "status",
+     "title": "Status",
+     "jobs": [
+      "orient_in_the_place",
+      "compose_a_data_display"
+     ]
+    },
+    {
+     "id": "appeal",
+     "title": "Appeal",
+     "jobs": [
+      "design_a_form",
+      "handle_form_errors",
+      "build_a_multi_step_flow"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "learning_and_reference",
+   "title": "Learning and reference",
+   "parts": [
+    {
+     "id": "topic",
+     "title": "Topic",
+     "jobs": [
+      "orient_in_the_place",
+      "compose_search"
+     ]
+    },
+    {
+     "id": "article",
+     "title": "Article",
+     "jobs": [
+      "orient_in_the_place"
+     ]
+    },
+    {
+     "id": "lesson",
+     "title": "Lesson",
+     "jobs": [
+      "orient_in_the_place",
+      "build_a_multi_step_flow"
+     ]
+    },
+    {
+     "id": "practice",
+     "title": "Practice",
+     "jobs": [
+      "design_a_form",
+      "handle_form_errors"
+     ]
+    },
+    {
+     "id": "progress",
+     "title": "Progress",
+     "jobs": [
+      "compose_a_data_display"
+     ]
+    },
+    {
+     "id": "saved",
+     "title": "Saved",
+     "jobs": [
+      "compose_search",
+      "protect_destructive_and_leave"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "media",
+   "title": "Media",
+   "parts": [
+    {
+     "id": "browse",
+     "title": "Browse",
+     "jobs": [
+      "orient_in_the_place",
+      "compose_search"
+     ]
+    },
+    {
+     "id": "player",
+     "title": "Player",
+     "jobs": [
+      "design_a_form"
+     ]
+    },
+    {
+     "id": "library",
+     "title": "Library",
+     "jobs": [
+      "compose_search",
+      "protect_destructive_and_leave"
+     ]
+    },
+    {
+     "id": "playlists",
+     "title": "Playlists",
+     "jobs": [
+      "design_a_form",
+      "protect_destructive_and_leave"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "games",
+   "title": "Games",
+   "parts": [
+    {
+     "id": "game_menu",
+     "title": "Game menu",
+     "jobs": [
+      "orient_in_the_place"
+     ]
+    },
+    {
+     "id": "in_play",
+     "title": "In play",
+     "jobs": []
+    },
+    {
+     "id": "pause",
+     "title": "Pause",
+     "jobs": [
+      "protect_destructive_and_leave",
+      "choose_an_overlay"
+     ]
+    },
+    {
+     "id": "results",
+     "title": "Results",
+     "jobs": [
+      "compose_a_data_display"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "social_and_messaging",
+   "title": "Social and messaging",
+   "parts": [
+    {
+     "id": "profile",
+     "title": "Profile",
+     "jobs": [
+      "design_a_form",
+      "handle_form_errors"
+     ]
+    },
+    {
+     "id": "feed",
+     "title": "Feed",
+     "jobs": [
+      "compose_search"
+     ]
+    },
+    {
+     "id": "conversation",
+     "title": "Conversation",
+     "jobs": [
+      "design_a_form",
+      "protect_destructive_and_leave"
+     ]
+    },
+    {
+     "id": "inbox",
+     "title": "Inbox",
+     "jobs": [
+      "compose_search",
+      "protect_destructive_and_leave"
+     ]
+    },
+    {
+     "id": "groups",
+     "title": "Groups",
+     "jobs": [
+      "design_a_form",
+      "compose_search",
+      "protect_destructive_and_leave"
+     ]
+    },
+    {
+     "id": "safety_and_blocking",
+     "title": "Safety and blocking",
+     "jobs": [
+      "design_a_form",
+      "protect_destructive_and_leave"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "finance",
+   "title": "Finance",
+   "parts": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "jobs": [
+      "compose_a_data_display"
+     ]
+    },
+    {
+     "id": "transactions",
+     "title": "Transactions",
+     "jobs": [
+      "compose_search",
+      "compose_a_data_display"
+     ]
+    },
+    {
+     "id": "payments_and_transfers",
+     "title": "Payments and transfers",
+     "jobs": [
+      "design_a_form",
+      "handle_form_errors",
+      "protect_destructive_and_leave",
+      "build_a_multi_step_flow"
+     ]
+    },
+    {
+     "id": "goals_and_budgets",
+     "title": "Goals and budgets",
+     "jobs": [
+      "design_a_form",
+      "handle_form_errors",
+      "compose_a_data_display"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "health",
+   "title": "Health",
+   "parts": [
+    {
+     "id": "overview",
+     "title": "Overview",
+     "jobs": [
+      "compose_a_data_display"
+     ]
+    },
+    {
+     "id": "daily_entry",
+     "title": "Daily entry",
+     "jobs": [
+      "design_a_form",
+      "handle_form_errors"
+     ]
+    },
+    {
+     "id": "results",
+     "title": "Results",
+     "jobs": [
+      "compose_a_data_display"
+     ]
+    },
+    {
+     "id": "goals_and_progress",
+     "title": "Goals and progress",
+     "jobs": [
+      "design_a_form",
+      "compose_a_data_display"
+     ]
+    },
+    {
+     "id": "reminders",
+     "title": "Reminders",
+     "jobs": [
+      "design_a_form"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "creative_tools",
+   "title": "Creative tools",
+   "parts": [
+    {
+     "id": "start",
+     "title": "Start",
+     "jobs": [
+      "orient_in_the_place",
+      "compose_search"
+     ]
+    },
+    {
+     "id": "canvas",
+     "title": "Canvas",
+     "jobs": [
+      "design_a_form",
+      "protect_destructive_and_leave",
+      "choose_an_overlay"
+     ]
+    },
+    {
+     "id": "assets",
+     "title": "Assets",
+     "jobs": [
+      "compose_search",
+      "protect_destructive_and_leave"
+     ]
+    },
+    {
+     "id": "versions",
+     "title": "Versions",
+     "jobs": [
+      "protect_destructive_and_leave",
+      "compose_a_data_display"
+     ]
+    },
+    {
+     "id": "review",
+     "title": "Review",
+     "jobs": [
+      "design_a_form"
+     ]
+    },
+    {
+     "id": "export",
+     "title": "Export",
+     "jobs": [
+      "design_a_form",
+      "protect_destructive_and_leave"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ai_products",
+   "title": "AI products",
+   "parts": [
+    {
+     "id": "ask",
+     "title": "Ask",
+     "jobs": [
+      "design_a_form"
+     ]
+    },
+    {
+     "id": "plan",
+     "title": "Plan",
+     "jobs": [
+      "build_a_multi_step_flow"
+     ]
+    },
+    {
+     "id": "work_in_progress",
+     "title": "Work in progress",
+     "jobs": [
+      "protect_destructive_and_leave",
+      "build_a_multi_step_flow"
+     ]
+    },
+    {
+     "id": "review",
+     "title": "Review",
+     "jobs": [
+      "compose_a_data_display",
+      "choose_an_overlay"
+     ]
+    },
+    {
+     "id": "correction",
+     "title": "Correction",
+     "jobs": [
+      "design_a_form",
+      "protect_destructive_and_leave"
+     ]
+    },
+    {
+     "id": "permissions",
+     "title": "Permissions",
+     "jobs": [
+      "design_a_form",
+      "protect_destructive_and_leave"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "devices_and_appliances",
+   "title": "Devices and appliances",
+   "parts": [
+    {
+     "id": "controls",
+     "title": "Controls",
+     "jobs": [
+      "design_a_form"
+     ]
+    },
+    {
+     "id": "status",
+     "title": "Status",
+     "jobs": [
+      "compose_a_data_display"
+     ]
+    },
+    {
+     "id": "setup",
+     "title": "Setup",
+     "jobs": [
+      "design_a_form",
+      "handle_form_errors",
+      "build_a_multi_step_flow"
+     ]
+    }
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "id": "actions.action_panel",
+   "shared": true
+  },
+  {
+   "id": "actions.button_groups",
+   "shared": true
+  },
+  {
+   "id": "actions.cancelability",
+   "shared": true
+  },
+  {
+   "id": "actions.command_history",
+   "shared": true
+  },
+  {
+   "id": "actions.hover_or_popup_tools",
+   "shared": true
+  },
+  {
+   "id": "actions.macros",
+   "shared": true
+  },
+  {
+   "id": "actions.multilevel_undo",
+   "shared": true
+  },
+  {
+   "id": "actions.preview",
+   "shared": true
+  },
+  {
+   "id": "actions.prominent_done_or_assumed_next",
+   "shared": true
+  },
+  {
+   "id": "actions.smart_menu_items",
+   "shared": true
+  },
+  {
+   "id": "ant.checkbox-vs-switch",
+   "shared": true
+  },
+  {
+   "id": "ant.conversation-vs-navigation-order",
+   "shared": true
+  },
+  {
+   "id": "ant.danger-cancel-primary-when-not-recommended",
+   "shared": true
+  },
+  {
+   "id": "ant.dialog-feedback-only-important-actionable",
+   "shared": true
+  },
+  {
+   "id": "ant.dropdown-when-over-5-no-truncate",
+   "shared": true
+  },
+  {
+   "id": "ant.editable-list-pattern-by-field-count",
+   "shared": true
+  },
+  {
+   "id": "ant.footer-buttons-when-body-cannot-carry",
+   "shared": true
+  },
+  {
+   "id": "ant.form-in-modal-lifecycle",
+   "places": [
+    "saas_and_internal_tools.list_of_records"
+   ],
+   "why": "About creating an item from a list page."
+  },
+  {
+   "id": "ant.group-spacing-overflow-dropdown",
+   "shared": true
+  },
+  {
+   "id": "ant.hover-detail-overlay-timing",
+   "shared": true
+  },
+  {
+   "id": "ant.inline-input-feedback-does-not-auto-dismiss",
+   "shared": true
+  },
+  {
+   "id": "ant.input-overlay-click-outside-preserves",
+   "shared": true
+  },
+  {
+   "id": "ant.label-left-default-vs-top",
+   "shared": true
+  },
+  {
+   "id": "ant.message-not-for-important-failures",
+   "shared": true
+  },
+  {
+   "id": "ant.named-button-type-map",
+   "shared": true
+  },
+  {
+   "id": "ant.never-two-icons-in-one-button",
+   "shared": true
+  },
+  {
+   "id": "ant.no-multi-column-form-in-one-area",
+   "shared": true
+  },
+  {
+   "id": "ant.ok-cancel-default-vs-explicit-verb",
+   "shared": true
+  },
+  {
+   "id": "ant.one-cta-per-screen",
+   "places": [
+    "marketing_sites.landing_page"
+   ],
+   "why": "About landing and welcome screens."
+  },
+  {
+   "id": "ant.prefer-undo-or-popconfirm-over-modal",
+   "shared": true
+  },
+  {
+   "id": "ant.radio-count-2-to-5",
+   "shared": true
+  },
+  {
+   "id": "ant.settings-mode-and-grouping-thresholds",
+   "places": [
+    "saas_and_internal_tools.settings"
+   ],
+   "why": "About a settings page."
+  },
+  {
+   "id": "ant.slider-intensity-grade",
+   "shared": true,
+   "review": "Media, creative tools and devices, or any slider?"
+  },
+  {
+   "id": "canada.doormats-max-9",
+   "places": [
+    "government_and_applications"
+   ],
+   "why": "About a Canada.ca block."
+  },
+  {
+   "id": "canada.equivalent-content-both-official-languages",
+   "places": [
+    "government_and_applications"
+   ],
+   "why": "About Canada’s two official languages."
+  },
+  {
+   "id": "canada.find-understand-use-nonpriority-must-not-block",
+   "places": [
+    "government_and_applications"
+   ],
+   "why": "About what a government should publish."
+  },
+  {
+   "id": "canada.four-writing-qualities",
+   "shared": true
+  },
+  {
+   "id": "canada.interactive-questions-max-7-same-place",
+   "shared": true,
+   "review": "Government eligibility, or any guided set of questions?"
+  },
+  {
+   "id": "canada.intranet-destinations-labelled",
+   "places": [
+    "government_and_applications"
+   ],
+   "why": "About links into the government network."
+  },
+  {
+   "id": "canada.inverted-pyramid-no-welcome-filler",
+   "shared": true
+  },
+  {
+   "id": "canada.lists-max-7-or-split",
+   "shared": true
+  },
+  {
+   "id": "canada.must-need-may-might",
+   "shared": true,
+   "review": "Government, or any product that states obligations?"
+  },
+  {
+   "id": "canada.no-click-here-same-text-same-destination",
+   "shared": true
+  },
+  {
+   "id": "canada.no-eg-ie-spell-out-and",
+   "shared": true
+  },
+  {
+   "id": "canada.no-separate-mobile-site",
+   "shared": true
+  },
+  {
+   "id": "canada.supertask-once-never-promo",
+   "shared": true,
+   "review": "Canada.ca, or any page with one main task?"
+  },
+  {
+   "id": "canada.underline-links-only-no-italics-emphasis",
+   "shared": true
+  },
+  {
+   "id": "canada.unique-title-one-h1-heading-every-200-words",
+   "shared": true
+  },
+  {
+   "id": "canada.you-your-never-i-my",
+   "shared": true,
+   "review": "The “we means the government” part is government only; “you” is not."
+  },
+  {
+   "id": "fluent.apply-versus-save-prefer-autosave",
+   "places": [
+    "saas_and_internal_tools.settings"
+   ],
+   "why": "About saving settings."
+  },
+  {
+   "id": "fluent.create-labels-new-thing",
+   "shared": true
+  },
+  {
+   "id": "fluent.disabled-field-label-stays-perceivable",
+   "shared": true
+  },
+  {
+   "id": "fluent.end-of-task-labels-named",
+   "shared": true
+  },
+  {
+   "id": "fluent.helper-text-below",
+   "shared": true
+  },
+  {
+   "id": "fluent.ios-chrome-back-done-cancel",
+   "shared": true
+  },
+  {
+   "id": "fluent.labels-top-aligned-by-default",
+   "shared": true
+  },
+  {
+   "id": "fluent.multistep-next-not-continue",
+   "shared": true
+  },
+  {
+   "id": "fluent.split-button-dont-repeat-primary",
+   "shared": true
+  },
+  {
+   "id": "fluent.validation-messages-brief-no-end-punctuation",
+   "shared": true
+  },
+  {
+   "id": "forms.errors.focus_first_error",
+   "shared": true
+  },
+  {
+   "id": "forms.errors.replace_supporting_text",
+   "shared": true
+  },
+  {
+   "id": "forms.inputs.autocompletion",
+   "shared": true
+  },
+  {
+   "id": "forms.inputs.dropdown_chooser",
+   "shared": true
+  },
+  {
+   "id": "forms.inputs.fill_in_the_blanks",
+   "shared": true
+  },
+  {
+   "id": "forms.inputs.good_defaults_smart_prefills",
+   "shared": true
+  },
+  {
+   "id": "forms.inputs.html_autocomplete_and_name",
+   "shared": true
+  },
+  {
+   "id": "forms.inputs.list_builder",
+   "shared": true
+  },
+  {
+   "id": "forms.inputs.password_strength_meter",
+   "shared": true
+  },
+  {
+   "id": "forms.inputs.shared_hit_target_choice",
+   "shared": true
+  },
+  {
+   "id": "forms.inputs.structured_format",
+   "shared": true
+  },
+  {
+   "id": "forms.labels.clickable",
+   "shared": true
+  },
+  {
+   "id": "forms.navigation.warn_unsaved",
+   "shared": true
+  },
+  {
+   "id": "forms.submit.enabled_until_request",
+   "shared": true
+  },
+  {
+   "id": "gold.accordion-find-in-page-misses-collapsed",
+   "shared": true
+  },
+  {
+   "id": "gold.avoid-select-except-long-lists",
+   "shared": true
+  },
+  {
+   "id": "gold.card-one-inner-link-hit-area",
+   "shared": true
+  },
+  {
+   "id": "gold.consistent-not-uniform",
+   "shared": true
+  },
+  {
+   "id": "gold.next-primary-save-progress-secondary",
+   "shared": true
+  },
+  {
+   "id": "gold.no-abbr-expand-on-first-mention",
+   "shared": true
+  },
+  {
+   "id": "gold.progress-indicator-out-of-order-returnable",
+   "places": [
+    "government_and_applications.application"
+   ],
+   "why": "Names tax returns and driver’s licences."
+  },
+  {
+   "id": "gold.search-input-attributes",
+   "shared": true
+  },
+  {
+   "id": "gold.search-placement-home-vs-results",
+   "places": [
+    "e_commerce.home",
+    "e_commerce.category_and_results",
+    "marketing_sites.landing_page"
+   ],
+   "why": "Compares home pages with results pages."
+  },
+  {
+   "id": "gold.visual-loudness-primary-secondary-tertiary",
+   "shared": true
+  },
+  {
+   "id": "govuk.allow-copy-paste-in-password-fields",
+   "shared": true
+  },
+  {
+   "id": "govuk.avoid-confirm-password-field",
+   "shared": true
+  },
+  {
+   "id": "govuk.button-types-named",
+   "shared": true
+  },
+  {
+   "id": "govuk.calendar-control-when",
+   "shared": true
+  },
+  {
+   "id": "govuk.character-count-fieldset-legend",
+   "shared": true
+  },
+  {
+   "id": "govuk.conditionally-reveal-related-question",
+   "shared": true
+  },
+  {
+   "id": "govuk.date-input-only-memorable",
+   "shared": true
+  },
+  {
+   "id": "govuk.dob-autocomplete-tokens",
+   "shared": true
+  },
+  {
+   "id": "govuk.dont-assume-single-vs-multi-from-visuals",
+   "shared": true
+  },
+  {
+   "id": "govuk.dont-use-disabled-buttons",
+   "shared": true,
+   "review": "One half is for public services, the other for settings."
+  },
+  {
+   "id": "govuk.error-summary-plus-per-field",
+   "shared": true
+  },
+  {
+   "id": "govuk.example-dates-unambiguous-order",
+   "shared": true
+  },
+  {
+   "id": "govuk.file-upload-reuse-already-uploaded",
+   "shared": true
+  },
+  {
+   "id": "govuk.four-date-types",
+   "shared": true
+  },
+  {
+   "id": "govuk.hide-password-by-default-show-toggle",
+   "shared": true
+  },
+  {
+   "id": "govuk.item-hints-one-sentence",
+   "shared": true
+  },
+  {
+   "id": "govuk.labels-sentence-case-no-colons-above",
+   "shared": true
+  },
+  {
+   "id": "govuk.never-auto-tab-date-fields",
+   "shared": true
+  },
+  {
+   "id": "govuk.question-pages-continue-back-no-sliders",
+   "places": [
+    "government_and_applications.application"
+   ],
+   "why": "About GOV.UK question pages."
+  },
+  {
+   "id": "govuk.radio-divider-or",
+   "shared": true
+  },
+  {
+   "id": "govuk.radios-left-of-labels",
+   "shared": true
+  },
+  {
+   "id": "govuk.select-last-resort",
+   "places": [
+    "government_and_applications.application"
+   ],
+   "why": "Limited to public services."
+  },
+  {
+   "id": "govuk.select-preselect-settings-not-questions",
+   "shared": true,
+   "review": "One half is for settings, the other for questions."
+  },
+  {
+   "id": "govuk.stop-accidental-double-submit",
+   "shared": true
+  },
+  {
+   "id": "govuk.task-list-statuses",
+   "shared": true,
+   "review": "Long applications, or any journey with several tasks?"
+  },
+  {
+   "id": "mui.avoid-apologies-alarm-ambiguity-in-dialog-titles",
+   "shared": true
+  },
+  {
+   "id": "mui.button-variant-roles",
+   "shared": true
+  },
+  {
+   "id": "mui.confirmation-cancel-discards",
+   "shared": true
+  },
+  {
+   "id": "mui.dont-type-number",
+   "shared": true
+  },
+  {
+   "id": "mui.explicit-id-for-label-helper",
+   "shared": true
+  },
+  {
+   "id": "mui.helper-text-changes-field-height",
+   "shared": true
+  },
+  {
+   "id": "mui.most-alerts-dont-need-titles",
+   "shared": true
+  },
+  {
+   "id": "mui.non-modal-dialogs-allowed",
+   "shared": true
+  },
+  {
+   "id": "nl.dont-auto-dismiss-status-announce-complete",
+   "shared": true
+  },
+  {
+   "id": "nl.form-draft-links-new-tab-named-in-link",
+   "shared": true
+  },
+  {
+   "id": "nl.header-search-placeholder-visible-search-control",
+   "shared": true
+  },
+  {
+   "id": "nl.labels-contain-only-text",
+   "shared": true
+  },
+  {
+   "id": "nl.long-legal-jargon-before-form-not-tooltip",
+   "shared": true
+  },
+  {
+   "id": "nl.name-next-organisational-steps",
+   "places": [
+    "government_and_applications.submission"
+   ],
+   "why": "About what happens to a case after it is sent."
+  },
+  {
+   "id": "nl.native-required-bubbles-not-error-ui",
+   "shared": true
+  },
+  {
+   "id": "nl.no-min-max-length-names-places",
+   "shared": true
+  },
+  {
+   "id": "nl.no-select-multiple",
+   "shared": true
+  },
+  {
+   "id": "nl.privacy-terms-link-outside-label",
+   "shared": true
+  },
+  {
+   "id": "nl.step-n-of-m-in-title-and-above-form",
+   "shared": true
+  },
+  {
+   "id": "nl.success-confirms-what-not-bounce-home",
+   "shared": true
+  },
+  {
+   "id": "nsw.100pct-stacked-show-absolute-totals",
+   "shared": true
+  },
+  {
+   "id": "nsw.chart-anatomy-title-insight-table",
+   "shared": true
+  },
+  {
+   "id": "nsw.chart-text-horizontal",
+   "shared": true
+  },
+  {
+   "id": "nsw.charts-start-with-story",
+   "shared": true
+  },
+  {
+   "id": "nsw.direct-labels-over-legends",
+   "shared": true
+  },
+  {
+   "id": "nsw.established-colour-conventions",
+   "shared": true
+  },
+  {
+   "id": "nsw.honest-baseline-bars-zero-or-truncation",
+   "shared": true
+  },
+  {
+   "id": "nsw.lines-dash-fills-patterns",
+   "shared": true
+  },
+  {
+   "id": "nsw.map-pan-from-centre-select-jumps-listing",
+   "shared": true
+  },
+  {
+   "id": "nsw.maps-never-only-channel",
+   "shared": true
+  },
+  {
+   "id": "nsw.no-tooltip-only-values",
+   "shared": true
+  },
+  {
+   "id": "nsw.privacy-by-design-pia-security-day-one",
+   "shared": true,
+   "review": "New South Wales standards, or any product with personal data?"
+  },
+  {
+   "id": "nsw.white-canvas-single-colour-when-labelled",
+   "shared": true
+  },
+  {
+   "id": "polar.default-option-selected-when-possible",
+   "shared": true
+  },
+  {
+   "id": "polar.dont-duplicate-content",
+   "places": [
+    "saas_and_internal_tools"
+   ],
+   "why": "About navigation in an admin tool."
+  },
+  {
+   "id": "polar.dont-use-modals-for-complex-forms",
+   "shared": true
+  },
+  {
+   "id": "polar.encourage-action-cta-verb",
+   "shared": true
+  },
+  {
+   "id": "polar.guide-dont-prescribe",
+   "shared": true
+  },
+  {
+   "id": "polar.labels-1-3-words-sentence-case-i18n",
+   "shared": true
+  },
+  {
+   "id": "polar.long-form-errors-banner-plus-inline",
+   "shared": true
+  },
+  {
+   "id": "polar.match-shopify-admin-voice",
+   "places": [
+    "saas_and_internal_tools"
+   ],
+   "why": "About copy in the Shopify admin."
+  },
+  {
+   "id": "polar.plain-language-grade-7",
+   "shared": true
+  },
+  {
+   "id": "polar.select-4plus-choice-list-under-4",
+   "shared": true
+  },
+  {
+   "id": "polar.validate-after-finished-interacting",
+   "shared": true
+  },
+  {
+   "id": "spectrum.asterisk-is-icon-not-label-text",
+   "shared": true
+  },
+  {
+   "id": "spectrum.bundle-instead-of-spam-toasts",
+   "shared": true
+  },
+  {
+   "id": "spectrum.dont-place-mobile-toasts-over-navigation",
+   "shared": true
+  },
+  {
+   "id": "spectrum.error-icon-overrides-validation-icon",
+   "shared": true
+  },
+  {
+   "id": "spectrum.min-width-1-5x-field-height",
+   "shared": true
+  },
+  {
+   "id": "spectrum.mixed-values-en-dash",
+   "shared": true,
+   "review": "Record lists and canvases, or any bulk edit?"
+  },
+  {
+   "id": "spectrum.one-toast-at-a-time",
+   "shared": true
+  },
+  {
+   "id": "spectrum.picker-concise-items-full-value",
+   "shared": true
+  },
+  {
+   "id": "spectrum.picker-ghost-text-placeholder",
+   "shared": true
+  },
+  {
+   "id": "spectrum.picker-min-width-2x-height",
+   "shared": true
+  },
+  {
+   "id": "spectrum.picker-mobile-tray-when-overwhelming",
+   "shared": true
+  },
+  {
+   "id": "spectrum.picker-no-max-menu-height",
+   "shared": true
+  },
+  {
+   "id": "spectrum.picker-readonly-only-if-selection",
+   "shared": true
+  },
+  {
+   "id": "spectrum.quiet-vs-standard-background",
+   "shared": true
+  },
+  {
+   "id": "spectrum.readonly-vs-disabled",
+   "shared": true
+  },
+  {
+   "id": "spectrum.tab-into-field-selects-text",
+   "shared": true
+  },
+  {
+   "id": "spectrum.toast-at-most-one-action",
+   "shared": true
+  },
+  {
+   "id": "spectrum.toast-auto-dismiss-min-5s",
+   "shared": true
+  },
+  {
+   "id": "spectrum.toast-no-redundant-dismiss",
+   "shared": true
+  },
+  {
+   "id": "spectrum.toast-placement-geometry",
+   "shared": true
+  },
+  {
+   "id": "spectrum.toast-sentence-case-generic-tone",
+   "shared": true
+  },
+  {
+   "id": "spectrum.toast-vs-dialog",
+   "shared": true
+  },
+  {
+   "id": "spectrum.toast-writing-formulas",
+   "shared": true
+  },
+  {
+   "id": "spectrum.users-can-turn-off-alert-types",
+   "shared": true
+  },
+  {
+   "id": "spectrum.validation-icon-when-format-valid",
+   "shared": true
+  },
+  {
+   "id": "suomi.button-max-three-words-mobile-full-width",
+   "shared": true
+  },
+  {
+   "id": "suomi.date-hint-ppkkvvvv-calendar-optional-focus-trap",
+   "shared": true
+  },
+  {
+   "id": "suomi.errorsummary-link-text-equals-field-error",
+   "shared": true
+  },
+  {
+   "id": "suomi.file-hint-and-datetime-fieldset",
+   "shared": true
+  },
+  {
+   "id": "suomi.hide-breadcrumbs-on-mobile",
+   "shared": true
+  },
+  {
+   "id": "suomi.notification-first-load-not-post-action",
+   "shared": true
+  },
+  {
+   "id": "suomi.pagination-skip-link-to-listing",
+   "shared": true
+  },
+  {
+   "id": "suomi.radio-extras-hidden-then-indented",
+   "shared": true
+  },
+  {
+   "id": "suomi.search-hide-label-only-if-name-states-context",
+   "shared": true
+  },
+  {
+   "id": "suomi.static-validation-on-submit-default",
+   "shared": true
+  },
+  {
+   "id": "suomi.time-field-60px-hint-tmm-always-visible",
+   "shared": true
+  },
+  {
+   "id": "suomi.toast-10s-hover-stick-then-float",
+   "shared": true
+  },
+  {
+   "id": "uswds.alert-first-word-is-type",
+   "shared": true
+  },
+  {
+   "id": "uswds.alerts-dont-blame-name-next-step",
+   "shared": true
+  },
+  {
+   "id": "uswds.banner-gov-mil-https-every-page",
+   "places": [
+    "government_and_applications"
+   ],
+   "why": "Only for official .gov and .mil sites."
+  },
+  {
+   "id": "uswds.button-vs-link-for-action",
+   "shared": true
+  },
+  {
+   "id": "uswds.character-count-brevity-or-legal",
+   "shared": true
+  },
+  {
+   "id": "uswds.date-picker-when-weekday-always-type",
+   "shared": true,
+   "review": "Booking, or any date picker?"
+  },
+  {
+   "id": "uswds.dont-hide-then-reveal-alerts",
+   "shared": true
+  },
+  {
+   "id": "uswds.dont-split-phone-ssn-card",
+   "shared": true
+  },
+  {
+   "id": "uswds.filled-next-outline-this-page",
+   "shared": true
+  },
+  {
+   "id": "uswds.forms-simple-vertical-stack",
+   "shared": true
+  },
+  {
+   "id": "uswds.homepage-search-box-not-link",
+   "places": [
+    "e_commerce.home",
+    "marketing_sites.landing_page"
+   ],
+   "why": "About a site’s home page."
+  },
+  {
+   "id": "uswds.identifier-darker-than-footer",
+   "places": [
+    "government_and_applications"
+   ],
+   "why": "About the US federal identifier."
+  },
+  {
+   "id": "uswds.identifier-required-links-not-footer-dup",
+   "places": [
+    "government_and_applications"
+   ],
+   "why": "About the US federal identifier."
+  },
+  {
+   "id": "uswds.real-button-with-type-space-vs-enter",
+   "shared": true
+  },
+  {
+   "id": "uswds.site-alert-dont-stack-dont-panic",
+   "shared": true
+  }
+ ]
+}

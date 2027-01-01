@@ -24,7 +24,7 @@ Example: `copy/polar/dont-duplicate-content.json` still has `"id": "polar.dont-d
 | `components/` | 38 component records (keywords, vs, variants, accessibility, keyboard) |
 | `rationale.json` | Closed rationale registry `{id, title, path}` |
 | `rationale/` | 15 rationale records: why a choice works. Not cited rules |
-| `drafts/` | 12 draft guidelines and 1 draft Card on typography, color and hierarchy. Not loaded, not in any tool |
+| `drafts/` | 12 draft guidelines and 1 draft Card on typography, color and hierarchy, and draft place tags for the live rules. Not loaded, not in any tool |
 | `index.json` | Generated `{id,title,name,jobs,lane,container,card,facet,leaf?}` |
 | `manifest.json` / `MANIFEST.md` | Generated category → source map for agents. No rule bodies |
 | `schema.json` | One guideline object |
@@ -103,6 +103,10 @@ Citation and rationale are two verticals. A **rule** says who recommends somethi
 
 - `drafts/rules/{category}/{source}/{file}.json`: same shape as a rule.
 - `drafts/jobs.json`: one draft Card, `set_type_and_color` (Set type and color), with three Leaves: `set_readable_text`, `keep_enough_contrast`, `back_up_color`. The two hierarchy drafts point at the live Card `compose_the_layout`.
+
+- `drafts/places.json`: where the live rules apply, across 15 containers and their parts.
+
+Place tags work in two layers. A rule is `shared` unless its own text limits it to a kind of product or page; then it lists `places` and says `why`. Who published it is not a reason. A part lists the `jobs` that happen there, so shared rules still narrow; `any_part` jobs happen everywhere, and `any_product` jobs belong to the product, not one part. Two passes tagged the rules separately, and a rule is tied only where both agreed. Where they split, it stays shared with a `review` question.
 
 To publish a draft rule: move it under `rules/` and add its id to its Leaf in `jobs.json`. To publish the Card: move it into `jobs.json`, and add its id and Leaves to the locked lists in `jobs.py` and `schema.json`. Then point `text_legibility`, `visual_crowding`, `text_contrast` and `color_vision_deficiency` at its Leaves: until then they link to the closest live Leaf.
 
