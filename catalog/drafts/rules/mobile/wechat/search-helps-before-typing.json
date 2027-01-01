@@ -1,0 +1,37 @@
+{
+  "id": "wechat.search-helps-before-typing",
+  "category": "Mobile apps",
+  "segment": "Mobile apps",
+  "title": "search helps before typing",
+  "name": "Search helps before anyone types — WeChat, Samsung One UI",
+  "rule": "Tapping search shows recent searches and a few likely ones. Results start after a few letters, and small spelling mistakes still find things.",
+  "citation": [
+    {
+      "source": "WeChat, Tencent — Mini Program design guide",
+      "url": "https://developers.weixin.qq.com/miniprogram/en/design/"
+    },
+    {
+      "source": "Samsung One UI — Search",
+      "url": "https://developer.samsung.com/one-ui/comp/search.html"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "A past search takes one tap.",
+    "Recent searches can be cleared."
+  ],
+  "fail_when": [
+    "An empty page and a keyboard."
+  ],
+  "severity": "minor",
+  "container": "navigation_and_wayfinding",
+  "card": "get_around_on_a_phone",
+  "facet": "the_small_screen_hides_things",
+  "leaf": "help_before_typing",
+  "overview": "Recent first, then guesses.",
+  "apply_when": "Apps with more than a screenful of things.",
+  "not_when": "Private searches: don't keep them.",
+  "agent_hint": "Search for the same thing twice and count the taps.",
+  "description": "WeChat and Samsung both show past searches to save typing.",
+  "do_not_claim": "Clearing the list is our addition."
+}

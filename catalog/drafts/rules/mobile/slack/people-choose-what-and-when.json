@@ -1,0 +1,37 @@
+{
+  "id": "slack.people-choose-what-and-when",
+  "category": "Mobile apps",
+  "segment": "Mobile apps",
+  "title": "people choose what and when",
+  "name": "People choose which alerts, and when — Google, Slack",
+  "rule": "Split alerts into clear kinds, such as orders, messages and offers, each with its own switch. Let people set quiet hours. Offers are separate and off unless chosen.",
+  "citation": [
+    {
+      "source": "Google, Android — Notification channels",
+      "url": "https://developer.android.com/develop/ui/views/notifications/channels"
+    },
+    {
+      "source": "Slack — Pause notifications",
+      "url": "https://slack.com/help/articles/214908388-Pause-notifications-with-Do-Not-Disturb"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Turning off offers keeps order updates.",
+    "Quiet hours can differ by day."
+  ],
+  "fail_when": [
+    "One switch for everything."
+  ],
+  "severity": "major",
+  "container": "feedback_and_status",
+  "card": "allow_access_and_alerts",
+  "facet": "the_phone_will_not_stop_buzzing",
+  "leaf": "let_people_choose_alerts",
+  "overview": "By kind, with quiet hours.",
+  "apply_when": "Apps that send more than one kind of alert.",
+  "not_when": "Apps with a single kind, such as an alarm.",
+  "agent_hint": "List every alert the app can send and sort them.",
+  "description": "Android gives every kind its own setting. Slack lets people set the days and hours they want alerts.",
+  "do_not_claim": "“Offers off unless chosen” is our advice."
+}

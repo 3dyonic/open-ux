@@ -1,0 +1,37 @@
+{
+  "id": "android.a-new-phone-feels-like-the-old-one",
+  "category": "Mobile apps",
+  "segment": "Mobile apps",
+  "title": "a new phone feels like the old one",
+  "name": "A new phone picks up where the old one stopped — Google",
+  "rule": "After moving to a new phone, people are still signed in, with their settings and data. If something can't move, the app says what and how to get it back.",
+  "citation": [
+    {
+      "source": "Google, Android — What a great user experience looks like",
+      "url": "https://developer.android.com/quality/user-experience"
+    },
+    {
+      "source": "Google, Android — Restore credentials",
+      "url": "https://developer.android.com/identity/sign-in/restore-credentials"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Setup isn't shown again.",
+    "Drafts kept only on the old phone are named before the move."
+  ],
+  "fail_when": [
+    "The app opens as if they never used it."
+  ],
+  "severity": "major",
+  "container": "feedback_and_status",
+  "card": "stop_and_come_back",
+  "facet": "people_get_interrupted",
+  "leaf": "move_to_a_new_phone",
+  "overview": "Signed in, same settings, nothing lost.",
+  "apply_when": "Every app with an account, settings or saved things.",
+  "not_when": "Banking apps, which may ask people to sign in again.",
+  "agent_hint": "Move a test phone's backup and open the app.",
+  "description": "Android asks apps to keep sign-in, data and settings on a new device, and has a way to sign people in silently.",
+  "do_not_claim": "Android only. We couldn't cite the iPhone's way."
+}

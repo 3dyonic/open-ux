@@ -1,0 +1,41 @@
+{
+  "id": "google.cancel-from-inside-the-app",
+  "category": "Mobile apps",
+  "segment": "Mobile apps",
+  "title": "cancel from inside the app",
+  "name": "People can cancel from inside the app — Google Play, US law",
+  "rule": "Settings has a “Manage subscription” line that leads straight to cancelling. It says until when people keep what they paid for, and that deleting the app doesn't cancel.",
+  "citation": [
+    {
+      "source": "Google Play — Subscriptions",
+      "url": "https://support.google.com/googleplay/android-developer/answer/9900533"
+    },
+    {
+      "source": "US law — Online subscriptions (15 USC 8403)",
+      "url": "https://www.law.cornell.edu/uscode/text/15/8403"
+    },
+    {
+      "source": "Google Play — Cancel, pause or change a subscription",
+      "url": "https://support.google.com/googleplay/answer/7018481"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Two taps from settings to the cancel page.",
+    "The last day is shown."
+  ],
+  "fail_when": [
+    "“Email us to cancel.”"
+  ],
+  "severity": "blocker",
+  "container": "actions_and_decisions",
+  "card": "pay_in_the_app",
+  "facet": "money_is_hard_to_control",
+  "leaf": "cancel_in_the_app",
+  "overview": "In settings, straight there, with the last day.",
+  "apply_when": "Any app that sells a subscription.",
+  "not_when": "Subscriptions bought elsewhere: say where, and link if the store allows it.",
+  "agent_hint": "Start from the home screen and count the taps to cancel.",
+  "description": "Google Play requires an easy way to cancel in the app's account settings. US law asks for a simple way to stop charges.",
+  "do_not_claim": "“Two taps” is our number. The line about deleting the app is our advice, based on how Google Play works."
+}

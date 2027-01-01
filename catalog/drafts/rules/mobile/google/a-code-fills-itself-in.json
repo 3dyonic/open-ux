@@ -1,0 +1,37 @@
+{
+  "id": "google.a-code-fills-itself-in",
+  "category": "Mobile apps",
+  "segment": "Mobile apps",
+  "title": "a code fills itself in",
+  "name": "A one-time code fills itself in — Google, W3C",
+  "rule": "When a code arrives by message, the keyboard offers it in one tap. It is one field, pasting works, and the number keyboard opens.",
+  "citation": [
+    {
+      "source": "Google, web.dev — One-time code forms",
+      "url": "https://web.dev/articles/sms-otp-form"
+    },
+    {
+      "source": "W3C — WCAG 2.2: Accessible authentication",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum.html"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Nobody leaves the app to read the code.",
+    "Pasting fills the whole code."
+  ],
+  "fail_when": [
+    "Six separate boxes that refuse a paste."
+  ],
+  "severity": "major",
+  "container": "forms_and_input",
+  "card": "tap_and_type",
+  "facet": "typing_is_slow_on_a_phone",
+  "leaf": "fill_in_codes",
+  "overview": "One field, one tap, paste allowed.",
+  "apply_when": "Sign-in and payment codes.",
+  "not_when": "Apps that use a passkey and need no code.",
+  "agent_hint": "Sign in on a real phone without leaving the app.",
+  "description": "Google explains how to mark the field so that the phone offers the code. The W3C asks that people can paste instead of retyping.",
+  "do_not_claim": "Codes by message are not the safest way to sign in. That's a separate decision."
+}

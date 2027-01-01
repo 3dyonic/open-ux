@@ -1,0 +1,41 @@
+{
+  "id": "android.ask-for-the-rough-place-first",
+  "category": "Mobile apps",
+  "segment": "Mobile apps",
+  "title": "ask for the rough place first",
+  "name": "Ask for a rough location, and only while in use — Google Play, Google",
+  "rule": "Ask for the rough area unless the feature can't work without the exact spot. Ask for it “all the time” only later, for a feature people turned on, and say why.",
+  "citation": [
+    {
+      "source": "Google Play — Location in the background",
+      "url": "https://support.google.com/googleplay/android-developer/answer/9799150"
+    },
+    {
+      "source": "Google, Android — Location permissions",
+      "url": "https://developer.android.com/develop/sensors-and-location/location/permissions"
+    },
+    {
+      "source": "Google, Android — Background location",
+      "url": "https://developer.android.com/develop/sensors-and-location/location/permissions/background"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "The app works with a rough location.",
+    "“All the time” is never the first question."
+  ],
+  "fail_when": [
+    "A weather app that wants the exact spot, always."
+  ],
+  "severity": "blocker",
+  "container": "feedback_and_status",
+  "card": "allow_access_and_alerts",
+  "facet": "the_app_asks_too_much",
+  "leaf": "ask_for_a_rough_location",
+  "overview": "Rough first, in use first, and say why.",
+  "apply_when": "Weather, shops nearby, deliveries and maps.",
+  "not_when": "Turn-by-turn directions, which need the exact spot.",
+  "agent_hint": "Say no to exact, and use the app.",
+  "description": "Google Play asks for the least location a feature needs. Android says an app should still work with only a rough location.",
+  "do_not_claim": "Rules for children and for law in each country are not covered."
+}

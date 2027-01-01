@@ -1,0 +1,37 @@
+{
+  "id": "android.unlock-with-a-finger-or-a-code",
+  "category": "Mobile apps",
+  "segment": "Mobile apps",
+  "title": "unlock with a finger or a code",
+  "name": "Private parts open with a finger, a face or a code — Google, W3C",
+  "rule": "Ask for the phone's own unlock before money or private records, not for the whole app unless it is all private. If a finger or face fails, the phone's code works.",
+  "citation": [
+    {
+      "source": "Google, Android — Fingerprint and face unlock",
+      "url": "https://developer.android.com/identity/sign-in/biometric-auth"
+    },
+    {
+      "source": "W3C — WCAG 2.2: Accessible authentication",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum.html"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "There is always a second way in.",
+    "It asks again only when something private opens."
+  ],
+  "fail_when": [
+    "A failed fingerprint locks people out."
+  ],
+  "severity": "major",
+  "container": "feedback_and_status",
+  "card": "allow_access_and_alerts",
+  "facet": "the_app_asks_too_much",
+  "leaf": "lock_what_is_private",
+  "overview": "The phone's own unlock, only where it matters.",
+  "apply_when": "Banking, health, notes and work apps.",
+  "not_when": "News, weather and shops before payment.",
+  "agent_hint": "Try with wet hands.",
+  "description": "Android suggests the phone's unlock for sensitive content, and lists the phone's code as one way. The W3C says signing in must not depend on remembering or puzzles alone.",
+  "do_not_claim": "Android doesn't say which content to lock. That judgment is ours."
+}

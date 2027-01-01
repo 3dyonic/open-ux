@@ -9,6 +9,10 @@
     {
       "source": "Google, Android — Request permissions",
       "url": "https://developer.android.com/training/permissions/requesting"
+    },
+    {
+      "source": "Google, Android — Background location",
+      "url": "https://developer.android.com/develop/sensors-and-location/location/permissions/background"
     }
   ],
   "check": "deterministic",

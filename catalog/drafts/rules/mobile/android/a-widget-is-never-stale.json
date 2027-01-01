@@ -1,0 +1,33 @@
+{
+  "id": "android.a-widget-is-never-stale",
+  "category": "Mobile apps",
+  "segment": "Mobile apps",
+  "title": "a widget is never stale",
+  "name": "A widget is never out of date or empty — Google",
+  "rule": "Show when it was last updated if that matters, and let people refresh. Signed out or empty, it says what it would show and offers one tap to start.",
+  "citation": [
+    {
+      "source": "Google, Android — Widget quality",
+      "url": "https://developer.android.com/docs/quality-guidelines/widget-quality"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "After people do something in it, it changes at once.",
+    "Errors show on the widget."
+  ],
+  "fail_when": [
+    "Yesterday's weather with no date."
+  ],
+  "severity": "major",
+  "container": "feedback_and_status",
+  "card": "see_it_without_opening",
+  "facet": "it_shows_too_little_or_too_late",
+  "leaf": "keep_a_widget_fresh",
+  "overview": "Fresh, dated, and useful even when empty.",
+  "apply_when": "Any widget with changing content.",
+  "not_when": "Clocks and plain shortcuts.",
+  "agent_hint": "Add the widget before signing in and look at it.",
+  "description": "Android's quality list marks a widget as low quality if it is often out of date, and asks for something useful before sign-in.",
+  "do_not_claim": "One source so far. Showing the time of the last update is ours."
+}

@@ -216,6 +216,42 @@
      "where_they_are": "On a bus, in the sun, or with gloves."
     },
     {
+     "card": "fit_the_phone",
+     "hard_part": "Nobody’s phone is set up like the designer’s.",
+     "trying_to": "Use the app the way their phone is set.",
+     "stuck_when": "Text is cut, the page is blinding, or a button is out of reach.",
+     "business_wants": "One design that looks the same for everyone.",
+     "mistake_costs": "They can’t finish, and nobody hears about it.",
+     "how_often": "Every time they open it.",
+     "who_else": "People who help them use the phone.",
+     "need_to_know": "Nothing. It should just fit.",
+     "where_they_are": "In bed, in the sun, on a tablet, or without looking."
+    },
+    {
+     "card": "pay_in_the_app",
+     "hard_part": "The quickest way to sell is often the least clear.",
+     "trying_to": "Get what they want, or stop paying for it.",
+     "stuck_when": "The price is small print, or cancelling is hidden.",
+     "business_wants": "To make yes easy and cancelling slow.",
+     "mistake_costs": "Charged for months they never used.",
+     "how_often": "Once, then every month without noticing.",
+     "who_else": "Whoever owns the card, often a parent.",
+     "need_to_know": "What is charged today, and what comes later.",
+     "where_they_are": "On a phone, in a hurry, one tap from paying."
+    },
+    {
+     "card": "see_it_without_opening",
+     "hard_part": "A glance is all they give it, and a stranger can see it too.",
+     "trying_to": "Check one thing and move on.",
+     "stuck_when": "It is out of date, or says only “Open the app”.",
+     "business_wants": "To be on the lock screen all day.",
+     "mistake_costs": "A secret on show, or a wrong time believed.",
+     "how_often": "Many times a day, for a second.",
+     "who_else": "Anyone who can see the phone.",
+     "need_to_know": "How fresh it is.",
+     "where_they_are": "On a locked phone, in a queue or at a desk."
+    },
+    {
      "card": "stop_and_come_back",
      "hard_part": "People are interrupted all day, and the signal drops.",
      "trying_to": "Pick up where they left off.",

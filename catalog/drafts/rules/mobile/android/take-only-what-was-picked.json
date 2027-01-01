@@ -3,12 +3,16 @@
   "category": "Mobile apps",
   "segment": "Mobile apps",
   "title": "take only what was picked",
-  "name": "Take only the photo, contact or file people pick — Google",
+  "name": "Take only the photo, contact or file people pick — Google, Google Play",
   "rule": "Use the phone's own picker to get one photo or file, in place of asking for the whole library.",
   "citation": [
     {
       "source": "Google, Android — Photo picker",
       "url": "https://developer.android.com/training/data-storage/shared/photopicker"
+    },
+    {
+      "source": "Google Play — User data",
+      "url": "https://support.google.com/googleplay/android-developer/answer/10144311"
     }
   ],
   "check": "deterministic",

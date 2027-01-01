@@ -1,0 +1,41 @@
+{
+  "id": "samsung.what-you-tap-sits-low",
+  "category": "Mobile apps",
+  "segment": "Mobile apps",
+  "title": "what you tap sits low",
+  "name": "What people tap sits low, what they read sits high — Samsung One UI",
+  "rule": "Titles and pictures go at the top. Buttons, choices and the keyboard go in the lower part, where a thumb reaches. Questions open from the bottom.",
+  "citation": [
+    {
+      "source": "Samsung One UI — Design principles",
+      "url": "https://developer.samsung.com/one-ui/index.html"
+    },
+    {
+      "source": "Samsung One UI — Dialogs",
+      "url": "https://developer.samsung.com/one-ui/comp/dialog.html"
+    },
+    {
+      "source": "Samsung One UI — Basic layout",
+      "url": "https://developer.samsung.com/one-ui/layout/basic.html"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "The main button can be reached without shifting the phone.",
+    "Nothing important is only in a top corner."
+  ],
+  "fail_when": [
+    "Save is in the top right corner of a tall phone."
+  ],
+  "severity": "major",
+  "container": "layout_and_data_display",
+  "card": "fit_the_phone",
+  "facet": "it_only_fits_one_phone",
+  "leaf": "keep_actions_in_reach",
+  "overview": "Read at the top, tap at the bottom.",
+  "apply_when": "Phones, most of all big ones.",
+  "not_when": "Tablets, where hands hold the sides.",
+  "agent_hint": "Do the main task with one thumb.",
+  "description": "Samsung splits the screen into a part to look at and a part to touch, and opens choices at the bottom.",
+  "do_not_claim": "One company's system. Google still puts some actions at the top."
+}

@@ -203,6 +203,190 @@
      "also_for": [
       "judge_a_product"
      ]
+    },
+    {
+     "id": "google.the-offer-says-what-will-be-charged",
+     "also_for": [
+      "run_the_account",
+      "trust_the_price"
+     ]
+    },
+    {
+     "id": "google.an-offer-can-be-closed",
+     "also_for": []
+    },
+    {
+     "id": "google.pay-with-what-is-on-the-phone",
+     "also_for": [
+      "pay_for_an_order"
+     ]
+    },
+    {
+     "id": "google.cancel-from-inside-the-app",
+     "also_for": [
+      "run_the_account"
+     ]
+    },
+    {
+     "id": "google.a-price-rise-needs-a-yes",
+     "also_for": [
+      "run_the_account"
+     ]
+    },
+    {
+     "id": "revenuecat.bring-back-what-was-bought",
+     "also_for": [
+      "run_the_account"
+     ]
+    },
+    {
+     "id": "google.ads-never-jump-in",
+     "also_for": []
+    },
+    {
+     "id": "samsung.follow-the-phones-light-or-dark",
+     "also_for": [
+      "set_up_a_workspace"
+     ]
+    },
+    {
+     "id": "android.it-works-with-big-text",
+     "also_for": [
+      "find_a_product",
+      "pay_for_an_order",
+      "find_my_work",
+      "work_on_a_record"
+     ]
+    },
+    {
+     "id": "samsung.it-can-be-heard",
+     "also_for": [
+      "find_a_product",
+      "pay_for_an_order",
+      "work_on_a_record"
+     ]
+    },
+    {
+     "id": "samsung.what-you-tap-sits-low",
+     "also_for": [
+      "work_on_a_record",
+      "pay_for_an_order"
+     ]
+    },
+    {
+     "id": "samsung.big-screens-and-folds-get-their-own-layout",
+     "also_for": [
+      "find_my_work",
+      "see_how_things_stand"
+     ]
+    },
+    {
+     "id": "android.go-easy-on-battery-and-data",
+     "also_for": [
+      "find_a_product"
+     ]
+    },
+    {
+     "id": "android.buzz-and-beep-rarely",
+     "also_for": []
+    },
+    {
+     "id": "android.a-widget-does-one-useful-thing",
+     "also_for": [
+      "see_how_things_stand",
+      "follow_or_return_an_order"
+     ]
+    },
+    {
+     "id": "android.a-widget-is-never-stale",
+     "also_for": [
+      "see_how_things_stand"
+     ]
+    },
+    {
+     "id": "android.live-updates-are-for-things-under-way",
+     "also_for": [
+      "follow_or_return_an_order"
+     ]
+    },
+    {
+     "id": "android.the-lock-screen-keeps-secrets",
+     "also_for": [
+      "follow_or_return_an_order",
+      "find_my_work"
+     ]
+    },
+    {
+     "id": "android.shortcuts-are-the-four-most-used",
+     "also_for": [
+      "find_my_work"
+     ]
+    },
+    {
+     "id": "android.ask-for-the-rough-place-first",
+     "also_for": [
+      "find_a_product"
+     ]
+    },
+    {
+     "id": "android.unlock-with-a-finger-or-a-code",
+     "also_for": [
+      "run_the_account"
+     ]
+    },
+    {
+     "id": "slack.people-choose-what-and-when",
+     "also_for": [
+      "follow_or_return_an_order",
+      "find_my_work"
+     ]
+    },
+    {
+     "id": "wechat.search-helps-before-typing",
+     "also_for": [
+      "find_a_product",
+      "find_my_work"
+     ]
+    },
+    {
+     "id": "wechat.scan-or-choose-instead-of-typing",
+     "also_for": [
+      "pay_for_an_order",
+      "work_on_a_record"
+     ]
+    },
+    {
+     "id": "google.a-code-fills-itself-in",
+     "also_for": [
+      "pay_for_an_order",
+      "set_up_a_workspace"
+     ]
+    },
+    {
+     "id": "wechat.load-the-part-not-the-page",
+     "also_for": [
+      "find_a_product",
+      "work_on_a_record"
+     ]
+    },
+    {
+     "id": "wechat.a-problem-comes-with-a-way-out",
+     "also_for": [
+      "pay_for_an_order",
+      "work_on_a_record"
+     ]
+    },
+    {
+     "id": "android.a-slip-can-be-undone",
+     "also_for": [
+      "work_on_a_record"
+     ]
+    },
+    {
+     "id": "android.a-new-phone-feels-like-the-old-one",
+     "also_for": [
+      "run_the_account"
+     ]
     }
    ]
   }

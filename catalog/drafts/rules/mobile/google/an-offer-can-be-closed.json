@@ -1,0 +1,34 @@
+{
+  "id": "google.an-offer-can-be-closed",
+  "category": "Mobile apps",
+  "segment": "Mobile apps",
+  "title": "an offer can be closed",
+  "name": "An offer can be closed at once — Google Play",
+  "rule": "A close button shows from the first moment, in plain sight. If the app works without paying, the offer says so.",
+  "citation": [
+    {
+      "source": "Google Play — Subscriptions",
+      "url": "https://support.google.com/googleplay/android-developer/answer/9900533"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Close is visible without waiting or scrolling.",
+    "“Continue for free” is there when it's true."
+  ],
+  "fail_when": [
+    "The X appears after five seconds.",
+    "A faint X on a pale photo."
+  ],
+  "severity": "blocker",
+  "container": "actions_and_decisions",
+  "card": "pay_in_the_app",
+  "facet": "the_offer_is_not_clear",
+  "leaf": "let_people_close_the_offer",
+  "overview": "Close is always there, and easy to see.",
+  "apply_when": "Offers that appear at start or in the middle of a task.",
+  "not_when": "Apps that are only for people who pay: say that before the download.",
+  "agent_hint": "Cover the big button. Is there still a way on?",
+  "description": "Google Play lists a missing or hard-to-see close button as a violation.",
+  "do_not_claim": "One source so far, and it is a store rule."
+}

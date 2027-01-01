@@ -1,0 +1,37 @@
+{
+  "id": "wechat.scan-or-choose-instead-of-typing",
+  "category": "Mobile apps",
+  "segment": "Mobile apps",
+  "title": "scan or choose instead of typing",
+  "name": "The camera and lists do the typing — WeChat, Google",
+  "rule": "Offer a scan for cards, codes and documents, and a list for anything with few answers. Typing stays possible.",
+  "citation": [
+    {
+      "source": "WeChat, Tencent — Mini Program design guide",
+      "url": "https://developers.weixin.qq.com/miniprogram/en/design/"
+    },
+    {
+      "source": "Google, ML Kit — Code scanner",
+      "url": "https://developers.google.com/ml-kit/code-scanner"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "A card or code can be scanned.",
+    "Typing is there when the scan fails."
+  ],
+  "fail_when": [
+    "A 16-digit code to type from a box."
+  ],
+  "severity": "major",
+  "container": "forms_and_input",
+  "card": "tap_and_type",
+  "facet": "typing_is_slow_on_a_phone",
+  "leaf": "scan_instead_of_typing",
+  "overview": "Scan it, pick it, or type it last.",
+  "apply_when": "Cards, tickets, parcels, serial numbers and forms.",
+  "not_when": "Short words people know by heart.",
+  "agent_hint": "Find the longest thing people type and remove it.",
+  "description": "WeChat says phone typing is slow and full of mistakes, and points to the camera and to choices. Google has a scanner that needs no camera permission.",
+  "do_not_claim": "Keeping typing as a way out is our addition."
+}

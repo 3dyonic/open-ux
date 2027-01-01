@@ -1414,6 +1414,18 @@
        "guideline_ids": [
         "android.take-only-what-was-picked"
        ]
+      },
+      {
+       "id": "ask_for_a_rough_location",
+       "guideline_ids": [
+        "android.ask-for-the-rough-place-first"
+       ]
+      },
+      {
+       "id": "lock_what_is_private",
+       "guideline_ids": [
+        "android.unlock-with-a-finger-or-a-code"
+       ]
       }
      ]
     },
@@ -1431,6 +1443,12 @@
        "id": "send_only_useful_notifications",
        "guideline_ids": [
         "android.notifications-are-never-ads"
+       ]
+      },
+      {
+       "id": "let_people_choose_alerts",
+       "guideline_ids": [
+        "slack.people-choose-what-and-when"
        ]
       }
      ]
@@ -1509,6 +1527,12 @@
        "guideline_ids": [
         "w3c.it-works-however-the-phone-is-held"
        ]
+      },
+      {
+       "id": "help_before_typing",
+       "guideline_ids": [
+        "wechat.search-helps-before-typing"
+       ]
       }
      ]
     }
@@ -1570,6 +1594,259 @@
        "guideline_ids": [
         "android.the-keyboard-fits-the-field"
        ]
+      },
+      {
+       "id": "scan_instead_of_typing",
+       "guideline_ids": [
+        "wechat.scan-or-choose-instead-of-typing"
+       ]
+      },
+      {
+       "id": "fill_in_codes",
+       "guideline_ids": [
+        "google.a-code-fills-itself-in"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fit_the_phone",
+   "title": "Fit the phone and the person",
+   "container": "layout_and_data_display",
+   "overview": "Respect how people set up their phone, whatever its size.",
+   "when": [
+    "dark mode in an app",
+    "large text",
+    "screen reader",
+    "one-handed use",
+    "tablet or foldable",
+    "battery and data use",
+    "sound and vibration"
+   ],
+   "reject": [
+    {
+     "id": "compose_the_layout",
+     "why": "layout of a web page or work screen"
+    }
+   ],
+   "hints": [
+    "dark mode",
+    "font size",
+    "accessibility",
+    "one-handed",
+    "foldable",
+    "tablet",
+    "battery",
+    "haptics"
+   ],
+   "facets": [
+    {
+     "id": "it_ignores_how_the_phone_is_set",
+     "title": "It ignores how the phone is set",
+     "leaves": [
+      {
+       "id": "follow_light_and_dark",
+       "guideline_ids": [
+        "samsung.follow-the-phones-light-or-dark"
+       ]
+      },
+      {
+       "id": "let_text_grow",
+       "guideline_ids": [
+        "android.it-works-with-big-text"
+       ]
+      },
+      {
+       "id": "name_everything",
+       "guideline_ids": [
+        "samsung.it-can-be-heard"
+       ]
+      },
+      {
+       "id": "save_battery_and_data",
+       "guideline_ids": [
+        "android.go-easy-on-battery-and-data"
+       ]
+      },
+      {
+       "id": "use_sound_and_vibration_sparingly",
+       "guideline_ids": [
+        "android.buzz-and-beep-rarely"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "it_only_fits_one_phone",
+     "title": "It only fits one phone",
+     "leaves": [
+      {
+       "id": "keep_actions_in_reach",
+       "guideline_ids": [
+        "samsung.what-you-tap-sits-low"
+       ]
+      },
+      {
+       "id": "use_the_big_screen",
+       "guideline_ids": [
+        "samsung.big-screens-and-folds-get-their-own-layout"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pay_in_the_app",
+   "title": "Pay inside an app",
+   "container": "actions_and_decisions",
+   "overview": "Show what it costs, take the payment fast, and let people stop.",
+   "when": [
+    "subscription offer or paywall",
+    "free trial in an app",
+    "phone wallet payment",
+    "cancel or restore a purchase",
+    "ads in an app"
+   ],
+   "reject": [
+    {
+     "id": "design_actions_and_ctas",
+     "why": "which button is primary"
+    }
+   ],
+   "hints": [
+    "paywall",
+    "subscription",
+    "in-app purchase",
+    "free trial",
+    "wallet",
+    "restore",
+    "ads"
+   ],
+   "facets": [
+    {
+     "id": "the_offer_is_not_clear",
+     "title": "The offer is not clear",
+     "leaves": [
+      {
+       "id": "say_what_will_be_charged",
+       "guideline_ids": [
+        "google.the-offer-says-what-will-be-charged"
+       ]
+      },
+      {
+       "id": "let_people_close_the_offer",
+       "guideline_ids": [
+        "google.an-offer-can-be-closed"
+       ]
+      },
+      {
+       "id": "pay_with_the_phone",
+       "guideline_ids": [
+        "google.pay-with-what-is-on-the-phone"
+       ]
+      },
+      {
+       "id": "keep_ads_out_of_the_way",
+       "guideline_ids": [
+        "google.ads-never-jump-in"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "money_is_hard_to_control",
+     "title": "Money is hard to control",
+     "leaves": [
+      {
+       "id": "cancel_in_the_app",
+       "guideline_ids": [
+        "google.cancel-from-inside-the-app"
+       ]
+      },
+      {
+       "id": "ask_before_raising_a_price",
+       "guideline_ids": [
+        "google.a-price-rise-needs-a-yes"
+       ]
+      },
+      {
+       "id": "restore_purchases",
+       "guideline_ids": [
+        "revenuecat.bring-back-what-was-bought"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "see_it_without_opening",
+   "title": "See it without opening the app",
+   "container": "feedback_and_status",
+   "overview": "Put the one thing people check on the home or lock screen.",
+   "when": [
+    "home screen widget",
+    "live update or lock screen status",
+    "private notification",
+    "app icon shortcuts"
+   ],
+   "reject": [
+    {
+     "id": "compose_feedback",
+     "why": "messages inside the app"
+    }
+   ],
+   "hints": [
+    "widget",
+    "live activity",
+    "live update",
+    "lock screen",
+    "shortcut",
+    "home screen"
+   ],
+   "facets": [
+    {
+     "id": "it_shows_too_little_or_too_late",
+     "title": "It shows too little or too late",
+     "leaves": [
+      {
+       "id": "make_a_useful_widget",
+       "guideline_ids": [
+        "android.a-widget-does-one-useful-thing"
+       ]
+      },
+      {
+       "id": "keep_a_widget_fresh",
+       "guideline_ids": [
+        "android.a-widget-is-never-stale"
+       ]
+      },
+      {
+       "id": "offer_a_few_shortcuts",
+       "guideline_ids": [
+        "android.shortcuts-are-the-four-most-used"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "it_shows_too_much",
+     "title": "It shows too much",
+     "leaves": [
+      {
+       "id": "use_live_updates_well",
+       "guideline_ids": [
+        "android.live-updates-are-for-things-under-way"
+       ]
+      },
+      {
+       "id": "hide_private_details",
+       "guideline_ids": [
+        "android.the-lock-screen-keeps-secrets"
+       ]
       }
      ]
     }
@@ -1627,6 +1904,30 @@
        "id": "update_without_stopping_people",
        "guideline_ids": [
         "android.updates-rarely-stop-people"
+       ]
+      },
+      {
+       "id": "show_waiting_in_place",
+       "guideline_ids": [
+        "wechat.load-the-part-not-the-page"
+       ]
+      },
+      {
+       "id": "offer_a_way_out",
+       "guideline_ids": [
+        "wechat.a-problem-comes-with-a-way-out"
+       ]
+      },
+      {
+       "id": "undo_a_slip",
+       "guideline_ids": [
+        "android.a-slip-can-be-undone"
+       ]
+      },
+      {
+       "id": "move_to_a_new_phone",
+       "guideline_ids": [
+        "android.a-new-phone-feels-like-the-old-one"
        ]
       }
      ]

@@ -1,0 +1,33 @@
+{
+  "id": "google.ads-never-jump-in",
+  "category": "Mobile apps",
+  "segment": "Mobile apps",
+  "title": "ads never jump in",
+  "name": "An ad never lands under a thumb — Google Play",
+  "rule": "Ads wait for a natural pause, never open when people tap something else, and can be closed. They never look like part of the app.",
+  "citation": [
+    {
+      "source": "Google Play — Ads",
+      "url": "https://support.google.com/googleplay/android-developer/answer/9857753"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "No full-screen ad on opening the app or mid-task.",
+    "The close button is easy to hit."
+  ],
+  "fail_when": [
+    "An ad that slides in just as people tap “Next”."
+  ],
+  "severity": "blocker",
+  "container": "actions_and_decisions",
+  "card": "pay_in_the_app",
+  "facet": "the_offer_is_not_clear",
+  "leaf": "keep_ads_out_of_the_way",
+  "overview": "At a pause, closable, and clearly an ad.",
+  "apply_when": "Apps that show ads.",
+  "not_when": "Ads people choose to watch for a reward.",
+  "agent_hint": "Use the app fast for two minutes and count wrong taps.",
+  "description": "Google Play bans full-screen ads people don't expect, and ads that can't be closed after 15 seconds.",
+  "do_not_claim": "Fifteen seconds is the store's limit, not good design. “Clearly an ad” is ours here."
+}

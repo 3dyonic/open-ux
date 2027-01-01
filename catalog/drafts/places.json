@@ -186,6 +186,27 @@
      ]
     },
     {
+     "id": "look_and_comfort",
+     "title": "Look and comfort",
+     "jobs": [
+      "compose_the_layout"
+     ]
+    },
+    {
+     "id": "paying",
+     "title": "Paying",
+     "jobs": [
+      "design_actions_and_ctas"
+     ]
+    },
+    {
+     "id": "home_and_lock_screen",
+     "title": "Home and lock screen",
+     "jobs": [
+      "compose_feedback"
+     ]
+    },
+    {
      "id": "offline_and_coming_back",
      "title": "Offline and coming back",
      "jobs": [

@@ -3,12 +3,16 @@
   "category": "Mobile apps",
   "segment": "Mobile apps",
   "title": "the first screen comes fast",
-  "name": "The first screen comes fast and can be used at once — Google",
+  "name": "The first screen comes fast and can be used at once — Google, WeChat",
   "rule": "Opening the app leads quickly to a screen people can use. If content is still loading, the frame shows first.",
   "citation": [
     {
       "source": "Google, Android — App startup time",
       "url": "https://developer.android.com/topic/performance/vitals/launch-time"
+    },
+    {
+      "source": "WeChat, Tencent — Mini Program design guide",
+      "url": "https://developers.weixin.qq.com/miniprogram/en/design/"
     }
   ],
   "check": "deterministic",

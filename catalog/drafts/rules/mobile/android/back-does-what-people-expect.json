@@ -3,12 +3,16 @@
   "category": "Mobile apps",
   "segment": "Mobile apps",
   "title": "back does what people expect",
-  "name": "Back goes back one step and never loses work — Google",
+  "name": "Back goes back one step and never loses work — Google, WeChat",
   "rule": "The phone's own Back closes what is open, then goes one screen back. It keeps what people typed. Don't block it.",
   "citation": [
     {
       "source": "Google, Android — Core app quality",
       "url": "https://developer.android.com/docs/quality-guidelines/core-app-quality"
+    },
+    {
+      "source": "WeChat, Tencent — Mini Program design guide",
+      "url": "https://developers.weixin.qq.com/miniprogram/en/design/"
     }
   ],
   "check": "deterministic",

@@ -1,0 +1,37 @@
+{
+  "id": "google.pay-with-what-is-on-the-phone",
+  "category": "Mobile apps",
+  "segment": "Mobile apps",
+  "title": "pay with what is on the phone",
+  "name": "Paying takes the card already on the phone — Google Pay, Stripe",
+  "rule": "Put the phone's own wallet first, above any card fields. Show the final total before it opens, and the button that charges says “Pay”.",
+  "citation": [
+    {
+      "source": "Google Pay — UX best practices",
+      "url": "https://developers.google.com/pay/api/android/guides/ux-best-practices"
+    },
+    {
+      "source": "Stripe — Apple Pay",
+      "url": "https://docs.stripe.com/apple-pay"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "Nobody has to type a card number.",
+    "The total is known before the wallet opens."
+  ],
+  "fail_when": [
+    "The wallet button sits below a long card form."
+  ],
+  "severity": "major",
+  "container": "actions_and_decisions",
+  "card": "pay_in_the_app",
+  "facet": "the_offer_is_not_clear",
+  "leaf": "pay_with_the_phone",
+  "overview": "Wallet first, total known, button says Pay.",
+  "apply_when": "Goods, tickets, food and services bought in an app.",
+  "not_when": "Digital goods, which may have to use the store's own payment.",
+  "agent_hint": "Try to buy with one hand, standing up.",
+  "description": "Google Pay asks to be the default, above the fields people would type in. Stripe describes Apple Pay the same way: a stored card in place of typing.",
+  "do_not_claim": "Google and Stripe both earn from payments. Which payment an app may use depends on the store and the country."
+}

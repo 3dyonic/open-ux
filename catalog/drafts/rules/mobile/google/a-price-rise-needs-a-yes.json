@@ -1,0 +1,33 @@
+{
+  "id": "google.a-price-rise-needs-a-yes",
+  "category": "Mobile apps",
+  "segment": "Mobile apps",
+  "title": "a price rise needs a yes",
+  "name": "A price rise waits for a yes — Google",
+  "rule": "Tell people the old price, the new one and the date, well before. If they don't agree, the subscription ends and nothing more is charged.",
+  "citation": [
+    {
+      "source": "Google, Android — Subscription price changes",
+      "url": "https://developer.android.com/google/play/billing/price-changes"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "The message shows both prices and the date.",
+    "Doing nothing never costs more."
+  ],
+  "fail_when": [
+    "A new price shows up on the bill."
+  ],
+  "severity": "major",
+  "container": "actions_and_decisions",
+  "card": "pay_in_the_app",
+  "facet": "money_is_hard_to_control",
+  "leaf": "ask_before_raising_a_price",
+  "overview": "Both prices, the date, and silence means no.",
+  "apply_when": "Raising the price for people who already pay.",
+  "not_when": "Price drops.",
+  "agent_hint": "Write the message first, then set the date.",
+  "description": "On Google Play, rises need a yes by default, and a subscription ends without one. Google starts telling people 30 days before.",
+  "do_not_claim": "Google also allows rises people must refuse, in some countries and cases. We ask for the stricter one."
+}

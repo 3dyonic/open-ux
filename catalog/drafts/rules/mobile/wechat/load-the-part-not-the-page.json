@@ -1,0 +1,37 @@
+{
+  "id": "wechat.load-the-part-not-the-page",
+  "category": "Mobile apps",
+  "segment": "Mobile apps",
+  "title": "load the part not the page",
+  "name": "Waiting shows where, and the rest still works — WeChat, IBM Carbon",
+  "rule": "Show loading in the place that is loading and leave the rest usable. If it takes long, show how far it is and let people cancel.",
+  "citation": [
+    {
+      "source": "WeChat, Tencent — Mini Program design guide",
+      "url": "https://developers.weixin.qq.com/miniprogram/en/design/"
+    },
+    {
+      "source": "IBM Carbon — Loading",
+      "url": "https://carbondesignsystem.com/patterns/loading-pattern/"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "Only the part that changes is waiting.",
+    "A long wait has progress and Cancel."
+  ],
+  "fail_when": [
+    "A spinner covers the whole app for one picture."
+  ],
+  "severity": "major",
+  "container": "feedback_and_status",
+  "card": "stop_and_come_back",
+  "facet": "people_get_interrupted",
+  "leaf": "show_waiting_in_place",
+  "overview": "In place, moving, and cancellable if long.",
+  "apply_when": "Lists, pictures, uploads and payments.",
+  "not_when": "Steps that must not be interrupted, such as the payment itself.",
+  "agent_hint": "Slow the phone's network down and use the app.",
+  "description": "WeChat recommends loading in place, warns that covering the page makes people anxious, and adds Cancel for long waits. IBM asks for progress after a moment or two.",
+  "do_not_claim": "None."
+}

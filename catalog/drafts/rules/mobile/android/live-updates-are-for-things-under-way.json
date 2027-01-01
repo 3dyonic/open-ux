@@ -1,0 +1,34 @@
+{
+  "id": "android.live-updates-are-for-things-under-way",
+  "category": "Mobile apps",
+  "segment": "Mobile apps",
+  "title": "live updates are for things under way",
+  "name": "A live update is only for something under way — Google",
+  "rule": "Use it for something people started, that is happening now and that they keep checking: a ride, a route, a food delivery. It ends when the thing ends.",
+  "citation": [
+    {
+      "source": "Google, Android — Live updates",
+      "url": "https://developer.android.com/develop/ui/views/notifications/live-update"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "It starts because of something people did.",
+    "It goes away by itself."
+  ],
+  "fail_when": [
+    "A sale that stays on the lock screen.",
+    "A parcel that arrives in three days."
+  ],
+  "severity": "major",
+  "container": "feedback_and_status",
+  "card": "see_it_without_opening",
+  "facet": "it_shows_too_much",
+  "leaf": "use_live_updates_well",
+  "overview": "Started by them, happening now, ends by itself.",
+  "apply_when": "Rides, food delivery, navigation, timers and boarding.",
+  "not_when": "Ads, chat messages, future events and slow parcels.",
+  "agent_hint": "Ask: would they look at this every few minutes?",
+  "description": "Android lists what fits and what doesn't, and rules out ads, chat and parcels people don't need to watch.",
+  "do_not_claim": "One source so far. The iPhone's version has its own rules."
+}

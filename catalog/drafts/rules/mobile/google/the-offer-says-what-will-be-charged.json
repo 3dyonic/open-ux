@@ -1,0 +1,38 @@
+{
+  "id": "google.the-offer-says-what-will-be-charged",
+  "category": "Mobile apps",
+  "segment": "Mobile apps",
+  "title": "the offer says what will be charged",
+  "name": "The offer says exactly what will be charged — Google Play, US law",
+  "rule": "Before the last tap, show the price people will be charged, how often, when it renews, and what happens when a trial ends. The real charge is the biggest number.",
+  "citation": [
+    {
+      "source": "Google Play — Subscriptions",
+      "url": "https://support.google.com/googleplay/android-developer/answer/9900533"
+    },
+    {
+      "source": "US law — Online subscriptions (15 USC 8403)",
+      "url": "https://www.law.cornell.edu/uscode/text/15/8403"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "A yearly plan shows the yearly price largest.",
+    "The trial's end and first charge are next to the button."
+  ],
+  "fail_when": [
+    "“Only $3 a month”, with $36 today in small print.",
+    "A plan named “Free trial”."
+  ],
+  "severity": "blocker",
+  "container": "actions_and_decisions",
+  "card": "pay_in_the_app",
+  "facet": "the_offer_is_not_clear",
+  "leaf": "say_what_will_be_charged",
+  "overview": "The real charge, biggest, before the tap.",
+  "apply_when": "Offers, trials and plan screens in an app.",
+  "not_when": "One-time purchases: show the price and what it buys.",
+  "agent_hint": "Write one sentence: today you pay X, then X every Y until you cancel.",
+  "description": "Google Play refuses apps whose offer hides the full charge or renewal. US law asks for clear terms before taking billing details.",
+  "do_not_claim": "Store rules change, so check the current text. Apple's store has its own rules, which we don't cite."
+}

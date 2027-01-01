@@ -1,0 +1,33 @@
+{
+  "id": "android.shortcuts-are-the-four-most-used",
+  "category": "Mobile apps",
+  "segment": "Mobile apps",
+  "title": "shortcuts are the four most used",
+  "name": "A long press offers the few things people do most — Google",
+  "rule": "Offer up to four actions people do often, in plain words that start with a verb. Each goes straight to that screen.",
+  "citation": [
+    {
+      "source": "Google, Android — Shortcuts",
+      "url": "https://developer.android.com/develop/ui/views/launch/shortcuts/best-practices"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "“New message”, “Scan”, “Pay”.",
+    "Back from there goes to the app's home."
+  ],
+  "fail_when": [
+    "“Settings”, “About” and “Rate us”."
+  ],
+  "severity": "minor",
+  "container": "feedback_and_status",
+  "card": "see_it_without_opening",
+  "facet": "it_shows_too_little_or_too_late",
+  "leaf": "offer_a_few_shortcuts",
+  "overview": "Four at most, straight to the thing.",
+  "apply_when": "Apps used every day.",
+  "not_when": "Apps with only one thing to do.",
+  "agent_hint": "Look at the four most used screens.",
+  "description": "Android allows many more, and still recommends four.",
+  "do_not_claim": "Android's reason is how it looks, not research. One source so far."
+}

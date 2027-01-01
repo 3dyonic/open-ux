@@ -1,0 +1,37 @@
+{
+  "id": "samsung.big-screens-and-folds-get-their-own-layout",
+  "category": "Mobile apps",
+  "segment": "Mobile apps",
+  "title": "big screens and folds get their own layout",
+  "name": "Tablets and foldables get a layout of their own — Samsung One UI",
+  "rule": "On a wide screen, show two things side by side, such as the list and the item. When a phone is opened or closed, people stay at the same place with the same text typed.",
+  "citation": [
+    {
+      "source": "Samsung One UI — Large screens",
+      "url": "https://developer.samsung.com/one-ui/largescreen-and-foldable/intro.html"
+    },
+    {
+      "source": "Samsung One UI — Foldables",
+      "url": "https://developer.samsung.com/one-ui/largescreen-and-foldable/designing_for_foldable.html"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Nothing is stretched edge to edge.",
+    "Folding keeps the scroll position and the text."
+  ],
+  "fail_when": [
+    "A phone screen blown up to a tablet."
+  ],
+  "severity": "major",
+  "container": "layout_and_data_display",
+  "card": "fit_the_phone",
+  "facet": "it_only_fits_one_phone",
+  "leaf": "use_the_big_screen",
+  "overview": "Two panes when wide, same place when folded.",
+  "apply_when": "Apps that run on tablets or foldables.",
+  "not_when": "Apps made for one fixed device.",
+  "agent_hint": "Open and close a foldable in the middle of a form.",
+  "description": "Samsung warns that stretched apps are harder to read, and keeps scroll and text across a fold.",
+  "do_not_claim": "Samsung sells foldables. How many of your people have one is worth checking."
+}

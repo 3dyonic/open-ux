@@ -1,0 +1,33 @@
+{
+  "id": "revenuecat.bring-back-what-was-bought",
+  "category": "Mobile apps",
+  "segment": "Mobile apps",
+  "title": "bring back what was bought",
+  "name": "What people bought comes back on a new phone — RevenueCat",
+  "rule": "Settings and the offer screen both have “Restore purchases”. It says what it found, or what to try if it found nothing.",
+  "citation": [
+    {
+      "source": "RevenueCat — Restore purchases",
+      "url": "https://www.revenuecat.com/docs/getting-started/restoring-purchases"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "It works without making an account.",
+    "“Nothing found” comes with a next step."
+  ],
+  "fail_when": [
+    "People pay twice because the app forgot."
+  ],
+  "severity": "major",
+  "container": "actions_and_decisions",
+  "card": "pay_in_the_app",
+  "facet": "money_is_hard_to_control",
+  "leaf": "restore_purchases",
+  "overview": "Restore, in two places, with an answer.",
+  "apply_when": "Apps that sell something through a store.",
+  "not_when": "Apps where the account holds every purchase, on every device.",
+  "agent_hint": "Delete the app, install it again, and try.",
+  "description": "RevenueCat, which runs payments for many apps, recommends a restore button even when everyone has an account.",
+  "do_not_claim": "RevenueCat sells this service. Putting it in two places is our addition."
+}

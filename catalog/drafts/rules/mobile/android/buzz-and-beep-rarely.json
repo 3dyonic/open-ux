@@ -1,0 +1,37 @@
+{
+  "id": "android.buzz-and-beep-rarely",
+  "category": "Mobile apps",
+  "segment": "Mobile apps",
+  "title": "buzz and beep rarely",
+  "name": "Buzzing and sound are rare, and can be turned off — Google, Samsung One UI",
+  "rule": "Use a short buzz or sound for moments that matter, such as a payment going through or an error. Always show it on the screen as well. Scrolling and typing stay quiet unless the phone says otherwise.",
+  "citation": [
+    {
+      "source": "Google, Android — Haptics principles",
+      "url": "https://developer.android.com/develop/ui/views/haptics/haptics-principles"
+    },
+    {
+      "source": "Samsung One UI — Sound",
+      "url": "https://developer.samsung.com/one-ui/sound-and-haptic/sound.html"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "Everything works on silent.",
+    "The phone's own sound settings win."
+  ],
+  "fail_when": [
+    "Every tap buzzes."
+  ],
+  "severity": "minor",
+  "container": "layout_and_data_display",
+  "card": "fit_the_phone",
+  "facet": "it_ignores_how_the_phone_is_set",
+  "leaf": "use_sound_and_vibration_sparingly",
+  "overview": "Rare, short, and never the only sign.",
+  "apply_when": "Payments, errors, timers and games.",
+  "not_when": "Alarms and calls.",
+  "agent_hint": "Use the app for ten minutes and count the buzzes.",
+  "description": "Android says less is more, because people turn it all off. Samsung says to use sound only when needed.",
+  "do_not_claim": "None."
+}
