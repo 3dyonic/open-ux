@@ -26,7 +26,7 @@ def fitts(live_catalog: Path) -> dict:
 def test_registry_matches_files(live_catalog: Path) -> None:
     ids = load_rationale(Settings.load(hosted=True)).ids
     assert ids == {path.stem for path in (live_catalog / "rationale").glob("*.json")}
-    assert len(ids) == 9
+    assert len(ids) == 15
 
 
 def test_rationale_is_never_a_rule(live_catalog: Path) -> None:

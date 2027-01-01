@@ -1,0 +1,56 @@
+{
+  "id": "visual_hierarchy",
+  "title": "Visual hierarchy: size draws attention",
+  "claim": "Larger things are noticed sooner and looked at more.",
+  "ask": "Is the most important thing here also the one that stands out most?",
+  "used_for": "Ordering a page by size: title, sections, then detail.",
+  "not_for": "How easy something is to press (Fitts’s law), or whether people understand it.",
+  "keywords": [
+    "hierarchy",
+    "visual hierarchy",
+    "size",
+    "prominence",
+    "emphasis"
+  ],
+  "constructs": [
+    "size",
+    "salience"
+  ],
+  "provenance": {
+    "primary": "Pieters and Wedel 2004"
+  },
+  "explainer": {
+    "body": "Large objects draw the eye, even when size has nothing to do with the task.",
+    "limits": "The review draws mostly on advertising, and the experiment used simple bars. Neither tested headings or interface layouts. Making everything large removes the effect is our inference.",
+    "work": [
+      {
+        "source": "Peschel and Orquin (2013), A review of the findings and theories on surface size effects on visual attention, Frontiers in Psychology",
+        "url": "https://doi.org/10.3389/fpsyg.2013.00902",
+        "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3856423/",
+        "license": "CC BY 3.0",
+        "passages": [
+          "large objects are more likely to be fixated, receive more fixations, and are fixated faster than small objects"
+        ]
+      },
+      {
+        "source": "Proulx (2010), Size Matters: Large Objects Capture Attention in Visual Search, PLoS ONE",
+        "url": "https://doi.org/10.1371/journal.pone.0015293",
+        "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3009719/",
+        "license": "CC BY 4.0",
+        "passages": [
+          "a large object can indeed capture attention in a stimulus-driven manner"
+        ]
+      }
+    ]
+  },
+  "links": {
+    "job": [
+      {
+        "card": "compose_the_layout",
+        "leaf": "keep_the_page_scannable"
+      }
+    ],
+    "rule": [],
+    "applies_to": []
+  }
+}

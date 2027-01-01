@@ -1,0 +1,58 @@
+{
+  "id": "color_vision_deficiency",
+  "title": "Color vision deficiency",
+  "claim": "Some people cannot tell certain colors apart, red and green most of all.",
+  "ask": "If the colors looked alike, would the meaning still be there?",
+  "used_for": "Checking status, charts, links and errors that lean on color.",
+  "not_for": "Choosing a brand palette, or text contrast.",
+  "keywords": [
+    "color blind",
+    "colour blind",
+    "red green",
+    "color only",
+    "status color"
+  ],
+  "constructs": [
+    "hue",
+    "lightness"
+  ],
+  "provenance": {
+    "primary": "Dalton 1798"
+  },
+  "explainer": {
+    "body": "About 8% of men and 0.5% of women have a color vision deficiency. Red and green of similar lightness are a common problem.",
+    "limits": "The paper is about color in scientific figures. Applying it to interface states, links and errors is our extension. The share also varies between populations.",
+    "work": [
+      {
+        "source": "Crameri et al. (2020), The misuse of colour in science communication, Nature Communications",
+        "url": "https://doi.org/10.1038/s41467-020-19160-7",
+        "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7595127/",
+        "license": "CC BY 4.0",
+        "passages": [
+          "worldwide 0.5% of women and 8% of men are subject to a colour-vision deficiency",
+          "Colour maps that include both red and green colours with similar lightness cannot be read by a large fraction of the readership"
+        ]
+      }
+    ]
+  },
+  "links": {
+    "job": [
+      {
+        "card": "compose_a_data_display",
+        "leaf": "chart_has_a_story"
+      },
+      {
+        "card": "compose_feedback",
+        "leaf": "announce_system_status"
+      }
+    ],
+    "rule": [
+      "nsw.established-colour-conventions",
+      "uswds.alert-first-word-is-type"
+    ],
+    "applies_to": [
+      "alert",
+      "chart"
+    ]
+  }
+}

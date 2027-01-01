@@ -1,0 +1,55 @@
+{
+  "id": "text_contrast",
+  "title": "Text contrast",
+  "claim": "Faint text slows down people with low vision.",
+  "ask": "Could someone with low vision still read this text against its background?",
+  "used_for": "Choosing text and background colors.",
+  "not_for": "Making something stand out (size salience), or the exact contrast ratio to meet, which is a rule.",
+  "keywords": [
+    "contrast",
+    "faint text",
+    "low vision",
+    "gray text",
+    "background"
+  ],
+  "constructs": [
+    "luminance contrast"
+  ],
+  "provenance": {
+    "primary": "Legge, Rubin and Luebker 1987"
+  },
+  "explainer": {
+    "body": "People with macular disease read much faster when the letters contrasted more with the page.",
+    "limits": "The study compared very low with high contrast in print, for people with macular disease. On ordinary web pages, another study found no sizeable effect of contrast on eye movements. Neither paper supports a specific ratio.",
+    "work": [
+      {
+        "source": "Blackmore-Wright et al. (2013), Enhanced Text Spacing Improves Reading Performance in Individuals with Macular Disease, PLoS ONE",
+        "url": "https://doi.org/10.1371/journal.pone.0080325",
+        "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3823704/",
+        "license": "CC BY 4.0",
+        "passages": [
+          "increasing text contrast from 17.5% to 87.5% increased reading speed by a factor of approximately 1.5"
+        ]
+      },
+      {
+        "source": "Scaltritti et al. (2019), Investigating Effects of Typographic Variables on Webpage Reading Through Eye Movements, Scientific Reports",
+        "url": "https://doi.org/10.1038/s41598-019-49051-x",
+        "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6722069/",
+        "license": "CC BY 4.0",
+        "passages": [
+          "Luminance Contrast failed to display any sizeable effect on measures of eye movements"
+        ]
+      }
+    ]
+  },
+  "links": {
+    "job": [
+      {
+        "card": "compose_the_layout",
+        "leaf": "keep_the_page_scannable"
+      }
+    ],
+    "rule": [],
+    "applies_to": []
+  }
+}

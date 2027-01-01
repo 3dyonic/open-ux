@@ -1,0 +1,28 @@
+{
+  "id": "uswds.avoid-long-uppercase",
+  "category": "Typography",
+  "segment": "Page text",
+  "title": "avoid long uppercase",
+  "name": "Avoid long uppercase text — USWDS",
+  "rule": "Avoid long sections of uppercase text.",
+  "citation": [
+    {
+      "source": "USWDS — Typography",
+      "url": "https://designsystem.digital.gov/components/typography/"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Uppercase is limited to a few words."
+  ],
+  "fail_when": [
+    "A sentence or paragraph is set in uppercase."
+  ],
+  "severity": "major",
+  "container": "layout_and_data_display",
+  "overview": "Capitals are for a few words, not sentences.",
+  "apply_when": "Styling labels, headings or notices in capitals.",
+  "not_when": "Short labels or acronyms of a few words.",
+  "agent_hint": "Use sentence case; keep capitals to a few words.",
+  "description": "USWDS says uppercase text has a serious negative effect on readability. Unless the law requires it, anything longer than a few words should use another treatment."
+}

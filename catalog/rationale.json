@@ -11,6 +11,16 @@
       "path": "rationale/cognitive_load.json"
     },
     {
+      "id": "color_meaning",
+      "title": "Color meaning",
+      "path": "rationale/color_meaning.json"
+    },
+    {
+      "id": "color_vision_deficiency",
+      "title": "Color vision deficiency",
+      "path": "rationale/color_vision_deficiency.json"
+    },
+    {
       "id": "fitts",
       "title": "Fitts’s law",
       "path": "rationale/fitts.json"
@@ -39,6 +49,26 @@
       "id": "loss",
       "title": "Loss aversion",
       "path": "rationale/loss.json"
+    },
+    {
+      "id": "text_contrast",
+      "title": "Text contrast",
+      "path": "rationale/text_contrast.json"
+    },
+    {
+      "id": "text_legibility",
+      "title": "Text legibility",
+      "path": "rationale/text_legibility.json"
+    },
+    {
+      "id": "visual_crowding",
+      "title": "Visual crowding",
+      "path": "rationale/visual_crowding.json"
+    },
+    {
+      "id": "visual_hierarchy",
+      "title": "Visual hierarchy: size draws attention",
+      "path": "rationale/visual_hierarchy.json"
     },
     {
       "id": "working_memory_capacity",

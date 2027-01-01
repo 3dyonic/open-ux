@@ -1,0 +1,31 @@
+{
+  "id": "uswds.heading-space-above-1-5x-below",
+  "category": "Hierarchy",
+  "segment": "Hierarchy",
+  "title": "heading space above 1 5x below",
+  "name": "More space above a heading than below — USWDS",
+  "rule": "Use at least 1.5 times the amount of whitespace above the heading as below it.",
+  "citation": [
+    {
+      "source": "USWDS — Typography",
+      "url": "https://designsystem.digital.gov/components/typography/"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Space above a heading is at least 1.5 times the space below it."
+  ],
+  "fail_when": [
+    "A heading has equal space on both sides, or sits closer to the section before."
+  ],
+  "severity": "minor",
+  "container": "layout_and_data_display",
+  "card": "compose_the_layout",
+  "facet": "page_has_no_scan_path",
+  "leaf": "keep_the_page_scannable",
+  "overview": "A heading sits closer to its own text than to the text before it.",
+  "apply_when": "Setting space around headings.",
+  "not_when": "A heading at the top of a page or card, with nothing above it.",
+  "agent_hint": "Make the space above at least 1.5 times the space below.",
+  "description": "USWDS asks for at least 1.5 times more space above a heading than below it. That ties the heading to the text it introduces and not to the section before."
+}

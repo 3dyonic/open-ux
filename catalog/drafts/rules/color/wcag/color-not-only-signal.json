@@ -1,0 +1,28 @@
+{
+  "id": "wcag.color-not-only-signal",
+  "category": "Color",
+  "segment": "Color",
+  "title": "color not only signal",
+  "name": "Color is never the only signal — WCAG",
+  "rule": "Color is not the only visual means of conveying information, indicating an action, prompting a response or distinguishing an element.",
+  "citation": [
+    {
+      "source": "WCAG 2.2 — 1.4.1 Use of Color (A)",
+      "url": "https://www.w3.org/TR/WCAG22/#use-of-color"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "Every meaning shown in color is also shown another visible way."
+  ],
+  "fail_when": [
+    "A state, link or category differs by color alone."
+  ],
+  "severity": "blocker",
+  "container": "layout_and_data_display",
+  "overview": "Color always comes with another visible sign.",
+  "apply_when": "Showing status, errors, links or categories with color.",
+  "not_when": "Color used as decoration, with no meaning.",
+  "agent_hint": "Add text, an icon, an underline or a shape next to the color.",
+  "description": "WCAG asks that color is not the only visual way to carry information, show an action, prompt a response or tell elements apart. A second sign keeps the meaning when the color is not seen."
+}

@@ -1,0 +1,28 @@
+{
+  "id": "wcag.non-text-contrast-3-to-1",
+  "category": "Color",
+  "segment": "Color",
+  "title": "non text contrast 3 to 1",
+  "name": "Control and graphic contrast 3:1 — WCAG",
+  "rule": "Visual information needed to identify controls, their states and meaningful graphics has a contrast ratio of at least 3:1 against adjacent colors.",
+  "citation": [
+    {
+      "source": "WCAG 2.2 — 1.4.11 Non-text Contrast (AA)",
+      "url": "https://www.w3.org/TR/WCAG22/#non-text-contrast"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Borders, icons and states people need are at least 3:1 against what is next to them."
+  ],
+  "fail_when": [
+    "A field border, icon or state people rely on is below 3:1."
+  ],
+  "severity": "blocker",
+  "container": "layout_and_data_display",
+  "overview": "The parts people need to recognize a control stand out by at least 3:1.",
+  "apply_when": "Choosing colors for borders, icons, states and charts.",
+  "not_when": "Inactive controls, or graphics whose look is essential.",
+  "agent_hint": "Check field borders, icons, focus and selected states, not only text.",
+  "description": "WCAG asks for 3:1 against neighboring colors for whatever identifies a control or its state, and for the parts of a graphic needed to understand it. Inactive controls are exempt."
+}

@@ -1,0 +1,31 @@
+{
+  "id": "govuk.style-headings-consistently",
+  "category": "Hierarchy",
+  "segment": "Hierarchy",
+  "title": "style headings consistently",
+  "name": "Style headings consistently — GOV.UK",
+  "rule": "Style headings consistently to create a clear content structure throughout your service.",
+  "citation": [
+    {
+      "source": "GOV.UK Design System — Headings",
+      "url": "https://design-system.service.gov.uk/styles/headings/"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "Each heading level uses one style across the product."
+  ],
+  "fail_when": [
+    "Headings of the same level look different, or sizes skip the order of levels."
+  ],
+  "severity": "major",
+  "container": "layout_and_data_display",
+  "card": "compose_the_layout",
+  "facet": "page_has_no_scan_path",
+  "leaf": "keep_the_page_scannable",
+  "overview": "The same heading level looks the same everywhere.",
+  "apply_when": "Choosing heading sizes and levels across pages.",
+  "not_when": "A tested exception where a level is restyled to bring out the most important information.",
+  "agent_hint": "Map each heading level to one style and keep it across pages.",
+  "description": "GOV.UK asks for consistent heading styles so the structure of the content is clear across the service. Changing the usual order is rare and needs accessibility testing."
+}

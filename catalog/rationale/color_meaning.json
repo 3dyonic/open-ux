@@ -1,0 +1,52 @@
+{
+  "id": "color_meaning",
+  "title": "Color meaning",
+  "claim": "People work out what a color means from the whole set of colors around it.",
+  "ask": "Does each color mean one thing here, and is that clear from the set as a whole?",
+  "used_for": "Giving colors a role: states, categories, chart series.",
+  "not_for": "Claims that a color causes an emotion, or sells more.",
+  "keywords": [
+    "color meaning",
+    "color coding",
+    "palette",
+    "semantic color",
+    "legend"
+  ],
+  "constructs": [
+    "color-concept association",
+    "assignment inference"
+  ],
+  "provenance": {
+    "primary": "Schloss et al. 2018"
+  },
+  "explainer": {
+    "body": "A color can stand for many things, so people match the whole set of colors to the whole set of meanings.",
+    "limits": "The study asked people to sort recycling into colored bins. Applying it to interface colors is our extension. It does not say which color to use for which meaning.",
+    "work": [
+      {
+        "source": "Schloss et al. (2018), Color inference in visual communication: the meaning of colors in recycling, Cognitive Research: Principles and Implications",
+        "url": "https://doi.org/10.1186/s41235-018-0090-y",
+        "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5820393/",
+        "license": "CC BY 4.0",
+        "passages": [
+          "there is seldom a one-to-one correspondence between colors and meanings",
+          "Participants discarded objects in bins that optimized the color-object associations of the entire set"
+        ]
+      }
+    ]
+  },
+  "links": {
+    "job": [
+      {
+        "card": "compose_a_data_display",
+        "leaf": "chart_has_a_story"
+      }
+    ],
+    "rule": [
+      "nsw.established-colour-conventions"
+    ],
+    "applies_to": [
+      "chart"
+    ]
+  }
+}

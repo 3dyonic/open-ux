@@ -1,0 +1,28 @@
+{
+  "id": "canada.line-length-65-characters",
+  "category": "Typography",
+  "segment": "Page text",
+  "title": "line length 65 characters",
+  "name": "Line length 65 characters — Canada.ca",
+  "rule": "Constrain text line length to 65 characters.",
+  "citation": [
+    {
+      "source": "Canada.ca — Typography",
+      "url": "https://design.canada.ca/styles/typography.html"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Lines of text hold at most 65 characters."
+  ],
+  "fail_when": [
+    "Lines of text run past 65 characters."
+  ],
+  "severity": "minor",
+  "container": "layout_and_data_display",
+  "overview": "Lines of text stop at 65 characters.",
+  "apply_when": "Setting the width of body text or a reading column.",
+  "not_when": "The page layout itself, which may be wider.",
+  "agent_hint": "Cap the text at 65 characters and let the layout around it be wider.",
+  "description": "Canada.ca limits lines of text to 65 characters. The limit applies to the text only, so the page can be wider. USWDS and GOV.UK allow longer lines."
+}

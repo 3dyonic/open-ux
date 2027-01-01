@@ -1,0 +1,28 @@
+{
+  "id": "govuk.line-length-max-75-characters",
+  "category": "Typography",
+  "segment": "Page text",
+  "title": "line length max 75 characters",
+  "name": "No more than 75 characters per line — GOV.UK",
+  "rule": "Keep lines of text to no more than 75 characters.",
+  "citation": [
+    {
+      "source": "GOV.UK Design System — Layout",
+      "url": "https://design-system.service.gov.uk/styles/layout/"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Lines of body text hold 75 characters or fewer."
+  ],
+  "fail_when": [
+    "Body text spans the full page and passes 75 characters."
+  ],
+  "severity": "minor",
+  "container": "layout_and_data_display",
+  "overview": "Lines of text stay at 75 characters or fewer.",
+  "apply_when": "Setting the width of body text or a reading column.",
+  "not_when": "Tables and other content that needs the full width.",
+  "agent_hint": "Put main content in a two-thirds column so lines stay under 75 characters.",
+  "description": "GOV.UK recommends a two-thirds column for most pages, which usually means no more than 75 characters per line. Canada.ca sets a tighter limit and USWDS a looser one."
+}

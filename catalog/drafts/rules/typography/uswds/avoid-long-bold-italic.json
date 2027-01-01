@@ -1,0 +1,28 @@
+{
+  "id": "uswds.avoid-long-bold-italic",
+  "category": "Typography",
+  "segment": "Page text",
+  "title": "avoid long bold italic",
+  "name": "Avoid long bold or italic text — USWDS",
+  "rule": "Avoid long sections of italic or bold text.",
+  "citation": [
+    {
+      "source": "USWDS — Typography",
+      "url": "https://designsystem.digital.gov/components/typography/"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "Bold and italic are limited to short phrases."
+  ],
+  "fail_when": [
+    "A whole paragraph is set in bold or italic."
+  ],
+  "severity": "minor",
+  "container": "layout_and_data_display",
+  "overview": "Bold and italic mark a few words, not whole passages.",
+  "apply_when": "Emphasizing part of a text.",
+  "not_when": "A short phrase that needs contrast with the text around it.",
+  "agent_hint": "Emphasize a phrase; use a callout or heading for a whole passage.",
+  "description": "USWDS says both italic and bold can make text harder to read and work best in small amounts. For longer passages it suggests a callout box or a section header."
+}

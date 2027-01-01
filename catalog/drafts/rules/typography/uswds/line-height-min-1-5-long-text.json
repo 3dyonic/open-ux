@@ -1,0 +1,28 @@
+{
+  "id": "uswds.line-height-min-1-5-long-text",
+  "category": "Typography",
+  "segment": "Page text",
+  "title": "line height min 1 5 long text",
+  "name": "Line height at least 1.5 for longer text — USWDS",
+  "rule": "Longer texts should have a line height of at least 1.5.",
+  "citation": [
+    {
+      "source": "USWDS — Typography",
+      "url": "https://designsystem.digital.gov/components/typography/"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Paragraph text has a line height of 1.5 or more."
+  ],
+  "fail_when": [
+    "Paragraph text has a line height below 1.5."
+  ],
+  "severity": "major",
+  "container": "layout_and_data_display",
+  "overview": "Longer text gets a line height of 1.5 or more.",
+  "apply_when": "Setting line height for paragraphs.",
+  "not_when": "Headings and one- or two-line elements, which can go down to 1.",
+  "agent_hint": "Use 1.5 or more for paragraphs; keep headings between 1 and 1.35.",
+  "description": "USWDS asks for a line height of at least 1.5 on longer texts. Headings and elements of a line or two can sit between 1 and 1.35."
+}

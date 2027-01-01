@@ -23,7 +23,8 @@ Example: `copy/polar/dont-duplicate-content.json` still has `"id": "polar.dont-d
 | `components.json` | Closed component registry `{id, title, path}` |
 | `components/` | 38 component records (keywords, vs, variants, accessibility, keyboard) |
 | `rationale.json` | Closed rationale registry `{id, title, path}` |
-| `rationale/` | 9 rationale records: why a choice works. Not cited rules |
+| `rationale/` | 15 rationale records: why a choice works. Not cited rules |
+| `drafts/rules/` | 12 draft guidelines on typography, color and hierarchy. Not loaded, not in any tool |
 | `index.json` | Generated `{id,title,name,jobs,lane,container,card,facet,leaf?}` |
 | `manifest.json` / `MANIFEST.md` | Generated category → source map for agents. No rule bodies |
 | `schema.json` | One guideline object |
@@ -95,6 +96,16 @@ Citation and rationale are two verticals. A **rule** says who recommends somethi
 **Not a rule.** A rationale id never appears in `rules/`, `index.json` or a pack row, and must not be quoted as a cited rule. No MCP tool returns it yet.
 
 **Known gap:** dual-process (System 1 / System 2) has no Leaf it honestly points at, so it has no record.
+
+## Draft rules
+
+`drafts/rules/{category}/{source}/{file}.json` holds cited guidelines waiting for review. The loader only reads `rules/`, so no MCP tool, pack or index returns a draft.
+
+A draft has the same shape as a rule, but may leave out `card`, `facet` and `leaf`. The typography and color drafts do: no Card covers them yet. The two hierarchy drafts point at `compose_the_layout`.
+
+To publish one: give it a working Leaf, move it under `rules/`, and add its id to that Leaf in `jobs.json`.
+
+Three drafts give different line lengths (45–90, 65 and 75 characters). That is on purpose: each is what its source says.
 
 ## Situation Cards
 

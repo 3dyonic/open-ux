@@ -1,0 +1,48 @@
+{
+  "id": "text_legibility",
+  "title": "Text legibility",
+  "claim": "Larger and left-aligned text takes less effort for the eyes to read.",
+  "ask": "Is the text large enough to read easily, and does every line start at the same edge?",
+  "used_for": "Choosing text size and alignment for running text.",
+  "not_for": "Lining up a page layout, or choosing a typeface.",
+  "keywords": [
+    "typography",
+    "font size",
+    "text size",
+    "left aligned",
+    "readability"
+  ],
+  "constructs": [
+    "font size",
+    "text alignment"
+  ],
+  "provenance": {
+    "primary": "Tinker 1963"
+  },
+  "explainer": {
+    "body": "On real web pages, each eye stop was shorter when the text was larger, and left-aligned text needed fewer stops.",
+    "limits": "The study measured eye movements while children and adults read web pages. It gives no single best size, and it is about running text, not buttons or labels.",
+    "work": [
+      {
+        "source": "Scaltritti et al. (2019), Investigating Effects of Typographic Variables on Webpage Reading Through Eye Movements, Scientific Reports",
+        "url": "https://doi.org/10.1038/s41598-019-49051-x",
+        "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6722069/",
+        "license": "CC BY 4.0",
+        "passages": [
+          "fixation duration decreases with increasing font size",
+          "The use of Left-Aligned Text facilitates reading by reducing the number of fixations"
+        ]
+      }
+    ]
+  },
+  "links": {
+    "job": [
+      {
+        "card": "compose_the_layout",
+        "leaf": "keep_the_page_scannable"
+      }
+    ],
+    "rule": [],
+    "applies_to": []
+  }
+}
