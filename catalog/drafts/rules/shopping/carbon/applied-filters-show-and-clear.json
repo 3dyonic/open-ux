@@ -1,0 +1,42 @@
+{
+  "id": "carbon.applied-filters-show-and-clear",
+  "category": "Shopping",
+  "segment": "Shopping",
+  "title": "applied filters show and clear",
+  "name": "Applied filters are visible and easy to clear — IBM Carbon, Red Hat PatternFly, UK Ministry of Justice",
+  "rule": "Applied filters stay visible, each can be removed on its own, and one action clears them all.",
+  "citation": [
+    {
+      "source": "IBM Carbon — Filtering",
+      "url": "https://carbondesignsystem.com/patterns/filtering/"
+    },
+    {
+      "source": "Red Hat PatternFly — Filters",
+      "url": "https://www.patternfly.org/patterns/filters/design-guidelines/"
+    },
+    {
+      "source": "UK Ministry of Justice — Filter component",
+      "url": "https://design-patterns.service.justice.gov.uk/components/filter/"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Applied filters are listed or counted without opening the filter panel.",
+    "Each can be removed, and one action clears all."
+  ],
+  "fail_when": [
+    "The list is filtered and nothing on the page says so.",
+    "Filters can only be undone one by one inside the panel."
+  ],
+  "severity": "major",
+  "container": "multi_step_flows",
+  "card": "shape_a_purchase",
+  "facet": "list_is_hard_to_narrow",
+  "leaf": "narrow_and_order_the_list",
+  "overview": "People can see and undo what narrows the list.",
+  "apply_when": "Designing a category, search results or any filtered list.",
+  "not_when": "Short lists that need no filters.",
+  "agent_hint": "Show applied filters as removable labels above the list, with \"Clear all\" beside them.",
+  "description": "Carbon asks for at least the number of applied filters and a way to clear them without opening the panel again. PatternFly uses labels that show what is applied and can be removed one at a time or as a group. The Ministry of Justice component lists selected filters with a link to clear them.",
+  "do_not_claim": "That these sources tested online shops."
+}

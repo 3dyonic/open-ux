@@ -1,0 +1,44 @@
+{
+  "id": "webdev.guest-checkout-by-default",
+  "category": "Shopping",
+  "segment": "Shopping",
+  "title": "guest checkout by default",
+  "name": "People can buy without an account — web.dev, GOV.UK Design System, European Data Protection Board, Frontiers in Psychology (2022)",
+  "rule": "Checkout can be completed without creating an account. An account is offered as a choice.",
+  "citation": [
+    {
+      "source": "web.dev — Payment and address form best practices",
+      "url": "https://web.dev/articles/payment-and-address-form-best-practices"
+    },
+    {
+      "source": "GOV.UK Design System — Create accounts",
+      "url": "https://design-system.service.gov.uk/patterns/create-accounts/"
+    },
+    {
+      "source": "European Data Protection Board — Recommendations 2/2025 (consultation version)",
+      "url": "https://www.edpb.europa.eu/system/files/2025-12/edpb-recommendations-202502-mandatory-user-accounts_en.pdf"
+    },
+    {
+      "source": "Frontiers in Psychology (2022) — Online shopping cart abandonment behavior",
+      "url": "https://doi.org/10.3389/fpsyg.2021.829696"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "A first-time buyer can finish the order without setting a password."
+  ],
+  "fail_when": [
+    "Checkout stops until the buyer signs in or registers."
+  ],
+  "severity": "major",
+  "container": "multi_step_flows",
+  "card": "shape_a_purchase",
+  "facet": "buying_needs_an_account",
+  "leaf": "let_people_buy_as_guests",
+  "overview": "Guest checkout is the default.",
+  "apply_when": "Designing checkout for a one-time purchase.",
+  "not_when": "Subscriptions, or goods that need an account to be used.",
+  "agent_hint": "Lead with guest checkout. Offer to save the details as an account after the order is placed.",
+  "description": "web.dev says to make guest checkout the default and not to force an account before a purchase. GOV.UK calls accounts a barrier that makes people more likely to drop out. The European Data Protection Board's consultation version says people should be able to buy without one, and research on abandoned carts lists lengthy registration forms among what gets in the way.",
+  "do_not_claim": "A figure for abandoned carts; web.dev's comes from a source this catalog does not cite. That the EDPB text is final."
+}

@@ -1,0 +1,44 @@
+{
+  "id": "cma.full-price-before-buying",
+  "category": "Shopping",
+  "segment": "Shopping",
+  "title": "full price before buying",
+  "name": "The first price shown includes every charge people can't avoid — UK CMA, European Union, GOV.UK",
+  "rule": "The price shown before buying includes taxes, fees and delivery that the buyer cannot avoid. If a charge cannot be worked out yet, say so next to the price and explain how it is calculated.",
+  "citation": [
+    {
+      "source": "UK CMA — Price transparency guidance (CMA209)",
+      "url": "https://www.gov.uk/government/publications/price-transparency-cma209/providing-clear-and-accurate-information-about-prices-summary"
+    },
+    {
+      "source": "European Union, Your Europe — E-commerce and distance selling",
+      "url": "https://europa.eu/youreurope/business/selling-in-eu/selling-goods-services/ecommerce-distance-selling/index_en.htm"
+    },
+    {
+      "source": "GOV.UK — Online and distance selling for businesses",
+      "url": "https://www.gov.uk/online-and-distance-selling-for-businesses"
+    },
+    {
+      "source": "UK CMA — Evidence review of online choice architecture",
+      "url": "https://www.gov.uk/government/publications/online-choice-architecture-how-digital-design-can-harm-competition-and-consumers/evidence-review-of-online-choice-architecture-and-consumer-and-competition-harm"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "The price on the product page includes every charge that cannot be avoided, or states the missing one beside it."
+  ],
+  "fail_when": [
+    "A charge that cannot be avoided first appears in the cart or at checkout."
+  ],
+  "severity": "blocker",
+  "container": "multi_step_flows",
+  "card": "shape_a_purchase",
+  "facet": "cost_is_a_surprise",
+  "leaf": "show_the_full_cost",
+  "overview": "No unavoidable charge appears later than the price.",
+  "apply_when": "Showing a price on a product page, card or ad.",
+  "not_when": "Extras the buyer can turn down, such as next-day delivery or gift wrap.",
+  "agent_hint": "Put the full price first. If delivery depends on the address, write how it is worked out beside the price.",
+  "description": "UK guidance puts unavoidable delivery charges in the total price when they can be worked out, and asks for the calculation when they cannot. EU guidance lists the price with taxes and delivery among what to say before the sale. The CMA evidence review finds that people focus on the headline price and underestimate the total when charges come later.",
+  "do_not_claim": "That this is legal advice, or that it applies outside the regions named in the sources."
+}

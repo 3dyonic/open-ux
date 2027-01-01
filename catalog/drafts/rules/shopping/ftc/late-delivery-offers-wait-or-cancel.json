@@ -1,0 +1,46 @@
+{
+  "id": "ftc.late-delivery-offers-wait-or-cancel",
+  "category": "Shopping",
+  "segment": "Shopping",
+  "title": "late delivery offers wait or cancel",
+  "name": "A late order gets a new date and a way out — US FTC, European Union, Ireland CCPC, Businesses (2026)",
+  "rule": "When an order will be late, tell the buyer without being asked, give a new date or say there isn't one, and let them wait or cancel for a refund.",
+  "citation": [
+    {
+      "source": "US FTC — Mail, Internet, or Telephone Order Merchandise Rule, 16 CFR 435.2(b)",
+      "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-435"
+    },
+    {
+      "source": "European Union, Your Europe — Shipping and delivery",
+      "url": "https://europa.eu/youreurope/citizens/consumers/shopping/shipping-delivery/index_en.htm"
+    },
+    {
+      "source": "Ireland CCPC — Non-delivery of goods",
+      "url": "https://www.ccpc.ie/consumer-advice/consumer-rights/buying-goods/non-delivery-of-goods"
+    },
+    {
+      "source": "Businesses (2026) — Last-mile delivery performance",
+      "url": "https://www.mdpi.com/2673-7116/6/3/38"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "The message gives a new date, or says plainly that there is none.",
+    "It offers both waiting and cancelling with a refund."
+  ],
+  "fail_when": [
+    "The buyer finds out only by checking.",
+    "The message apologizes but gives no date or no way to cancel."
+  ],
+  "severity": "major",
+  "container": "multi_step_flows",
+  "card": "shape_a_purchase",
+  "facet": "order_goes_quiet",
+  "leaf": "keep_people_posted",
+  "overview": "Late orders are announced, dated and cancellable.",
+  "apply_when": "Writing a delay email, notification or order page.",
+  "not_when": "A delay the buyer asked for, such as a later delivery slot.",
+  "agent_hint": "Say it is late, give the new date, then offer two actions: keep the order, or cancel for a refund.",
+  "description": "The US rule asks sellers to offer, without being asked, a choice between agreeing to the delay and cancelling for a prompt refund, with a definite new date or a statement that there is none. EU and Irish guidance give buyers a refund when the later date also passes. In a survey of 1,252 shoppers in Greece, communication during delays was among the weakest parts of delivery.",
+  "do_not_claim": "That EU or Irish buyers can cancel at the first delay; those sources usually expect one more chance to deliver. That this is legal advice, or that it applies outside the regions named in the sources."
+}

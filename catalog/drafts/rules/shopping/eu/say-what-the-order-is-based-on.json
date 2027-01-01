@@ -1,0 +1,42 @@
+{
+  "id": "eu.say-what-the-order-is-based-on",
+  "category": "Shopping",
+  "segment": "Shopping",
+  "title": "say what the order is based on",
+  "name": "The list says how it is ordered and can be re-ordered — European Commission, European Union, UK CMA",
+  "rule": "A product list says what its order is based on, labels paid places, and lets people change the order.",
+  "citation": [
+    {
+      "source": "European Commission — Behavioural study on the transparency of online platforms (2018)",
+      "url": "https://commission.europa.eu/publications/behavioural-study-transparency-online-platforms-2018_en"
+    },
+    {
+      "source": "European Union, Your Europe — Unfair commercial practices",
+      "url": "https://europa.eu/youreurope/citizens/consumers/unfair-treatment/unfair-commercial-practices/index_en.htm"
+    },
+    {
+      "source": "UK CMA — Evidence review of online choice architecture",
+      "url": "https://www.gov.uk/government/publications/online-choice-architecture-how-digital-design-can-harm-competition-and-consumers/evidence-review-of-online-choice-architecture-and-consumer-and-competition-harm"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "The current order is named next to the list.",
+    "Paid places are labelled, and at least one other order can be chosen."
+  ],
+  "fail_when": [
+    "The list is in an unexplained order such as \"Featured\".",
+    "A paid place looks like any other result."
+  ],
+  "severity": "major",
+  "container": "multi_step_flows",
+  "card": "shape_a_purchase",
+  "facet": "list_is_hard_to_narrow",
+  "leaf": "narrow_and_order_the_list",
+  "overview": "The order of a list is named, honest and changeable.",
+  "apply_when": "Designing a category page, search results or marketplace list.",
+  "not_when": "Lists where order carries no advantage, such as a short fixed set.",
+  "agent_hint": "Write \"Sorted by: Most popular\" as a control, and explain any order that isn't self-evident.",
+  "description": "A European Commission study recommends making the ordering criteria apparent and letting people re-order by several. It found first place raised the chance of being picked by 47%. EU guidance requires sponsored results to be labelled and platforms to explain the ranking. The CMA review finds items at the top are more likely to be chosen.",
+  "do_not_claim": "Which order a shop should start with; no source settles that."
+}

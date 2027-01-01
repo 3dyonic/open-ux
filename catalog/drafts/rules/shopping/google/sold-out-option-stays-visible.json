@@ -1,0 +1,46 @@
+{
+  "id": "google.sold-out-option-stays-visible",
+  "category": "Shopping",
+  "segment": "Shopping",
+  "title": "sold out option stays visible",
+  "name": "A sold-out option stays visible and says so — Google Merchant Center, IBM Carbon, W3C ARIA Authoring Practices, GOV.UK Design System",
+  "rule": "A sold-out size or color stays in the picker, cannot be chosen, and is labelled sold out in words.",
+  "citation": [
+    {
+      "source": "Google Merchant Center — Availability",
+      "url": "https://support.google.com/merchants/answer/6324448"
+    },
+    {
+      "source": "IBM Carbon — Disabled states",
+      "url": "https://carbondesignsystem.com/patterns/disabled-states/"
+    },
+    {
+      "source": "W3C ARIA Authoring Practices — Focusability of disabled controls",
+      "url": "https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/"
+    },
+    {
+      "source": "GOV.UK Design System — Button, disabled buttons",
+      "url": "https://design-system.service.gov.uk/components/button/"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "Every sold-out option is still listed.",
+    "Each one says it is sold out in text, and assistive technology can reach it."
+  ],
+  "fail_when": [
+    "A sold-out option disappears from the picker.",
+    "Gray styling is the only sign that an option is sold out."
+  ],
+  "severity": "major",
+  "container": "multi_step_flows",
+  "card": "shape_a_purchase",
+  "facet": "choice_is_gone_without_a_word",
+  "leaf": "show_what_is_sold_out",
+  "overview": "Sold-out options stay in view, turned off and named.",
+  "apply_when": "Designing a size, color or other variant picker with stock.",
+  "not_when": "A whole product that is gone for good, or an option that never existed.",
+  "agent_hint": "Keep the option, turn it off with aria-disabled, and write \"Sold out\" in its label.",
+  "description": "Google lets shops turn off single options in the picker to show they are unavailable. Carbon notes that a hidden option is one the person does not know exists, and W3C that screen reader users often miss turned-off controls that cannot take focus. GOV.UK warns that a disabled look has poor contrast and confuses some people, so the words carry the message.",
+  "do_not_claim": "That these sources tested size pickers, or that they say which alternative to offer."
+}

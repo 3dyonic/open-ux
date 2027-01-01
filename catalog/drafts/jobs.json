@@ -83,6 +83,123 @@
      ]
     }
    ]
+  },
+  {
+   "id": "shape_a_purchase",
+   "title": "Shape a purchase",
+   "container": "multi_step_flows",
+   "overview": "Help someone choose, pay, follow and return an order without surprises.",
+   "when": [
+    "product page or size picker",
+    "category page filters or sorting",
+    "cart or order summary",
+    "guest checkout",
+    "order status or late delivery",
+    "returns and cancellations"
+   ],
+   "reject": [
+    {
+     "id": "design_a_form",
+     "why": "address, payment or other fields"
+    },
+    {
+     "id": "build_a_multi_step_flow",
+     "why": "step order or progress in checkout"
+    },
+    {
+     "id": "compose_search",
+     "why": "where the search box goes"
+    }
+   ],
+   "hints": [
+    "shop",
+    "store",
+    "ecommerce",
+    "e-commerce",
+    "add to cart",
+    "basket",
+    "sold out",
+    "out of stock",
+    "shipping cost",
+    "refund"
+   ],
+   "facets": [
+    {
+     "id": "choice_is_gone_without_a_word",
+     "title": "A choice is gone without a word",
+     "leaves": [
+      {
+       "id": "show_what_is_sold_out",
+       "guideline_ids": [
+        "google.sold-out-option-stays-visible"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "list_is_hard_to_narrow",
+     "title": "The list is hard to narrow",
+     "leaves": [
+      {
+       "id": "narrow_and_order_the_list",
+       "guideline_ids": [
+        "carbon.applied-filters-show-and-clear",
+        "eu.say-what-the-order-is-based-on"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "cost_is_a_surprise",
+     "title": "The cost is a surprise",
+     "leaves": [
+      {
+       "id": "show_the_full_cost",
+       "guideline_ids": [
+        "cma.cart-total-includes-delivery",
+        "cma.full-price-before-buying"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "buying_needs_an_account",
+     "title": "Buying needs an account",
+     "leaves": [
+      {
+       "id": "let_people_buy_as_guests",
+       "guideline_ids": [
+        "webdev.guest-checkout-by-default"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "order_goes_quiet",
+     "title": "The order goes quiet",
+     "leaves": [
+      {
+       "id": "keep_people_posted",
+       "guideline_ids": [
+        "ftc.late-delivery-offers-wait-or-cancel",
+        "google.order-shows-step-date-and-tracking"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "way_back_is_hidden",
+     "title": "The way back is hidden",
+     "leaves": [
+      {
+       "id": "make_returns_easy_to_start",
+       "guideline_ids": [
+        "eu.return-starts-from-the-order"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }
