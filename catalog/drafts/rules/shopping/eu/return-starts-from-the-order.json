@@ -3,9 +3,13 @@
   "category": "Shopping",
   "segment": "Shopping",
   "title": "return starts from the order",
-  "name": "A labelled way to cancel stays on the site for the whole period — Directive (EU) 2023/2673, European Union, GOV.UK, UK CMA",
+  "name": "A labelled way to cancel stays on the site for the whole period — Shopify, Directive (EU) 2023/2673, European Union",
   "rule": "A clearly labelled way to cancel or return an order is easy to find online for the whole cancellation period, and does not demand a reason.",
   "citation": [
+    {
+      "source": "Shopify — Self-serve returns and cancellations",
+      "url": "https://help.shopify.com/en/manual/orders/self-serve-returns"
+    },
     {
       "source": "Directive (EU) 2023/2673 — Article 11a, withdrawal function",
       "url": "https://eur-lex.europa.eu/eli/dir/2023/2673/oj"
@@ -13,14 +17,6 @@
     {
       "source": "European Union, Your Europe — Returns",
       "url": "https://europa.eu/youreurope/citizens/consumers/shopping/returns/index_en.htm"
-    },
-    {
-      "source": "GOV.UK — Accepting returns and giving refunds",
-      "url": "https://www.gov.uk/accepting-returns-and-giving-refunds"
-    },
-    {
-      "source": "UK CMA — Evidence review of online choice architecture",
-      "url": "https://www.gov.uk/government/publications/online-choice-architecture-how-digital-design-can-harm-competition-and-consumers/evidence-review-of-online-choice-architecture-and-consumer-and-competition-harm"
     }
   ],
   "check": "llm_judgment",
@@ -41,6 +37,6 @@
   "apply_when": "Designing order details, order history or a returns page.",
   "not_when": "Goods the law exempts, such as personalized or perishable items: say so before buying.",
   "agent_hint": "Put \"Return or cancel\" on the order, with the last date. Make any question about the reason optional.",
-  "description": "EU law asks for a withdrawal function that is clearly labelled, prominent and available for the whole period. EU and UK guidance both say buyers of online goods can cancel within 14 days without a reason. The CMA evidence review describes the harm of friction that keeps people from doing what they want.",
-  "do_not_claim": "That the sources cover packing, labels or collection. That this is legal advice, or that it applies outside the regions named in the sources."
+  "description": "Shopify lets customers ask for a return or cancellation from the order status page, without contacting the shop. EU law asks for a withdrawal function that is clearly labelled, prominent and available for the whole period. EU guidance says buyers of online goods can cancel within 14 days without a reason.",
+  "do_not_claim": "That Shopify advises against asking for a reason; its form can collect one. That the sources cover packing, labels or collection. That this is legal advice, or that it applies outside the regions named in the sources."
 }

@@ -3,7 +3,7 @@
   "category": "Shopping",
   "segment": "Shopping",
   "title": "product card shows the basics",
-  "name": "A product card shows the picture, name and full price — VTEX FastStore, UK CMA, Benn and others",
+  "name": "A product card shows the picture, name and full price — VTEX FastStore, UK CMA",
   "rule": "Every product card shows a picture, the product's name and its full price.",
   "citation": [
     {
@@ -13,14 +13,6 @@
     {
       "source": "UK CMA — Unfair commercial practices guidance (CMA207), invitations to purchase",
       "url": "https://www.gov.uk/government/publications/unfair-commercial-practices-cma207/unfair-commercial-practices"
-    },
-    {
-      "source": "UK CMA — Price transparency guidance (CMA209)",
-      "url": "https://www.gov.uk/government/publications/price-transparency-cma209/providing-clear-and-accurate-information-about-prices-summary"
-    },
-    {
-      "source": "Benn and others, Appetite (2015) — What people look at when shopping for groceries online",
-      "url": "https://shura.shu.ac.uk/9572/"
     }
   ],
   "check": "deterministic",
@@ -41,6 +33,6 @@
   "apply_when": "Designing product cards in a category, search results or a row on Home.",
   "not_when": "Editorial or category tiles that don't stand for one product.",
   "agent_hint": "Show picture, full name and price first. Add anything else only when it helps tell these products apart, and mark sold-out products in words.",
-  "description": "FastStore's product card usually carries the name, price and image, and has its own out-of-stock style. UK guidance treats giving a product and its price as an invitation to buy, which must include the main characteristics and the total price. In an eye-tracking study of 40 online grocery shoppers, pictures and names were looked at more than deals.",
-  "do_not_claim": "When to show ratings, colors or delivery dates; no source found settles that. That the grocery study covers other kinds of shop. That this is legal advice, or that it applies outside the regions named in the sources."
+  "description": "FastStore's product card usually carries the name, price and image, and has its own out-of-stock style. UK guidance treats giving a product and its price as an invitation to buy, which must include the main characteristics and the total price. ",
+  "do_not_claim": "When to show ratings, colors or delivery dates; no source found settles that. That this is legal advice, or that it applies outside the regions named in the sources."
 }

@@ -3,24 +3,20 @@
   "category": "Shopping",
   "segment": "Shopping",
   "title": "full price before buying",
-  "name": "The first price shown includes every charge people can't avoid — UK CMA, European Union, GOV.UK",
+  "name": "The first price shown includes every charge people can't avoid — Google Merchant Center, Google, UK CMA",
   "rule": "The price shown before buying includes taxes, fees and delivery that the buyer cannot avoid. If a charge cannot be worked out yet, say so next to the price and explain how it is calculated.",
   "citation": [
     {
+      "source": "Google Merchant Center — Misrepresentation policy",
+      "url": "https://support.google.com/merchants/answer/6150127"
+    },
+    {
+      "source": "Google — Mobile Principles of Retail Apps and Sites (2016)",
+      "url": "https://www.thinkwithgoogle.com/_qs/documents/98/mobile-retail-apps-and-sites-designing-better-experience-for-shoppers.pdf"
+    },
+    {
       "source": "UK CMA — Price transparency guidance (CMA209)",
       "url": "https://www.gov.uk/government/publications/price-transparency-cma209/providing-clear-and-accurate-information-about-prices-summary"
-    },
-    {
-      "source": "European Union, Your Europe — E-commerce and distance selling",
-      "url": "https://europa.eu/youreurope/business/selling-in-eu/selling-goods-services/ecommerce-distance-selling/index_en.htm"
-    },
-    {
-      "source": "GOV.UK — Online and distance selling for businesses",
-      "url": "https://www.gov.uk/online-and-distance-selling-for-businesses"
-    },
-    {
-      "source": "UK CMA — Evidence review of online choice architecture",
-      "url": "https://www.gov.uk/government/publications/online-choice-architecture-how-digital-design-can-harm-competition-and-consumers/evidence-review-of-online-choice-architecture-and-consumer-and-competition-harm"
     }
   ],
   "check": "llm_judgment",
@@ -39,6 +35,6 @@
   "apply_when": "Showing a price on a product page, card or ad.",
   "not_when": "Extras the buyer can turn down, such as next-day delivery or gift wrap.",
   "agent_hint": "Put the full price first. If delivery depends on the address, write how it is worked out beside the price.",
-  "description": "UK guidance puts unavoidable delivery charges in the total price when they can be worked out, and asks for the calculation when they cannot. EU guidance lists the price with taxes and delivery among what to say before the sale. The CMA evidence review finds that people focus on the headline price and underestimate the total when charges come later.",
-  "do_not_claim": "That this is legal advice, or that it applies outside the regions named in the sources."
+  "description": "Google doesn't allow shops in its listings to hide the total price, including taxes, fees and surcharges. Its study of shop apps and sites found that people expect delivery cost and timing on the product page. UK guidance puts unavoidable delivery charges in the total price when they can be worked out, and asks for the calculation when they cannot.",
+  "do_not_claim": "That showing the full price raises sales; a large test on a ticket site found the opposite. That this is legal advice, or that it applies outside the regions named in the sources."
 }

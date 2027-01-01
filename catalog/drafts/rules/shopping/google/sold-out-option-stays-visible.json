@@ -3,7 +3,7 @@
   "category": "Shopping",
   "segment": "Shopping",
   "title": "sold out option stays visible",
-  "name": "A sold-out option stays visible and says so — Google Merchant Center, IBM Carbon, W3C ARIA Authoring Practices, GOV.UK Design System",
+  "name": "A sold-out option stays visible and says so — Google Merchant Center, Google, IBM Carbon, GOV.UK Design System",
   "rule": "A sold-out size or color stays in the picker, cannot be chosen, and is labelled sold out in words.",
   "citation": [
     {
@@ -11,12 +11,12 @@
       "url": "https://support.google.com/merchants/answer/6324448"
     },
     {
-      "source": "IBM Carbon — Disabled states",
-      "url": "https://carbondesignsystem.com/patterns/disabled-states/"
+      "source": "Google — Mobile Principles of Retail Apps and Sites (2016)",
+      "url": "https://www.thinkwithgoogle.com/_qs/documents/98/mobile-retail-apps-and-sites-designing-better-experience-for-shoppers.pdf"
     },
     {
-      "source": "W3C ARIA Authoring Practices — Focusability of disabled controls",
-      "url": "https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/"
+      "source": "IBM Carbon — Disabled states",
+      "url": "https://carbondesignsystem.com/patterns/disabled-states/"
     },
     {
       "source": "GOV.UK Design System — Button, disabled buttons",
@@ -41,6 +41,6 @@
   "apply_when": "Designing a size, color or other variant picker with stock.",
   "not_when": "A whole product that is gone for good, or an option that never existed.",
   "agent_hint": "Keep the option, turn it off with aria-disabled, and write \"Sold out\" in its label.",
-  "description": "Google lets shops turn off single options in the picker to show they are unavailable. Carbon notes that a hidden option is one the person does not know exists, and W3C that screen reader users often miss turned-off controls that cannot take focus. GOV.UK warns that a disabled look has poor contrast and confuses some people, so the words carry the message.",
-  "do_not_claim": "That these sources tested size pickers, or that they say which alternative to offer."
+  "description": "Google lets shops turn off single options in the picker to show they are unavailable. Google's study of shop apps and sites found people get frustrated when they can't tell whether a size is out of stock or never existed. Carbon notes that a hidden option is one the person does not know exists. GOV.UK warns that a disabled look has poor contrast and confuses some people, so the words carry the message.",
+  "do_not_claim": "That any of these measured sales, or that they say which alternative to offer."
 }

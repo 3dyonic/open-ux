@@ -3,9 +3,13 @@
   "category": "Shopping",
   "segment": "Shopping",
   "title": "applied filters show and clear",
-  "name": "Applied filters are visible and easy to clear — IBM Carbon, Red Hat PatternFly, UK Ministry of Justice",
+  "name": "Applied filters are visible and easy to clear — Shopify, IBM Carbon, Red Hat PatternFly",
   "rule": "Applied filters stay visible, each can be removed on its own, and one action clears them all.",
   "citation": [
+    {
+      "source": "Shopify — Storefront filtering",
+      "url": "https://shopify.dev/docs/storefronts/themes/navigation-search/filtering/storefront-filtering/support-storefront-filtering"
+    },
     {
       "source": "IBM Carbon — Filtering",
       "url": "https://carbondesignsystem.com/patterns/filtering/"
@@ -13,10 +17,6 @@
     {
       "source": "Red Hat PatternFly — Filters",
       "url": "https://www.patternfly.org/patterns/filters/design-guidelines/"
-    },
-    {
-      "source": "UK Ministry of Justice — Filter component",
-      "url": "https://design-patterns.service.justice.gov.uk/components/filter/"
     }
   ],
   "check": "deterministic",
@@ -37,6 +37,6 @@
   "apply_when": "Designing a category, search results or any filtered list.",
   "not_when": "Short lists that need no filters.",
   "agent_hint": "Show applied filters as removable labels above the list, with \"Clear all\" beside them.",
-  "description": "Carbon asks for at least the number of applied filters and a way to clear them without opening the panel again. PatternFly uses labels that show what is applied and can be removed one at a time or as a group. The Ministry of Justice component lists selected filters with a link to clear them.",
-  "do_not_claim": "That these sources tested online shops."
+  "description": "Carbon asks for at least the number of applied filters and a way to clear them without opening the panel again. PatternFly uses labels that show what is applied and can be removed one at a time or as a group. Shopify's filter guide for shop themes lists the active filters, each with its own remove link, and a \"Clear all\" link.",
+  "do_not_claim": "That any of these tested the pattern or measured sales."
 }

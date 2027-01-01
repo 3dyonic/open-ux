@@ -3,24 +3,20 @@
   "category": "Shopping",
   "segment": "Shopping",
   "title": "cart total includes delivery",
-  "name": "The cart total already includes delivery — UK CMA, European Union, GOV.UK",
+  "name": "The cart total already includes delivery — VTEX FastStore, Google, UK CMA",
   "rule": "The cart shows a running total that includes delivery. When there is a choice of delivery, it uses the cheapest option until the buyer picks another.",
   "citation": [
     {
+      "source": "VTEX FastStore — Order summary",
+      "url": "https://developers.vtex.com/docs/guides/faststore/molecules-order-summary"
+    },
+    {
+      "source": "Google — Mobile Principles of Retail Apps and Sites (2016)",
+      "url": "https://www.thinkwithgoogle.com/_qs/documents/98/mobile-retail-apps-and-sites-designing-better-experience-for-shoppers.pdf"
+    },
+    {
       "source": "UK CMA — Price transparency guidance (CMA209)",
       "url": "https://www.gov.uk/government/publications/price-transparency-cma209/providing-clear-and-accurate-information-about-prices-summary"
-    },
-    {
-      "source": "European Union, Your Europe — Shipping and delivery",
-      "url": "https://europa.eu/youreurope/citizens/consumers/shopping/shipping-delivery/index_en.htm"
-    },
-    {
-      "source": "GOV.UK — Online and distance selling for businesses",
-      "url": "https://www.gov.uk/online-and-distance-selling-for-businesses"
-    },
-    {
-      "source": "UK CMA — Evidence review of online choice architecture",
-      "url": "https://www.gov.uk/government/publications/online-choice-architecture-how-digital-design-can-harm-competition-and-consumers/evidence-review-of-online-choice-architecture-and-consumer-and-competition-harm"
     }
   ],
   "check": "either",
@@ -40,6 +36,6 @@
   "apply_when": "Designing a cart, mini cart or order summary.",
   "not_when": "Orders with nothing to deliver, or where delivery can't be priced yet: then say how it is worked out.",
   "agent_hint": "Show items, delivery and total. Start with the cheapest delivery and label it.",
-  "description": "UK guidance offers a running total with delivery as a way for shops to comply, and says to include the cheapest delivery until the customer chooses. EU guidance asks for the total with delivery to be clear. In a large field experiment cited by the CMA, hiding a surcharge led more people to start buying and more to drop out at checkout.",
-  "do_not_claim": "That showing delivery early raises sales; the same review cites a ticket site that earned more by hiding fees. That this is legal advice, or that it applies outside the regions named in the sources."
+  "description": "FastStore's order summary carries the total, the delivery cost and discounts. Google's study of shop apps and sites found people expect delivery cost to show as early as possible. UK guidance offers a running total with delivery as a way for shops to comply, and says to include the cheapest delivery until the customer chooses.",
+  "do_not_claim": "That showing delivery early raises sales; a ticket site earned more by hiding fees. That this is legal advice, or that it applies outside the regions named in the sources."
 }

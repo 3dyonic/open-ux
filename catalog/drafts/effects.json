@@ -1,0 +1,166 @@
+{
+ "effects": [
+  {
+   "id": "google.sold-out-option-stays-visible",
+   "evidence": "none",
+   "summary": "No test we could read. One 2021 study looks relevant, but we could only find other people's summaries of it.",
+   "findings": []
+  },
+  {
+   "id": "cma.full-price-before-buying",
+   "evidence": "tested",
+   "summary": "Costs sales. Hiding the fees until checkout brought in about 20% more revenue than showing them up front. The rule stands on law and fairness, not on profit.",
+   "findings": [
+    {
+     "result": "Revenue was about 20% higher when fees were hidden until checkout.",
+     "quote": "shrouding buyer fees increases total revenue by about 20%",
+     "setting": "Live test on a ticket site",
+     "read": "full",
+     "source": "Blake and others, NBER working paper 25186: Price Salience and Product Choice",
+     "url": "https://www.nber.org/papers/w25186"
+    }
+   ]
+  },
+  {
+   "id": "cma.cart-total-includes-delivery",
+   "evidence": "tested",
+   "summary": "It depends on the delivery cost. In auctions, sellers earned more by showing a low cost, and more from a high cost when it was hidden.",
+   "findings": [
+    {
+     "result": "Showing the delivery cost paid off when the cost was low.",
+     "quote": "for low shipping charges, a seller is better off disclosing",
+     "setting": "Live tests in online auctions",
+     "read": "full",
+     "source": "Brown, Hossain and Morgan: Shrouded Attributes and Information Suppression",
+     "url": "https://faculty.haas.berkeley.edu/rjmorgan/shrouding.pdf"
+    }
+   ]
+  },
+  {
+   "id": "webdev.guest-checkout-by-default",
+   "evidence": "none",
+   "summary": "No independent test found. The figures shared online come from one paid research firm or have no clear source.",
+   "findings": []
+  },
+  {
+   "id": "ftc.late-delivery-offers-wait-or-cancel",
+   "evidence": "related",
+   "summary": "Late orders cost repeat business. Nobody we found has tested whether telling people early wins it back.",
+   "findings": [
+    {
+     "result": "After a delayed order, loyal customers ordered less often and spent less per order.",
+     "quote": "order frequency and order size decrease, while customer anxiety level increases",
+     "setting": "Order data from one online shop",
+     "read": "abstract",
+     "source": "Rao, Griffis and Goldsby, Journal of Operations Management (2011): Failure to Deliver?",
+     "url": "https://doi.org/10.1016/j.jom.2011.04.001"
+    }
+   ]
+  },
+  {
+   "id": "eu.return-starts-from-the-order",
+   "evidence": "related",
+   "summary": "Free returns raised sales. These tests are about who pays, not about how easy a return is to start.",
+   "findings": [
+    {
+     "result": "Offering free returns late in the visit raised purchases by 31.6%, among people who had left without buying.",
+     "quote": "led to significant increases in both purchase rates (18.6% and 31.6%)",
+     "setting": "Live test at an online shop",
+     "read": "abstract",
+     "source": "Manufacturing & Service Operations Management (2025): From Stopping to Shopping",
+     "url": "https://doi.org/10.1287/msom.2024.0779"
+    },
+    {
+     "result": "People who paid for a return later spent 75% to 100% less at that shop.",
+     "quote": "customers who paid for their own return decreased their postreturn spending at that retailer 75%–100% by the end of two years",
+     "setting": "Spending data from online shops over four years",
+     "read": "abstract",
+     "source": "Bower and Maxham, Journal of Marketing (2012): Return Shipping Policies of Online Retailers",
+     "url": "https://doi.org/10.1509/jm.10.0419"
+    }
+   ]
+  },
+  {
+   "id": "carbon.applied-filters-show-and-clear",
+   "evidence": "related",
+   "summary": "Expect little. 126 tests of filter changes averaged no change in revenue. They cover all kinds of filter changes, not this one.",
+   "findings": [
+    {
+     "result": "Average change in revenue per visitor: 0.0%, across 126 tests.",
+     "quote": "filters -0.0% 0.9% 48% 57% 126",
+     "setting": "Live tests at many shops, by a company that sells testing software",
+     "read": "full",
+     "source": "Browne and Swarbrick Jones, Qubit (2017): What works in e-commerce",
+     "url": "https://gwern.net/doc/economics/advertising/2017-browne.pdf"
+    }
+   ]
+  },
+  {
+   "id": "eu.say-what-the-order-is-based-on",
+   "evidence": "tested",
+   "summary": "It changes what people pick. Saying the list was ordered by popularity more than doubled the chance of a product being picked. Nobody we found measured a shop's total sales.",
+   "findings": [
+    {
+     "result": "A product was 115% more likely to be picked when people were told the order was based on popularity.",
+     "quote": "the probability of selecting the product is 115% higher",
+     "setting": "Online experiment, not a live shop",
+     "read": "full",
+     "source": "European Commission: Behavioural study on the transparency of online platforms (2018)",
+     "url": "https://commission.europa.eu/publications/behavioural-study-transparency-online-platforms-2018_en"
+    },
+    {
+     "result": "The order changed what people looked at. Once they had looked, it didn't change what they bought.",
+     "quote": "they affect what consumers search, but conditional on search, do not affect purchases",
+     "setting": "Live test on a hotel site",
+     "read": "abstract",
+     "source": "Ursu, Marketing Science (2018): The Power of Rankings",
+     "url": "https://doi.org/10.1287/mksc.2017.1072"
+    },
+    {
+     "result": "The other side: making discounts harder to find raised one shop's margins and sales.",
+     "quote": "can improve online retailers’ margins and even increase conversion",
+     "setting": "Live tests at a fashion shop",
+     "read": "abstract",
+     "source": "Ngwe, Ferreira and Teixeira, Journal of Marketing Research (2019): Increasing Search Frictions",
+     "url": "https://doi.org/10.1177/0022243719865516"
+    }
+   ]
+  },
+  {
+   "id": "google.order-shows-step-date-and-tracking",
+   "evidence": "none",
+   "summary": "No sales test found for showing steps, dates or tracking.",
+   "findings": []
+  },
+  {
+   "id": "vtex.product-card-shows-the-basics",
+   "evidence": "related",
+   "summary": "Expect little. 105 tests of changes to images averaged almost no change in revenue. Nobody we found tested a card without a name or price.",
+   "findings": [
+    {
+     "result": "Average change in revenue per visitor: −0.2%, across 105 tests of images.",
+     "quote": "image -0.2% 0.4% 34% 40% 105",
+     "setting": "Live tests at many shops, by a company that sells testing software",
+     "read": "full",
+     "source": "Browne and Swarbrick Jones, Qubit (2017): What works in e-commerce",
+     "url": "https://gwern.net/doc/economics/advertising/2017-browne.pdf"
+    }
+   ]
+  },
+  {
+   "id": "canada.home-lead-stays-still",
+   "evidence": "related",
+   "summary": "Expect little. 212 tests of banners averaged almost no change in revenue. None compares a still banner with a moving one.",
+   "findings": [
+    {
+     "result": "Average change in revenue per visitor: +0.1%, across 212 tests of banners.",
+     "quote": "banner 0.1% 0.3% 63% 44% 212",
+     "setting": "Live tests at many shops, by a company that sells testing software",
+     "read": "full",
+     "source": "Browne and Swarbrick Jones, Qubit (2017): What works in e-commerce",
+     "url": "https://gwern.net/doc/economics/advertising/2017-browne.pdf"
+    }
+   ]
+  }
+ ]
+}

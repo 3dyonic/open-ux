@@ -3,7 +3,7 @@
   "category": "Shopping",
   "segment": "Shopping",
   "title": "order shows step date and tracking",
-  "name": "An order shows its step, expected date and tracking — Google, UK Ministry of Justice, GOV.UK Design System",
+  "name": "An order shows its step, expected date and tracking — Google, Shopify, UK Ministry of Justice",
   "rule": "An order shows which step it is at, when it should arrive, who is delivering it and a link to track it.",
   "citation": [
     {
@@ -11,12 +11,12 @@
       "url": "https://developers.google.com/workspace/gmail/markup/reference/parcel-delivery"
     },
     {
-      "source": "UK Ministry of Justice — Progress tracker",
-      "url": "https://design-patterns.service.justice.gov.uk/components/progress-tracker/"
+      "source": "Shopify — Order status page",
+      "url": "https://help.shopify.com/en/manual/fulfillment/setup/order-status-page"
     },
     {
-      "source": "GOV.UK Design System — Confirmation pages",
-      "url": "https://design-system.service.gov.uk/patterns/confirmation-pages/"
+      "source": "UK Ministry of Justice — Progress tracker",
+      "url": "https://design-patterns.service.justice.gov.uk/components/progress-tracker/"
     }
   ],
   "check": "llm_judgment",
@@ -37,6 +37,6 @@
   "apply_when": "Designing order details, order history or shipping emails.",
   "not_when": "Digital goods delivered at once.",
   "agent_hint": "Show a fixed row of steps with the current one marked, then the date, the carrier and the tracking link.",
-  "description": "Google's markup for parcel emails requires the latest expected date and the carrier, and recommends a tracking link. The Ministry of Justice tracker uses a fixed set of steps for processes outside a person's control. GOV.UK confirmation pages must say what happens next and when.",
+  "description": "Google's markup for parcel emails requires the latest expected date and the carrier, and recommends a tracking link. The Ministry of Justice tracker uses a fixed set of steps for processes outside a person's control. Shopify gives every order a status page where buyers follow shipping updates, without needing an account.",
   "do_not_claim": "That the step tracker was tested on parcels; it comes from public services and is marked experimental."
 }
