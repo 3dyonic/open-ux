@@ -1,0 +1,50 @@
+{
+  "id": "affordance",
+  "title": "Affordance and signifier",
+  "claim": "Good design gives a control a visible cue that tells people what they can do with it.",
+  "ask": "Can people see what this does, and that it can be used, before they touch it?",
+  "used_for": "Choosing a control, or the cue on it, so the possible action is visible.",
+  "not_for": "How easy it is to hit (fitts), or which button is loudest.",
+  "keywords": [
+    "affordance",
+    "signifier",
+    "looks clickable",
+    "clickability"
+  ],
+  "constructs": [
+    "possible action",
+    "visible cue"
+  ],
+  "provenance": {
+    "primary": "Gibson 1979; Norman, The Design of Everyday Things"
+  },
+  "explainer": {
+    "body": "An affordance is an action something makes possible. A signifier is the cue that shows it.",
+    "limits": "The paper restates Norman. It does not measure the effect of adding cues.",
+    "work": [
+      {
+        "source": "Rees et al. (2025), Discovery, reusability, sustainability, International Journal of Digital Humanities",
+        "url": "https://doi.org/10.1007/s42803-025-00112-w",
+        "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12929353/",
+        "license": "CC BY 4.0",
+        "passages": [
+          "Good design provides such features with signifiers —visual cues within the interface— to communicate relevant affordances and guide the end-user"
+        ]
+      }
+    ]
+  },
+  "links": {
+    "job": [
+      {
+        "card": "write_the_interface",
+        "leaf": "name_the_link_by_destination"
+      }
+    ],
+    "rule": [
+      "canada.underline-links-only-no-italics-emphasis"
+    ],
+    "applies_to": [
+      "link"
+    ]
+  }
+}

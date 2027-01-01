@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Landing: the hero works three real requests through the catalog (job, cited rules, draft reason, what is left to the agent), and a new list shows the seven job groups with their rule counts. `npm test` fails when the page drifts from `catalog/`.
+
+- Catalog: draft rationale vertical, `catalog/rationale.json` + 9 records (why a choice works), each citing a CC BY paper with the exact passage. `validate-catalog` checks licenses and links. Not on packs, and no MCP tool returns it yet.
+
 - Contributors, CI, and Docker install from `packages/mcp/uv.lock` via **uv**. End users still `pip install open-ux`. Hatch/PyPI package shape unchanged.
 
 - **Plugin 1.2.1:** bare `/open-ux:open-ux` — fixed verbatim onboarding in [`bare-invoke.md`](clients/plugin/skills/open-ux/bare-invoke.md) every time (what it is, how it guides the LLM, tools/helpers one-liner, ask for task in next message).

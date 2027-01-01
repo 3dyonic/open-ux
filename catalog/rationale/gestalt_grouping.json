@@ -1,0 +1,63 @@
+{
+  "id": "gestalt_grouping",
+  "title": "Gestalt: proximity and similarity",
+  "claim": "Things that are close together, or look alike, tend to be seen as belonging together.",
+  "ask": "Does the spacing and styling group what belongs together, and separate what does not?",
+  "used_for": "Spacing and styling related inputs, labels and sections so the grouping is visible.",
+  "not_for": "A design system’s spacing or colour tokens, or decoration.",
+  "keywords": [
+    "gestalt",
+    "proximity",
+    "similarity",
+    "grouping",
+    "whitespace"
+  ],
+  "constructs": [
+    "proximity",
+    "similarity"
+  ],
+  "provenance": {
+    "primary": "Wertheimer 1923"
+  },
+  "explainer": {
+    "body": "Closeness is a natural cue people use to group objects. Physical resemblance is another.",
+    "limits": "Neither paper studies interfaces. The one on similarity restates the principle in a study of dance. Applying both to screens is our extension: even spacing removes the closeness cue, and a label can seem to belong to the wrong field.",
+    "work": [
+      {
+        "source": "Schneider and Mattes (2022), The effect of spatial distance between objects on categorization level, Psychonomic Bulletin & Review",
+        "url": "https://doi.org/10.3758/s13423-021-01949-2",
+        "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8858281/",
+        "license": "CC BY 4.0",
+        "passages": [
+          "closeness) is a natural cue people use to group objects in their environment"
+        ]
+      },
+      {
+        "source": "Charnavel (2019), Steps Toward a Universal Grammar of Dance, Frontiers in Psychology",
+        "url": "https://doi.org/10.3389/fpsyg.2019.01364",
+        "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6592219/",
+        "license": "CC BY 4.0",
+        "passages": [
+          "according to the law of similarity, stimuli that physically resemble each other tend to be perceived as grouping together",
+          "according to the law of proximity, objects that are close to each other tend to be perceived as forming a group"
+        ]
+      }
+    ]
+  },
+  "links": {
+    "job": [
+      {
+        "card": "design_a_form",
+        "leaf": "group_related_inputs"
+      },
+      {
+        "card": "compose_search",
+        "leaf": "place_the_search_control"
+      }
+    ],
+    "rule": [
+      "gold.search-placement-home-vs-results"
+    ],
+    "applies_to": []
+  }
+}

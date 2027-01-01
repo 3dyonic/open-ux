@@ -1,0 +1,52 @@
+{
+  "id": "working_memory_capacity",
+  "title": "Working memory capacity (Miller, Cowan)",
+  "claim": "People can hold only a few chunks in mind at once. About four is a common estimate for adults, and it is disputed.",
+  "ask": "Do people have to remember something from an earlier step or screen to do this one?",
+  "used_for": "Carrying values, codes and choices forward so people do not have to remember them.",
+  "not_for": "“Never more than seven items in a menu”. People read a visible list; they do not memorise it.",
+  "keywords": [
+    "miller",
+    "7 plus or minus 2",
+    "magic number",
+    "short-term memory",
+    "chunking"
+  ],
+  "constructs": [
+    "chunk",
+    "capacity"
+  ],
+  "provenance": {
+    "primary": "Miller 1956; Cowan 2001"
+  },
+  "explainer": {
+    "body": "Miller cautiously suggested about seven chunks. Cowan’s later review puts it nearer four, and some researchers still argue for seven.",
+    "limits": "It is a limit on remembering, not on what can be shown.",
+    "work": [
+      {
+        "source": "Morra et al. (2024), Modelling Working Memory Capacity, Journal of Cognition",
+        "url": "https://doi.org/10.5334/joc.387",
+        "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11259112/",
+        "license": "CC BY 4.0",
+        "passages": [
+          "the limited focus-of-attention capacity averages about four chunks in normal adults",
+          "agreement on the four chunks limit is not general"
+        ]
+      }
+    ]
+  },
+  "links": {
+    "job": [
+      {
+        "card": "design_a_form",
+        "leaf": "choose_control_for_choice"
+      }
+    ],
+    "rule": [
+      "forms.inputs.dropdown_chooser"
+    ],
+    "applies_to": [
+      "select"
+    ]
+  }
+}

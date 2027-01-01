@@ -1,0 +1,61 @@
+{
+  "id": "fitts",
+  "title": "Fitts’s law",
+  "claim": "The time to reach a target grows with its distance and shrinks as the target gets bigger.",
+  "ask": "Is this big enough, and close enough to where the hand or pointer already is?",
+  "used_for": "Sizing and placing a control so it is easy to hit.",
+  "not_for": "Which button looks most important, or how to protect an action that destroys work (loss).",
+  "keywords": [
+    "fitts",
+    "hit target",
+    "target size",
+    "tap target",
+    "reach"
+  ],
+  "constructs": [
+    "distance",
+    "size"
+  ],
+  "provenance": {
+    "primary": "Fitts 1954"
+  },
+  "explainer": {
+    "body": "Movement time follows an index of difficulty built from distance and target size.",
+    "limits": "It describes pointing and reaching. It does not say that important things should be big.",
+    "work": [
+      {
+        "source": "Sanchez et al. (2021), Evaluation of Child-Computer Interaction Using Fitts’ Law, Sensors",
+        "url": "https://doi.org/10.3390/s21113826",
+        "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8197934/",
+        "license": "CC BY 4.0",
+        "passages": [
+          "the amount of time required to move a pointer to a target area is a function (linear dependence) of the index of difficulty, which, in turn, depends on the distance to the target and the target size"
+        ]
+      },
+      {
+        "source": "Ji et al. (2024), Hemodynamic activity is not parsimoniously tuned to index-of-difficulty, Frontiers in Human Neuroscience",
+        "url": "https://doi.org/10.3389/fnhum.2024.1398601",
+        "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11263286/",
+        "license": "CC BY 4.0",
+        "passages": [
+          "reaching movements become more challenging as distance increases and target-size decreases"
+        ]
+      }
+    ]
+  },
+  "links": {
+    "job": [
+      {
+        "card": "design_actions_and_ctas",
+        "leaf": "keep_hit_target_usable"
+      }
+    ],
+    "rule": [
+      "forms.inputs.shared_hit_target_choice"
+    ],
+    "applies_to": [
+      "checkbox",
+      "radio"
+    ]
+  }
+}

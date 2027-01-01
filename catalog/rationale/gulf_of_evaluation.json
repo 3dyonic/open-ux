@@ -1,0 +1,61 @@
+{
+  "id": "gulf_of_evaluation",
+  "title": "Gulf of evaluation",
+  "claim": "A gap opens when the system’s feedback about its state does not match how people perceive it.",
+  "ask": "After this, can people tell what happened and what state things are in now?",
+  "used_for": "Showing status, results and unavailable states so people read them correctly.",
+  "not_for": "Giving people a way to act (gulf_of_execution), or user research methods.",
+  "keywords": [
+    "gulf of evaluation",
+    "feedback",
+    "system status",
+    "did it work"
+  ],
+  "constructs": [
+    "actual state",
+    "perceived state"
+  ],
+  "provenance": {
+    "primary": "Norman, The Design of Everyday Things"
+  },
+  "explainer": {
+    "body": "The system has a state, and people read that state from its feedback. The gap is there when feedback is missing, and when it is read differently from what was meant.",
+    "limits": "Both papers restate Norman. How much feedback is enough depends on the interface and the person.",
+    "work": [
+      {
+        "source": "Limerick et al. (2014), The experience of agency in human-computer interactions: a review, Frontiers in Human Neuroscience",
+        "url": "https://doi.org/10.3389/fnhum.2014.00643",
+        "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4140386/",
+        "license": "CC BY 3.0",
+        "passages": [
+          "the mismatch between the system’s feedback regarding it’s actual state and how this state is perceived by the user in terms of their expectations and intentions"
+        ]
+      },
+      {
+        "source": "Kaaronen (2017), Affording Sustainability, Frontiers in Psychology",
+        "url": "https://doi.org/10.3389/fpsyg.2017.01974",
+        "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5686085/",
+        "license": "CC BY 4.0",
+        "passages": [
+          "Gulf of Evaluation exists during lack of functionally meaningful feedback"
+        ]
+      }
+    ]
+  },
+  "links": {
+    "job": [
+      {
+        "card": "compose_feedback",
+        "leaf": "announce_system_status"
+      }
+    ],
+    "rule": [
+      "ant.message-not-for-important-failures",
+      "nl.success-confirms-what-not-bounce-home"
+    ],
+    "applies_to": [
+      "toast",
+      "alert"
+    ]
+  }
+}

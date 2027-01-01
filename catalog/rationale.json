@@ -1,0 +1,49 @@
+{
+  "rationale": [
+    {
+      "id": "affordance",
+      "title": "Affordance and signifier",
+      "path": "rationale/affordance.json"
+    },
+    {
+      "id": "cognitive_load",
+      "title": "Cognitive load",
+      "path": "rationale/cognitive_load.json"
+    },
+    {
+      "id": "fitts",
+      "title": "Fitts’s law",
+      "path": "rationale/fitts.json"
+    },
+    {
+      "id": "gestalt_grouping",
+      "title": "Gestalt: proximity and similarity",
+      "path": "rationale/gestalt_grouping.json"
+    },
+    {
+      "id": "gulf_of_evaluation",
+      "title": "Gulf of evaluation",
+      "path": "rationale/gulf_of_evaluation.json"
+    },
+    {
+      "id": "gulf_of_execution",
+      "title": "Gulf of execution",
+      "path": "rationale/gulf_of_execution.json"
+    },
+    {
+      "id": "hick",
+      "title": "Hick–Hyman law",
+      "path": "rationale/hick.json"
+    },
+    {
+      "id": "loss",
+      "title": "Loss aversion",
+      "path": "rationale/loss.json"
+    },
+    {
+      "id": "working_memory_capacity",
+      "title": "Working memory capacity (Miller, Cowan)",
+      "path": "rationale/working_memory_capacity.json"
+    }
+  ]
+}

@@ -12,6 +12,7 @@ Catalog and repo maintenance; **not** offered to agents. Agents use **`Open-UX:*
 | `apply_rule_names.py` | Rule name normalization |
 | `split_rules.py` | Split bundled rule files |
 | `fold_same_claim_rules.py` | Fold duplicate claims |
+| `check_rationale_sources.py` | Check rationale passages and licenses against the live papers (network) |
 | `drop_apple_nng_primary.py` | Source cleanup |
 
 Run from repo root after `pip install -e "packages/mcp[dev]"`.

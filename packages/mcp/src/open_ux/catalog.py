@@ -21,6 +21,7 @@ from open_ux.jobs import (
     resolve_need_scope,
 )
 from open_ux.manifest import manifest_ids
+from open_ux.rationale import load_rationale, validate_rationale_links
 from open_ux.rule_paths import iter_rule_files, rule_file_stem, rule_relpath
 from open_ux.settings import HARD_CATALOG_BYTES, Settings
 
@@ -303,6 +304,9 @@ def load_catalog(settings: Settings | None = None) -> Catalog:
         if not tree.empty:
             validate_placement(guidelines, tree)
             validate_component_refs(tree, guidelines, registry)
+            validate_rationale_links(
+                load_rationale(settings), tree, guidelines, registry
+            )
 
     lookup = {g["id"]: g for g in guidelines}
     if not guidelines:

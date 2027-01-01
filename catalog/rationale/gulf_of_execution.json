@@ -1,0 +1,58 @@
+{
+  "id": "gulf_of_execution",
+  "title": "Gulf of execution",
+  "claim": "A gap opens when the system does not offer the action people want, or makes it hard to do.",
+  "ask": "When people cannot do what they came for, what can they do next from here?",
+  "used_for": "Blocked, unavailable and failed moments, where people still have a goal but no clear action.",
+  "not_for": "Telling people what state things are in (gulf_of_evaluation), or adding a feature the product has not agreed to.",
+  "keywords": [
+    "gulf of execution",
+    "dead end",
+    "blocked",
+    "unavailable",
+    "sold out",
+    "disabled",
+    "next step"
+  ],
+  "constructs": [
+    "intention",
+    "available action"
+  ],
+  "provenance": {
+    "primary": "Norman, The Design of Everyday Things"
+  },
+  "explainer": {
+    "body": "People arrive with an intention. The gap is there when no offered action matches it, or when the matching action takes too much effort.",
+    "limits": "The paper restates Norman and applies it to environmental policy, not screens. The kind of next step is a design decision: another option, a way back, or who to ask.",
+    "work": [
+      {
+        "source": "Kaaronen (2017), Affording Sustainability, Frontiers in Psychology",
+        "url": "https://doi.org/10.3389/fpsyg.2017.01974",
+        "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5686085/",
+        "license": "CC BY 4.0",
+        "passages": [
+          "The first of these gulfs is the Gulf of Execution, which exists when the actions provided by a system do not match those intended by a person, or when a system does not allow a person to execute the intended actions directly and without significant effort"
+        ]
+      }
+    ]
+  },
+  "links": {
+    "job": [
+      {
+        "card": "handle_form_errors",
+        "leaf": "recover_from_invalid_input"
+      },
+      {
+        "card": "compose_feedback",
+        "leaf": "announce_system_status"
+      }
+    ],
+    "rule": [
+      "govuk.dont-use-disabled-buttons",
+      "uswds.alerts-dont-blame-name-next-step"
+    ],
+    "applies_to": [
+      "button"
+    ]
+  }
+}

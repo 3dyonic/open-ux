@@ -1,0 +1,57 @@
+{
+  "id": "loss",
+  "title": "Loss aversion",
+  "claim": "In decisions, a loss tends to weigh more than an equal gain.",
+  "ask": "What could people lose here, and can they get it back?",
+  "used_for": "Actions that destroy work or data, or that are hard to undo.",
+  "not_for": "Target size (fitts), making a button look dangerous, or pressuring people with fear of missing out.",
+  "keywords": [
+    "loss",
+    "loss aversion",
+    "destructive",
+    "delete",
+    "irreversible"
+  ],
+  "constructs": [
+    "loss",
+    "gain"
+  ],
+  "provenance": {
+    "primary": "Kahneman and Tversky 1979"
+  },
+  "explainer": {
+    "body": "One estimate is that losses weigh roughly twice as much as equal gains. It is usually measured with money gambles.",
+    "limits": "The size of the effect is disputed. Applying it to lost work or data is our extension.",
+    "work": [
+      {
+        "source": "Arioli et al. (2026), A unifying account of loss aversion and loneliness, Frontiers in Psychology",
+        "url": "https://doi.org/10.3389/fpsyg.2026.1777535",
+        "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12926140/",
+        "license": "CC BY 4.0",
+        "passages": [
+          "the general tendency to weigh losses significantly more than equivalent gains",
+          "losses exert roughly twice the subjective impact of equivalent gains"
+        ]
+      }
+    ]
+  },
+  "links": {
+    "job": [
+      {
+        "card": "protect_destructive_and_leave",
+        "leaf": "disable_or_confirm_destructive"
+      },
+      {
+        "card": "protect_destructive_and_leave",
+        "leaf": "warn_before_leave"
+      }
+    ],
+    "rule": [
+      "actions.multilevel_undo",
+      "forms.navigation.warn_unsaved"
+    ],
+    "applies_to": [
+      "popconfirm"
+    ]
+  }
+}

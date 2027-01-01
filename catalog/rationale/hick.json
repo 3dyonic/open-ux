@@ -1,0 +1,52 @@
+{
+  "id": "hick",
+  "title": "Hick–Hyman law",
+  "claim": "In quick-reaction tasks, responding takes longer as the number of possible choices grows.",
+  "ask": "Are there competing options here that could be removed?",
+  "used_for": "Cutting competing actions when people have to respond quickly.",
+  "not_for": "A maximum number of menu items, or a reason to hide options people look for.",
+  "keywords": [
+    "hick",
+    "hick-hyman",
+    "too many options",
+    "choice",
+    "decision time"
+  ],
+  "constructs": [
+    "number of choices",
+    "uncertainty"
+  ],
+  "provenance": {
+    "primary": "Hick 1952; Hyman 1953"
+  },
+  "explainer": {
+    "body": "Response time rises with the information in the choice, measured as log2 of the number of alternatives. Each extra option therefore adds less than the one before.",
+    "limits": "These are fast, simple choices in a lab, in a paper about ageing. Weighing up products or plans is a different kind of decision.",
+    "work": [
+      {
+        "source": "Sleimen-Malkoun et al. (2013), Age-related dedifferentiation of cognitive and motor slowing, Frontiers in Aging Neuroscience",
+        "url": "https://doi.org/10.3389/fnagi.2013.00062",
+        "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3797466/",
+        "license": "CC BY 3.0",
+        "passages": [
+          "with Na being the number of alternatives) quantifies the amount of information (in bit) to be processed to produce a correct response",
+          "Hick (1952) and Hyman (1953) showed that RT is linearly related to ID"
+        ]
+      }
+    ]
+  },
+  "links": {
+    "job": [
+      {
+        "card": "design_actions_and_ctas",
+        "leaf": "pick_primary_action"
+      }
+    ],
+    "rule": [
+      "ant.one-cta-per-screen"
+    ],
+    "applies_to": [
+      "button"
+    ]
+  }
+}

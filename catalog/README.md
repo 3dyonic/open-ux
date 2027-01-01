@@ -22,6 +22,8 @@ Example: `copy/polar/dont-duplicate-content.json` still has `"id": "polar.dont-d
 | `jobs.json` | 7 containers, 13 Situation Cards, Facet → Leaf map. Pointers only |
 | `components.json` | Closed component registry `{id, title, path}` |
 | `components/` | 38 component records (keywords, vs, variants, accessibility, keyboard) |
+| `rationale.json` | Closed rationale registry `{id, title, path}` |
+| `rationale/` | 9 rationale records: why a choice works. Not cited rules |
 | `index.json` | Generated `{id,title,name,jobs,lane,container,card,facet,leaf?}` |
 | `manifest.json` / `MANIFEST.md` | Generated category → source map for agents. No rule bodies |
 | `schema.json` | One guideline object |
@@ -72,6 +74,27 @@ Cite `hints[]` are host words this claim needs that `overview` / `apply_when` / 
 `lane` on the index is the harvest prefix of the `id`. It is not a folder and not a placement key.
 
 The loader walks `catalog/rules/**/*.json`. Hard ceiling ~768 KB.
+
+## Rationale (draft)
+
+Citation and rationale are two verticals. A **rule** says who recommends something, for a case someone wrote about. A **rationale** says why something works, so it still helps where no rule exists.
+
+| Field | Written by | Meaning |
+| --- | --- | --- |
+| `claim` | us, from the source | The mechanism in one line |
+| `ask` | us | The question to put to the design, including where there is no cite |
+| `used_for` / `not_for` | us | Where it fits, and the common misuse |
+| `provenance.primary` | us | Where the idea started. Named for credit, not cited |
+| `explainer.body` | us, from the source | Short explanation the cited paper supports |
+| `explainer.limits` | us | What the source does not show, and where applying it to screens is our extension |
+| `explainer.work[]` | the source | The open paper we cite, its license, and the exact `passages[]` |
+| `links` | us | `job` (Card + Leaf), `rule` ids, `applies_to` component ids |
+
+**Sources must be free to cite.** Only CC BY papers are accepted; the loader rejects any other license. Nielsen Norman Group is not a source. `python scripts/check_rationale_sources.py` checks every passage and license against the live paper.
+
+**Not a rule.** A rationale id never appears in `rules/`, `index.json` or a pack row, and must not be quoted as a cited rule. No MCP tool returns it yet.
+
+**Known gap:** dual-process (System 1 / System 2) has no Leaf it honestly points at, so it has no record.
 
 ## Situation Cards
 
