@@ -1,9 +1,61 @@
 import { shell } from "./chrome.js";
-import { setTitle, ssr } from "./util.js";
+import { hrefId } from "./catalog-model.js";
+import { PIP_LOOK } from "./errors.js";
+import { CARD_TITLES, JOBS, REQUESTS } from "./landing-data.js";
+import { escapeHtml, setTitle, ssr } from "./util.js";
 
 const TITLE = "Open UX — Cited UX rules agents audit against";
 const DESCRIPTION =
   "Stop inventing UX rules from memory. Open UX is a shared, cited catalog agents list, fetch, and audit against.";
+
+const TOTAL = JOBS.reduce((sum, job) => sum + job.count, 0);
+const DEEPEST = Math.max(...JOBS.map((job) => job.count));
+
+function ruleHtml(rule) {
+  return `<li class="answer-rule">${escapeHtml(rule.text)} <a class="answer-source" href="${hrefId(rule.id)}">${escapeHtml(rule.source)}</a></li>`;
+}
+
+function answerHtml({ container, card, rules, reason, judgment }) {
+  const place = JOBS.find((job) => job.id === container).title;
+  const cited = rules.length
+    ? `<ul class="answer-rules">${rules.map(ruleHtml).join("")}</ul>`
+    : `<p class="answer-text">No rule in the catalog covers this yet, so nothing is cited here.</p>`;
+  return `
+    <p class="answer-path">${escapeHtml(place)} <span aria-hidden="true">→</span> <strong>${escapeHtml(CARD_TITLES[card])}</strong></p>
+    <div class="answer-part${rules.length ? "" : " answer-gap"}">
+      <h3 class="answer-label">Who says so</h3>
+      ${cited}
+    </div>
+    <div class="answer-part">
+      <h3 class="answer-label">Why it works <span class="answer-draft">Draft, not in the tools yet</span></h3>
+      <p class="answer-text"><strong>${escapeHtml(reason.title)}.</strong> ${escapeHtml(reason.text)} <a class="answer-source" href="${escapeHtml(reason.url)}">${escapeHtml(reason.source)}</a></p>
+    </div>
+    <div class="answer-part answer-judgment">
+      <h3 class="answer-label">Left to your agent</h3>
+      <p class="answer-text">${escapeHtml(judgment)}</p>
+    </div>`;
+}
+
+function jobHtml({ id, title, count, cards }) {
+  return `
+      <li><a class="job" href="/catalog?container=${id}">
+        <span class="job-title">${escapeHtml(title)}</span>
+        <span class="job-cards">${cards.map(escapeHtml).join(", ")}</span>
+        <span class="job-depth" aria-hidden="true"><span class="job-bar" style="width:${Math.max(4, Math.round((count / DEEPEST) * 100))}%"></span></span>
+        <span class="job-count">${count} rules</span>
+      </a></li>`;
+}
+
+function bindRequests(root) {
+  const answer = root.querySelector("#answer");
+  const options = [...root.querySelectorAll("[data-request]")];
+  for (const option of options) {
+    option.addEventListener("click", () => {
+      for (const other of options) other.setAttribute("aria-pressed", String(other === option));
+      answer.innerHTML = answerHtml(REQUESTS.find((request) => request.id === option.dataset.request));
+    });
+  }
+}
 
 export function landingPage() {
   return {
@@ -15,52 +67,24 @@ export function landingPage() {
       shell(
     `
   <main>
-  <section class="flex w-full flex-wrap items-center justify-between gap-8 px-5 py-10 pb-8 md:px-12">
-    <div class="flex w-[620px] max-w-full flex-col items-start gap-5">
-      <p class="kicker"><span class="pip" aria-hidden="true"></span>Cited catalog · agents audit · no vibes</p>
-      <h1 class="m-0 text-[40px] font-semibold leading-[44px] text-ink md:text-[52px] md:leading-[56px]">Open UX</h1>
-      <p class="m-0 text-[22px] font-normal leading-7 text-ink">Cited UX rules agents audit against</p>
-      <p class="m-0 text-[15px] leading-[22px] text-muted">Stop inventing UX rules from memory. Open UX is a shared, cited catalog agents list, fetch, and audit against.</p>
-      <div class="flex flex-wrap items-center gap-5">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="kicker"><span class="pip" aria-hidden="true"></span>UX data for agents that build UI</p>
+      <h1 class="hero-title">Cited UX data, not invented reasons</h1>
+      <p class="hero-lede">Your agent brings a request. Open UX finds the job and returns rules with their sources. What to do with them stays the agent’s call.</p>
+      <div class="flex flex-wrap items-center gap-3">
         <a class="btn btn-primary h-[38px]" href="/catalog">Browse catalog</a>
         <a class="btn btn-secondary h-[38px]" href="/invite">Request access</a>
       </div>
     </div>
-    <aside class="flex w-[500px] max-w-full flex-col gap-3 rounded-sm border border-line bg-card p-4" aria-hidden="true">
-      <div class="flex items-center justify-between">
-        <div class="flex items-center gap-2 font-mono text-[11px] text-muted">
-          <span class="flex items-center">
-            <span class="-mr-2.5 h-4 w-[22px] rounded bg-clay-back"></span>
-            <span class="h-[22px] w-7 rounded bg-clay"></span>
-          </span>
-          topic · forms
-        </div>
-        <span class="font-mono text-[11px] font-medium text-pip">forms.field-labels</span>
+    <div class="ask">
+      <div class="ask-pip">${PIP_LOOK}</div>
+      <p class="ask-prompt" id="ask-label">Try a request</p>
+      <div class="ask-options" role="group" aria-labelledby="ask-label">
+        ${REQUESTS.map((request, i) => `<button type="button" class="ask-option" data-request="${request.id}" aria-pressed="${i === 0}" aria-controls="answer">${escapeHtml(request.ask)}</button>`).join("")}
       </div>
-      <div class="flex w-full flex-col gap-1.5 rounded-sm border border-line bg-[#fffcf7] px-3 py-2.5">
-        <p class="m-0 font-mono text-[10px] text-muted">jobs</p>
-        <div class="flex items-center gap-2 text-[11px] text-ink"><span class="h-2 w-[72px] shrink-0 rounded bg-clay"></span>Visible labels on every field</div>
-        <div class="flex items-center gap-2 text-[11px] text-ink"><span class="h-2 w-[72px] shrink-0 rounded bg-clay"></span>Placeholder is not the label</div>
-        <div class="flex items-center gap-2 text-[11px] text-ink"><span class="h-2 w-[72px] shrink-0 rounded bg-clay"></span>Cite the rule, do not invent</div>
-      </div>
-      <div class="flex w-full items-center gap-2.5 rounded-sm bg-pip-soft px-3 py-2.5">
-        <span class="size-[18px] shrink-0 rounded bg-pip"></span>
-        <div>
-          <p class="m-0 font-mono text-[10px] text-pip">citation</p>
-          <p class="m-0 text-xs leading-4 text-ink">GOV.UK · labels sentence case, no colons, above</p>
-        </div>
-      </div>
-      <div class="flex w-full gap-2">
-        <div class="flex flex-1 flex-col gap-1 rounded-sm border border-success bg-success-bg px-2.5 py-2">
-          <div class="flex items-center gap-1.5 font-mono text-[11px] font-medium text-success"><span class="pip pip-pass"></span>pass</div>
-          <p class="m-0 text-[11px] leading-[14px] text-ink">cited rule · source attached</p>
-        </div>
-        <div class="flex flex-1 flex-col gap-1 rounded-sm border border-danger bg-danger-bg px-2.5 py-2">
-          <div class="flex items-center gap-1.5 font-mono text-[11px] font-medium text-danger"><span class="pip pip-fail"></span>fail</div>
-          <p class="m-0 text-[11px] leading-[14px] text-ink">invented rule · no source</p>
-        </div>
-      </div>
-    </aside>
+      <div class="answer" id="answer" aria-live="polite">${answerHtml(REQUESTS[0])}</div>
+    </div>
   </section>
   <section class="flex w-full flex-col items-start gap-4 px-5 py-4 pb-8 md:px-12">
     <h2 class="m-0 text-xl font-semibold leading-6 text-ink">How it works</h2>
@@ -85,6 +109,15 @@ export function landingPage() {
       </article>
     </div>
   </section>
+  <section class="jobs">
+    <div class="jobs-intro">
+      <h2 class="m-0 text-xl font-semibold leading-6 text-ink">Start from the job</h2>
+      <p class="m-0 text-[15px] leading-[22px] text-muted">${TOTAL} rules, sorted by what people are trying to do. The bars show where the catalog is deep and where it is still thin.</p>
+    </div>
+    <ul class="jobs-list">
+      ${JOBS.map(jobHtml).join("")}
+    </ul>
+  </section>
   </main>
   <section class="flex w-full flex-wrap items-center justify-between gap-4 border-y border-line bg-card px-5 py-5 md:px-12">
     <div>
@@ -106,6 +139,6 @@ export function renderLanding(root) {
   }
   const page = landingPage();
   setTitle(page.title);
-  if (root.querySelector('[data-ssr-page="landing"]')) return;
-  root.innerHTML = page.body;
+  if (!root.querySelector('[data-ssr-page="landing"]')) root.innerHTML = page.body;
+  bindRequests(root);
 }
