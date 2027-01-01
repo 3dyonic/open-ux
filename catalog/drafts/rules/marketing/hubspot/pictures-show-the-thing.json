@@ -1,0 +1,37 @@
+{
+  "id": "hubspot.pictures-show-the-thing",
+  "category": "Marketing sites",
+  "segment": "Marketing sites",
+  "title": "pictures show the thing",
+  "name": "Pictures show the real thing or what it does — HubSpot, Alibaba.com",
+  "rule": "Show the product, the place or the result. If it's hard to picture, draw how it works. A picture that could sit on any site goes.",
+  "citation": [
+    {
+      "source": "HubSpot — Landing page best practices",
+      "url": "https://blog.hubspot.com/marketing/landing-page-best-practices"
+    },
+    {
+      "source": "Alibaba.com — 6 keys to success",
+      "url": "https://activity.alibaba.com/ggs/success_on_alibaba.html"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "Someone can guess the product from the picture.",
+    "Key words are text, not part of the image."
+  ],
+  "fail_when": [
+    "Two strangers shaking hands."
+  ],
+  "severity": "major",
+  "container": "layout_and_data_display",
+  "card": "understand_the_offer",
+  "facet": "nobody_gets_it",
+  "leaf": "show_the_thing",
+  "overview": "The thing itself, or what it changes.",
+  "apply_when": "Top pictures, feature sections and product shots.",
+  "not_when": "Patterns and backgrounds that carry no message.",
+  "agent_hint": "Cover the text. Does the picture still say something?",
+  "description": "HubSpot says pictures carry the message and aren't decoration. Alibaba.com wants clear photos from many angles.",
+  "do_not_claim": "Neither says photos beat drawings."
+}

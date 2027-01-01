@@ -2270,6 +2270,567 @@
      ]
     }
    ]
+  },
+  {
+   "id": "arrive_on_the_page",
+   "title": "Arrive and stay",
+   "container": "navigation_and_wayfinding",
+   "overview": "Meet people with what brought them, fast and with nothing in the way.",
+   "when": [
+    "landing page from an ad",
+    "pop-up on arrival",
+    "page title and search result",
+    "country and language choice"
+   ],
+   "reject": [
+    {
+     "id": "orient_in_the_place",
+     "why": "finding the way inside a site or app"
+    }
+   ],
+   "hints": [
+    "marketing site",
+    "landing page",
+    "ad",
+    "pop-up",
+    "page speed"
+   ],
+   "facets": [
+    {
+     "id": "not_what_was_promised",
+     "title": "It's not what was promised",
+     "leaves": [
+      {
+       "id": "keep_the_promise",
+       "guideline_ids": [
+        "google.the-page-keeps-the-ads-promise"
+       ]
+      },
+      {
+       "id": "name_the_page",
+       "guideline_ids": [
+        "google.the-title-says-what-the-page-is"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "something_is_in_the_way",
+     "title": "Something is in the way",
+     "leaves": [
+      {
+       "id": "show_it_fast",
+       "guideline_ids": [
+        "google.the-main-thing-shows-fast"
+       ]
+      },
+      {
+       "id": "do_not_cover_the_page",
+       "guideline_ids": [
+        "google.nothing-covers-the-page-on-arrival"
+       ]
+      },
+      {
+       "id": "let_people_choose_the_language",
+       "guideline_ids": [
+        "google.people-choose-the-language"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "understand_the_offer",
+   "title": "Understand the offer",
+   "container": "layout_and_data_display",
+   "overview": "Say what it is, who it’s for and why it helps, in seconds.",
+   "when": [
+    "homepage headline",
+    "hero section",
+    "product marketing page",
+    "value proposition"
+   ],
+   "reject": [
+    {
+     "id": "compose_the_layout",
+     "why": "layout of screens people work in"
+    }
+   ],
+   "hints": [
+    "hero",
+    "headline",
+    "value proposition",
+    "homepage",
+    "marketing"
+   ],
+   "facets": [
+    {
+     "id": "nobody_gets_it",
+     "title": "Nobody gets it",
+     "leaves": [
+      {
+       "id": "say_what_it_is",
+       "guideline_ids": [
+        "shopify.the-top-says-what-it-is-and-who-for"
+       ]
+      },
+      {
+       "id": "write_about_them",
+       "guideline_ids": [
+        "antdesign.write-about-them-not-us"
+       ]
+      },
+      {
+       "id": "put_the_important_first",
+       "guideline_ids": [
+        "microsoft.most-important-first"
+       ]
+      },
+      {
+       "id": "show_the_thing",
+       "guideline_ids": [
+        "hubspot.pictures-show-the-thing"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "recognise_the_brand",
+   "title": "Recognise the brand",
+   "container": "layout_and_data_display",
+   "overview": "Look and sound like one company, and not like the others.",
+   "when": [
+    "brand look and feel",
+    "brand voice",
+    "logo, color and type on a site",
+    "photo and illustration style"
+   ],
+   "reject": [
+    {
+     "id": "compose_the_layout",
+     "why": "layout of screens people work in"
+    }
+   ],
+   "hints": [
+    "brand",
+    "branding",
+    "voice",
+    "tone",
+    "identity",
+    "photography"
+   ],
+   "facets": [
+    {
+     "id": "looks_like_anyone",
+     "title": "It looks like anyone",
+     "leaves": [
+      {
+       "id": "be_recognisable",
+       "guideline_ids": [
+        "ibm.recognisable-without-the-logo"
+       ]
+      },
+      {
+       "id": "keep_one_picture_style",
+       "guideline_ids": [
+        "gitlab.one-picture-style"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "says_it_differently_everywhere",
+     "title": "It says it differently everywhere",
+     "leaves": [
+      {
+       "id": "stay_the_same_everywhere",
+       "guideline_ids": [
+        "mailchimp.the-same-brand-everywhere"
+       ]
+      },
+      {
+       "id": "keep_one_voice",
+       "guideline_ids": [
+        "mailchimp.one-voice-many-tones"
+       ]
+      },
+      {
+       "id": "be_clear_first",
+       "guideline_ids": [
+        "mailchimp.clear-before-clever"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "remember_the_experience",
+   "title": "Remember the experience",
+   "container": "layout_and_data_display",
+   "overview": "Make people feel something, without losing the message.",
+   "when": [
+    "brand experience",
+    "launch page",
+    "scroll animation",
+    "hero video",
+    "storytelling page"
+   ],
+   "reject": [
+    {
+     "id": "compose_feedback",
+     "why": "small feedback on buttons and fields"
+    }
+   ],
+   "hints": [
+    "motion",
+    "animation",
+    "video",
+    "storytelling",
+    "experience",
+    "launch"
+   ],
+   "facets": [
+    {
+     "id": "nothing_stays_with_people",
+     "title": "Nothing stays with people",
+     "leaves": [
+      {
+       "id": "choose_the_feeling",
+       "guideline_ids": [
+        "hubspot.choose-the-feeling-first"
+       ]
+      },
+      {
+       "id": "make_them_the_hero",
+       "guideline_ids": [
+        "shopify.the-customer-is-the-hero"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "the_show_hides_the_message",
+     "title": "The show hides the message",
+     "leaves": [
+      {
+       "id": "give_motion_a_job",
+       "guideline_ids": [
+        "ibm.motion-has-a-job"
+       ]
+      },
+      {
+       "id": "let_people_stop_it",
+       "guideline_ids": [
+        "w3c.people-can-stop-the-movement"
+       ]
+      },
+      {
+       "id": "get_to_the_point_in_video",
+       "guideline_ids": [
+        "google.video-gets-to-the-point"
+       ]
+      },
+      {
+       "id": "keep_words_readable",
+       "guideline_ids": [
+        "w3c.words-stay-readable-over-pictures"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "believe_the_claims",
+   "title": "Believe the claims",
+   "container": "layout_and_data_display",
+   "overview": "Give proof people can check, and show who is speaking.",
+   "when": [
+    "testimonials",
+    "customer logos",
+    "case study",
+    "about page",
+    "comparison with a competitor"
+   ],
+   "reject": [
+    {
+     "id": "compose_a_data_display",
+     "why": "tables and charts"
+    }
+   ],
+   "hints": [
+    "testimonial",
+    "social proof",
+    "logos",
+    "claims",
+    "about us"
+   ],
+   "facets": [
+    {
+     "id": "claims_with_nothing_behind_them",
+     "title": "Claims with nothing behind them",
+     "leaves": [
+      {
+       "id": "back_up_claims",
+       "guideline_ids": [
+        "cap.back-up-every-claim"
+       ]
+      },
+      {
+       "id": "use_real_quotes",
+       "guideline_ids": [
+        "cap.quotes-are-real-and-named"
+       ]
+      },
+      {
+       "id": "say_who_was_paid",
+       "guideline_ids": [
+        "uslaw.say-when-someone-was-paid"
+       ]
+      },
+      {
+       "id": "choose_logos_well",
+       "guideline_ids": [
+        "ibm.logos-are-few-and-allowed"
+       ]
+      },
+      {
+       "id": "compare_fairly",
+       "guideline_ids": [
+        "cap.compare-fairly"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "nobody_knows_who_is_behind_it",
+     "title": "Nobody knows who is behind it",
+     "leaves": [
+      {
+       "id": "show_who_is_behind_it",
+       "guideline_ids": [
+        "shopify.show-who-is-behind-it"
+       ]
+      },
+      {
+       "id": "lead_on_from_about",
+       "guideline_ids": [
+        "shopify.about-leads-somewhere"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "compare_plans_and_prices",
+   "title": "Compare plans and prices",
+   "container": "layout_and_data_display",
+   "overview": "Show what people will really pay, and which plan is theirs.",
+   "when": [
+    "pricing page",
+    "plan comparison",
+    "free trial terms",
+    "contact sales"
+   ],
+   "reject": [
+    {
+     "id": "compose_a_data_display",
+     "why": "tables that don’t sell anything"
+    }
+   ],
+   "hints": [
+    "pricing",
+    "plans",
+    "free trial",
+    "subscription",
+    "contact sales"
+   ],
+   "facets": [
+    {
+     "id": "the_real_price_is_hidden",
+     "title": "The real price is hidden",
+     "leaves": [
+      {
+       "id": "show_the_whole_price",
+       "guideline_ids": [
+        "cap.the-price-is-the-whole-price"
+       ]
+      },
+      {
+       "id": "say_the_commitment",
+       "guideline_ids": [
+        "cap.say-the-commitment-by-the-price"
+       ]
+      },
+      {
+       "id": "be_honest_about_urgency",
+       "guideline_ids": [
+        "eu.urgency-is-true"
+       ]
+      },
+      {
+       "id": "explain_custom_prices",
+       "guideline_ids": [
+        "alibaba.say-how-the-price-is-made"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "plans_are_hard_to_compare",
+     "title": "Plans are hard to compare",
+     "leaves": [
+      {
+       "id": "keep_plans_few",
+       "guideline_ids": [
+        "stripe.few-plans-side-by-side"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "take_the_next_step",
+   "title": "Take the next step",
+   "container": "actions_and_decisions",
+   "overview": "Ask for one thing, ask for little, and answer.",
+   "when": [
+    "call to action",
+    "lead form",
+    "book a demo",
+    "contact page",
+    "thank-you page"
+   ],
+   "reject": [
+    {
+     "id": "design_a_form",
+     "why": "longer forms"
+    },
+    {
+     "id": "handle_form_errors",
+     "why": "mistakes in a form"
+    }
+   ],
+   "hints": [
+    "CTA",
+    "lead form",
+    "demo",
+    "contact",
+    "landing page"
+   ],
+   "facets": [
+    {
+     "id": "too_many_ways_to_go",
+     "title": "There are too many ways to go",
+     "leaves": [
+      {
+       "id": "keep_one_goal",
+       "guideline_ids": [
+        "hubspot.one-goal-per-campaign-page"
+       ]
+      },
+      {
+       "id": "keep_exits_few",
+       "guideline_ids": [
+        "hubspot.fewer-exits-on-a-campaign-page"
+       ]
+      },
+      {
+       "id": "say_what_the_button_does",
+       "guideline_ids": [
+        "google.the-button-says-what-you-get"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "the_form_scares_people_off",
+     "title": "The form scares people off",
+     "leaves": [
+      {
+       "id": "ask_for_little",
+       "guideline_ids": [
+        "hubspot.ask-only-what-you-need"
+       ]
+      },
+      {
+       "id": "say_what_comes_next",
+       "guideline_ids": [
+        "hubspot.say-what-happens-after"
+       ]
+      },
+      {
+       "id": "offer_ways_to_talk",
+       "guideline_ids": [
+        "govuk.more-than-a-form"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "say_yes_or_no",
+   "title": "Say yes or no",
+   "container": "forms_and_input",
+   "overview": "Ask for cookies and email openly, and take no for an answer.",
+   "when": [
+    "cookie banner",
+    "newsletter sign-up",
+    "unsubscribe",
+    "marketing consent"
+   ],
+   "reject": [
+    {
+     "id": "choose_an_overlay",
+     "why": "dialogs inside an app"
+    }
+   ],
+   "hints": [
+    "cookies",
+    "consent",
+    "newsletter",
+    "email",
+    "unsubscribe"
+   ],
+   "facets": [
+    {
+     "id": "yes_is_easier_than_no",
+     "title": "Yes is easier than no",
+     "leaves": [
+      {
+       "id": "make_no_easy",
+       "guideline_ids": [
+        "govuk.no-is-as-easy-as-yes"
+       ]
+      },
+      {
+       "id": "keep_the_banner_small",
+       "guideline_ids": [
+        "govuk.the-cookie-banner-stays-out-of-the-way"
+       ]
+      },
+      {
+       "id": "say_what_they_get",
+       "guideline_ids": [
+        "mailchimp.say-what-they-sign-up-for"
+       ]
+      },
+      {
+       "id": "let_people_leave",
+       "guideline_ids": [
+        "uslaw.leaving-takes-one-step"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

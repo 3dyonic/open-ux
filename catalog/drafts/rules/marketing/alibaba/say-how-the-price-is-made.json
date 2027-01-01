@@ -1,0 +1,37 @@
+{
+  "id": "alibaba.say-how-the-price-is-made",
+  "category": "Marketing sites",
+  "segment": "Marketing sites",
+  "title": "say how the price is made",
+  "name": "No price? Say how it's worked out — ASA and CAP, Alibaba.com",
+  "rule": "When the price depends on the job, show what it depends on, a starting point or a real example, and how soon people get a quote.",
+  "citation": [
+    {
+      "source": "ASA and CAP, UK — Prices",
+      "url": "https://www.asa.org.uk/advice-online/prices-general.html"
+    },
+    {
+      "source": "Alibaba.com — Audit your storefront",
+      "url": "https://seller.alibaba.com/us/blogs/alibaba-storefront-inquiry-handoff-us-sellers"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "People can tell if it's anywhere near their budget.",
+    "The form asks only what the quote needs."
+  ],
+  "fail_when": [
+    "“Contact us for pricing”, and nothing else."
+  ],
+  "severity": "major",
+  "container": "layout_and_data_display",
+  "card": "compare_plans_and_prices",
+  "facet": "the_real_price_is_hidden",
+  "leaf": "explain_custom_prices",
+  "overview": "What it depends on, an example, how soon.",
+  "apply_when": "Large plans, services and custom work.",
+  "not_when": "Products with a fixed price.",
+  "agent_hint": "Publish one real example with its price.",
+  "description": "UK rules ask how a charge that can't be known yet is worked out. Alibaba.com tells sellers to say which part can be estimated before a quote.",
+  "do_not_claim": "Both speak about parts of a price. Using it for “contact sales” is our reading."
+}

@@ -1,0 +1,41 @@
+{
+  "id": "shopify.show-who-is-behind-it",
+  "category": "Marketing sites",
+  "segment": "Marketing sites",
+  "title": "show who is behind it",
+  "name": "It shows who is behind it — Google Search, Shopify, Alibaba.com",
+  "rule": "Say who runs it, where, since when and why, with real photos of real people. Say plainly what the company does itself and what partners do.",
+  "citation": [
+    {
+      "source": "Google Search — Helpful, reliable, people-first content",
+      "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+    },
+    {
+      "source": "Shopify — About us pages",
+      "url": "https://www.shopify.com/blog/how-to-write-an-about-us-page"
+    },
+    {
+      "source": "Alibaba.com — Audit your storefront",
+      "url": "https://seller.alibaba.com/us/blogs/alibaba-storefront-inquiry-handoff-us-sellers"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "Names and faces are there.",
+    "Someone could check it."
+  ],
+  "fail_when": [
+    "A mission statement and stock photos."
+  ],
+  "severity": "major",
+  "container": "layout_and_data_display",
+  "card": "believe_the_claims",
+  "facet": "nobody_knows_who_is_behind_it",
+  "leaf": "show_who_is_behind_it",
+  "overview": "Real people, real place, real facts.",
+  "apply_when": "About pages and new companies.",
+  "not_when": "Cases where naming staff puts them at risk.",
+  "agent_hint": "Swap in a competitor's name. If it still works, rewrite it.",
+  "description": "Google names background about the site as a reason to trust it. Shopify lists team photos and story. Alibaba.com prefers plain facts to “global leader”.",
+  "do_not_claim": "The swap test is ours."
+}

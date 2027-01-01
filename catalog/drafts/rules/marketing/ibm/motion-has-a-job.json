@@ -1,0 +1,41 @@
+{
+  "id": "ibm.motion-has-a-job",
+  "category": "Marketing sites",
+  "segment": "Marketing sites",
+  "title": "motion has a job",
+  "name": "Movement has a job — IBM Design Language, IBM Carbon, Ant Design",
+  "rule": "Use movement to show how something works, to point at what matters, or for one special moment. Everything else stays still.",
+  "citation": [
+    {
+      "source": "IBM Design Language — Animation",
+      "url": "https://www.ibm.com/design/language/animation/overview/"
+    },
+    {
+      "source": "IBM Carbon — Motion",
+      "url": "https://carbondesignsystem.com/elements/motion/overview/"
+    },
+    {
+      "source": "Ant Design — Motion",
+      "url": "https://ant.design/docs/spec/motion"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "You can say what each movement is for.",
+    "One big moment per page."
+  ],
+  "fail_when": [
+    "Every section slides in as you scroll."
+  ],
+  "severity": "major",
+  "container": "layout_and_data_display",
+  "card": "remember_the_experience",
+  "facet": "the_show_hides_the_message",
+  "leaf": "give_motion_a_job",
+  "overview": "Explain, point, or one special moment.",
+  "apply_when": "Scroll effects, animated pictures and page changes.",
+  "not_when": "Small feedback on buttons.",
+  "agent_hint": "Turn all motion off. Put back only what you miss.",
+  "description": "IBM, Carbon and Ant Design all ask motion to earn its place. Carbon keeps the showy kind for rare, important moments.",
+  "do_not_claim": "“One per page” is our number."
+}

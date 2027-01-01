@@ -1,0 +1,37 @@
+{
+  "id": "hubspot.choose-the-feeling-first",
+  "category": "Marketing sites",
+  "segment": "Marketing sites",
+  "title": "choose the feeling first",
+  "name": "The feeling is chosen on purpose — HubSpot, Shopify",
+  "rule": "Name one feeling and one thing to remember before designing. Every big choice, from color to motion to the closing line, serves those two.",
+  "citation": [
+    {
+      "source": "HubSpot — Brand experience",
+      "url": "https://blog.hubspot.com/marketing/brand-experience"
+    },
+    {
+      "source": "Shopify — Brand storytelling",
+      "url": "https://www.shopify.com/blog/brand-storytelling"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "The team can say both in one sentence.",
+    "Visitors use similar words afterwards."
+  ],
+  "fail_when": [
+    "“Modern, clean and innovative.”"
+  ],
+  "severity": "major",
+  "container": "layout_and_data_display",
+  "card": "remember_the_experience",
+  "facet": "nothing_stays_with_people",
+  "leaf": "choose_the_feeling",
+  "overview": "One feeling, one memory.",
+  "apply_when": "Homepages, launches and campaigns.",
+  "not_when": "Pages people use to get something done quickly.",
+  "agent_hint": "Ask five people what they remember an hour later.",
+  "description": "HubSpot describes brand experience as the lasting impression, feelings included. Shopify says people connect when they feel something.",
+  "do_not_claim": "Both are marketing advice, not research. People react differently, and HubSpot says so."
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mailchimp.clear-before-clever",
+  "category": "Marketing sites",
+  "segment": "Marketing sites",
+  "title": "clear before clever",
+  "name": "Clear wins over clever — Mailchimp, Ant Design",
+  "rule": "Personality never costs meaning. If a joke, a made-up word or a slogan makes people stop and work it out, use the plain words.",
+  "citation": [
+    {
+      "source": "Mailchimp — Style guide: voice and tone",
+      "url": "https://styleguide.mailchimp.com/voice-and-tone/"
+    },
+    {
+      "source": "Ant Design — Copywriting",
+      "url": "https://ant.design/docs/spec/copywriting"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "Buttons, prices and headings are plain.",
+    "The fun sits where nothing depends on it."
+  ],
+  "fail_when": [
+    "A menu of invented names."
+  ],
+  "severity": "major",
+  "container": "layout_and_data_display",
+  "card": "recognise_the_brand",
+  "facet": "says_it_differently_everywhere",
+  "leaf": "be_clear_first",
+  "overview": "Fun where it's safe, plain where it counts.",
+  "apply_when": "Brand copy, menus and buttons.",
+  "not_when": "Campaigns where the puzzle is the point.",
+  "agent_hint": "Ask someone outside the company what each menu item means.",
+  "description": "Mailchimp is known for its humor and still puts clarity first. Ant Design warns against over-refined words.",
+  "do_not_claim": "None."
+}

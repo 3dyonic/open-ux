@@ -1,0 +1,37 @@
+{
+  "id": "govuk.no-is-as-easy-as-yes",
+  "category": "Marketing sites",
+  "segment": "Marketing sites",
+  "title": "no is as easy as yes",
+  "name": "Saying no to cookies is as easy as yes — GOV.UK Design System, European Union",
+  "rule": "“Accept” and “Reject” sit side by side with the same weight. Nothing optional is set before a yes. The choice can be changed from any page.",
+  "citation": [
+    {
+      "source": "GOV.UK Design System — Cookie banner",
+      "url": "https://design-system.service.gov.uk/components/cookie-banner/"
+    },
+    {
+      "source": "European Union — Online privacy and cookies",
+      "url": "https://europa.eu/youreurope/business/dealing-with-customers/data-protection/online-privacy/index_en.htm"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Both take one click.",
+    "Nobody is tracked before choosing."
+  ],
+  "fail_when": [
+    "“Accept all” in color, “Manage options” in grey."
+  ],
+  "severity": "blocker",
+  "container": "forms_and_input",
+  "card": "say_yes_or_no",
+  "facet": "yes_is_easier_than_no",
+  "leaf": "make_no_easy",
+  "overview": "Two equal buttons, and a way back.",
+  "apply_when": "Sites with tracking, ads or optional cookies.",
+  "not_when": "Sites that use only what they need to work.",
+  "agent_hint": "Count the clicks for yes and for no.",
+  "description": "GOV.UK builds both buttons in and sets nothing optional first. The EU says taking back a yes must be as easy as giving it.",
+  "do_not_claim": "The EU page speaks of taking consent back. Equal buttons come from GOV.UK. Rules differ by country."
+}

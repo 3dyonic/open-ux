@@ -1,0 +1,42 @@
+{
+  "id": "ibm.logos-are-few-and-allowed",
+  "category": "Marketing sites",
+  "segment": "Marketing sites",
+  "title": "logos are few and allowed",
+  "name": "A few logos people know, used with a yes — HubSpot, IBM Carbon, Google Ads",
+  "rule": "Show a handful of customers your visitors will recognise, at even size, with permission. Say what they are: customers, partners or press.",
+  "citation": [
+    {
+      "source": "HubSpot — Landing page best practices",
+      "url": "https://blog.hubspot.com/marketing/landing-page-best-practices"
+    },
+    {
+      "source": "IBM Carbon — Logo grid",
+      "url": "https://www.ibm.com/standards/carbon/components/logo-grid/"
+    },
+    {
+      "source": "Google Ads — Misrepresentation",
+      "url": "https://support.google.com/adspolicy/answer/6020955"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "A heading says what the logos mean.",
+    "Each company said yes."
+  ],
+  "fail_when": [
+    "Forty logos in a moving strip.",
+    "A logo from one free trial."
+  ],
+  "severity": "minor",
+  "container": "layout_and_data_display",
+  "card": "believe_the_claims",
+  "facet": "claims_with_nothing_behind_them",
+  "leaf": "choose_logos_well",
+  "overview": "Few, known, allowed, and labelled.",
+  "apply_when": "Logo rows on homepages and campaign pages.",
+  "not_when": "Nothing.",
+  "agent_hint": "Ask which three would mean something to this visitor.",
+  "description": "HubSpot says one or two strong proof points beat a wall of them. Carbon shows how to keep logos even. Google bans hinting at backing you don't have.",
+  "do_not_claim": "The permission line is ours, drawn from the rules on testimonials."
+}

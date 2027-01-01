@@ -1,0 +1,37 @@
+{
+  "id": "hubspot.ask-only-what-you-need",
+  "category": "Marketing sites",
+  "segment": "Marketing sites",
+  "title": "ask only what you need",
+  "name": "The form asks only what's needed to reply — HubSpot, Wix",
+  "rule": "Ask only for what you need for the next step. Say why for anything personal, such as a phone number. The rest can wait for the conversation.",
+  "citation": [
+    {
+      "source": "HubSpot — Landing page best practices",
+      "url": "https://blog.hubspot.com/marketing/landing-page-best-practices"
+    },
+    {
+      "source": "Wix — Landing page best practices",
+      "url": "https://www.wix.com/blog/landing-page-best-practices"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "Every field has a use this week.",
+    "Optional fields are marked or gone."
+  ],
+  "fail_when": [
+    "Company size, budget and job title for a PDF."
+  ],
+  "severity": "major",
+  "container": "actions_and_decisions",
+  "card": "take_the_next_step",
+  "facet": "the_form_scares_people_off",
+  "leaf": "ask_for_little",
+  "overview": "Enough to follow up, no more.",
+  "apply_when": "Sign-up, demo and download forms.",
+  "not_when": "Quotes that truly need details.",
+  "agent_hint": "For each field ask: what will we do with it tomorrow?",
+  "description": "HubSpot, whose business is forms, says the best ones ask for just enough to follow up. Wix says keep them light on phones.",
+  "do_not_claim": "No source gives a right number of fields."
+}

@@ -1,0 +1,37 @@
+{
+  "id": "gitlab.one-picture-style",
+  "category": "Marketing sites",
+  "segment": "Marketing sites",
+  "title": "one picture style",
+  "name": "All pictures look like one family — GitLab Pajamas, Ant Design",
+  "rule": "Photos and drawings share light, color and subject. People look real and varied. Pictures made with AI follow the same rules.",
+  "citation": [
+    {
+      "source": "GitLab Pajamas — Brand photography",
+      "url": "https://design.gitlab.com/brand-design/photography"
+    },
+    {
+      "source": "Ant Design — Illustration",
+      "url": "https://ant.design/docs/spec/illustration"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "Stock photos are edited to fit, or not used.",
+    "One drawing style per site."
+  ],
+  "fail_when": [
+    "A 3D figure, a line drawing and a stock photo on one page."
+  ],
+  "severity": "minor",
+  "container": "layout_and_data_display",
+  "card": "recognise_the_brand",
+  "facet": "looks_like_anyone",
+  "leaf": "keep_one_picture_style",
+  "overview": "One light, one color, one kind of subject.",
+  "apply_when": "Photos, drawings and AI pictures.",
+  "not_when": "Pictures customers send in.",
+  "agent_hint": "Put every picture from the site on one board.",
+  "description": "GitLab keeps guardrails for every image. Ant Design calls illustration a key part of being recognised.",
+  "do_not_claim": "“One drawing style per site” is stricter than either source."
+}

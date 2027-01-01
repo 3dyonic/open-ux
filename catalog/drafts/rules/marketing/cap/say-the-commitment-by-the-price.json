@@ -1,0 +1,41 @@
+{
+  "id": "cap.say-the-commitment-by-the-price",
+  "category": "Marketing sites",
+  "segment": "Marketing sites",
+  "title": "say the commitment by the price",
+  "name": "How long people are tied in is next to the price — ASA and CAP, Stripe, European Union",
+  "rule": "Next to “free” or the price, say what happens after: the date it renews, how much it costs then, and how to cancel. Remind people before it does.",
+  "citation": [
+    {
+      "source": "ASA and CAP, UK — Prices",
+      "url": "https://www.asa.org.uk/advice-online/prices-general.html"
+    },
+    {
+      "source": "Stripe — Compliance for trials and promotions",
+      "url": "https://docs.stripe.com/billing/subscriptions/trials/manage-trial-compliance"
+    },
+    {
+      "source": "European Union — Unfair commercial practices",
+      "url": "https://europa.eu/youreurope/citizens/consumers/unfair-treatment/unfair-commercial-practices/index_en.htm"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "All three facts are by the button.",
+    "A reminder goes out before the first charge."
+  ],
+  "fail_when": [
+    "“Start free”, with the renewal in the terms."
+  ],
+  "severity": "blocker",
+  "container": "layout_and_data_display",
+  "card": "compare_plans_and_prices",
+  "facet": "the_real_price_is_hidden",
+  "leaf": "say_the_commitment",
+  "overview": "When, how much, how to stop.",
+  "apply_when": "Free trials, first-month offers and subscriptions.",
+  "not_when": "One-time payments.",
+  "agent_hint": "Write the sentence people will need on renewal day.",
+  "description": "UK rules want any commitment stated. Stripe points to card companies' rules on trials and sends a reminder seven days before.",
+  "do_not_claim": "The exact three facts are our wording."
+}

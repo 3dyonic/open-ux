@@ -1,0 +1,41 @@
+{
+  "id": "mailchimp.one-voice-many-tones",
+  "category": "Marketing sites",
+  "segment": "Marketing sites",
+  "title": "one voice many tones",
+  "name": "One voice, and a tone that fits the moment — Mailchimp, Shopify, Microsoft",
+  "rule": "Write down the voice in three or four traits with examples. Keep it the same everywhere, and change only the tone: lighter on a launch, plain on a price or a problem.",
+  "citation": [
+    {
+      "source": "Mailchimp — Style guide: voice and tone",
+      "url": "https://styleguide.mailchimp.com/voice-and-tone/"
+    },
+    {
+      "source": "Shopify — Brand voice",
+      "url": "https://www.shopify.com/blog/brand-voice"
+    },
+    {
+      "source": "Microsoft — Style guide: brand voice",
+      "url": "https://learn.microsoft.com/en-us/style-guide/brand-voice-above-all-simple-human"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "Each trait has a “like this, not like that”.",
+    "No jokes next to money or bad news."
+  ],
+  "fail_when": [
+    "Every page sounds like a different writer."
+  ],
+  "severity": "major",
+  "container": "layout_and_data_display",
+  "card": "recognise_the_brand",
+  "facet": "says_it_differently_everywhere",
+  "leaf": "keep_one_voice",
+  "overview": "The voice stays. The tone moves.",
+  "apply_when": "All words on the site.",
+  "not_when": "Legal text that must be exact.",
+  "agent_hint": "Read the homepage, pricing and error page aloud, one after another.",
+  "description": "Mailchimp, Shopify and Microsoft make the same split between voice and tone.",
+  "do_not_claim": "Three or four traits is our number."
+}

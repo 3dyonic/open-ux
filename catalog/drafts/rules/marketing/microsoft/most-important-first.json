@@ -1,0 +1,37 @@
+{
+  "id": "microsoft.most-important-first",
+  "category": "Marketing sites",
+  "segment": "Marketing sites",
+  "title": "most important first",
+  "name": "The most important thing comes first — Microsoft, HubSpot",
+  "rule": "Order the page by what people need to decide: what it is, why it helps, proof, price, next step. Short headings tell the story on their own.",
+  "citation": [
+    {
+      "source": "Microsoft — Style guide: scannable content",
+      "url": "https://learn.microsoft.com/en-us/style-guide/scannable-content/"
+    },
+    {
+      "source": "HubSpot — Landing page best practices",
+      "url": "https://blog.hubspot.com/marketing/landing-page-best-practices"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "Reading only the headings is enough to get the point.",
+    "Each section has one idea."
+  ],
+  "fail_when": [
+    "Three screens of history before what it is."
+  ],
+  "severity": "major",
+  "container": "layout_and_data_display",
+  "card": "understand_the_offer",
+  "facet": "nobody_gets_it",
+  "leaf": "put_the_important_first",
+  "overview": "The headings alone tell the story.",
+  "apply_when": "Long marketing pages.",
+  "not_when": "Nothing.",
+  "agent_hint": "Delete everything but the headings and read them.",
+  "description": "Microsoft says the first screen is the most read, so lead with what matters most. HubSpot plans a page as problem, solution, proof, next step.",
+  "do_not_claim": "The best order changes with what people already know."
+}

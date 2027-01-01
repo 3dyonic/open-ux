@@ -1,0 +1,37 @@
+{
+  "id": "uslaw.say-when-someone-was-paid",
+  "category": "Marketing sites",
+  "segment": "Marketing sites",
+  "title": "say when someone was paid",
+  "name": "It says when someone was paid or is connected — US law, ASA and CAP",
+  "rule": "If a person who praises the product was paid, got it free, works there or invested, say so right beside their words.",
+  "citation": [
+    {
+      "source": "US law — Disclosing connections in endorsements",
+      "url": "https://www.law.cornell.edu/cfr/text/16/255.5"
+    },
+    {
+      "source": "ASA and CAP, UK — Testimonials and endorsements",
+      "url": "https://www.asa.org.uk/advice-online/testimonials-and-endorsements.html"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "The note is next to the quote, in normal size.",
+    "Partners and investors are marked too."
+  ],
+  "fail_when": [
+    "An investor shown as a happy customer."
+  ],
+  "severity": "blocker",
+  "container": "layout_and_data_display",
+  "card": "believe_the_claims",
+  "facet": "claims_with_nothing_behind_them",
+  "leaf": "say_who_was_paid",
+  "overview": "Paid, gifted, employed or invested: say it.",
+  "apply_when": "Influencers, partners, staff, investors and gifted products.",
+  "not_when": "Famous people in an obvious advert.",
+  "agent_hint": "Ask of each quote: what did they get?",
+  "description": "US rules require it when people wouldn't expect the connection. A UK ruling went against ads that hid an investor.",
+  "do_not_claim": "This is not legal advice."
+}

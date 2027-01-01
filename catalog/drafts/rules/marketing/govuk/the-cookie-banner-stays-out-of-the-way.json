@@ -1,0 +1,33 @@
+{
+  "id": "govuk.the-cookie-banner-stays-out-of-the-way",
+  "category": "Marketing sites",
+  "segment": "Marketing sites",
+  "title": "the cookie banner stays out of the way",
+  "name": "The cookie message stays out of the way — GOV.UK Design System",
+  "rule": "Put it at the top of the page, short and in plain words. It doesn't cover the content or follow people as they scroll, and it goes away once they choose.",
+  "citation": [
+    {
+      "source": "GOV.UK Design System — Cookie banner",
+      "url": "https://design-system.service.gov.uk/components/cookie-banner/"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "The headline is readable with it open.",
+    "It doesn't come back after an answer."
+  ],
+  "fail_when": [
+    "A full-screen wall with six tabs."
+  ],
+  "severity": "major",
+  "container": "forms_and_input",
+  "card": "say_yes_or_no",
+  "facet": "yes_is_easier_than_no",
+  "leaf": "keep_the_banner_small",
+  "overview": "Top, short, gone after an answer.",
+  "apply_when": "Cookie and privacy messages.",
+  "not_when": "Places where the law asks for more.",
+  "agent_hint": "Open the page on a phone and see what's left.",
+  "description": "GOV.UK says not to stick it to the screen, so it never hides what people are on.",
+  "do_not_claim": "Google's web guide prefers a layer that doesn't push the page around. They differ, and we follow GOV.UK. One source for now."
+}

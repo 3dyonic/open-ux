@@ -1,0 +1,41 @@
+{
+  "id": "antdesign.write-about-them-not-us",
+  "category": "Marketing sites",
+  "segment": "Marketing sites",
+  "title": "write about them not us",
+  "name": "The words are about them, not about us — Ant Design, Mailchimp, Shopify",
+  "rule": "Say what people can do and what changes for them. Talk about the company only where it helps them decide.",
+  "citation": [
+    {
+      "source": "Ant Design — Copywriting",
+      "url": "https://ant.design/docs/spec/copywriting"
+    },
+    {
+      "source": "Mailchimp — Landing page best practices",
+      "url": "https://mailchimp.com/resources/landing-page-best-practices/"
+    },
+    {
+      "source": "Shopify — Value proposition",
+      "url": "https://www.shopify.com/blog/value-proposition"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "Most sentences start from “you” or the result.",
+    "Each feature says what it's good for."
+  ],
+  "fail_when": [
+    "“We are a leading provider of innovative solutions.”"
+  ],
+  "severity": "major",
+  "container": "layout_and_data_display",
+  "card": "understand_the_offer",
+  "facet": "nobody_gets_it",
+  "leaf": "write_about_them",
+  "overview": "What they can do, not what we do.",
+  "apply_when": "All marketing text.",
+  "not_when": "The About page, where “we” is right.",
+  "agent_hint": "Count “we” against “you” in the first three sections.",
+  "description": "Ant Design, Shopify and Mailchimp say the same: write about what people get.",
+  "do_not_claim": "Counting words is our trick, not theirs."
+}

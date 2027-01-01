@@ -1,0 +1,33 @@
+{
+  "id": "cap.compare-fairly",
+  "category": "Marketing sites",
+  "segment": "Marketing sites",
+  "title": "compare fairly",
+  "name": "Comparisons with competitors are fair — ASA and CAP",
+  "rule": "Compare things that do the same job, on points that matter and can be checked. Say when it was checked, and include where the other one wins.",
+  "citation": [
+    {
+      "source": "ASA and CAP, UK — Comparing with competitors",
+      "url": "https://www.asa.org.uk/advice-online/comparisons-identifiable-competitors.html"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "Each row can be checked.",
+    "There's a date."
+  ],
+  "fail_when": [
+    "Every row is a tick for us and a cross for them."
+  ],
+  "severity": "major",
+  "container": "layout_and_data_display",
+  "card": "believe_the_claims",
+  "facet": "claims_with_nothing_behind_them",
+  "leaf": "compare_fairly",
+  "overview": "Same job, checkable points, dated.",
+  "apply_when": "“Us against them” tables and pages.",
+  "not_when": "Comparing your own plans.",
+  "agent_hint": "Ask what the competitor would say was wrong.",
+  "description": "UK rules want like compared with like. A 2026 ruling went against a tick-and-cross table whose points were vague.",
+  "do_not_claim": "The date, and showing where they win, are our additions. Other countries have their own rules."
+}

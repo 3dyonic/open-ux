@@ -1,0 +1,41 @@
+{
+  "id": "hubspot.one-goal-per-campaign-page",
+  "category": "Marketing sites",
+  "segment": "Marketing sites",
+  "title": "one goal per campaign page",
+  "name": "A campaign page has one goal — HubSpot, Shopify, Wix",
+  "rule": "A page made for one campaign asks for one thing, and repeats it. A homepage can offer several ways on, with one clearly first.",
+  "citation": [
+    {
+      "source": "HubSpot — Landing page best practices",
+      "url": "https://blog.hubspot.com/marketing/landing-page-best-practices"
+    },
+    {
+      "source": "Shopify — Landing pages",
+      "url": "https://www.shopify.com/blog/landing-page"
+    },
+    {
+      "source": "Wix — Landing page best practices",
+      "url": "https://www.wix.com/blog/landing-page-best-practices"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "You can name the one goal.",
+    "Any second button looks quieter."
+  ],
+  "fail_when": [
+    "Download, subscribe, book and follow, all on one screen."
+  ],
+  "severity": "major",
+  "container": "actions_and_decisions",
+  "card": "take_the_next_step",
+  "facet": "too_many_ways_to_go",
+  "leaf": "keep_one_goal",
+  "overview": "One ask on a campaign page. One clear first on a homepage.",
+  "apply_when": "Campaign pages and homepages.",
+  "not_when": "Nothing.",
+  "agent_hint": "Cover all buttons but one. Does the page still work?",
+  "description": "HubSpot, Shopify, Wix and Mailchimp all say one goal. Shopify adds that a homepage is different.",
+  "do_not_claim": "Mailchimp puts a number on it, with no study we could check. We leave the number out."
+}

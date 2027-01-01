@@ -1,0 +1,41 @@
+{
+  "id": "mailchimp.the-same-brand-everywhere",
+  "category": "Marketing sites",
+  "segment": "Marketing sites",
+  "title": "the same brand everywhere",
+  "name": "It's the same brand in every place — Mailchimp, Shopify, HubSpot",
+  "rule": "Logo, colors, type and picture style are the same on the site, in emails, in ads and inside the product. They come from one written guide.",
+  "citation": [
+    {
+      "source": "Mailchimp — Brand consistency",
+      "url": "https://mailchimp.com/resources/brand-consistency/"
+    },
+    {
+      "source": "Shopify — Brand identity",
+      "url": "https://www.shopify.com/blog/brand-identity"
+    },
+    {
+      "source": "HubSpot — Branding",
+      "url": "https://blog.hubspot.com/marketing/branding"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "An email and the page it opens look related.",
+    "There's one guide, and the page follows it."
+  ],
+  "fail_when": [
+    "A playful ad that opens a grey corporate page."
+  ],
+  "severity": "major",
+  "container": "layout_and_data_display",
+  "card": "recognise_the_brand",
+  "facet": "says_it_differently_everywhere",
+  "leaf": "stay_the_same_everywhere",
+  "overview": "One guide, every place.",
+  "apply_when": "Anything that carries the brand.",
+  "not_when": "A partner's site, where their rules win.",
+  "agent_hint": "Lay the ad, email, page and product side by side.",
+  "description": "Mailchimp, Shopify and HubSpot all tie sameness to being recognised and trusted.",
+  "do_not_claim": "The sales figures these companies quote for consistency are weak. We don't use them."
+}

@@ -1,0 +1,37 @@
+{
+  "id": "google.video-gets-to-the-point",
+  "category": "Marketing sites",
+  "segment": "Marketing sites",
+  "title": "video gets to the point",
+  "name": "Video gets to the point and works without sound — Google Ads, Shopify",
+  "rule": "Show the product and the point in the first seconds. Keep to one message, put key words on screen, and end with what to do next.",
+  "citation": [
+    {
+      "source": "Google Ads — The ABCDs of effective video ads",
+      "url": "https://support.google.com/google-ads/answer/14783551"
+    },
+    {
+      "source": "Shopify — Product video",
+      "url": "https://www.shopify.com/blog/product-video"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "It makes sense with the sound off.",
+    "The page makes the same point without the video."
+  ],
+  "fail_when": [
+    "Ten seconds of logo first."
+  ],
+  "severity": "major",
+  "container": "layout_and_data_display",
+  "card": "remember_the_experience",
+  "facet": "the_show_hides_the_message",
+  "leaf": "get_to_the_point_in_video",
+  "overview": "Point first, one message, readable in silence.",
+  "apply_when": "Product videos, explainers and top-of-page video.",
+  "not_when": "Long talks and lessons.",
+  "agent_hint": "Watch the first five seconds on mute.",
+  "description": "Google's advice for video ads and Shopify's for product video agree: start with the point and keep it to one message.",
+  "do_not_claim": "Google's advice was made for YouTube ads. Using it on a page is our reading, and so is the muted test."
+}

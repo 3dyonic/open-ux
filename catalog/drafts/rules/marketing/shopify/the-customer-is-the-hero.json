@@ -1,0 +1,37 @@
+{
+  "id": "shopify.the-customer-is-the-hero",
+  "category": "Marketing sites",
+  "segment": "Marketing sites",
+  "title": "the customer is the hero",
+  "name": "The story is about the customer — Shopify, Google Ads",
+  "rule": "Start with a problem people know, show what changes, and end with them in a better place. The company is the helper, and the story is true.",
+  "citation": [
+    {
+      "source": "Shopify — Brand storytelling",
+      "url": "https://www.shopify.com/blog/brand-storytelling"
+    },
+    {
+      "source": "Google Ads — The ABCDs of effective video ads",
+      "url": "https://support.google.com/google-ads/answer/14783551"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "People recognise their own problem in the first lines.",
+    "Nothing in it is made up."
+  ],
+  "fail_when": [
+    "A founder's life story above the product."
+  ],
+  "severity": "major",
+  "container": "layout_and_data_display",
+  "card": "remember_the_experience",
+  "facet": "nothing_stays_with_people",
+  "leaf": "make_them_the_hero",
+  "overview": "They lead. We help.",
+  "apply_when": "Story sections, launches and brand films.",
+  "not_when": "Technical and price pages.",
+  "agent_hint": "Write it as: they wanted, they hit, now they can.",
+  "description": "Shopify says the customer takes the lead, and that invented benefits show. Google says people help tell a product's story.",
+  "do_not_claim": "Google's advice is about video ads."
+}

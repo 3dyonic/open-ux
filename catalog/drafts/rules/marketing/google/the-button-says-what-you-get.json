@@ -1,0 +1,41 @@
+{
+  "id": "google.the-button-says-what-you-get",
+  "category": "Marketing sites",
+  "segment": "Marketing sites",
+  "title": "the button says what you get",
+  "name": "The button says what happens next — Google Ads, HubSpot, GitHub Primer Brand",
+  "rule": "Name the result or the action: “Get the guide”, “Book a demo”. The same words are used in the ad, at the top and at the bottom.",
+  "citation": [
+    {
+      "source": "Google Ads — Optimize your ads and landing pages",
+      "url": "https://support.google.com/google-ads/answer/6238826"
+    },
+    {
+      "source": "HubSpot — Landing page best practices",
+      "url": "https://blog.hubspot.com/marketing/landing-page-best-practices"
+    },
+    {
+      "source": "GitHub Primer Brand — CTA banner",
+      "url": "https://primer.style/brand/components/CTABanner"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "Reading only the button tells you what comes next.",
+    "“Free” or “no card” is there if it's true."
+  ],
+  "fail_when": [
+    "“Submit”, “Learn more” or “Click here”."
+  ],
+  "severity": "major",
+  "container": "actions_and_decisions",
+  "card": "take_the_next_step",
+  "facet": "too_many_ways_to_go",
+  "leaf": "say_what_the_button_does",
+  "overview": "The button finishes “I want to…”",
+  "apply_when": "Main buttons on marketing pages.",
+  "not_when": "Standard ones such as “Close”.",
+  "agent_hint": "Read it as “I want to…”",
+  "description": "Google and HubSpot both want a specific button. GitHub's marketing pages repeat the same button at the end.",
+  "do_not_claim": "HubSpot's claim that it works better is one writer's experience."
+}

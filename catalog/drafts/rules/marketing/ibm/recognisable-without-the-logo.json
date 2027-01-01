@@ -1,0 +1,41 @@
+{
+  "id": "ibm.recognisable-without-the-logo",
+  "category": "Marketing sites",
+  "segment": "Marketing sites",
+  "title": "recognisable without the logo",
+  "name": "You'd know whose it is without the logo — IBM Design Language, Shopify, Mailchimp",
+  "rule": "Color, type, pictures and words together belong to one brand. Cover the logo, and it still can't be mistaken for a competitor.",
+  "citation": [
+    {
+      "source": "IBM Design Language — Principles",
+      "url": "https://www.ibm.com/design/language/philosophy/principles/"
+    },
+    {
+      "source": "Shopify — Brand identity",
+      "url": "https://www.shopify.com/blog/brand-identity"
+    },
+    {
+      "source": "Mailchimp — Brand consistency",
+      "url": "https://mailchimp.com/resources/brand-consistency/"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "It passes the cover-the-logo test next to three competitors.",
+    "One or two things are clearly its own."
+  ],
+  "fail_when": [
+    "A template with the name changed."
+  ],
+  "severity": "major",
+  "container": "layout_and_data_display",
+  "card": "recognise_the_brand",
+  "facet": "looks_like_anyone",
+  "leaf": "be_recognisable",
+  "overview": "Cover the logo. Still yours?",
+  "apply_when": "Homepages, campaign pages and redesigns.",
+  "not_when": "Forms and checkout, where familiar beats different.",
+  "agent_hint": "Put the page beside three competitors with every logo covered.",
+  "description": "IBM asks exactly this of its own work. Shopify shows a brand people know with no logo on the product. Mailchimp says to look different from competitors.",
+  "do_not_claim": "These are brand teams' views. None gives a way to measure it."
+}

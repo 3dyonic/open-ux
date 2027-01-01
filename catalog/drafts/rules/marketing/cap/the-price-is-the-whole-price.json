@@ -1,0 +1,37 @@
+{
+  "id": "cap.the-price-is-the-whole-price",
+  "category": "Marketing sites",
+  "segment": "Marketing sites",
+  "title": "the price is the whole price",
+  "name": "The price shown is the price paid — ASA and CAP, European Union",
+  "rule": "Show the full price with every tax and fee people can't avoid. If part of it can't be known yet, say so beside the price and how it's worked out.",
+  "citation": [
+    {
+      "source": "ASA and CAP, UK — Prices",
+      "url": "https://www.asa.org.uk/advice-online/prices-general.html"
+    },
+    {
+      "source": "European Union — Unfair commercial practices",
+      "url": "https://europa.eu/youreurope/citizens/consumers/unfair-treatment/unfair-commercial-practices/index_en.htm"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "The first price equals the last one.",
+    "Monthly prices say if they're billed yearly."
+  ],
+  "fail_when": [
+    "“$9” that turns into $14 at checkout."
+  ],
+  "severity": "blocker",
+  "container": "layout_and_data_display",
+  "card": "compare_plans_and_prices",
+  "facet": "the_real_price_is_hidden",
+  "leaf": "show_the_whole_price",
+  "overview": "All of it, from the first number.",
+  "apply_when": "Every price on the site, and in ads.",
+  "not_when": "Prices to businesses that exclude tax, when marked.",
+  "agent_hint": "Follow one price from the ad to the payment.",
+  "description": "UK rules ask for all unavoidable charges. EU rules want real prices. Google Ads expects the page to honour the ad.",
+  "do_not_claim": "Price law differs by country. The line on yearly billing is ours."
+}

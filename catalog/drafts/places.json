@@ -243,6 +243,13 @@
    "title": "Marketing sites",
    "parts": [
     {
+     "id": "arriving",
+     "title": "Arriving",
+     "jobs": [
+      "orient_in_the_place"
+     ]
+    },
+    {
      "id": "landing_page",
      "title": "Landing page",
      "jobs": [
@@ -250,8 +257,22 @@
      ]
     },
     {
-     "id": "offer_and_pricing",
-     "title": "Offer and pricing",
+     "id": "branding",
+     "title": "Branding",
+     "jobs": [
+      "compose_the_layout"
+     ]
+    },
+    {
+     "id": "experience",
+     "title": "Experience",
+     "jobs": [
+      "compose_the_layout"
+     ]
+    },
+    {
+     "id": "proof",
+     "title": "Proof",
      "jobs": [
       "compose_a_data_display"
      ]
@@ -264,11 +285,34 @@
      ]
     },
     {
+     "id": "offer_and_pricing",
+     "title": "Offer and pricing",
+     "jobs": [
+      "compose_a_data_display"
+     ]
+    },
+    {
+     "id": "next_step",
+     "title": "Next step",
+     "jobs": [
+      "design_a_form",
+      "compose_the_layout"
+     ]
+    },
+    {
      "id": "contact",
      "title": "Contact",
      "jobs": [
       "design_a_form",
       "handle_form_errors"
+     ]
+    },
+    {
+     "id": "cookies_and_email",
+     "title": "Cookies and email",
+     "jobs": [
+      "choose_an_overlay",
+      "design_a_form"
      ]
     }
    ]

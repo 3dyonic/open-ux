@@ -1,0 +1,37 @@
+{
+  "id": "hubspot.say-what-happens-after",
+  "category": "Marketing sites",
+  "segment": "Marketing sites",
+  "title": "say what happens after",
+  "name": "After sending, people know what happens next — HubSpot, GOV.UK Design System",
+  "rule": "Confirm what was sent, say who will answer and when, and give what was promised right away. Offer one useful thing to do meanwhile.",
+  "citation": [
+    {
+      "source": "HubSpot — Landing page best practices",
+      "url": "https://blog.hubspot.com/marketing/landing-page-best-practices"
+    },
+    {
+      "source": "GOV.UK Design System — Contact a department",
+      "url": "https://design-system.service.gov.uk/patterns/contact-a-department-or-service-team/"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "The reply time is a real one.",
+    "The download is on the page and in the email."
+  ],
+  "fail_when": [
+    "“Thanks!”"
+  ],
+  "severity": "major",
+  "container": "actions_and_decisions",
+  "card": "take_the_next_step",
+  "facet": "the_form_scares_people_off",
+  "leaf": "say_what_comes_next",
+  "overview": "Got it, who, when, and what now.",
+  "apply_when": "After any form, sign-up or booking.",
+  "not_when": "Nothing.",
+  "agent_hint": "Send the form yourself and wait.",
+  "description": "HubSpot treats the page after as part of the job. GOV.UK says to tell people when you'll reply.",
+  "do_not_claim": "HubSpot's aim is to sell more. Ours is that people aren't left guessing."
+}

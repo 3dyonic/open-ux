@@ -1,0 +1,37 @@
+{
+  "id": "govuk.more-than-a-form",
+  "category": "Marketing sites",
+  "segment": "Marketing sites",
+  "title": "more than a form",
+  "name": "There's more than one way to reach a person — GOV.UK Design System, Shopify",
+  "rule": "Offer a form and at least one direct way, such as email or phone, with opening hours, reply times and any cost. Put what works best first.",
+  "citation": [
+    {
+      "source": "GOV.UK Design System — Contact a department",
+      "url": "https://design-system.service.gov.uk/patterns/contact-a-department-or-service-team/"
+    },
+    {
+      "source": "Shopify — Adding a contact page",
+      "url": "https://help.shopify.com/en/manual/online-store/themes/customizing-themes/add-contact-page"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "Each way says how fast it is.",
+    "The order is the same across the site."
+  ],
+  "fail_when": [
+    "A chatbot is the only contact."
+  ],
+  "severity": "major",
+  "container": "actions_and_decisions",
+  "card": "take_the_next_step",
+  "facet": "the_form_scares_people_off",
+  "leaf": "offer_ways_to_talk",
+  "overview": "More than one way, with hours and reply time.",
+  "apply_when": "Contact pages and footers.",
+  "not_when": "Services that truly run on one channel, if they say so.",
+  "agent_hint": "Try to reach a person in two minutes.",
+  "description": "GOV.UK says what to put beside each way. Shopify lists email, address and phone for a contact page.",
+  "do_not_claim": "The sources don't say a form alone is wrong. That's our addition."
+}

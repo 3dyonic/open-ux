@@ -20,6 +20,7 @@ TOPICS = {
     "saas_and_internal_tools": "saas",
     "mobile_apps": "mobile",
     "ai_products": "ai",
+    "marketing_sites": "marketing",
 }
 
 

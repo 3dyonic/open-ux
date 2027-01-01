@@ -1,0 +1,33 @@
+{
+  "id": "eu.urgency-is-true",
+  "category": "Marketing sites",
+  "segment": "Marketing sites",
+  "title": "urgency is true",
+  "name": "Hurry only when it's true — European Union",
+  "rule": "Show a deadline or a count only if it's real. When the time is up, the offer ends. Nobody gets a fresh timer by reloading.",
+  "citation": [
+    {
+      "source": "European Union — Unfair commercial practices",
+      "url": "https://europa.eu/youreurope/citizens/consumers/unfair-treatment/unfair-commercial-practices/index_en.htm"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "The end date is the same for everyone.",
+    "The count comes from real stock."
+  ],
+  "fail_when": [
+    "A ten-minute timer that starts again."
+  ],
+  "severity": "blocker",
+  "container": "layout_and_data_display",
+  "card": "compare_plans_and_prices",
+  "facet": "the_real_price_is_hidden",
+  "leaf": "be_honest_about_urgency",
+  "overview": "Real date, real count, or nothing.",
+  "apply_when": "Sales, launches, events and limited places.",
+  "not_when": "Nothing.",
+  "agent_hint": "Reload the page and look at the timer.",
+  "description": "The EU names fake countdown timers as a trick that is not allowed. Shopify's own advice still suggests limited-time offers, which are fine when true.",
+  "do_not_claim": "One source page. Other countries have similar rules we haven't cited."
+}

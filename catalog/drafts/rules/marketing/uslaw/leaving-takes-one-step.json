@@ -1,0 +1,33 @@
+{
+  "id": "uslaw.leaving-takes-one-step",
+  "category": "Marketing sites",
+  "segment": "Marketing sites",
+  "title": "leaving takes one step",
+  "name": "Leaving the list is easy and final — US law",
+  "rule": "Every marketing email has a clear link to stop, with no sign-in and no reasons asked first. It works, and the emails stop.",
+  "citation": [
+    {
+      "source": "US law — Commercial email",
+      "url": "https://www.law.cornell.edu/uscode/text/15/7704"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "One step from email to done.",
+    "“Fewer emails” is offered as well, not instead."
+  ],
+  "fail_when": [
+    "“Log in to manage your preferences.”"
+  ],
+  "severity": "blocker",
+  "container": "forms_and_input",
+  "card": "say_yes_or_no",
+  "facet": "yes_is_easier_than_no",
+  "leaf": "let_people_leave",
+  "overview": "One link, no login, done.",
+  "apply_when": "All marketing email.",
+  "not_when": "Receipts and security messages.",
+  "agent_hint": "Use the link yourself and see what still arrives.",
+  "description": "US law requires a clear way to stop, and that it be honoured. It allows a menu of choices only if stopping everything is one of them.",
+  "do_not_claim": "One step with no login is our wording. This is not legal advice."
+}

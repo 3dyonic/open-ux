@@ -1,0 +1,41 @@
+{
+  "id": "google.the-page-keeps-the-ads-promise",
+  "category": "Marketing sites",
+  "segment": "Marketing sites",
+  "title": "the page keeps the ads promise",
+  "name": "The page keeps the promise that brought people — Google Ads, Mailchimp, HubSpot",
+  "rule": "The offer, words and look of the ad, email or post show up again at the top of the page. The same price, the same product, the same next step.",
+  "citation": [
+    {
+      "source": "Google Ads — Optimize your ads and landing pages",
+      "url": "https://support.google.com/google-ads/answer/6238826"
+    },
+    {
+      "source": "Mailchimp — Landing page best practices",
+      "url": "https://mailchimp.com/resources/landing-page-best-practices/"
+    },
+    {
+      "source": "HubSpot — Landing page best practices",
+      "url": "https://blog.hubspot.com/marketing/landing-page-best-practices"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "The first screen repeats the offer.",
+    "The advertised price is there."
+  ],
+  "fail_when": [
+    "An ad for 20% off leads to the homepage."
+  ],
+  "severity": "major",
+  "container": "navigation_and_wayfinding",
+  "card": "arrive_on_the_page",
+  "facet": "not_what_was_promised",
+  "leaf": "keep_the_promise",
+  "overview": "Same promise, same words, first screen.",
+  "apply_when": "Pages people reach from an ad, email or post.",
+  "not_when": "People who type the address themselves.",
+  "agent_hint": "Put the ad and the page side by side and compare.",
+  "description": "Google and Mailchimp both say people leave when they don't find what they expected.",
+  "do_not_claim": "Neither says how close the words must be."
+}

@@ -1,0 +1,33 @@
+{
+  "id": "google.nothing-covers-the-page-on-arrival",
+  "category": "Marketing sites",
+  "segment": "Marketing sites",
+  "title": "nothing covers the page on arrival",
+  "name": "Nothing covers the page when people arrive — Google Search",
+  "rule": "Offers and sign-ups use a small banner or a place in the page, not a layer over what people came to read.",
+  "citation": [
+    {
+      "source": "Google Search — Avoid intrusive pop-ups",
+      "url": "https://developers.google.com/search/docs/appearance/avoid-intrusive-interstitials"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "The headline can be read at once.",
+    "Any banner has a clear way to close it."
+  ],
+  "fail_when": [
+    "A newsletter box covers the first screen."
+  ],
+  "severity": "major",
+  "container": "navigation_and_wayfinding",
+  "card": "arrive_on_the_page",
+  "facet": "something_is_in_the_way",
+  "leaf": "do_not_cover_the_page",
+  "overview": "A small banner, not a wall.",
+  "apply_when": "Promotions, sign-ups and app installs.",
+  "not_when": "Things the law requires, such as an age check.",
+  "agent_hint": "Move the offer into the page.",
+  "description": "Google says pop-ups frustrate people and wear away their trust, and suggests banners instead.",
+  "do_not_claim": "Google's advice is also about search ranking. It allows layers the law requires."
+}

@@ -329,6 +329,107 @@
      "where_they_are": "Alone, sometimes asking about something sensitive."
     }
    ]
+  },
+  {
+   "container": "marketing_sites",
+   "jobs": [
+    {
+     "card": "arrive_on_the_page",
+     "hard_part": "People decide to stay before they’ve read anything.",
+     "trying_to": "Find what the ad or link promised.",
+     "stuck_when": "It loads slowly, something covers it, or it’s a different offer.",
+     "business_wants": "To show every offer at once.",
+     "mistake_costs": "A few seconds, and they go back to the search.",
+     "how_often": "Once. Most never return.",
+     "who_else": "Whoever shared the link.",
+     "need_to_know": "That they’re in the right place.",
+     "where_they_are": "On a phone, between two other things."
+    },
+    {
+     "card": "understand_the_offer",
+     "hard_part": "The company knows too much to say it simply.",
+     "trying_to": "Work out what this is and if it’s for them.",
+     "stuck_when": "The words could describe any company.",
+     "business_wants": "To sound big and new.",
+     "mistake_costs": "Time, and a good product they pass over.",
+     "how_often": "Once, in seconds.",
+     "who_else": "Whoever they’ll tell about it.",
+     "need_to_know": "What it does, and for whom.",
+     "where_they_are": "On a phone or a work computer, with other tabs open."
+    },
+    {
+     "card": "recognise_the_brand",
+     "hard_part": "Everyone’s site is starting to look the same.",
+     "trying_to": "Know who is talking, and if they like them.",
+     "stuck_when": "The page, the ad and the email don’t match.",
+     "business_wants": "To follow a trend, or to please everyone.",
+     "mistake_costs": "They mix it up with a competitor.",
+     "how_often": "Many short meetings over months.",
+     "who_else": "Support and sales, who speak for the same brand.",
+     "need_to_know": "Who this is, and what they stand for.",
+     "where_they_are": "Across ads, email, social posts and the site."
+    },
+    {
+     "card": "remember_the_experience",
+     "hard_part": "What impresses a team can tire a visitor.",
+     "trying_to": "Get a feel for it, and maybe enjoy it.",
+     "stuck_when": "Motion slows them down, or makes them dizzy.",
+     "business_wants": "To impress, and to win attention.",
+     "mistake_costs": "Patience. For some people, feeling unwell.",
+     "how_often": "Once or twice.",
+     "who_else": "People on old phones or slow networks.",
+     "need_to_know": "Nothing first. It should explain itself.",
+     "where_they_are": "Scrolling, with the sound off."
+    },
+    {
+     "card": "believe_the_claims",
+     "hard_part": "Every site says it’s the best.",
+     "trying_to": "Decide if this is true, and if the company is real.",
+     "stuck_when": "Every claim sounds the same and nothing can be checked.",
+     "business_wants": "To use the strongest words.",
+     "mistake_costs": "Money and trust, after believing something false.",
+     "how_often": "Once, before paying or signing.",
+     "who_else": "The customers who are quoted.",
+     "need_to_know": "Who says so, and how they know.",
+     "where_they_are": "At a desk, comparing a few companies."
+    },
+    {
+     "card": "compare_plans_and_prices",
+     "hard_part": "A clear price can lose to a hidden one, at first.",
+     "trying_to": "Find the plan that fits, and the real cost.",
+     "stuck_when": "Fees show up late, or the price is “contact us”.",
+     "business_wants": "To sell the bigger plan.",
+     "mistake_costs": "Paying too much, or for something they forgot to cancel.",
+     "how_often": "Once, then at each renewal.",
+     "who_else": "The boss or the partner who pays.",
+     "need_to_know": "The full price, and what happens after the trial.",
+     "where_they_are": "At a desk, often with a colleague."
+    },
+    {
+     "card": "take_the_next_step",
+     "hard_part": "Every team wants its own button on the page.",
+     "trying_to": "Try it, buy it or talk to someone.",
+     "stuck_when": "There are five buttons, or a long form.",
+     "business_wants": "Every detail about them, right now.",
+     "mistake_costs": "Unwanted calls, or no reply at all.",
+     "how_often": "Once.",
+     "who_else": "The team that has to answer.",
+     "need_to_know": "What happens after the click, and when.",
+     "where_they_are": "On a phone, with one hand."
+    },
+    {
+     "card": "say_yes_or_no",
+     "hard_part": "The business gains when no is hard to find.",
+     "trying_to": "Get past the question and back to the page.",
+     "stuck_when": "No is hidden, or the box is already ticked.",
+     "business_wants": "As many yeses as it can get.",
+     "mistake_costs": "Their privacy, and a full inbox.",
+     "how_often": "On almost every site, every day.",
+     "who_else": "Anyone who shares the device.",
+     "need_to_know": "What they’re agreeing to, and how to undo it.",
+     "where_they_are": "On arrival, in a hurry."
+    }
+   ]
   }
  ]
 }
