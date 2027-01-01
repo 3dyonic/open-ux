@@ -115,7 +115,7 @@ To publish a draft rule: move it under `rules/` and add its id to its Leaf in `j
 
 The 65 shopping drafts cite one to four sources each. Companies that run or serve shops and design systems come first, then law and official guidance; a study stands alone only when it is a real authority. One good source is enough to start a rule; eleven rest on one source page and need a second. Company pages show practice, not proof of sales, and most have no open license: link to them and keep quotes short. Several drafts rest on law for the US, UK or EU: `do_not_claim` says where a rule stops.
 
-The 44 SaaS drafts and 21 mobile drafts follow the same policy and have no sales effects. Eight SaaS and eight mobile drafts rest on one source page. The mobile drafts come from Google and W3C only: Apple's guidelines stay out of the catalog, so habits special to the iPhone are not covered.
+The 44 SaaS drafts and 29 mobile drafts follow the same policy and have no sales effects. Eight SaaS and eight mobile drafts rest on one source page. The mobile drafts come from Google, Microsoft and W3C: Apple's guidelines aren't free to cite, so habits special to the iPhone are not covered.
 
 ### Start from the job
 

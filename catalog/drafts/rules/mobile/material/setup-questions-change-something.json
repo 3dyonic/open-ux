@@ -1,0 +1,37 @@
+{
+  "id": "material.setup-questions-change-something",
+  "category": "Mobile apps",
+  "segment": "Mobile apps",
+  "title": "setup questions change something",
+  "name": "Setup asks only what changes what people see — Google",
+  "rule": "Ask only questions whose answers change the app right away. Keep them on one screen, with fewer than ten choices, and let people skip. Learn the rest from use.",
+  "citation": [
+    {
+      "source": "Google, Material Design — Onboarding (version 1, no longer updated)",
+      "url": "https://m1.material.io/growth-communications/onboarding.html"
+    },
+    {
+      "source": "Google, Android — Authentication and onboarding",
+      "url": "https://developer.android.com/design/ui/mobile/guides/patterns/onboarding"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "Each answer changes the next screen.",
+    "Skip gives sensible defaults."
+  ],
+  "fail_when": [
+    "“How did you hear about us?” before the app opens."
+  ],
+  "severity": "major",
+  "container": "multi_step_flows",
+  "card": "start_using_an_app",
+  "facet": "the_first_visit_asks_too_much",
+  "leaf": "ask_only_useful_questions",
+  "overview": "Few questions, and each one counts.",
+  "apply_when": "Apps that adjust to taste, goals or level.",
+  "not_when": "Apps that work the same for everyone.",
+  "agent_hint": "Say what each answer is for: “Pick topics to fill your feed”.",
+  "description": "Material's older guide asks for choices with a clear effect, fewer than ten on a screen, and no questions the app could learn by itself. Android says to collect only critical information.",
+  "do_not_claim": "That asking brings people back. Skipping with defaults is our addition."
+}

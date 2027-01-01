@@ -1272,6 +1272,8 @@
    "overview": "Get someone from the icon to something useful, fast.",
    "when": [
     "opening a mobile app",
+    "onboarding or first run of an app",
+    "intro or walkthrough",
     "app start or splash screen",
     "signing in on a phone"
    ],
@@ -1285,11 +1287,68 @@
     "mobile app",
     "Android",
     "iPhone",
+    "onboarding",
+    "first run",
+    "walkthrough",
     "launch",
     "splash",
     "passkey"
    ],
    "facets": [
+    {
+     "id": "the_first_visit_asks_too_much",
+     "title": "The first visit asks too much",
+     "leaves": [
+      {
+       "id": "try_before_signing_up",
+       "guideline_ids": [
+        "android.try-it-before-an-account"
+       ]
+      },
+      {
+       "id": "let_people_skip_the_intro",
+       "guideline_ids": [
+        "android.an-intro-can-be-skipped"
+       ]
+      },
+      {
+       "id": "show_the_real_thing",
+       "guideline_ids": [
+        "android.show-the-app-not-slides"
+       ]
+      },
+      {
+       "id": "offer_a_first_action",
+       "guideline_ids": [
+        "material.the-first-screen-has-something-to-do"
+       ]
+      },
+      {
+       "id": "teach_at_the_right_moment",
+       "guideline_ids": [
+        "material.teach-a-feature-when-it-is-used"
+       ]
+      },
+      {
+       "id": "ask_only_useful_questions",
+       "guideline_ids": [
+        "material.setup-questions-change-something"
+       ]
+      },
+      {
+       "id": "break_up_long_setup",
+       "guideline_ids": [
+        "android.long-setup-shows-steps-and-saves"
+       ]
+      },
+      {
+       "id": "keep_sign_up_short",
+       "guideline_ids": [
+        "android.sign-up-asks-for-the-least"
+       ]
+      }
+     ]
+    },
     {
      "id": "the_start_is_slow_or_pushy",
      "title": "The start is slow or pushy",

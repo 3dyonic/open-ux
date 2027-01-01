@@ -1,0 +1,38 @@
+{
+  "id": "android.long-setup-shows-steps-and-saves",
+  "category": "Mobile apps",
+  "segment": "Mobile apps",
+  "title": "long setup shows steps and saves",
+  "name": "Longer setup shows its steps and can be picked up later — Google, Microsoft Fluent",
+  "rule": "If setup takes several screens, show how many are left, keep each one small, and save as people go. Coming back opens the step where they stopped.",
+  "citation": [
+    {
+      "source": "Google, Android — Authentication and onboarding",
+      "url": "https://developer.android.com/design/ui/mobile/guides/patterns/onboarding"
+    },
+    {
+      "source": "Microsoft Fluent — Onboarding",
+      "url": "https://fluent2.microsoft.design/onboarding"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "The number of steps shows from the start.",
+    "Closing the app loses nothing."
+  ],
+  "fail_when": [
+    "A progress line that never says how much is left.",
+    "Setup starts over after a phone call."
+  ],
+  "severity": "major",
+  "container": "multi_step_flows",
+  "card": "start_using_an_app",
+  "facet": "the_first_visit_asks_too_much",
+  "leaf": "break_up_long_setup",
+  "overview": "Say how many, save each one.",
+  "apply_when": "Apps that need details before they work.",
+  "not_when": "One or two questions.",
+  "agent_hint": "Write “Step 2 of 4”, and say that answers are saved.",
+  "description": "Android asks for steppers or progress, small steps, and a way to skip and go on later. Fluent asks to say up front how long it takes.",
+  "do_not_claim": "How many steps are too many."
+}

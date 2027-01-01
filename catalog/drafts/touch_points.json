@@ -6,6 +6,58 @@
    "container": "mobile_apps",
    "rules": [
     {
+     "id": "android.try-it-before-an-account",
+     "also_for": [
+      "find_a_product",
+      "set_up_a_workspace"
+     ]
+    },
+    {
+     "id": "android.an-intro-can-be-skipped",
+     "also_for": [
+      "set_up_a_workspace"
+     ]
+    },
+    {
+     "id": "android.show-the-app-not-slides",
+     "also_for": [
+      "set_up_a_workspace"
+     ]
+    },
+    {
+     "id": "material.the-first-screen-has-something-to-do",
+     "also_for": [
+      "set_up_a_workspace"
+     ]
+    },
+    {
+     "id": "material.teach-a-feature-when-it-is-used",
+     "also_for": [
+      "set_up_a_workspace",
+      "find_my_work"
+     ]
+    },
+    {
+     "id": "material.setup-questions-change-something",
+     "also_for": [
+      "find_a_product",
+      "set_up_a_workspace"
+     ]
+    },
+    {
+     "id": "android.long-setup-shows-steps-and-saves",
+     "also_for": [
+      "set_up_a_workspace"
+     ]
+    },
+    {
+     "id": "android.sign-up-asks-for-the-least",
+     "also_for": [
+      "pay_for_an_order",
+      "set_up_a_workspace"
+     ]
+    },
+    {
      "id": "android.the-first-screen-comes-fast",
      "also_for": [
       "find_a_product",

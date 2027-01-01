@@ -1,0 +1,41 @@
+{
+  "id": "android.try-it-before-an-account",
+  "category": "Mobile apps",
+  "segment": "Mobile apps",
+  "title": "try it before an account",
+  "name": "People can try the app before making an account — Google",
+  "rule": "Let people look around and do something useful before asking for an account. Ask when they reach something that needs one, such as saving or buying, and say why.",
+  "citation": [
+    {
+      "source": "Google, Android — Authentication and onboarding",
+      "url": "https://developer.android.com/design/ui/mobile/guides/patterns/onboarding"
+    },
+    {
+      "source": "Google, Android — UX best practices for instant apps",
+      "url": "https://developer.android.com/topic/google-play-instant/best-practices/apps"
+    },
+    {
+      "source": "Google, web.dev — Sign-up form best practices",
+      "url": "https://web.dev/articles/sign-up-form-best-practices"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Real content shows without an account.",
+    "The request names what the account gives."
+  ],
+  "fail_when": [
+    "The first screen is “Sign up or log in”, and nothing else."
+  ],
+  "severity": "blocker",
+  "container": "multi_step_flows",
+  "card": "start_using_an_app",
+  "facet": "the_first_visit_asks_too_much",
+  "leaf": "try_before_signing_up",
+  "overview": "Use first, account when it's needed.",
+  "apply_when": "Apps where some of the content can be seen by anyone.",
+  "not_when": "Banking, health and work apps, where nothing can show without an account: show a preview.",
+  "agent_hint": "Keep what people did before signing up, and add it to the new account.",
+  "description": "Android's onboarding guide says to show the app's value before asking for an account, and to consider what people can reach without one. Its guide to instant apps says sign-in feels less intrusive when the benefit is plain.",
+  "do_not_claim": "Keeping earlier work is our addition."
+}

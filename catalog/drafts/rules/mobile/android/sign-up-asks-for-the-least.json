@@ -1,0 +1,37 @@
+{
+  "id": "android.sign-up-asks-for-the-least",
+  "category": "Mobile apps",
+  "segment": "Mobile apps",
+  "title": "sign up asks for the least",
+  "name": "Signing up asks for the least it can — Google",
+  "rule": "Ask for an email or phone number and one way to sign in. Password rules show before typing. Name, birthday and the rest wait until they're needed.",
+  "citation": [
+    {
+      "source": "Google, Android — Authentication and onboarding",
+      "url": "https://developer.android.com/design/ui/mobile/guides/patterns/onboarding"
+    },
+    {
+      "source": "Google, web.dev — Sign-up form best practices",
+      "url": "https://web.dev/articles/sign-up-form-best-practices"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Two fields at most, or one tap.",
+    "Each later question says why."
+  ],
+  "fail_when": [
+    "Birthday, gender and address on the first form."
+  ],
+  "severity": "major",
+  "container": "multi_step_flows",
+  "card": "start_using_an_app",
+  "facet": "the_first_visit_asks_too_much",
+  "leaf": "keep_sign_up_short",
+  "overview": "The least now, the rest when it's needed.",
+  "apply_when": "Creating an account on a phone.",
+  "not_when": "Accounts where the law asks for identity: say so.",
+  "agent_hint": "For each field ask: what breaks today without it?",
+  "description": "Android says to collect the minimum and show password rules. Google's web guide says to ask for as little as possible, and for more only when people see the benefit.",
+  "do_not_claim": "Two fields is our limit; the sources say “minimum”."
+}

@@ -1,0 +1,41 @@
+{
+  "id": "material.teach-a-feature-when-it-is-used",
+  "category": "Mobile apps",
+  "segment": "Mobile apps",
+  "title": "teach a feature when it is used",
+  "name": "Teach a feature when someone needs it, one at a time — Google, Microsoft Fluent",
+  "rule": "Explain a feature at the moment it helps, beside the thing it's about. One tip at a time, and it stays away once closed.",
+  "citation": [
+    {
+      "source": "Google, Material Design — Feature discovery (version 1, no longer updated)",
+      "url": "https://m1.material.io/growth-communications/feature-discovery.html"
+    },
+    {
+      "source": "Google, Android — Authentication and onboarding",
+      "url": "https://developer.android.com/design/ui/mobile/guides/patterns/onboarding"
+    },
+    {
+      "source": "Microsoft Fluent — Onboarding",
+      "url": "https://fluent2.microsoft.design/onboarding"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "The tip relates to what the person is doing.",
+    "No more than one per visit."
+  ],
+  "fail_when": [
+    "Four arrows pointing at the screen on first open."
+  ],
+  "severity": "major",
+  "container": "multi_step_flows",
+  "card": "start_using_an_app",
+  "facet": "the_first_visit_asks_too_much",
+  "leaf": "teach_at_the_right_moment",
+  "overview": "At the moment of need, one at a time.",
+  "apply_when": "Features that aren't obvious.",
+  "not_when": "Features people already use.",
+  "agent_hint": "Offer “Crop” after a photo is added, not before.",
+  "description": "Material's older guide says to wait for the relevant moment and suggests one tip per session. Android prefers small tips in context over a full walkthrough. Fluent says people learn better when it relates to their task.",
+  "do_not_claim": "That tips raise use of a feature."
+}
