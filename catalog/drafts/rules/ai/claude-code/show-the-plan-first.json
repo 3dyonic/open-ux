@@ -1,0 +1,41 @@
+{
+  "id": "claude-code.show-the-plan-first",
+  "category": "AI products",
+  "segment": "AI products",
+  "title": "show the plan first",
+  "name": "For big tasks, people see the plan before anything changes — GitLab Pajamas, Anthropic",
+  "rule": "Before a task that changes many things or is hard to undo, show the steps it will take and wait for a yes.",
+  "citation": [
+    {
+      "source": "GitLab Pajamas — AI-human interaction",
+      "url": "https://design.gitlab.com/patterns/ai-human-interaction"
+    },
+    {
+      "source": "Anthropic — Building effective agents",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+      "source": "Anthropic — Claude Code: permission modes",
+      "url": "https://code.claude.com/docs/en/permission-modes"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Nothing has changed while the plan is on screen.",
+    "The plan names what will be touched."
+  ],
+  "fail_when": [
+    "The first sign of a plan is the finished result."
+  ],
+  "severity": "blocker",
+  "container": "feedback_and_status",
+  "card": "let_it_work",
+  "facet": "nobody_saw_the_plan",
+  "leaf": "show_the_plan_first",
+  "overview": "Steps first, then a yes, then work.",
+  "apply_when": "Tasks with many steps or lasting changes.",
+  "not_when": "Quick answers and small changes that are easy to undo.",
+  "agent_hint": "If you couldn't undo it in one click, show the plan.",
+  "description": "GitLab asks for a review step before execution on risky work. Anthropic advises showing an agent's planning steps, and its coding tool waits with a plan.",
+  "do_not_claim": "Where “big” starts is our judgment."
+}

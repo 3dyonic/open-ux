@@ -1,0 +1,42 @@
+{
+  "id": "cloudscape.keep-the-details-folded",
+  "category": "AI products",
+  "segment": "AI products",
+  "title": "keep the details folded",
+  "name": "Details are one tap away, not in the way — AWS Cloudscape, GitLab Pajamas",
+  "rule": "The result comes first. The steps and reasoning behind it are folded under it, and open with one tap.",
+  "citation": [
+    {
+      "source": "AWS Cloudscape — Progressive steps",
+      "url": "https://cloudscape.design/patterns/genai/progressive-steps/"
+    },
+    {
+      "source": "AWS Cloudscape — Thinking",
+      "url": "https://cloudscape.design/patterns/genai/thinking/"
+    },
+    {
+      "source": "GitLab Pajamas — AI-human interaction",
+      "url": "https://design.gitlab.com/patterns/ai-human-interaction"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "The answer shows without scrolling past the steps.",
+    "The steps can still be opened afterwards."
+  ],
+  "fail_when": [
+    "Pages of reasoning above a one-line answer.",
+    "No way to see what it did."
+  ],
+  "severity": "minor",
+  "container": "feedback_and_status",
+  "card": "let_it_work",
+  "facet": "it_works_in_silence",
+  "leaf": "fold_the_details",
+  "overview": "Result first, working below.",
+  "apply_when": "Answers that took several steps or reasoning.",
+  "not_when": "Tools where checking the steps is the job.",
+  "agent_hint": "Fold it, don't drop it.",
+  "description": "Cloudscape folds steps and thinking by default. GitLab says people should always understand what AI is doing without being asked for constant attention.",
+  "do_not_claim": "Shown reasoning helps people look closer. It isn't proof of how the answer was made; that caution is ours."
+}

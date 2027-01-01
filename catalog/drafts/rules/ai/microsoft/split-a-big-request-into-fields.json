@@ -1,0 +1,33 @@
+{
+  "id": "microsoft.split-a-big-request-into-fields",
+  "category": "AI products",
+  "segment": "AI products",
+  "title": "split a big request into fields",
+  "name": "A request with known parts is a small form, not a blank page — Microsoft",
+  "rule": "When good results always need the same few details, ask for each in its own field, such as topic, tone and length, in place of one open box.",
+  "citation": [
+    {
+      "source": "Microsoft — UX guidance for copilots",
+      "url": "https://learn.microsoft.com/en-us/microsoft-cloud/dev/copilot/isv/ux-guidance"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "Each detail that matters has its own field.",
+    "An open box stays for the rest."
+  ],
+  "fail_when": [
+    "A hint that says “Be specific”."
+  ],
+  "severity": "minor",
+  "container": "forms_and_input",
+  "card": "ask_for_something",
+  "facet": "the_request_is_unclear",
+  "leaf": "help_people_write_the_request",
+  "overview": "Ask for the details that always matter.",
+  "apply_when": "Repeated tasks such as writing a post or a job ad.",
+  "not_when": "Open conversation.",
+  "agent_hint": "List what every good request had, and make those the fields.",
+  "description": "Microsoft suggests splitting one general prompt into several inputs, so people give what the AI needs.",
+  "do_not_claim": "One source. It gives no test of whether results improve."
+}

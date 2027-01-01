@@ -1,0 +1,34 @@
+{
+  "id": "cloudscape.a-stray-key-cannot-approve",
+  "category": "AI products",
+  "segment": "AI products",
+  "title": "a stray key cannot approve",
+  "name": "A stray key can't say yes — AWS Cloudscape",
+  "rule": "On a risky request the yes button isn't focused or highlighted in advance. An unanswered request expires, nothing runs, and it says so.",
+  "citation": [
+    {
+      "source": "AWS Cloudscape — User authorized actions",
+      "url": "https://cloudscape.design/patterns/genai/user-authorized-actions/"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Enter does nothing until someone picks.",
+    "An expired request says nothing was done."
+  ],
+  "fail_when": [
+    "Someone hits Enter while typing and approves a payment.",
+    "No reply counts as a yes."
+  ],
+  "severity": "major",
+  "container": "actions_and_decisions",
+  "card": "decide_what_it_may_do",
+  "facet": "it_acts_without_asking",
+  "leaf": "no_yes_by_accident",
+  "overview": "No answer is a no.",
+  "apply_when": "Approvals that interrupt other work.",
+  "not_when": "Low-risk questions.",
+  "agent_hint": "Put focus on the heading, not the button.",
+  "description": "Cloudscape warns against preselecting the yes, and has unanswered requests expire.",
+  "do_not_claim": "One source."
+}

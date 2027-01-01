@@ -1,0 +1,41 @@
+{
+  "id": "notion.fix-just-one-part",
+  "category": "AI products",
+  "segment": "AI products",
+  "title": "fix just one part",
+  "name": "People can fix one part without losing the rest — Notion, Microsoft, Google",
+  "rule": "People can edit the result by hand, or select a part and ask for a change to that part only. Everything else stays word for word.",
+  "citation": [
+    {
+      "source": "Notion — Notion Agent",
+      "url": "https://www.notion.com/help/notion-agent"
+    },
+    {
+      "source": "Microsoft — UX guidance for copilots",
+      "url": "https://learn.microsoft.com/en-us/microsoft-cloud/dev/copilot/isv/ux-guidance"
+    },
+    {
+      "source": "Google, People + AI Research — Feedback and control",
+      "url": "https://pair.withgoogle.com/chapter/feedback-controls/"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Selecting text offers a change to just that text.",
+    "The rest is the same afterwards."
+  ],
+  "fail_when": [
+    "Fixing one line rewrites the page."
+  ],
+  "severity": "major",
+  "container": "actions_and_decisions",
+  "card": "fix_what_it_did",
+  "facet": "one_part_is_wrong",
+  "leaf": "fix_one_part",
+  "overview": "Select, change, keep the rest.",
+  "apply_when": "Longer text, images, tables and code.",
+  "not_when": "One-line answers.",
+  "agent_hint": "Lock what wasn't selected.",
+  "description": "Notion's agent works on the blocks people selected. Microsoft asks for easy editing and refining. Google says to let people edit the output.",
+  "do_not_claim": "Keeping the rest word for word is our addition."
+}

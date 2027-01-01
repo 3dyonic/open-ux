@@ -1,0 +1,42 @@
+{
+  "id": "cloudscape.name-the-step-it-is-on",
+  "category": "AI products",
+  "segment": "AI products",
+  "title": "name the step it is on",
+  "name": "Long work shows which step it's on, and what's done — AWS Cloudscape, Linear, GitHub",
+  "rule": "Work with several steps lists them by name, with the state of each: done, in progress, waiting for you, failed. “Waiting for you” stands out. If the plan changes on the way, the list shows it.",
+  "citation": [
+    {
+      "source": "AWS Cloudscape — Progressive steps",
+      "url": "https://cloudscape.design/patterns/genai/progressive-steps/"
+    },
+    {
+      "source": "Linear — Agent interaction guidelines",
+      "url": "https://linear.app/developers/aig"
+    },
+    {
+      "source": "GitHub — Managing agent sessions",
+      "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/manage-and-track-agents"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Each step has a name people understand.",
+    "A failed step stays marked as failed."
+  ],
+  "fail_when": [
+    "“Thinking…” for four minutes.",
+    "It waits for an answer and nobody can tell."
+  ],
+  "severity": "major",
+  "container": "feedback_and_status",
+  "card": "let_it_work",
+  "facet": "it_works_in_silence",
+  "leaf": "show_the_steps",
+  "overview": "Steps with states, not one spinner.",
+  "apply_when": "Work of more than a few seconds.",
+  "not_when": "Quick single answers.",
+  "agent_hint": "Write steps as what they do for the person.",
+  "description": "Cloudscape shows a state for every step. Linear wants people to tell at a glance if an agent is thinking, waiting, working or done. GitHub shows a live session log.",
+  "do_not_claim": "Making “waiting for you” stand out, and showing a changed plan, are our additions."
+}

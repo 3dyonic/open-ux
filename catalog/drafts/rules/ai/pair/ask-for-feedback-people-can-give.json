@@ -1,0 +1,41 @@
+{
+  "id": "pair.ask-for-feedback-people-can-give",
+  "category": "AI products",
+  "segment": "AI products",
+  "title": "ask for feedback people can give",
+  "name": "Saying “this is wrong” is quick, and leads somewhere — AWS Cloudscape, Google, Microsoft",
+  "rule": "Each answer has a quick good or bad, with a place to say why. People are told what their feedback does.",
+  "citation": [
+    {
+      "source": "AWS Cloudscape — Generative AI chat",
+      "url": "https://cloudscape.design/patterns/genai/generative-AI-chat/"
+    },
+    {
+      "source": "Google, People + AI Research — Mental models",
+      "url": "https://pair.withgoogle.com/chapter/mental-models/"
+    },
+    {
+      "source": "Microsoft — Windows: responsible AI",
+      "url": "https://learn.microsoft.com/en-us/windows/ai/rai"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "It takes one tap, and more is optional.",
+    "It says what happens with it."
+  ],
+  "fail_when": [
+    "A thumbs down that does nothing for the person."
+  ],
+  "severity": "minor",
+  "container": "actions_and_decisions",
+  "card": "fix_what_it_did",
+  "facet": "one_part_is_wrong",
+  "leaf": "take_feedback",
+  "overview": "One tap, a reason if they like, and what it's for.",
+  "apply_when": "Answers and suggestions.",
+  "not_when": "Places where feedback would expose private content: say so first.",
+  "agent_hint": "After a thumbs down, offer to fix it.",
+  "description": "Cloudscape puts thumbs up and down on each answer. Google says to explain what feedback will change and when. Microsoft wants it in place, in context.",
+  "do_not_claim": "Offering a fix after a bad mark is our addition."
+}

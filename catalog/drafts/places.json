@@ -687,6 +687,20 @@
    "title": "AI products",
    "parts": [
     {
+     "id": "where_it_fits",
+     "title": "Where it fits",
+     "jobs": [
+      "compose_the_layout"
+     ]
+    },
+    {
+     "id": "suggestions",
+     "title": "Suggestions",
+     "jobs": [
+      "orient_in_the_place"
+     ]
+    },
+    {
      "id": "ask",
      "title": "Ask",
      "jobs": [
@@ -709,6 +723,13 @@
      ]
     },
     {
+     "id": "trust",
+     "title": "Trust",
+     "jobs": [
+      "compose_a_data_display"
+     ]
+    },
+    {
      "id": "review",
      "title": "Review",
      "jobs": [
@@ -725,8 +746,30 @@
      ]
     },
     {
+     "id": "limits_and_help",
+     "title": "Limits and help",
+     "jobs": [
+      "protect_destructive_and_leave"
+     ]
+    },
+    {
      "id": "permissions",
      "title": "Permissions",
+     "jobs": [
+      "design_a_form",
+      "protect_destructive_and_leave"
+     ]
+    },
+    {
+     "id": "running_on_its_own",
+     "title": "Running on its own",
+     "jobs": [
+      "orient_in_the_place"
+     ]
+    },
+    {
+     "id": "memory_and_data",
+     "title": "Memory and data",
      "jobs": [
       "design_a_form",
       "protect_destructive_and_leave"

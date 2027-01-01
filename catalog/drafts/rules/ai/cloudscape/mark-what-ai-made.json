@@ -1,0 +1,46 @@
+{
+  "id": "cloudscape.mark-what-ai-made",
+  "category": "AI products",
+  "segment": "AI products",
+  "title": "mark what ai made",
+  "name": "What the AI made is marked, once, close to it — AWS Cloudscape, IBM Carbon, GitLab Pajamas, Microsoft",
+  "rule": "Content from AI carries a small label next to it. A group gets one label, not one on every item. The mark is used for nothing else.",
+  "citation": [
+    {
+      "source": "AWS Cloudscape — AI output label",
+      "url": "https://cloudscape.design/patterns/genai/output-label/"
+    },
+    {
+      "source": "IBM Carbon — Carbon for AI",
+      "url": "https://carbondesignsystem.com/guidelines/carbon-for-ai/"
+    },
+    {
+      "source": "GitLab Pajamas — AI-human interaction",
+      "url": "https://design.gitlab.com/patterns/ai-human-interaction"
+    },
+    {
+      "source": "Microsoft — Teams: AI-generated messages",
+      "url": "https://learn.microsoft.com/en-us/microsoftteams/platform/bots/how-to/bot-messages-ai-generated-content"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "The label sits with the content.",
+    "One label per group."
+  ],
+  "fail_when": [
+    "Sparkles on every button.",
+    "AI text mixed into a colleague's words with no sign."
+  ],
+  "severity": "major",
+  "container": "layout_and_data_display",
+  "card": "trust_the_answer",
+  "facet": "nobody_knows_it_is_ai",
+  "leaf": "mark_what_ai_made",
+  "overview": "One clear mark, near the content.",
+  "apply_when": "Summaries, drafts and values filled in by AI beside other content.",
+  "not_when": "A page where everything is from AI and says so at the top.",
+  "agent_hint": "Label the group, not each row.",
+  "description": "Cloudscape, Carbon, GitLab and Microsoft Teams all have a label for this, and Cloudscape warns against repeating it.",
+  "do_not_claim": "A label tells people where it came from. It doesn't make them check it."
+}

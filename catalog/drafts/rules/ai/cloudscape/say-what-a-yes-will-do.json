@@ -1,0 +1,37 @@
+{
+  "id": "cloudscape.say-what-a-yes-will-do",
+  "category": "AI products",
+  "segment": "AI products",
+  "title": "say what a yes will do",
+  "name": "The question says exactly what a yes will do — AWS Cloudscape, Microsoft",
+  "rule": "The request names the action, the exact thing it touches, what follows, and if it can be undone. The buttons say the action, not “OK”.",
+  "citation": [
+    {
+      "source": "AWS Cloudscape — User authorized actions",
+      "url": "https://cloudscape.design/patterns/genai/user-authorized-actions/"
+    },
+    {
+      "source": "Microsoft — Windows: responsible AI",
+      "url": "https://learn.microsoft.com/en-us/windows/ai/rai"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "The recipient, file or amount is shown.",
+    "It says if it can be undone."
+  ],
+  "fail_when": [
+    "“Allow the assistant to continue?”"
+  ],
+  "severity": "blocker",
+  "container": "actions_and_decisions",
+  "card": "decide_what_it_may_do",
+  "facet": "it_acts_without_asking",
+  "leaf": "say_what_a_yes_does",
+  "overview": "Name the act, the object and the way back.",
+  "apply_when": "Any request for approval.",
+  "not_when": "Nothing.",
+  "agent_hint": "Write the button as the act: “Send to 3 people”.",
+  "description": "Cloudscape asks for what will change, if it can be reversed and what could go wrong, before anyone approves.",
+  "do_not_claim": "One design system. Microsoft's page is about records, and supports only the idea of a clear decision."
+}

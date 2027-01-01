@@ -1,0 +1,46 @@
+{
+  "id": "pair.say-what-it-can-and-cannot-do",
+  "category": "AI products",
+  "segment": "AI products",
+  "title": "say what it can and cannot do",
+  "name": "It says what it can and can't do, the first time — Google, Microsoft, GitLab Pajamas",
+  "rule": "The first screen says in plain words what the AI does well, what it can't do, and that it can be wrong. When a request goes past a limit, it says so then, too.",
+  "citation": [
+    {
+      "source": "Google, People + AI Research — Mental models",
+      "url": "https://pair.withgoogle.com/chapter/mental-models/"
+    },
+    {
+      "source": "Microsoft — UX guidance for copilots",
+      "url": "https://learn.microsoft.com/en-us/microsoft-cloud/dev/copilot/isv/ux-guidance"
+    },
+    {
+      "source": "GitLab Pajamas — AI-human interaction",
+      "url": "https://design.gitlab.com/patterns/ai-human-interaction"
+    },
+    {
+      "source": "Google, People + AI Research — Errors and graceful failure",
+      "url": "https://pair.withgoogle.com/chapter/errors-failing/"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "One thing it can't do is named.",
+    "The words are about the person's task, not the technology."
+  ],
+  "fail_when": [
+    "“Ask me anything.”",
+    "Promises of magic."
+  ],
+  "severity": "major",
+  "container": "forms_and_input",
+  "card": "ask_for_something",
+  "facet": "people_do_not_know_what_to_ask",
+  "leaf": "say_what_it_can_do",
+  "overview": "What it does, what it doesn't, and that it errs.",
+  "apply_when": "The first time someone meets an AI feature.",
+  "not_when": "A small feature with one obvious job, like spelling.",
+  "agent_hint": "Name two things it does and one it doesn't.",
+  "description": "Google says to be up front at first use. Microsoft asks for both what it can do and how often it may be wrong. GitLab asks for limits as well as abilities.",
+  "do_not_claim": "Naming a number of things is our addition."
+}

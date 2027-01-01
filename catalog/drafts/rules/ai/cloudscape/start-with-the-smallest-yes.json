@@ -1,0 +1,41 @@
+{
+  "id": "cloudscape.start-with-the-smallest-yes",
+  "category": "AI products",
+  "segment": "AI products",
+  "title": "start with the smallest yes",
+  "name": "The smallest permission is the one already picked — AWS Cloudscape, Notion, GitHub",
+  "rule": "A yes covers this one time unless people choose more, such as “for this chat” or “always”. “Always” is never picked for them.",
+  "citation": [
+    {
+      "source": "AWS Cloudscape — User authorized actions",
+      "url": "https://cloudscape.design/patterns/genai/user-authorized-actions/"
+    },
+    {
+      "source": "Notion — Custom agents",
+      "url": "https://www.notion.com/help/custom-agents"
+    },
+    {
+      "source": "GitHub — Cloud agent: risks and mitigations",
+      "url": "https://docs.github.com/en/copilot/concepts/agents/cloud-agent/risks-and-mitigations"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "“This time” is the default.",
+    "“Always” takes a deliberate choice."
+  ],
+  "fail_when": [
+    "One early yes covers everything forever."
+  ],
+  "severity": "blocker",
+  "container": "actions_and_decisions",
+  "card": "decide_what_it_may_do",
+  "facet": "it_acts_without_asking",
+  "leaf": "start_with_the_smallest_yes",
+  "overview": "This once, unless they say otherwise.",
+  "apply_when": "Permissions to use a tool, an app or data.",
+  "not_when": "Actions that can't be undone: no lasting permission at all.",
+  "agent_hint": "Offer once, this chat, always, in that order.",
+  "description": "Cloudscape preselects “Allow this time”. Notion's agents start with no access to the whole workspace. GitHub limits its agent to one branch.",
+  "do_not_claim": "Offering no lasting permission for what can't be undone is our addition."
+}

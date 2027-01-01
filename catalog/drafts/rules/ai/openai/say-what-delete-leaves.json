@@ -1,0 +1,40 @@
+{
+  "id": "openai.say-what-delete-leaves",
+  "category": "AI products",
+  "segment": "AI products",
+  "title": "say what delete leaves",
+  "name": "“Delete” says what it doesn't delete — OpenAI, Google, Anthropic",
+  "rule": "When people delete a chat or a memory, or turn memory off, say what stays: old chats, copies, and for how long.",
+  "citation": [
+    {
+      "source": "OpenAI — ChatGPT: memory",
+      "url": "https://help.openai.com/en/articles/8590148-memory-faq"
+    },
+    {
+      "source": "Google — Gemini: privacy",
+      "url": "https://support.google.com/gemini/answer/13594961"
+    },
+    {
+      "source": "Anthropic — Claude: chat search and memory",
+      "url": "https://support.claude.com/en/articles/11817273"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "What stays is named, with a time."
+  ],
+  "fail_when": [
+    "“Memory off”, while the old notes are still used."
+  ],
+  "severity": "blocker",
+  "container": "feedback_and_status",
+  "card": "control_what_it_keeps",
+  "facet": "it_remembers_too_much",
+  "leaf": "say_what_delete_leaves",
+  "overview": "Say what stays, and until when.",
+  "apply_when": "Deleting, and turning memory off.",
+  "not_when": "Nothing.",
+  "agent_hint": "Write one line: what goes, what stays, until when.",
+  "description": "OpenAI, Anthropic and Google all say on their help pages that some things stay after deleting. Saying it on the button's own screen would reach more people.",
+  "do_not_claim": "Putting it on the screen itself is our step beyond the sources."
+}

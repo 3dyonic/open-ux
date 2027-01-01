@@ -1,0 +1,36 @@
+{
+  "id": "microsoft.do-not-act-human",
+  "category": "AI products",
+  "segment": "AI products",
+  "title": "do not act human",
+  "name": "It doesn't pretend to feel or to be a friend — Microsoft, Google",
+  "rule": "It can say “I”, and it stays friendly, but it doesn't claim feelings, a life or a human name with a backstory.",
+  "citation": [
+    {
+      "source": "Microsoft — UX guidance for copilots",
+      "url": "https://learn.microsoft.com/en-us/microsoft-cloud/dev/copilot/isv/ux-guidance"
+    },
+    {
+      "source": "Google, People + AI Research — Mental models",
+      "url": "https://pair.withgoogle.com/chapter/mental-models/"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "No “I feel” or “I understand how hard this is”."
+  ],
+  "fail_when": [
+    "A photo of a person who doesn't exist."
+  ],
+  "severity": "major",
+  "container": "layout_and_data_display",
+  "card": "trust_the_answer",
+  "facet": "nobody_knows_it_is_ai",
+  "leaf": "do_not_act_human",
+  "overview": "Friendly, and plainly a tool.",
+  "apply_when": "Assistants with a name or a voice.",
+  "not_when": "Games and stories, where people chose a character.",
+  "agent_hint": "Cut words that claim feelings.",
+  "description": "Microsoft advises light personality and avoiding words such as “feel”. Google warns that people who take AI for human share too much and rely on it too much.",
+  "do_not_claim": "Microsoft also rules out “think” and “understand”. We don't go that far."
+}

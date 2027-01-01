@@ -1,0 +1,42 @@
+{
+  "id": "claude-code.undo-what-it-did",
+  "category": "AI products",
+  "segment": "AI products",
+  "title": "undo what it did",
+  "name": "What the AI did can be undone in one step — GitLab Pajamas, Anthropic, Notion",
+  "rule": "One Undo puts back everything the AI changed in that task, and says what it can't put back.",
+  "citation": [
+    {
+      "source": "GitLab Pajamas — AI-human interaction",
+      "url": "https://design.gitlab.com/patterns/ai-human-interaction"
+    },
+    {
+      "source": "Anthropic — Claude Code: checkpointing",
+      "url": "https://code.claude.com/docs/en/checkpointing"
+    },
+    {
+      "source": "Notion — Custom agents",
+      "url": "https://www.notion.com/help/custom-agents"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Undo covers the whole task, not one keystroke.",
+    "Anything left changed is named."
+  ],
+  "fail_when": [
+    "Forty changes, and forty undos.",
+    "Undo leaves half of it."
+  ],
+  "severity": "blocker",
+  "container": "actions_and_decisions",
+  "card": "fix_what_it_did",
+  "facet": "one_part_is_wrong",
+  "leaf": "undo_what_it_did",
+  "overview": "One task, one Undo.",
+  "apply_when": "AI that changes content, records or files.",
+  "not_when": "Messages sent and money paid, which can't be undone: ask first.",
+  "agent_hint": "Save a restore point before it starts.",
+  "description": "GitLab asks for an easy way to undo. Anthropic's coding tool saves restore points, and its page says which changes they don't cover. Google lists undo among the basics.",
+  "do_not_claim": "Undo for the whole task in one step is our wording."
+}

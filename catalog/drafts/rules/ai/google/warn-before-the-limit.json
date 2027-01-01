@@ -1,0 +1,41 @@
+{
+  "id": "google.warn-before-the-limit",
+  "category": "AI products",
+  "segment": "AI products",
+  "title": "warn before the limit",
+  "name": "People hear about a limit before they hit it — Google, OpenAI, Anthropic",
+  "rule": "Warn while there is still room to finish. At the limit, say when it comes back and what still works, and keep the work so far.",
+  "citation": [
+    {
+      "source": "Google — Gemini: limits",
+      "url": "https://support.google.com/gemini/answer/16275805"
+    },
+    {
+      "source": "OpenAI — ChatGPT: models and limits",
+      "url": "https://help.openai.com/en/articles/11909943-gpt-5-in-chatgpt"
+    },
+    {
+      "source": "Anthropic — Claude: usage limits",
+      "url": "https://support.claude.com/en/articles/9797557"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "The warning comes before the stop.",
+    "The time it resets is shown."
+  ],
+  "fail_when": [
+    "The answer stops halfway and asks for money."
+  ],
+  "severity": "major",
+  "container": "feedback_and_status",
+  "card": "control_what_it_keeps",
+  "facet": "the_limit_comes_as_a_surprise",
+  "leaf": "warn_before_the_limit",
+  "overview": "Warn early, say when, keep the work.",
+  "apply_when": "Plans with limits or credits.",
+  "not_when": "Unlimited plans.",
+  "agent_hint": "Say what's left, when it resets and what still works.",
+  "description": "Google warns when people get close and says when the limit refreshes. OpenAI names the limit, the options and the reset time. Anthropic shows progress bars.",
+  "do_not_claim": "Keeping the work so far is our addition."
+}

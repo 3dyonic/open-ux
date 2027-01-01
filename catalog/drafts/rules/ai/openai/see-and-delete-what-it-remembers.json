@@ -1,0 +1,41 @@
+{
+  "id": "openai.see-and-delete-what-it-remembers",
+  "category": "AI products",
+  "segment": "AI products",
+  "title": "see and delete what it remembers",
+  "name": "People can see, fix and delete what it remembers — Anthropic, OpenAI, Google",
+  "rule": "What it remembers is listed in plain words. Each item can be changed or deleted, and memory can be turned off.",
+  "citation": [
+    {
+      "source": "Anthropic — Claude: chat search and memory",
+      "url": "https://support.claude.com/en/articles/11817273"
+    },
+    {
+      "source": "OpenAI — ChatGPT: memory",
+      "url": "https://help.openai.com/en/articles/8590148-memory-faq"
+    },
+    {
+      "source": "Google, People + AI Research — Feedback and control",
+      "url": "https://pair.withgoogle.com/chapter/feedback-controls/"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Every remembered item is readable.",
+    "Deleting one leaves the others."
+  ],
+  "fail_when": [
+    "It knows something, and nobody can find where."
+  ],
+  "severity": "blocker",
+  "container": "feedback_and_status",
+  "card": "control_what_it_keeps",
+  "facet": "it_remembers_too_much",
+  "leaf": "see_and_delete_memory",
+  "overview": "Read it, fix it, delete it, turn it off.",
+  "apply_when": "AI that carries anything from one chat to the next.",
+  "not_when": "AI that forgets after each chat: say so.",
+  "agent_hint": "Show memory as a list of sentences.",
+  "description": "Anthropic, OpenAI and Google each let people view and delete what is kept. Google's design guide says to always offer a way to see data and ideally edit it.",
+  "do_not_claim": "The products differ in what a delete covers."
+}

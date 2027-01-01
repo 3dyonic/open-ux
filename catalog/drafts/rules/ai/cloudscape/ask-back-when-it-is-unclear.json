@@ -1,0 +1,34 @@
+{
+  "id": "cloudscape.ask-back-when-it-is-unclear",
+  "category": "AI products",
+  "segment": "AI products",
+  "title": "ask back when it is unclear",
+  "name": "It asks back when a wrong guess would cost a lot — AWS Cloudscape",
+  "rule": "If a wrong guess is costly, it asks first, one short question at a time, with choices and a way to type or skip. If a guess is cheap, it answers and then offers to narrow down.",
+  "citation": [
+    {
+      "source": "AWS Cloudscape — Follow-up questions",
+      "url": "https://cloudscape.design/patterns/genai/follow-up-questions/"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "Questions have choices, a skip and free text.",
+    "It doesn't ask what it already knows."
+  ],
+  "fail_when": [
+    "Six questions before any help.",
+    "It guesses on something it can't take back."
+  ],
+  "severity": "major",
+  "container": "forms_and_input",
+  "card": "ask_for_something",
+  "facet": "the_request_is_unclear",
+  "leaf": "ask_before_guessing",
+  "overview": "Costly guess: ask. Cheap guess: answer, then narrow.",
+  "apply_when": "Requests that could mean several things.",
+  "not_when": "Requests that are clear enough to act on.",
+  "agent_hint": "Ask only what changes the result.",
+  "description": "Cloudscape says to collect details first when impact is high or confidence low, and otherwise to start with an answer. People can always skip.",
+  "do_not_claim": "One design system. It doesn't say how many questions are too many."
+}

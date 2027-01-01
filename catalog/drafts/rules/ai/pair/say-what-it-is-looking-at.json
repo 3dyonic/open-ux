@@ -1,0 +1,37 @@
+{
+  "id": "pair.say-what-it-is-looking-at",
+  "category": "AI products",
+  "segment": "AI products",
+  "title": "say what it is looking at",
+  "name": "People can see which of their data it is using — Google, Notion",
+  "rule": "The files, pages and apps used for this request are shown. People can take any out, or pick the only ones it may use.",
+  "citation": [
+    {
+      "source": "Google, People + AI Research — Explainability and trust",
+      "url": "https://pair.withgoogle.com/chapter/explainability-trust/"
+    },
+    {
+      "source": "Notion — Notion Agent",
+      "url": "https://www.notion.com/help/notion-agent"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "What's in use is listed by the box.",
+    "One tap removes an item."
+  ],
+  "fail_when": [
+    "It brings up a calendar entry nobody knew it could see."
+  ],
+  "severity": "major",
+  "container": "feedback_and_status",
+  "card": "control_what_it_keeps",
+  "facet": "it_remembers_too_much",
+  "leaf": "show_what_it_is_using",
+  "overview": "Show what's in view.",
+  "apply_when": "AI that reads files, pages or connected apps.",
+  "not_when": "AI that only sees what is typed.",
+  "agent_hint": "Show items as chips above the box.",
+  "description": "Google warns that people lose trust when their own data turns up unexpectedly. Notion starts with the open page and lets people pick sources.",
+  "do_not_claim": "Removing an item with one tap is our addition."
+}

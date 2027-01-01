@@ -1,0 +1,38 @@
+{
+  "id": "microsoft.offer-starting-prompts",
+  "category": "AI products",
+  "segment": "AI products",
+  "title": "offer starting prompts",
+  "name": "An empty box comes with a few real starting points — Microsoft, AWS Cloudscape",
+  "rule": "An empty chat shows a few example requests that fit where the person is and what they can do there. Picking one is a start, and typing is always possible.",
+  "citation": [
+    {
+      "source": "Microsoft — UX guidance for copilots",
+      "url": "https://learn.microsoft.com/en-us/microsoft-cloud/dev/copilot/isv/ux-guidance"
+    },
+    {
+      "source": "AWS Cloudscape — Support prompts",
+      "url": "https://cloudscape.design/patterns/genai/support-prompts/"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Examples match the page or the person's work.",
+    "The box is usable without picking one."
+  ],
+  "fail_when": [
+    "A blank box and a blinking cursor.",
+    "Examples that the AI then can't do."
+  ],
+  "severity": "major",
+  "container": "forms_and_input",
+  "card": "ask_for_something",
+  "facet": "people_do_not_know_what_to_ask",
+  "leaf": "offer_starting_points",
+  "overview": "A few examples that fit, beside an open box.",
+  "apply_when": "Chat and prompt boxes.",
+  "not_when": "A box people use daily: let the examples step back.",
+  "agent_hint": "Write examples from real tasks on this page.",
+  "description": "Microsoft says many people don't know what to type at first. Cloudscape calls example prompts icebreakers.",
+  "do_not_claim": "Neither gives a number of examples that works best."
+}

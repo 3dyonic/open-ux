@@ -1,0 +1,41 @@
+{
+  "id": "pajamas.show-who-and-for-whom",
+  "category": "AI products",
+  "segment": "AI products",
+  "title": "show who and for whom",
+  "name": "The record shows the AI did it, and who asked — GitLab Pajamas, GitHub, Linear",
+  "rule": "Anything the AI creates or changes shows the AI's name, the person it acted for, and a link to how it was done.",
+  "citation": [
+    {
+      "source": "GitLab Pajamas — Agent presence",
+      "url": "https://design.gitlab.com/patterns/agent-presence"
+    },
+    {
+      "source": "GitHub — Managing agent sessions",
+      "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/manage-and-track-agents"
+    },
+    {
+      "source": "Linear — Agent interaction guidelines",
+      "url": "https://linear.app/developers/aig"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Both names show.",
+    "The link opens the steps."
+  ],
+  "fail_when": [
+    "The change looks as if a person typed it."
+  ],
+  "severity": "blocker",
+  "container": "layout_and_data_display",
+  "card": "trust_the_answer",
+  "facet": "nobody_knows_it_is_ai",
+  "leaf": "show_who_did_it",
+  "overview": "Done by the AI, on behalf of a person.",
+  "apply_when": "Shared places where AI makes changes.",
+  "not_when": "Text someone took from the AI and made their own.",
+  "agent_hint": "Show both names and the link.",
+  "description": "GitLab writes “on behalf of” and links to the session. GitHub names the AI as author and the person as co-author. Linear says the responsibility stays with a person.",
+  "do_not_claim": "These are work tools. Consumer products may need less."
+}

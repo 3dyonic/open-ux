@@ -1,0 +1,36 @@
+{
+  "id": "pair.start-with-something-safe",
+  "category": "AI products",
+  "segment": "AI products",
+  "title": "start with something safe",
+  "name": "The first thing to try is safe and easy to undo — Google, GitLab Pajamas",
+  "rule": "The first task offered is low risk, quick, and can be undone. It doesn't send, delete or pay.",
+  "citation": [
+    {
+      "source": "Google, People + AI Research — Mental models",
+      "url": "https://pair.withgoogle.com/chapter/mental-models/"
+    },
+    {
+      "source": "GitLab Pajamas — AI-human interaction",
+      "url": "https://design.gitlab.com/patterns/ai-human-interaction"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "The first example changes nothing outside the page."
+  ],
+  "fail_when": [
+    "The first example emails the whole team."
+  ],
+  "severity": "major",
+  "container": "forms_and_input",
+  "card": "ask_for_something",
+  "facet": "people_do_not_know_what_to_ask",
+  "leaf": "start_with_something_safe",
+  "overview": "Let people test it where nothing breaks.",
+  "apply_when": "First use of an AI that can act.",
+  "not_when": "AI that only answers questions.",
+  "agent_hint": "Offer a summary or a draft before an action.",
+  "description": "Google says to suggest a low-risk or reversible action, and GitLab says to start small and grow as confidence does.",
+  "do_not_claim": "Nothing here measures how fast trust grows."
+}

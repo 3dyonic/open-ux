@@ -1,0 +1,37 @@
+{
+  "id": "claude.say-when-a-long-chat-is-shortened",
+  "category": "AI products",
+  "segment": "AI products",
+  "title": "say when a long chat is shortened",
+  "name": "A long chat says when it starts to lose the early part — Anthropic, GitHub",
+  "rule": "When a chat gets too long and the early part is shortened or dropped, say so there and then. Let people pin what must stay, or carry the essentials into a new chat.",
+  "citation": [
+    {
+      "source": "Anthropic — Claude: usage and length limits",
+      "url": "https://support.claude.com/en/articles/11647753"
+    },
+    {
+      "source": "GitHub — Managing context",
+      "url": "https://docs.github.com/en/copilot/concepts/agents/copilot-cli/context-management"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "A note shows where the chat was shortened.",
+    "People can tell it what to keep."
+  ],
+  "fail_when": [
+    "It ignores a rule from the first message and doesn't say why."
+  ],
+  "severity": "major",
+  "container": "feedback_and_status",
+  "card": "control_what_it_keeps",
+  "facet": "it_remembers_too_much",
+  "leaf": "say_when_it_forgets",
+  "overview": "Say when memory of this chat runs short.",
+  "apply_when": "Long chats and long tasks.",
+  "not_when": "Short exchanges.",
+  "agent_hint": "Show a line in the chat: “Earlier messages are now a summary.”",
+  "description": "Anthropic and GitHub both shorten long chats to a summary when they near the limit of what the AI can hold.",
+  "do_not_claim": "The sources say that it happens. Telling people at that moment, and letting them pin things, is our addition."
+}

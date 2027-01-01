@@ -1,0 +1,42 @@
+{
+  "id": "cloudscape.stop-at-any-moment",
+  "category": "AI products",
+  "segment": "AI products",
+  "title": "stop at any moment",
+  "name": "Stop is always there, and works at once — AWS Cloudscape, Linear, Microsoft",
+  "rule": "While it works, a Stop button is in plain view. It works on the first press, with no “Are you sure?”.",
+  "citation": [
+    {
+      "source": "AWS Cloudscape — Response regeneration",
+      "url": "https://cloudscape.design/patterns/genai/response-regeneration/"
+    },
+    {
+      "source": "Linear — Agent interaction guidelines",
+      "url": "https://linear.app/developers/aig"
+    },
+    {
+      "source": "Microsoft — Windows: responsible AI",
+      "url": "https://learn.microsoft.com/en-us/windows/ai/rai"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Stop sits where Send was, or beside the running work.",
+    "Nothing new starts after Stop."
+  ],
+  "fail_when": [
+    "Stop asks for a reason.",
+    "The only way out is closing the page."
+  ],
+  "severity": "blocker",
+  "container": "feedback_and_status",
+  "card": "let_it_work",
+  "facet": "it_works_in_silence",
+  "leaf": "let_people_stop_it",
+  "overview": "One press, no questions.",
+  "apply_when": "Anything that runs for more than a moment.",
+  "not_when": "Nothing. If it can't be stopped, say so before it starts.",
+  "agent_hint": "Swap Send for Stop while it runs.",
+  "description": "Cloudscape swaps Send for Stop and warns against added friction. Linear says an agent steps back at once when told to. Microsoft asks for a stop that doesn't rely on the model.",
+  "do_not_claim": "Microsoft's advice is about a control for operators. Applying it to everyone is our reading."
+}

@@ -19,6 +19,7 @@ TOPICS = {
     "e_commerce": "shopping",
     "saas_and_internal_tools": "saas",
     "mobile_apps": "mobile",
+    "ai_products": "ai",
 }
 
 

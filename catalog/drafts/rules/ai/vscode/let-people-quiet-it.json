@@ -1,0 +1,37 @@
+{
+  "id": "vscode.let-people-quiet-it",
+  "category": "AI products",
+  "segment": "AI products",
+  "title": "let people quiet it",
+  "name": "People can quiet it for a while, or turn it off — Microsoft, Google",
+  "rule": "Help that appears unasked can be paused, limited to some places, or turned off, from where it appears. Off stays off.",
+  "citation": [
+    {
+      "source": "Microsoft — VS Code: inline suggestions",
+      "url": "https://code.visualstudio.com/docs/copilot/ai-powered-suggestions"
+    },
+    {
+      "source": "Google, People + AI Research — Feedback and control",
+      "url": "https://pair.withgoogle.com/chapter/feedback-controls/"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "The control is next to the suggestion.",
+    "An update doesn't turn it back on."
+  ],
+  "fail_when": [
+    "The switch is four levels down in settings."
+  ],
+  "severity": "major",
+  "container": "layout_and_data_display",
+  "card": "put_ai_where_it_helps",
+  "facet": "it_gets_in_the_way",
+  "leaf": "let_people_quiet_it",
+  "overview": "Pause, limit or turn off, right there.",
+  "apply_when": "AI that speaks up on its own.",
+  "not_when": "AI that people open themselves.",
+  "agent_hint": "Put the off switch on the suggestion.",
+  "description": "VS Code has a snooze, and switches per language. Google says to let people turn AI off and to respect that.",
+  "do_not_claim": "“An update doesn't turn it back on” is our addition."
+}

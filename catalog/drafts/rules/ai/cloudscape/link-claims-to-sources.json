@@ -1,0 +1,46 @@
+{
+  "id": "cloudscape.link-claims-to-sources",
+  "category": "AI products",
+  "segment": "AI products",
+  "title": "link claims to sources",
+  "name": "Each claim links to where it came from — AWS Cloudscape, Microsoft, Google",
+  "rule": "Facts carry a link beside the sentence they support, to the exact place. If there is no source, say so.",
+  "citation": [
+    {
+      "source": "AWS Cloudscape — Generative AI chat",
+      "url": "https://cloudscape.design/patterns/genai/generative-AI-chat/"
+    },
+    {
+      "source": "Microsoft — UX guidance for copilots",
+      "url": "https://learn.microsoft.com/en-us/microsoft-cloud/dev/copilot/isv/ux-guidance"
+    },
+    {
+      "source": "Google — Gemini: view related sources",
+      "url": "https://support.google.com/gemini/answer/14143489"
+    },
+    {
+      "source": "Microsoft — Teams: AI-generated messages",
+      "url": "https://learn.microsoft.com/en-us/microsoftteams/platform/bots/how-to/bot-messages-ai-generated-content"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "The link opens at the passage, not the home page.",
+    "An answer without sources says it has none."
+  ],
+  "fail_when": [
+    "A list of links at the end that match nothing.",
+    "A source that doesn't say what the answer says."
+  ],
+  "severity": "blocker",
+  "container": "layout_and_data_display",
+  "card": "trust_the_answer",
+  "facet": "it_sounds_right_but_is_not",
+  "leaf": "show_sources",
+  "overview": "The link sits by the claim.",
+  "apply_when": "Answers with facts, figures or quotes.",
+  "not_when": "Drafts, ideas and rewriting.",
+  "agent_hint": "Link each fact, and check that the link says it.",
+  "description": "Cloudscape, Microsoft and Google all show sources. Microsoft adds direct quotes and a link to the exact spot.",
+  "do_not_claim": "A link isn't proof that the claim is right. Checking that the source supports it is our addition."
+}

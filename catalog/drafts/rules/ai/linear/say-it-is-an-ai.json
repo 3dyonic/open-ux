@@ -1,0 +1,42 @@
+{
+  "id": "linear.say-it-is-an-ai",
+  "category": "AI products",
+  "segment": "AI products",
+  "title": "say it is an ai",
+  "name": "Nobody has to guess whether they're talking to an AI — Linear, European Union, UK government",
+  "rule": "The AI says it is one at the start, in its name or first message, and never claims to be a person, even when asked.",
+  "citation": [
+    {
+      "source": "Linear — Agent interaction guidelines",
+      "url": "https://linear.app/developers/aig"
+    },
+    {
+      "source": "European Union — AI Act, Article 50",
+      "url": "https://artificialintelligenceact.eu/article/50/"
+    },
+    {
+      "source": "UK government — Using chatbots and webchat",
+      "url": "https://www.gov.uk/guidance/using-chatbots-and-webchat-tools"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "“AI” or “assistant” is in the name or first line.",
+    "It looks different from a human colleague."
+  ],
+  "fail_when": [
+    "“Hi, I'm Emma from support.”",
+    "The notice is only in the terms."
+  ],
+  "severity": "blocker",
+  "container": "layout_and_data_display",
+  "card": "trust_the_answer",
+  "facet": "nobody_knows_it_is_ai",
+  "leaf": "say_it_is_an_ai",
+  "overview": "Say it first, in plain sight.",
+  "apply_when": "Chats, calls and any message that could pass for a person's.",
+  "not_when": "Background features nobody talks to.",
+  "agent_hint": "Put it in the name, not the fine print.",
+  "description": "Linear says an agent can never be mistaken for a person. The EU's AI Act asks that people are told, clearly, at the first contact. The UK government says to make plain which kind of tool it is.",
+  "do_not_claim": "The EU law has exceptions, such as when it is obvious. Other countries have their own rules. This isn't legal advice."
+}

@@ -1,0 +1,41 @@
+{
+  "id": "notion.keep-a-log-people-can-read",
+  "category": "AI products",
+  "segment": "AI products",
+  "title": "keep a log people can read",
+  "name": "There's a record of what it did while you were away — Notion, GitHub, Microsoft",
+  "rule": "Each run leaves a short record: what started it, what it did, what it changed and what failed.",
+  "citation": [
+    {
+      "source": "Notion — Custom agents",
+      "url": "https://www.notion.com/help/custom-agents"
+    },
+    {
+      "source": "GitHub — Cloud agent: risks and mitigations",
+      "url": "https://docs.github.com/en/copilot/concepts/agents/cloud-agent/risks-and-mitigations"
+    },
+    {
+      "source": "Microsoft — Windows: responsible AI",
+      "url": "https://learn.microsoft.com/en-us/windows/ai/rai"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Changes link to the thing changed.",
+    "A run that did nothing says so."
+  ],
+  "fail_when": [
+    "The only trace is the result."
+  ],
+  "severity": "blocker",
+  "container": "feedback_and_status",
+  "card": "leave_it_running",
+  "facet": "it_runs_while_nobody_watches",
+  "leaf": "keep_a_log",
+  "overview": "A readable record for every run.",
+  "apply_when": "Work done without someone watching.",
+  "not_when": "Chat, where the conversation is the record.",
+  "agent_hint": "Lead with what changed.",
+  "description": "Notion keeps an activity log for each agent, GitHub a session log, and Microsoft asks for records of actions, approvals and results.",
+  "do_not_claim": "The order of the record is ours."
+}

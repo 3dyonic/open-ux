@@ -1,0 +1,37 @@
+{
+  "id": "openai.offer-a-chat-it-forgets",
+  "category": "AI products",
+  "segment": "AI products",
+  "title": "offer a chat it forgets",
+  "name": "There's a way to ask without being remembered — OpenAI, Anthropic",
+  "rule": "People can start a chat that isn't saved to memory or history. It is marked the whole time, and says what is still kept.",
+  "citation": [
+    {
+      "source": "OpenAI — ChatGPT: temporary chat",
+      "url": "https://help.openai.com/en/articles/8914046-temporary-chat-faq"
+    },
+    {
+      "source": "Anthropic — Claude: chat search and memory",
+      "url": "https://support.claude.com/en/articles/11817273"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "The private state is visible in every message view.",
+    "Its limits are stated."
+  ],
+  "fail_when": [
+    "People can't tell if this chat is private."
+  ],
+  "severity": "major",
+  "container": "feedback_and_status",
+  "card": "control_what_it_keeps",
+  "facet": "it_remembers_too_much",
+  "leaf": "offer_a_private_chat",
+  "overview": "A marked chat that isn't remembered.",
+  "apply_when": "Assistants with history or memory.",
+  "not_when": "Work tools that must keep records: say so.",
+  "agent_hint": "Show the state at the top throughout.",
+  "description": "OpenAI and Anthropic both offer one, and both say what is still kept. At Anthropic, work accounts still include these chats in exports.",
+  "do_not_claim": "“Private” doesn't mean nobody can ever see it."
+}

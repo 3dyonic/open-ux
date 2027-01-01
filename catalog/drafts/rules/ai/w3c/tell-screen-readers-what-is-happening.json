@@ -1,0 +1,34 @@
+{
+  "id": "w3c.tell-screen-readers-what-is-happening",
+  "category": "AI products",
+  "segment": "AI products",
+  "title": "tell screen readers what is happening",
+  "name": "Screen readers hear when it starts, finishes and fails — W3C",
+  "rule": "Short status messages such as “Working”, “Answer ready” and “Something went wrong” are announced without moving focus.",
+  "citation": [
+    {
+      "source": "W3C — WCAG 2.2: Status messages",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Start, finish and failure are each announced once.",
+    "Focus stays in the text box."
+  ],
+  "fail_when": [
+    "Every word is read out as it appears.",
+    "Silence until someone goes looking."
+  ],
+  "severity": "blocker",
+  "container": "feedback_and_status",
+  "card": "let_it_work",
+  "facet": "it_works_in_silence",
+  "leaf": "tell_screen_readers",
+  "overview": "Announce states, not every word.",
+  "apply_when": "Any AI answer that appears without a page load.",
+  "not_when": "Changes that move focus already.",
+  "agent_hint": "Use a status region for the state, not the whole answer.",
+  "description": "WCAG asks that status changes reach assistive technology without taking focus and without needless interruption.",
+  "do_not_claim": "The standard is about status messages in general. Announcing states and not each word is our reading."
+}

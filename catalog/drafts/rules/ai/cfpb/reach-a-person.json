@@ -1,0 +1,42 @@
+{
+  "id": "cfpb.reach-a-person",
+  "category": "AI products",
+  "segment": "AI products",
+  "title": "reach a person",
+  "name": "People can get to a person, and don't have to start over — US Consumer Financial Protection Bureau, UK government, Microsoft",
+  "rule": "Where a person could help, the way to one is always in view. What was said goes along, so nobody repeats it.",
+  "citation": [
+    {
+      "source": "US Consumer Financial Protection Bureau — Chatbots in consumer finance",
+      "url": "https://www.consumerfinance.gov/data-research/research-reports/chatbots-in-consumer-finance/chatbots-in-consumer-finance/"
+    },
+    {
+      "source": "UK government — Using chatbots and webchat",
+      "url": "https://www.gov.uk/guidance/using-chatbots-and-webchat-tools"
+    },
+    {
+      "source": "Microsoft — Copilot Studio: hand off to a live agent",
+      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-hand-off"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "“Talk to a person” works the first time.",
+    "The person who answers sees the conversation."
+  ],
+  "fail_when": [
+    "The bot asks the same question a third time.",
+    "No other contact is listed."
+  ],
+  "severity": "blocker",
+  "container": "actions_and_decisions",
+  "card": "fix_what_it_did",
+  "facet": "it_cannot_help",
+  "leaf": "reach_a_person",
+  "overview": "Always a way out, with the story passed on.",
+  "apply_when": "Customer service, money, health and public services.",
+  "not_when": "Tools with no service team: link to help instead.",
+  "agent_hint": "Offer a person after the second failed try.",
+  "description": "The US consumer finance agency describes “doom loops” with no way to a human. The UK government says a bot can't be the only way in. Microsoft's tool passes on the whole conversation.",
+  "do_not_claim": "The US page is a report about banks, not a rule for everyone. “After the second try” is ours."
+}

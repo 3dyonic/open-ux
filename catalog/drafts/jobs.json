@@ -1644,6 +1644,632 @@
      ]
     }
    ]
+  },
+  {
+   "id": "put_ai_where_it_helps",
+   "title": "Put AI where it helps",
+   "container": "layout_and_data_display",
+   "overview": "Decide if AI belongs here, in what form, and when it speaks up.",
+   "when": [
+    "should this be AI",
+    "chat or button",
+    "AI suggestions while working",
+    "proactive AI"
+   ],
+   "reject": [
+    {
+     "id": "compose_the_layout",
+     "why": "where things sit on a page"
+    }
+   ],
+   "hints": [
+    "AI feature",
+    "copilot",
+    "chat",
+    "suggestion",
+    "magic button",
+    "proactive"
+   ],
+   "facets": [
+    {
+     "id": "ai_where_nobody_needs_it",
+     "title": "AI where nobody needs it",
+     "leaves": [
+      {
+       "id": "start_from_the_problem",
+       "guideline_ids": [
+        "pair.start-from-the-problem"
+       ]
+      },
+      {
+       "id": "pick_the_form",
+       "guideline_ids": [
+        "pajamas.pick-the-form-that-fits"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "it_gets_in_the_way",
+     "title": "It gets in the way",
+     "leaves": [
+      {
+       "id": "suggest_at_the_right_moment",
+       "guideline_ids": [
+        "pair.suggest-at-the-right-moment"
+       ]
+      },
+      {
+       "id": "make_it_easy_to_ignore",
+       "guideline_ids": [
+        "vscode.a-suggestion-is-easy-to-ignore"
+       ]
+      },
+      {
+       "id": "let_people_quiet_it",
+       "guideline_ids": [
+        "vscode.let-people-quiet-it"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ask_for_something",
+   "title": "Ask for something",
+   "container": "forms_and_input",
+   "overview": "Get from a blank box to a request it can do well.",
+   "when": [
+    "chat or prompt box",
+    "AI assistant first screen",
+    "example prompts"
+   ],
+   "reject": [
+    {
+     "id": "design_a_form",
+     "why": "labels and ordinary fields"
+    },
+    {
+     "id": "compose_search",
+     "why": "searching a site"
+    }
+   ],
+   "hints": [
+    "AI",
+    "chatbot",
+    "assistant",
+    "prompt",
+    "copilot"
+   ],
+   "facets": [
+    {
+     "id": "people_do_not_know_what_to_ask",
+     "title": "People don't know what to ask",
+     "leaves": [
+      {
+       "id": "say_what_it_can_do",
+       "guideline_ids": [
+        "pair.say-what-it-can-and-cannot-do"
+       ]
+      },
+      {
+       "id": "offer_starting_points",
+       "guideline_ids": [
+        "microsoft.offer-starting-prompts"
+       ]
+      },
+      {
+       "id": "show_what_a_suggestion_does",
+       "guideline_ids": [
+        "cloudscape.show-if-a-suggestion-sends-or-fills"
+       ]
+      },
+      {
+       "id": "start_with_something_safe",
+       "guideline_ids": [
+        "pair.start-with-something-safe"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "the_request_is_unclear",
+     "title": "The request is unclear",
+     "leaves": [
+      {
+       "id": "ask_before_guessing",
+       "guideline_ids": [
+        "cloudscape.ask-back-when-it-is-unclear"
+       ]
+      },
+      {
+       "id": "help_people_write_the_request",
+       "guideline_ids": [
+        "microsoft.split-a-big-request-into-fields"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "let_it_work",
+   "title": "Let it work",
+   "container": "feedback_and_status",
+   "overview": "Show the plan and the progress, and let people steer or stop.",
+   "when": [
+    "AI agent running a task",
+    "AI loading or streaming an answer",
+    "plan approval",
+    "stop button for AI"
+   ],
+   "reject": [
+    {
+     "id": "compose_feedback",
+     "why": "ordinary loading and success messages"
+    }
+   ],
+   "hints": [
+    "agent",
+    "plan",
+    "streaming",
+    "progress",
+    "stop",
+    "cancel"
+   ],
+   "facets": [
+    {
+     "id": "nobody_saw_the_plan",
+     "title": "Nobody saw the plan",
+     "leaves": [
+      {
+       "id": "show_the_plan_first",
+       "guideline_ids": [
+        "claude-code.show-the-plan-first"
+       ]
+      },
+      {
+       "id": "let_people_change_the_plan",
+       "guideline_ids": [
+        "claude-code.let-people-change-the-plan"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "it_works_in_silence",
+     "title": "It works in silence",
+     "leaves": [
+      {
+       "id": "show_it_has_started",
+       "guideline_ids": [
+        "linear.answer-at-once"
+       ]
+      },
+      {
+       "id": "show_the_steps",
+       "guideline_ids": [
+        "cloudscape.name-the-step-it-is-on"
+       ]
+      },
+      {
+       "id": "fold_the_details",
+       "guideline_ids": [
+        "cloudscape.keep-the-details-folded"
+       ]
+      },
+      {
+       "id": "let_people_stop_it",
+       "guideline_ids": [
+        "cloudscape.stop-at-any-moment"
+       ]
+      },
+      {
+       "id": "say_what_happened_before_the_stop",
+       "guideline_ids": [
+        "microsoft.say-what-was-done-before-the-stop"
+       ]
+      },
+      {
+       "id": "do_not_move_the_page",
+       "guideline_ids": [
+        "cloudscape.do-not-move-the-page"
+       ]
+      },
+      {
+       "id": "tell_screen_readers",
+       "guideline_ids": [
+        "w3c.tell-screen-readers-what-is-happening"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trust_the_answer",
+   "title": "Decide if the answer is right",
+   "container": "layout_and_data_display",
+   "overview": "Help people see what came from AI and check what matters.",
+   "when": [
+    "AI answer with sources",
+    "AI-generated label",
+    "reviewing AI changes",
+    "confidence or uncertainty"
+   ],
+   "reject": [
+    {
+     "id": "compose_a_data_display",
+     "why": "tables and charts"
+    }
+   ],
+   "hints": [
+    "citation",
+    "sources",
+    "AI label",
+    "review",
+    "hallucination"
+   ],
+   "facets": [
+    {
+     "id": "nobody_knows_it_is_ai",
+     "title": "Nobody knows it's AI",
+     "leaves": [
+      {
+       "id": "say_it_is_an_ai",
+       "guideline_ids": [
+        "linear.say-it-is-an-ai"
+       ]
+      },
+      {
+       "id": "do_not_act_human",
+       "guideline_ids": [
+        "microsoft.do-not-act-human"
+       ]
+      },
+      {
+       "id": "mark_what_ai_made",
+       "guideline_ids": [
+        "cloudscape.mark-what-ai-made"
+       ]
+      },
+      {
+       "id": "show_who_did_it",
+       "guideline_ids": [
+        "pajamas.show-who-and-for-whom"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "it_sounds_right_but_is_not",
+     "title": "It sounds right but is not",
+     "leaves": [
+      {
+       "id": "show_sources",
+       "guideline_ids": [
+        "cloudscape.link-claims-to-sources"
+       ]
+      },
+      {
+       "id": "say_how_sure_it_is",
+       "guideline_ids": [
+        "pair.say-when-it-is-not-sure"
+       ]
+      },
+      {
+       "id": "explain_the_result",
+       "guideline_ids": [
+        "pair.explain-this-result"
+       ]
+      },
+      {
+       "id": "keep_a_steady_shape",
+       "guideline_ids": [
+        "pair.answer-in-a-steady-shape"
+       ]
+      },
+      {
+       "id": "make_checking_easy",
+       "guideline_ids": [
+        "microsoft.make-checking-easy"
+       ]
+      },
+      {
+       "id": "show_changes_before_they_land",
+       "guideline_ids": [
+        "github.show-changes-before-they-land"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fix_what_it_did",
+   "title": "Fix what it got wrong",
+   "container": "actions_and_decisions",
+   "overview": "Correct a part, go back, or get help another way.",
+   "when": [
+    "regenerate or edit an AI answer",
+    "undo an AI action",
+    "AI failed or refused",
+    "talk to a human"
+   ],
+   "reject": [
+    {
+     "id": "protect_destructive_and_leave",
+     "why": "ordinary undo and delete"
+    }
+   ],
+   "hints": [
+    "regenerate",
+    "edit",
+    "undo",
+    "feedback",
+    "handoff"
+   ],
+   "facets": [
+    {
+     "id": "one_part_is_wrong",
+     "title": "One part is wrong",
+     "leaves": [
+      {
+       "id": "fix_one_part",
+       "guideline_ids": [
+        "notion.fix-just-one-part"
+       ]
+      },
+      {
+       "id": "keep_earlier_versions",
+       "guideline_ids": [
+        "microsoft.keep-earlier-versions"
+       ]
+      },
+      {
+       "id": "undo_what_it_did",
+       "guideline_ids": [
+        "claude-code.undo-what-it-did"
+       ]
+      },
+      {
+       "id": "switch_back_to_the_ai_value",
+       "guideline_ids": [
+        "carbon.switch-between-your-value-and-ai"
+       ]
+      },
+      {
+       "id": "take_feedback",
+       "guideline_ids": [
+        "pair.ask-for-feedback-people-can-give"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "it_cannot_help",
+     "title": "It can't help",
+     "leaves": [
+      {
+       "id": "leave_a_way_without_ai",
+       "guideline_ids": [
+        "pair.leave-a-way-without-ai"
+       ]
+      },
+      {
+       "id": "reach_a_person",
+       "guideline_ids": [
+        "cfpb.reach-a-person"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "decide_what_it_may_do",
+   "title": "Decide what it may do",
+   "container": "actions_and_decisions",
+   "overview": "Give it just enough freedom, and take it back.",
+   "when": [
+    "AI asks permission to act",
+    "AI connected to other apps"
+   ],
+   "reject": [
+    {
+     "id": "protect_destructive_and_leave",
+     "why": "a person deleting something"
+    }
+   ],
+   "hints": [
+    "permission",
+    "approve",
+    "agent",
+    "access"
+   ],
+   "facets": [
+    {
+     "id": "it_acts_without_asking",
+     "title": "It acts without asking",
+     "leaves": [
+      {
+       "id": "match_the_question_to_the_risk",
+       "guideline_ids": [
+        "cloudscape.ask-in-step-with-the-risk"
+       ]
+      },
+      {
+       "id": "say_what_a_yes_does",
+       "guideline_ids": [
+        "cloudscape.say-what-a-yes-will-do"
+       ]
+      },
+      {
+       "id": "start_with_the_smallest_yes",
+       "guideline_ids": [
+        "cloudscape.start-with-the-smallest-yes"
+       ]
+      },
+      {
+       "id": "no_yes_by_accident",
+       "guideline_ids": [
+        "cloudscape.a-stray-key-cannot-approve"
+       ]
+      },
+      {
+       "id": "accept_a_no",
+       "guideline_ids": [
+        "cloudscape.take-no-for-an-answer"
+       ]
+      },
+      {
+       "id": "take_access_back",
+       "guideline_ids": [
+        "github.take-access-back"
+       ]
+      },
+      {
+       "id": "keep_to_the_persons_access",
+       "guideline_ids": [
+        "notion.see-only-what-the-person-sees"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "leave_it_running",
+   "title": "Leave it running",
+   "container": "feedback_and_status",
+   "overview": "Let it work alone, and find out what it did.",
+   "when": [
+    "scheduled AI task",
+    "background agent",
+    "agent activity log"
+   ],
+   "reject": [
+    {
+     "id": "compose_feedback",
+     "why": "messages about work people watch"
+    }
+   ],
+   "hints": [
+    "schedule",
+    "automation",
+    "background",
+    "log",
+    "agent"
+   ],
+   "facets": [
+    {
+     "id": "it_runs_while_nobody_watches",
+     "title": "It runs while nobody watches",
+     "leaves": [
+      {
+       "id": "list_and_pause",
+       "guideline_ids": [
+        "openai.list-what-runs-on-its-own"
+       ]
+      },
+      {
+       "id": "keep_a_log",
+       "guideline_ids": [
+        "notion.keep-a-log-people-can-read"
+       ]
+      },
+      {
+       "id": "tell_people_when_needed",
+       "guideline_ids": [
+        "openai.tell-people-when-it-needs-them"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "control_what_it_keeps",
+   "title": "Control what it keeps",
+   "container": "feedback_and_status",
+   "overview": "See what it knows, what it uses, and how much is left.",
+   "when": [
+    "AI memory",
+    "private or temporary chat",
+    "AI training opt-out",
+    "AI usage limits"
+   ],
+   "reject": [
+    {
+     "id": "design_a_form",
+     "why": "ordinary settings"
+    }
+   ],
+   "hints": [
+    "memory",
+    "privacy",
+    "training",
+    "history",
+    "limits",
+    "credits"
+   ],
+   "facets": [
+    {
+     "id": "it_remembers_too_much",
+     "title": "It remembers too much",
+     "leaves": [
+      {
+       "id": "see_and_delete_memory",
+       "guideline_ids": [
+        "openai.see-and-delete-what-it-remembers"
+       ]
+      },
+      {
+       "id": "say_what_delete_leaves",
+       "guideline_ids": [
+        "openai.say-what-delete-leaves"
+       ]
+      },
+      {
+       "id": "offer_a_private_chat",
+       "guideline_ids": [
+        "openai.offer-a-chat-it-forgets"
+       ]
+      },
+      {
+       "id": "let_people_refuse_training",
+       "guideline_ids": [
+        "openai.let-people-say-no-to-training"
+       ]
+      },
+      {
+       "id": "show_what_it_is_using",
+       "guideline_ids": [
+        "pair.say-what-it-is-looking-at"
+       ]
+      },
+      {
+       "id": "say_when_it_forgets",
+       "guideline_ids": [
+        "claude.say-when-a-long-chat-is-shortened"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "the_limit_comes_as_a_surprise",
+     "title": "The limit comes as a surprise",
+     "leaves": [
+      {
+       "id": "warn_before_the_limit",
+       "guideline_ids": [
+        "google.warn-before-the-limit"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

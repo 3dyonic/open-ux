@@ -1,0 +1,33 @@
+{
+  "id": "carbon.switch-between-your-value-and-ai",
+  "category": "AI products",
+  "segment": "AI products",
+  "title": "switch between your value and ai",
+  "name": "After changing an AI value, people can get it back — IBM Carbon",
+  "rule": "When someone changes a value AI filled in, the AI mark goes away and a small button brings the suggestion back.",
+  "citation": [
+    {
+      "source": "IBM Carbon — Carbon for AI",
+      "url": "https://carbondesignsystem.com/guidelines/carbon-for-ai/"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "The mark goes when a person edits.",
+    "The suggestion can be restored."
+  ],
+  "fail_when": [
+    "A person's own number is still marked as AI."
+  ],
+  "severity": "minor",
+  "container": "actions_and_decisions",
+  "card": "fix_what_it_did",
+  "facet": "one_part_is_wrong",
+  "leaf": "switch_back_to_the_ai_value",
+  "overview": "Your value, with a way back.",
+  "apply_when": "Forms and fields filled in by AI.",
+  "not_when": "Chat answers.",
+  "agent_hint": "Drop the mark on edit, and keep the old value.",
+  "description": "Carbon changes an edited field back to its normal look and adds a button to return to the AI's version.",
+  "do_not_claim": "One design system."
+}

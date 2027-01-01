@@ -1,0 +1,36 @@
+{
+  "id": "notion.see-only-what-the-person-sees",
+  "category": "AI products",
+  "segment": "AI products",
+  "title": "see only what the person sees",
+  "name": "It can't see or do more than the person asking — Notion, Microsoft",
+  "rule": "The AI works with the access of the person who asked. In shared places, it never shows someone what they couldn't open themselves.",
+  "citation": [
+    {
+      "source": "Notion — Notion Agent",
+      "url": "https://www.notion.com/help/notion-agent"
+    },
+    {
+      "source": "Microsoft — Copilot: data, privacy and security",
+      "url": "https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-privacy"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "A private file stays out of a colleague's answer."
+  ],
+  "fail_when": [
+    "A summary quotes a salary file."
+  ],
+  "severity": "blocker",
+  "container": "actions_and_decisions",
+  "card": "decide_what_it_may_do",
+  "facet": "it_acts_without_asking",
+  "leaf": "keep_to_the_persons_access",
+  "overview": "Same access as the person, never more.",
+  "apply_when": "AI that searches or acts across shared content.",
+  "not_when": "Agents with their own access: show that list to everyone who can use them.",
+  "agent_hint": "Check access per person, at the time of asking.",
+  "description": "Notion and Microsoft both say their AI sees only what the person can see.",
+  "do_not_claim": "Both describe their own products. They don't say how well it holds up."
+}

@@ -1,0 +1,37 @@
+{
+  "id": "github.take-access-back",
+  "category": "AI products",
+  "segment": "AI products",
+  "title": "take access back",
+  "name": "There's one place to see its access and take it back — GitHub, Google",
+  "rule": "One page lists what the AI can reach, and each has a button to remove it. It says what stops working, and what stays behind.",
+  "citation": [
+    {
+      "source": "GitHub — Reviewing and revoking GitHub Apps",
+      "url": "https://docs.github.com/en/apps/using-github-apps/reviewing-and-revoking-authorization-of-github-apps"
+    },
+    {
+      "source": "Google — Account: links with other apps",
+      "url": "https://support.google.com/accounts/answer/13533235"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Every connection is listed in one place.",
+    "Removing says what isn't deleted."
+  ],
+  "fail_when": [
+    "Access was given in the chat and can't be found again."
+  ],
+  "severity": "blocker",
+  "container": "actions_and_decisions",
+  "card": "decide_what_it_may_do",
+  "facet": "it_acts_without_asking",
+  "leaf": "take_access_back",
+  "overview": "See it all, remove any of it.",
+  "apply_when": "AI connected to mail, files, calendars or other apps.",
+  "not_when": "AI with no connections.",
+  "agent_hint": "Link to this page from every permission request.",
+  "description": "GitHub lists connected apps with a Revoke button. Google does the same and notes that removing a link doesn't delete data already in the app.",
+  "do_not_claim": "Both pages are about connected apps in general, not only AI."
+}

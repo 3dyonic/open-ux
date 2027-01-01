@@ -1,0 +1,41 @@
+{
+  "id": "pair.leave-a-way-without-ai",
+  "category": "AI products",
+  "segment": "AI products",
+  "title": "leave a way without ai",
+  "name": "When AI fails, the job can still be done — Google, GitLab Pajamas",
+  "rule": "If the AI is down, unsure or refuses, say why in plain words and offer the way to do it by hand.",
+  "citation": [
+    {
+      "source": "Google, People + AI Research — Mental models",
+      "url": "https://pair.withgoogle.com/chapter/mental-models/"
+    },
+    {
+      "source": "GitLab Pajamas — AI-human interaction",
+      "url": "https://design.gitlab.com/patterns/ai-human-interaction"
+    },
+    {
+      "source": "Google, People + AI Research — Errors and graceful failure",
+      "url": "https://pair.withgoogle.com/chapter/errors-failing/"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "The manual way is on the same screen.",
+    "The reason is given."
+  ],
+  "fail_when": [
+    "“Something went wrong. Try again.” and nothing else."
+  ],
+  "severity": "blocker",
+  "container": "actions_and_decisions",
+  "card": "fix_what_it_did",
+  "facet": "it_cannot_help",
+  "leaf": "leave_a_way_without_ai",
+  "overview": "No dead ends.",
+  "apply_when": "Every AI feature that stands in for an older way.",
+  "not_when": "Extras nobody depends on.",
+  "agent_hint": "Keep the old button.",
+  "description": "Google says a default way that doesn't rely on AI should always exist. GitLab asks for the same, with an explanation.",
+  "do_not_claim": "Neither covers products that are only AI."
+}

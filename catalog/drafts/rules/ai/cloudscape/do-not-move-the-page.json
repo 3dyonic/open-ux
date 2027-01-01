@@ -1,0 +1,33 @@
+{
+  "id": "cloudscape.do-not-move-the-page",
+  "category": "AI products",
+  "segment": "AI products",
+  "title": "do not move the page",
+  "name": "New text doesn't pull people away from what they're reading — AWS Cloudscape",
+  "rule": "If someone scrolls up while an answer is being written, the page stays where they put it. The box for typing stays in reach.",
+  "citation": [
+    {
+      "source": "AWS Cloudscape — Generative AI chat",
+      "url": "https://cloudscape.design/patterns/genai/generative-AI-chat/"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Scrolling up stops the page from following.",
+    "The text box never scrolls away."
+  ],
+  "fail_when": [
+    "Each new line drags the page down."
+  ],
+  "severity": "major",
+  "container": "feedback_and_status",
+  "card": "let_it_work",
+  "facet": "it_works_in_silence",
+  "leaf": "do_not_move_the_page",
+  "overview": "Follow only when people are at the bottom.",
+  "apply_when": "Answers that appear word by word.",
+  "not_when": "Answers that arrive whole.",
+  "agent_hint": "Stop following as soon as someone scrolls.",
+  "description": "Cloudscape says not to scroll people who are reading older messages.",
+  "do_not_claim": "One design system."
+}

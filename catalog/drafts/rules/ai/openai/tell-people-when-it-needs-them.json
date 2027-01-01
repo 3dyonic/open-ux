@@ -1,0 +1,34 @@
+{
+  "id": "openai.tell-people-when-it-needs-them",
+  "category": "AI products",
+  "segment": "AI products",
+  "title": "tell people when it needs them",
+  "name": "It gets in touch when it's done or stuck, and not otherwise — OpenAI",
+  "rule": "It sends a message when work is finished, has failed, or is waiting for an answer. People choose how, and can turn it off.",
+  "citation": [
+    {
+      "source": "OpenAI — ChatGPT: scheduled tasks",
+      "url": "https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "“Waiting for you” always reaches someone.",
+    "Each kind of message can be turned off."
+  ],
+  "fail_when": [
+    "It waited three days for a yes.",
+    "A message for every step."
+  ],
+  "severity": "major",
+  "container": "feedback_and_status",
+  "card": "leave_it_running",
+  "facet": "it_runs_while_nobody_watches",
+  "leaf": "tell_people_when_needed",
+  "overview": "Done, stuck, or waiting for you.",
+  "apply_when": "Work that outlasts a visit.",
+  "not_when": "Work that ends while people watch.",
+  "agent_hint": "Send three kinds of message and no more.",
+  "description": "OpenAI lets people pick push, email or both, and notes that a task can sit paused on an approval.",
+  "do_not_claim": "One company. The three reasons to write are ours."
+}

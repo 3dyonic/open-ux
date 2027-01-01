@@ -102,9 +102,9 @@ Citation and rationale are two verticals. A **rule** says who recommends somethi
 `drafts/` holds cited guidelines, and the job for them, waiting for review. The loader only reads `rules/` and the live `jobs.json`, so no MCP tool, pack or index returns a draft.
 
 - `drafts/rules/{category}/{source}/{file}.json`: same shape as a rule.
-- `drafts/jobs.json`: sixteen draft Cards. `set_type_and_color` (Set type and color) has three Leaves: `set_readable_text`, `keep_enough_contrast`, `back_up_color`. Five follow a shopper: `find_a_product`, `judge_a_product`, `trust_the_price`, `pay_for_an_order`, `follow_or_return_an_order`. Five follow someone in a work tool: `set_up_a_workspace`, `find_my_work`, `work_on_a_record`, `see_how_things_stand`, `run_the_account`. Five belong to mobile apps: `start_using_an_app`, `allow_access_and_alerts`, `get_around_on_a_phone`, `tap_and_type`, `stop_and_come_back`. The two hierarchy drafts point at the live Card `compose_the_layout`.
+- `drafts/jobs.json`: twenty-four draft Cards. `set_type_and_color` (Set type and color) has three Leaves: `set_readable_text`, `keep_enough_contrast`, `back_up_color`. Five follow a shopper: `find_a_product`, `judge_a_product`, `trust_the_price`, `pay_for_an_order`, `follow_or_return_an_order`. Five follow someone in a work tool: `set_up_a_workspace`, `find_my_work`, `work_on_a_record`, `see_how_things_stand`, `run_the_account`. Five belong to mobile apps: `start_using_an_app`, `allow_access_and_alerts`, `get_around_on_a_phone`, `tap_and_type`, `stop_and_come_back`. Eight belong to AI products: `put_ai_where_it_helps`, `ask_for_something`, `let_it_work`, `trust_the_answer`, `fix_what_it_did`, `decide_what_it_may_do`, `leave_it_running`, `control_what_it_keeps`. The two hierarchy drafts point at the live Card `compose_the_layout`.
 
-- `drafts/questions.json`: the eight questions every topic starts from, and the answers for each shopping, SaaS and mobile job. See *Start from the job*.
+- `drafts/questions.json`: the eight questions every topic starts from, and the answers for each shopping, SaaS, mobile and AI job. See *Start from the job*.
 - `drafts/effects.json`: what each shopping draft does to sales. `evidence` is `tested` (this rule), `related` (something close) or `none`. A finding is a fact with a link, never a promise of return, and it never decides a rule: full prices up front cost one site about 20% of revenue, and the rule stays. `read` says whether the paper or only its abstract was read.
 - `drafts/touch_points.json`: a phone is a topic (`mobile_apps`) and a touch point. Each mobile rule is written once, under `rules/mobile`, and `also_for` names the shopping and SaaS Cards it applies to.
 - `drafts/places.json`: where the live rules apply, across 16 containers and their parts.
@@ -116,6 +116,8 @@ To publish a draft rule: move it under `rules/` and add its id to its Leaf in `j
 The 65 shopping drafts cite one to four sources each. Companies that run or serve shops and design systems come first, then law and official guidance; a study stands alone only when it is a real authority. One good source is enough to start a rule; eleven rest on one source page and need a second. Company pages show practice, not proof of sales, and most have no open license: link to them and keep quotes short. Several drafts rest on law for the US, UK or EU: `do_not_claim` says where a rule stops.
 
 The 44 SaaS drafts and 29 mobile drafts follow the same policy and have no sales effects. Eight SaaS and eight mobile drafts rest on one source page. The mobile drafts come from Google, Microsoft and W3C: Apple's guidelines aren't free to cite, so habits special to the iPhone are not covered.
+
+The 54 AI drafts cover AI products and AI inside other products. Design guidance (Google, AWS Cloudscape, GitLab, IBM, Microsoft, Linear) comes first, then help pages that show one product at work, then law. Eight rest on one source page. Where sources disagree, the rule says so: one keeps earlier answers, another replaces them.
 
 ### Start from the job
 

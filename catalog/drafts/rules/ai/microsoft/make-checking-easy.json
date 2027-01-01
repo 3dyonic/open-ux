@@ -1,0 +1,41 @@
+{
+  "id": "microsoft.make-checking-easy",
+  "category": "AI products",
+  "segment": "AI products",
+  "title": "make checking easy",
+  "name": "Checking an answer is quicker than redoing it — Microsoft, GitLab Pajamas, GitHub",
+  "rule": "The parts worth checking, such as numbers, names and dates, can be compared with their source side by side. The higher the stakes, the more the page asks for a look.",
+  "citation": [
+    {
+      "source": "Microsoft — Overreliance on AI",
+      "url": "https://learn.microsoft.com/en-us/ai/playbook/technology-guidance/overreliance-on-ai/overreliance-on-ai"
+    },
+    {
+      "source": "GitLab Pajamas — AI-human interaction",
+      "url": "https://design.gitlab.com/patterns/ai-human-interaction"
+    },
+    {
+      "source": "GitHub — Review output from Copilot",
+      "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/review-copilot-output"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "The original can be seen beside the answer.",
+    "High-stakes results ask for a check before use."
+  ],
+  "fail_when": [
+    "Checking means starting again by hand."
+  ],
+  "severity": "major",
+  "container": "layout_and_data_display",
+  "card": "trust_the_answer",
+  "facet": "it_sounds_right_but_is_not",
+  "leaf": "make_checking_easy",
+  "overview": "If checking is hard, people won't.",
+  "apply_when": "Summaries, extracted data and anything acted on.",
+  "not_when": "Low-stakes suggestions.",
+  "agent_hint": "Put the source beside the value.",
+  "description": "Microsoft says people accept wrong answers mostly because mistakes are hard to spot, and asks for easy checking. GitLab asks for a nudge to verify near the content. GitHub asks for a thorough review of AI work.",
+  "do_not_claim": "The side-by-side view is our suggestion."
+}

@@ -1,0 +1,37 @@
+{
+  "id": "pajamas.pick-the-form-that-fits",
+  "category": "AI products",
+  "segment": "AI products",
+  "title": "pick the form that fits",
+  "name": "It's a chat only when the task needs back and forth — GitLab Pajamas, Microsoft",
+  "rule": "Use a chat for tasks worked out over several turns. For a short, known task, use a button or menu where the work is. For many items at once, use a table.",
+  "citation": [
+    {
+      "source": "GitLab Pajamas — Duo Chat interface",
+      "url": "https://design.gitlab.com/patterns/duo-chat"
+    },
+    {
+      "source": "Microsoft — UX guidance for copilots",
+      "url": "https://learn.microsoft.com/en-us/microsoft-cloud/dev/copilot/isv/ux-guidance"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "A one-step task takes one click.",
+    "The form matches the task, not the fashion."
+  ],
+  "fail_when": [
+    "People type “summarize this” every day."
+  ],
+  "severity": "major",
+  "container": "layout_and_data_display",
+  "card": "put_ai_where_it_helps",
+  "facet": "ai_where_nobody_needs_it",
+  "leaf": "pick_the_form",
+  "overview": "Chat for back and forth, a button for one step.",
+  "apply_when": "Choosing how an AI feature appears.",
+  "not_when": "Products that are a chat.",
+  "agent_hint": "Count the turns. If it's one, make it a button.",
+  "description": "GitLab lists when chat fits and when it doesn't, such as bulk work. Microsoft separates full-page, side-panel and built-in help.",
+  "do_not_claim": "The table for many items is our suggestion."
+}

@@ -1,0 +1,37 @@
+{
+  "id": "pair.suggest-at-the-right-moment",
+  "category": "AI products",
+  "segment": "AI products",
+  "title": "suggest at the right moment",
+  "name": "It suggests things that fit what people are doing now — Google, GitLab Pajamas",
+  "rule": "A suggestion is about what's on the screen, comes at a natural pause, and can be acted on right there.",
+  "citation": [
+    {
+      "source": "Google, People + AI Research — Mental models",
+      "url": "https://pair.withgoogle.com/chapter/mental-models/"
+    },
+    {
+      "source": "GitLab Pajamas — AI-human interaction",
+      "url": "https://design.gitlab.com/patterns/ai-human-interaction"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "It relates to the open item.",
+    "It waits while people are busy with something else."
+  ],
+  "fail_when": [
+    "A tip about reports while someone is writing a message."
+  ],
+  "severity": "major",
+  "container": "layout_and_data_display",
+  "card": "put_ai_where_it_helps",
+  "facet": "it_gets_in_the_way",
+  "leaf": "suggest_at_the_right_moment",
+  "overview": "Right thing, right place, right moment.",
+  "apply_when": "AI that offers help without being asked.",
+  "not_when": "Warnings about harm: those come at once.",
+  "agent_hint": "Tie each suggestion to something on the page.",
+  "description": "Google says people learn better when short information appears when they need it, and not to interrupt unrelated work. GitLab wants suggestions inside the task people are already doing.",
+  "do_not_claim": "Neither says how often is too often."
+}

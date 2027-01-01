@@ -1,0 +1,38 @@
+{
+  "id": "pair.explain-this-result",
+  "category": "AI products",
+  "segment": "AI products",
+  "title": "explain this result",
+  "name": "People can ask why they got this result — Google, IBM Carbon",
+  "rule": "Next to a result that affects someone, say what it was based on in words they know. A second link explains how it works in general: what it uses, what it aims for, and its limits.",
+  "citation": [
+    {
+      "source": "Google, People + AI Research — Explainability and trust",
+      "url": "https://pair.withgoogle.com/chapter/explainability-trust/"
+    },
+    {
+      "source": "IBM Carbon — Carbon for AI",
+      "url": "https://carbondesignsystem.com/guidelines/carbon-for-ai/"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "The reasons are about this case.",
+    "The general rules are one link away."
+  ],
+  "fail_when": [
+    "“Our algorithm decided.”",
+    "A reason nobody can act on."
+  ],
+  "severity": "major",
+  "container": "layout_and_data_display",
+  "card": "trust_the_answer",
+  "facet": "it_sounds_right_but_is_not",
+  "leaf": "explain_the_result",
+  "overview": "Why this result, and how it works overall.",
+  "apply_when": "Scores, rankings, recommendations and decisions about people.",
+  "not_when": "Small talk and drafts.",
+  "agent_hint": "Give the two or three things that mattered most, and what would change it.",
+  "description": "Google separates explaining one result from explaining the whole system, and asks for detail when stakes are high. Carbon puts an explanation behind the AI label.",
+  "do_not_claim": "Some AI can't truly explain itself. Don't show a made-up reason. Some laws ask for more when a decision affects a person."
+}

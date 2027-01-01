@@ -1,0 +1,41 @@
+{
+  "id": "claude-code.let-people-change-the-plan",
+  "category": "AI products",
+  "segment": "AI products",
+  "title": "let people change the plan",
+  "name": "People can change the plan, not only accept or refuse it — Anthropic, GitHub, Microsoft",
+  "rule": "Beside “Go ahead” there is a way to edit the steps or say what to change, and the plan comes back updated.",
+  "citation": [
+    {
+      "source": "Anthropic — Claude Code: permission modes",
+      "url": "https://code.claude.com/docs/en/permission-modes"
+    },
+    {
+      "source": "GitHub — Managing agent sessions",
+      "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/manage-and-track-agents"
+    },
+    {
+      "source": "Microsoft — UX guidance for copilots",
+      "url": "https://learn.microsoft.com/en-us/microsoft-cloud/dev/copilot/isv/ux-guidance"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "A step can be removed or reworded.",
+    "Asking for a change doesn't start the work."
+  ],
+  "fail_when": [
+    "Only “Approve” and “Cancel”."
+  ],
+  "severity": "major",
+  "container": "feedback_and_status",
+  "card": "let_it_work",
+  "facet": "nobody_saw_the_plan",
+  "leaf": "let_people_change_the_plan",
+  "overview": "Accept, change, or stop.",
+  "apply_when": "Any plan shown for approval.",
+  "not_when": "Plans with a single step.",
+  "agent_hint": "Give the plan an edit, not just two buttons.",
+  "description": "Anthropic's coding tool lets people keep planning or edit the plan's text. GitHub lets people redirect an agent with a follow-up. Microsoft asks for easy refining.",
+  "do_not_claim": "Both products are for developers. Check that it suits others."
+}

@@ -1,0 +1,36 @@
+{
+  "id": "microsoft.keep-earlier-versions",
+  "category": "AI products",
+  "segment": "AI products",
+  "title": "keep earlier versions",
+  "name": "Trying again never loses the last answer — Microsoft, AWS Cloudscape",
+  "rule": "“Try again” adds a version. People can go back to earlier ones and use parts of them.",
+  "citation": [
+    {
+      "source": "Microsoft — UX guidance for copilots",
+      "url": "https://learn.microsoft.com/en-us/microsoft-cloud/dev/copilot/isv/ux-guidance"
+    },
+    {
+      "source": "AWS Cloudscape — Response regeneration",
+      "url": "https://cloudscape.design/patterns/genai/response-regeneration/"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Earlier versions are one tap away."
+  ],
+  "fail_when": [
+    "The better first answer is gone."
+  ],
+  "severity": "major",
+  "container": "actions_and_decisions",
+  "card": "fix_what_it_did",
+  "facet": "one_part_is_wrong",
+  "leaf": "keep_earlier_versions",
+  "overview": "Add a version, don't replace.",
+  "apply_when": "Anything that can be made again.",
+  "not_when": "Private chats that people asked not to keep.",
+  "agent_hint": "Keep versions with arrows, such as 2 of 3.",
+  "description": "Microsoft says a new try can be worse, so keep a history. Cloudscape does the opposite: its new answer replaces the old one and drops what came after.",
+  "do_not_claim": "The sources disagree. We side with keeping, because losing good work costs more."
+}

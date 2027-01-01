@@ -1,0 +1,38 @@
+{
+  "id": "linear.answer-at-once",
+  "category": "AI products",
+  "segment": "AI products",
+  "title": "answer at once",
+  "name": "It shows it heard you straight away — Linear, AWS Cloudscape",
+  "rule": "As soon as a request is sent, something says it arrived and work has started. That sign stays until the first words or result appear.",
+  "citation": [
+    {
+      "source": "Linear — Agent interaction guidelines",
+      "url": "https://linear.app/developers/aig"
+    },
+    {
+      "source": "AWS Cloudscape — Loading states",
+      "url": "https://cloudscape.design/patterns/genai/genai-loading-states/"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "A sign of life shows at once.",
+    "It stays until something else replaces it."
+  ],
+  "fail_when": [
+    "The message sits there and nothing moves.",
+    "The spinner stops before the answer starts."
+  ],
+  "severity": "major",
+  "container": "feedback_and_status",
+  "card": "let_it_work",
+  "facet": "it_works_in_silence",
+  "leaf": "show_it_has_started",
+  "overview": "Silence reads as broken.",
+  "apply_when": "Every request.",
+  "not_when": "Answers that arrive in under a second: a flash of loading is worse than none.",
+  "agent_hint": "Keep the sign until the first word.",
+  "description": "Linear asks for instant, quiet feedback. Cloudscape says hiding the sign early makes people think it failed.",
+  "do_not_claim": "No source sets a limit in seconds for the first sign."
+}

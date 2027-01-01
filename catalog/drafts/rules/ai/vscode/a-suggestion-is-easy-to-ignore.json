@@ -1,0 +1,33 @@
+{
+  "id": "vscode.a-suggestion-is-easy-to-ignore",
+  "category": "AI products",
+  "segment": "AI products",
+  "title": "a suggestion is easy to ignore",
+  "name": "A suggestion can be taken, taken in part, or ignored — Microsoft",
+  "rule": "A suggestion looks different from the person's own work until they take it. They can take it, take part of it, dismiss it, or just carry on.",
+  "citation": [
+    {
+      "source": "Microsoft — VS Code: inline suggestions",
+      "url": "https://code.visualstudio.com/docs/copilot/ai-powered-suggestions"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Nothing is added without a clear yes.",
+    "Carrying on makes it go away."
+  ],
+  "fail_when": [
+    "It fills the field, and people have to delete it."
+  ],
+  "severity": "blocker",
+  "container": "layout_and_data_display",
+  "card": "put_ai_where_it_helps",
+  "facet": "it_gets_in_the_way",
+  "leaf": "make_it_easy_to_ignore",
+  "overview": "Theirs until they say yes.",
+  "apply_when": "Suggestions inside text, forms and code.",
+  "not_when": "Spelling fixes people turned on themselves.",
+  "agent_hint": "Show it faded, and let typing dismiss it.",
+  "description": "VS Code lets people accept all, accept a word or a line, dismiss, or keep typing.",
+  "do_not_claim": "One product, for developers."
+}

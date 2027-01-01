@@ -228,6 +228,107 @@
      "where_they_are": "In a lift, on a train, or a week later."
     }
    ]
+  },
+  {
+   "container": "ai_products",
+   "jobs": [
+    {
+     "card": "put_ai_where_it_helps",
+     "hard_part": "It’s easy to add, and easy to get in the way.",
+     "trying_to": "Finish their own work, with or without AI.",
+     "stuck_when": "AI pops up where it isn’t wanted, or chat is slower than a button.",
+     "business_wants": "AI on every page.",
+     "mistake_costs": "Distraction, and people who turn it off for good.",
+     "how_often": "All day, if it speaks up on its own.",
+     "who_else": "Everyone who never asked for it.",
+     "need_to_know": "What it offers here, and how to dismiss it.",
+     "where_they_are": "In the middle of a task."
+    },
+    {
+     "card": "ask_for_something",
+     "hard_part": "An empty box says nothing about what it can do.",
+     "trying_to": "Get help with a task they have in mind.",
+     "stuck_when": "They face an empty box, or get a vague answer.",
+     "business_wants": "To show off everything it can do.",
+     "mistake_costs": "Time lost, and they don’t come back.",
+     "how_often": "Many times a day, or once out of curiosity.",
+     "who_else": "Nobody yet.",
+     "need_to_know": "What it can do, and what it can’t.",
+     "where_they_are": "In a side panel, in the middle of other work."
+    },
+    {
+     "card": "let_it_work",
+     "hard_part": "It can do a lot in a minute, and most of it is out of sight.",
+     "trying_to": "Hand over the work and stay in charge.",
+     "stuck_when": "Nothing moves, or it goes the wrong way.",
+     "business_wants": "For people to wait and trust.",
+     "mistake_costs": "Wrong changes in many places at once.",
+     "how_often": "Every task.",
+     "who_else": "Anyone whose files or records it touches.",
+     "need_to_know": "What it will change, and how to stop it.",
+     "where_they_are": "Often in another tab, or away."
+    },
+    {
+     "card": "trust_the_answer",
+     "hard_part": "A wrong answer looks exactly like a right one.",
+     "trying_to": "Use the answer without being wrong.",
+     "stuck_when": "It sounds sure, and checking takes too long.",
+     "business_wants": "For answers to look certain.",
+     "mistake_costs": "A wrong decision, with their name on it.",
+     "how_often": "Every answer that matters.",
+     "who_else": "Whoever reads or relies on it next.",
+     "need_to_know": "Where it came from, and how sure it is.",
+     "where_they_are": "Under time pressure, about to paste it."
+    },
+    {
+     "card": "fix_what_it_did",
+     "hard_part": "Starting again can cost more than doing it by hand.",
+     "trying_to": "Put one thing right and keep the rest.",
+     "stuck_when": "Fixing one part breaks another, or no one answers.",
+     "business_wants": "To keep people with the bot, which costs less.",
+     "mistake_costs": "Good work lost, or a problem left unsolved.",
+     "how_often": "Often. First answers are rarely perfect.",
+     "who_else": "Support staff, and whoever got the wrong version.",
+     "need_to_know": "What changed, and if it can be undone.",
+     "where_they_are": "Already annoyed."
+    },
+    {
+     "card": "decide_what_it_may_do",
+     "hard_part": "Ask too often and people stop reading. Ask too little and it does harm.",
+     "trying_to": "Let it act, without surprises.",
+     "stuck_when": "The questions never stop, or never come.",
+     "business_wants": "Wide access, so more features work.",
+     "mistake_costs": "Mail sent, money spent or files gone.",
+     "how_often": "At first use, then when it needs more.",
+     "who_else": "Colleagues, customers and the people in the data.",
+     "need_to_know": "What exactly will happen, and if it can be undone.",
+     "where_they_are": "In the middle of something else."
+    },
+    {
+     "card": "leave_it_running",
+     "hard_part": "Nobody is there when it goes wrong.",
+     "trying_to": "Get a job done without being there.",
+     "stuck_when": "It stopped days ago, or did the wrong thing all week.",
+     "business_wants": "More automatic work, and more use.",
+     "mistake_costs": "The same mistake, many times over.",
+     "how_often": "Set up once, runs daily or weekly.",
+     "who_else": "Everyone who gets what it sends.",
+     "need_to_know": "When it runs next, what it did, and how to pause it.",
+     "where_they_are": "Away, or asleep."
+    },
+    {
+     "card": "control_what_it_keeps",
+     "hard_part": "People tell an AI more than they would type into a form.",
+     "trying_to": "Get useful help without giving too much away.",
+     "stuck_when": "They can’t find what it knows, or the limit hits.",
+     "business_wants": "Data to improve it, and paid upgrades.",
+     "mistake_costs": "Private things exposed, or work cut off.",
+     "how_often": "Rarely, until something feels wrong.",
+     "who_else": "People they wrote about.",
+     "need_to_know": "What is kept, who can read it, and for how long.",
+     "where_they_are": "Alone, sometimes asking about something sensitive."
+    }
+   ]
   }
  ]
 }

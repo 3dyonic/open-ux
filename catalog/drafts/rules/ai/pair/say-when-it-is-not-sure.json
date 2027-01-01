@@ -1,0 +1,42 @@
+{
+  "id": "pair.say-when-it-is-not-sure",
+  "category": "AI products",
+  "segment": "AI products",
+  "title": "say when it is not sure",
+  "name": "It says when it isn't sure, and why — Google, GitLab Pajamas, Microsoft",
+  "rule": "When it is unsure, or is missing something, it says so next to that part, in words, with what would settle it.",
+  "citation": [
+    {
+      "source": "Google, People + AI Research — Explainability and trust",
+      "url": "https://pair.withgoogle.com/chapter/explainability-trust/"
+    },
+    {
+      "source": "GitLab Pajamas — AI-human interaction",
+      "url": "https://design.gitlab.com/patterns/ai-human-interaction"
+    },
+    {
+      "source": "Microsoft — Overreliance on AI",
+      "url": "https://learn.microsoft.com/en-us/ai/playbook/technology-guidance/overreliance-on-ai/overreliance-on-ai"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "The doubt is beside the claim it belongs to.",
+    "It says what's missing."
+  ],
+  "fail_when": [
+    "The same confident tone for a fact and a guess.",
+    "“AI can make mistakes” on everything and nothing more."
+  ],
+  "severity": "blocker",
+  "container": "layout_and_data_display",
+  "card": "trust_the_answer",
+  "facet": "it_sounds_right_but_is_not",
+  "leaf": "say_how_sure_it_is",
+  "overview": "Doubt goes where it belongs.",
+  "apply_when": "Answers people act on.",
+  "not_when": "Creative work with no right answer.",
+  "agent_hint": "Say what you don't know and how to find out.",
+  "description": "Google says to admit when missing data could affect quality. GitLab says showing confidence tells people how hard to check. Microsoft lists words of doubt as one way to curb blind trust.",
+  "do_not_claim": "Microsoft warns that such measures can backfire. Test yours. AI can also be wrong about how sure it is."
+}
