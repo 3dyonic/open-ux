@@ -1,7 +1,21 @@
 {
+ "every_job": {
+  "hint": "Visual questions available: grouping, hierarchy, spacing, legibility, contrast, color, visible cues.",
+  "rationales": [
+   "gestalt_grouping",
+   "visual_hierarchy",
+   "visual_crowding",
+   "text_legibility",
+   "text_contrast",
+   "color_vision_deficiency",
+   "color_meaning",
+   "affordance"
+  ]
+ },
  "jobs": [
   {
    "card": "set_type_and_color",
+   "hint": "Reasons available: contrast, color alone, spacing.",
    "links": [
     {
      "rationale": "text_contrast",
@@ -22,6 +36,7 @@
   },
   {
    "card": "find_a_product",
+   "hint": "Reasons available: a next step, less to remember.",
    "links": [
     {
      "rationale": "gulf_of_execution",
@@ -37,6 +52,7 @@
   },
   {
    "card": "judge_a_product",
+   "hint": "Reasons available: showing what happened, less to remember.",
    "links": [
     {
      "rationale": "gulf_of_evaluation",
@@ -52,6 +68,7 @@
   },
   {
    "card": "trust_the_price",
+   "hint": "Reasons available: less effort.",
    "links": [
     {
      "rationale": "cognitive_load",
@@ -62,6 +79,7 @@
   },
   {
    "card": "pay_for_an_order",
+   "hint": "Reasons available: showing what happened, a next step.",
    "links": [
     {
      "rationale": "gulf_of_evaluation",
@@ -77,6 +95,7 @@
   },
   {
    "card": "follow_or_return_an_order",
+   "hint": "Reasons available: showing what happened, a next step.",
    "links": [
     {
      "rationale": "gulf_of_evaluation",
@@ -92,6 +111,7 @@
   },
   {
    "card": "set_up_a_workspace",
+   "hint": "Reasons available: a next step, less effort.",
    "links": [
     {
      "rationale": "gulf_of_execution",
@@ -107,6 +127,7 @@
   },
   {
    "card": "find_my_work",
+   "hint": "Reasons available: less to remember, hierarchy.",
    "links": [
     {
      "rationale": "working_memory_capacity",
@@ -122,6 +143,7 @@
   },
   {
    "card": "work_on_a_record",
+   "hint": "Reasons available: showing what happened, what could be lost.",
    "links": [
     {
      "rationale": "gulf_of_evaluation",
@@ -137,6 +159,7 @@
   },
   {
    "card": "see_how_things_stand",
+   "hint": "Reasons available: hierarchy.",
    "links": [
     {
      "rationale": "visual_hierarchy",
@@ -147,6 +170,7 @@
   },
   {
    "card": "run_the_account",
+   "hint": "Reasons available: what could be lost, a next step.",
    "links": [
     {
      "rationale": "loss",
@@ -162,6 +186,7 @@
   },
   {
    "card": "start_using_an_app",
+   "hint": "Reasons available: less effort, a next step.",
    "links": [
     {
      "rationale": "cognitive_load",
@@ -177,6 +202,7 @@
   },
   {
    "card": "allow_access_and_alerts",
+   "hint": "Reasons available: a next step.",
    "links": [
     {
      "rationale": "gulf_of_execution",
@@ -187,6 +213,7 @@
   },
   {
    "card": "get_around_on_a_phone",
+   "hint": "Reasons available: easy to reach, what could be lost.",
    "links": [
     {
      "rationale": "fitts",
@@ -202,6 +229,7 @@
   },
   {
    "card": "tap_and_type",
+   "hint": "Reasons available: easy to reach, visible cues.",
    "links": [
     {
      "rationale": "fitts",
@@ -217,6 +245,7 @@
   },
   {
    "card": "fit_the_phone",
+   "hint": "Reasons available: easy to reach, legibility.",
    "links": [
     {
      "rationale": "fitts",
@@ -232,6 +261,7 @@
   },
   {
    "card": "pay_in_the_app",
+   "hint": "Reasons available: easy to reach.",
    "links": [
     {
      "rationale": "fitts",
@@ -242,6 +272,7 @@
   },
   {
    "card": "see_it_without_opening",
+   "hint": "Reasons available: showing what happened, hierarchy.",
    "links": [
     {
      "rationale": "gulf_of_evaluation",
@@ -257,6 +288,7 @@
   },
   {
    "card": "stop_and_come_back",
+   "hint": "Reasons available: less to remember, a next step.",
    "links": [
     {
      "rationale": "working_memory_capacity",
@@ -272,6 +304,7 @@
   },
   {
    "card": "put_ai_where_it_helps",
+   "hint": "Reasons available: less effort.",
    "links": [
     {
      "rationale": "cognitive_load",
@@ -282,6 +315,7 @@
   },
   {
    "card": "ask_for_something",
+   "hint": "Reasons available: visible cues, a next step.",
    "links": [
     {
      "rationale": "affordance",
@@ -297,6 +331,7 @@
   },
   {
    "card": "let_it_work",
+   "hint": "Reasons available: showing what happened, less effort.",
    "links": [
     {
      "rationale": "gulf_of_evaluation",
@@ -312,6 +347,7 @@
   },
   {
    "card": "trust_the_answer",
+   "hint": "Reasons available: less effort, less to remember.",
    "links": [
     {
      "rationale": "cognitive_load",
@@ -327,6 +363,7 @@
   },
   {
    "card": "fix_what_it_did",
+   "hint": "Reasons available: what could be lost, a next step.",
    "links": [
     {
      "rationale": "loss",
@@ -342,6 +379,7 @@
   },
   {
    "card": "decide_what_it_may_do",
+   "hint": "Reasons available: what could be lost, showing what happened.",
    "links": [
     {
      "rationale": "loss",
@@ -357,6 +395,7 @@
   },
   {
    "card": "leave_it_running",
+   "hint": "Reasons available: showing what happened.",
    "links": [
     {
      "rationale": "gulf_of_evaluation",
@@ -367,6 +406,7 @@
   },
   {
    "card": "control_what_it_keeps",
+   "hint": "Reasons available: showing what happened, what could be lost.",
    "links": [
     {
      "rationale": "gulf_of_evaluation",
@@ -382,6 +422,7 @@
   },
   {
    "card": "arrive_on_the_page",
+   "hint": "Reasons available: less effort.",
    "links": [
     {
      "rationale": "cognitive_load",
@@ -392,6 +433,7 @@
   },
   {
    "card": "understand_the_offer",
+   "hint": "Reasons available: hierarchy, less effort.",
    "links": [
     {
      "rationale": "visual_hierarchy",
@@ -407,6 +449,7 @@
   },
   {
    "card": "recognise_the_brand",
+   "hint": "Reasons available: grouping.",
    "links": [
     {
      "rationale": "gestalt_grouping",
@@ -417,6 +460,7 @@
   },
   {
    "card": "remember_the_experience",
+   "hint": "Reasons available: contrast.",
    "links": [
     {
      "rationale": "text_contrast",
@@ -427,6 +471,7 @@
   },
   {
    "card": "compare_plans_and_prices",
+   "hint": "Reasons available: less to remember, grouping.",
    "links": [
     {
      "rationale": "working_memory_capacity",
@@ -442,6 +487,7 @@
   },
   {
    "card": "take_the_next_step",
+   "hint": "Reasons available: showing what happened, visible cues.",
    "links": [
     {
      "rationale": "gulf_of_evaluation",
@@ -457,6 +503,7 @@
   },
   {
    "card": "say_yes_or_no",
+   "hint": "Reasons available: hierarchy.",
    "links": [
     {
      "rationale": "visual_hierarchy",
@@ -467,6 +514,7 @@
   },
   {
    "card": "keep_only_what_helps",
+   "hint": "Reasons available: less effort.",
    "links": [
     {
      "rationale": "cognitive_load",
