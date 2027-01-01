@@ -25,14 +25,14 @@
     "Two different products have names cut so short they read the same."
   ],
   "severity": "major",
-  "container": "multi_step_flows",
-  "card": "shape_a_purchase",
+  "container": "navigation_and_wayfinding",
+  "card": "find_a_product",
   "facet": "cards_hide_what_people_compare",
   "leaf": "show_the_basics_on_every_card",
   "overview": "Picture, name and full price on every card.",
   "apply_when": "Designing product cards in a category, search results or a row on Home.",
   "not_when": "Editorial or category tiles that don't stand for one product.",
   "agent_hint": "Show picture, full name and price first. Add anything else only when it helps tell these products apart, and mark sold-out products in words.",
-  "description": "FastStore's product card usually carries the name, price and image, and has its own out-of-stock style. UK guidance treats giving a product and its price as an invitation to buy, which must include the main characteristics and the total price. ",
+  "description": "FastStore's product card usually carries the name, price and image, and has its own out-of-stock style. UK guidance treats giving a product and its price as an invitation to buy, which must include the main characteristics and the total price.",
   "do_not_claim": "When to show ratings, colors or delivery dates; no source found settles that. That this is legal advice, or that it applies outside the regions named in the sources."
 }

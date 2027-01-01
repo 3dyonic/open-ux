@@ -1,0 +1,42 @@
+{
+  "id": "google.nothing-is-added-unasked",
+  "category": "Shopping",
+  "segment": "Shopping",
+  "title": "nothing is added unasked",
+  "name": "Nothing is added to the order that people didn't pick — Google, European Union",
+  "rule": "Insurance, gift wrap, donations and other paid extras start switched off. Only the buyer adds them.",
+  "citation": [
+    {
+      "source": "Google — Merchant Center: checkout requirements",
+      "url": "https://support.google.com/merchants/answer/9158778"
+    },
+    {
+      "source": "European Union — Pricing and payments",
+      "url": "https://europa.eu/youreurope/citizens/consumers/shopping/pricing-payments/index_en.htm"
+    },
+    {
+      "source": "European Union — E-commerce and distance selling",
+      "url": "https://europa.eu/youreurope/business/selling-in-eu/selling-goods-services/ecommerce-distance-selling/index_en.htm"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Every paid extra starts unticked.",
+    "The total changes only when the buyer does something."
+  ],
+  "fail_when": [
+    "A ticked box adds insurance.",
+    "A free trial or donation shows up in the cart by itself."
+  ],
+  "severity": "blocker",
+  "container": "layout_and_data_display",
+  "card": "trust_the_price",
+  "facet": "pressure_is_not_honest",
+  "leaf": "add_nothing_unasked",
+  "overview": "Extras start off.",
+  "apply_when": "Offering paid extras in the cart or checkout.",
+  "not_when": "Free items, and charges the law requires.",
+  "agent_hint": "List extras with an empty checkbox and the price beside each.",
+  "description": "Google treats adding products or services that raise the total at checkout as a violation. In the EU, a ticked box isn't consent, and buyers can claim the money back.",
+  "do_not_claim": "That offering extras is wrong; only adding them unasked is. That this is legal advice, or that it applies outside the regions named in the sources."
+}

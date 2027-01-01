@@ -1,0 +1,37 @@
+{
+  "id": "carbon.empty-results-give-a-way-on",
+  "category": "Shopping",
+  "segment": "Shopping",
+  "title": "empty results give a way on",
+  "name": "No results always comes with a way on — IBM Carbon, VTEX FastStore",
+  "rule": "When a search or filter finds nothing, say so, say what to change, and offer at least one link or button to keep going.",
+  "citation": [
+    {
+      "source": "IBM Carbon — Empty states",
+      "url": "https://carbondesignsystem.com/patterns/empty-states-pattern/"
+    },
+    {
+      "source": "VTEX FastStore — Empty state",
+      "url": "https://developers.vtex.com/docs/guides/faststore/organisms-empty-state"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "The message names the search or filters that found nothing.",
+    "There is at least one action, such as clearing filters or browsing a category."
+  ],
+  "fail_when": [
+    "The page is blank, or says only “0 results”."
+  ],
+  "severity": "major",
+  "container": "navigation_and_wayfinding",
+  "card": "find_a_product",
+  "facet": "search_gives_nothing_back",
+  "leaf": "help_when_nothing_is_found",
+  "overview": "Say what happened and offer the next step.",
+  "apply_when": "Designing empty search, category, cart or wishlist pages.",
+  "not_when": "Pages that failed to load: that is an error, not an empty result.",
+  "agent_hint": "Repeat the search words, then offer: clear filters, check spelling, browse the closest category.",
+  "description": "Carbon says to explain why nothing shows and suggest changing the search or filters. FastStore's own example pairs “Nothing matches with your search” with a button to browse offers.",
+  "do_not_claim": "Which products to offer in place of the missing ones."
+}

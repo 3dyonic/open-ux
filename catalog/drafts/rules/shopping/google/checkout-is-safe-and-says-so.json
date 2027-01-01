@@ -1,0 +1,42 @@
+{
+  "id": "google.checkout-is-safe-and-says-so",
+  "category": "Shopping",
+  "segment": "Shopping",
+  "title": "checkout is safe and says so",
+  "name": "Checkout is secure, and says so where people pay — Google, Stripe",
+  "rule": "Every sign-up and checkout page uses HTTPS. Next to the card field, say in a few words that the payment is secure, with a link to more.",
+  "citation": [
+    {
+      "source": "Google — Merchant Center: checkout requirements",
+      "url": "https://support.google.com/merchants/answer/9158778"
+    },
+    {
+      "source": "Stripe — Security guide",
+      "url": "https://docs.stripe.com/security/guide"
+    },
+    {
+      "source": "Google — Mobile Principles of Retail Apps and Sites (2016)",
+      "url": "https://www.thinkwithgoogle.com/_qs/documents/98/mobile-retail-apps-and-sites-designing-better-experience-for-shoppers.pdf"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "All checkout pages use HTTPS.",
+    "A short security note sits beside the payment fields."
+  ],
+  "fail_when": [
+    "A checkout page loads without HTTPS.",
+    "Made-up security badges."
+  ],
+  "severity": "major",
+  "container": "multi_step_flows",
+  "card": "pay_for_an_order",
+  "facet": "paying_is_hard",
+  "leaf": "show_it_is_safe",
+  "overview": "Be secure, then say it beside the card field.",
+  "apply_when": "Designing sign-up, checkout and payment.",
+  "not_when": "Filling pages with badges.",
+  "agent_hint": "Add a lock and “Your card details are encrypted” by the field.",
+  "description": "Google requires shops in its listings to secure sign-up and checkout. Stripe says payment pages must use TLS 1.2 or later. Google's study of shop sites found that checkouts with no sign of security make people hesitate.",
+  "do_not_claim": "That a badge makes a page secure, or raises sales."
+}

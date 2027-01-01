@@ -1,0 +1,33 @@
+{
+  "id": "shopify.pay-in-parts-shows-the-terms",
+  "category": "Shopping",
+  "segment": "Shopping",
+  "title": "pay in parts shows the terms",
+  "name": "Paying in parts shows the amount and the terms — Shopify",
+  "rule": "Show pay-in-parts beside the full price, never in its place, with the size of each payment and a link to all terms.",
+  "citation": [
+    {
+      "source": "Shopify — Shop Pay Installments",
+      "url": "https://shopify.dev/docs/storefronts/themes/pricing-payments/installments"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "The full price is as visible as the part payment.",
+    "Amount, number of payments and any interest are one click away."
+  ],
+  "fail_when": [
+    "“$12” in large type and “x 12” in small."
+  ],
+  "severity": "major",
+  "container": "multi_step_flows",
+  "card": "pay_for_an_order",
+  "facet": "subscription_is_a_trap",
+  "leaf": "explain_paying_in_parts",
+  "overview": "Full price first, then the parts, then the terms.",
+  "apply_when": "Offering installments or pay later.",
+  "not_when": "Subscriptions: they have their own rule.",
+  "agent_hint": "Write “$120, or 4 payments of $30” with a link to the terms.",
+  "description": "Shopify's banner sits near the product price and under the cart total, and opens the amounts and required disclosures.",
+  "do_not_claim": "That paying in parts is good for buyers, or which disclosures your country requires. That this is legal advice, or that it applies outside the regions named in the sources."
+}

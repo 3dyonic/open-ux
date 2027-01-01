@@ -1,0 +1,38 @@
+{
+  "id": "eu.countdowns-and-low-stock-are-true",
+  "category": "Shopping",
+  "segment": "Shopping",
+  "title": "countdowns and low stock are true",
+  "name": "Countdowns and low-stock notes are true — European Union, UK CMA",
+  "rule": "Show a countdown, “only 3 left” or “12 people are looking” only when it is true now, and comes from real data.",
+  "citation": [
+    {
+      "source": "European Union, Your Europe — Unfair commercial practices",
+      "url": "https://europa.eu/youreurope/citizens/consumers/unfair-treatment/unfair-commercial-practices/index_en.htm"
+    },
+    {
+      "source": "UK CMA — Unfair commercial practices guidance (CMA207), invitations to purchase",
+      "url": "https://www.gov.uk/government/publications/unfair-commercial-practices-cma207/unfair-commercial-practices"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "The offer really ends when the clock does.",
+    "The stock number comes from live stock."
+  ],
+  "fail_when": [
+    "The countdown starts again for the next visitor.",
+    "A low-stock note shows on everything."
+  ],
+  "severity": "blocker",
+  "container": "layout_and_data_display",
+  "card": "trust_the_price",
+  "facet": "pressure_is_not_honest",
+  "leaf": "keep_urgency_true",
+  "overview": "Urgency only from real data.",
+  "apply_when": "Adding a timer, stock count or activity note.",
+  "not_when": "Plain facts with no pressure, such as order by 3 pm for tomorrow.",
+  "agent_hint": "Tie the note to live stock or a fixed end time. If you can't, leave it out.",
+  "description": "The EU names fake countdown timers as an unfair practice. UK guidance gives the same example: a clock that runs out and starts again.",
+  "do_not_claim": "That true urgency is good for shoppers; only that false urgency is banned in these places. That this is legal advice, or that it applies outside the regions named in the sources."
+}

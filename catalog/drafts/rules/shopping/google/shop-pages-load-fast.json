@@ -1,0 +1,41 @@
+{
+  "id": "google.shop-pages-load-fast",
+  "category": "Shopping",
+  "segment": "Shopping",
+  "title": "shop pages load fast",
+  "name": "The main content shows within 2.5 seconds — Google, Shopify",
+  "rule": "On a phone, the main content of home, category and product pages shows within 2.5 seconds for at least three out of four visits.",
+  "citation": [
+    {
+      "source": "Google, web.dev — Web Vitals",
+      "url": "https://web.dev/articles/vitals"
+    },
+    {
+      "source": "Google — Mobile Principles of Retail Apps and Sites (2016)",
+      "url": "https://www.thinkwithgoogle.com/_qs/documents/98/mobile-retail-apps-and-sites-designing-better-experience-for-shoppers.pdf"
+    },
+    {
+      "source": "Shopify — Performance best practices",
+      "url": "https://shopify.dev/docs/storefronts/themes/best-practices/performance"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Largest Contentful Paint is 2.5 seconds or less at the 75th percentile of real visits."
+  ],
+  "fail_when": [
+    "Speed is checked only on a fast computer.",
+    "The main product photo is loaded last."
+  ],
+  "severity": "major",
+  "container": "navigation_and_wayfinding",
+  "card": "find_a_product",
+  "facet": "something_is_in_the_way",
+  "leaf": "load_fast",
+  "overview": "2.5 seconds, for three visits in four, on real phones.",
+  "apply_when": "Building or changing any shop page.",
+  "not_when": "Private admin pages.",
+  "agent_hint": "Load the main photo first, at the right size. Measure with real visits.",
+  "description": "Google sets 2.5 seconds as the mark for a good experience, measured at the 75th percentile. Its study of shop sites found shoppers have little patience for slow ones. Shopify won't list a theme that scores too low on speed.",
+  "do_not_claim": "That the same gain will show up in every shop."
+}

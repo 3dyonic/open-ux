@@ -1,0 +1,33 @@
+{
+  "id": "vtex.comparison-lines-up-the-facts",
+  "category": "Shopping",
+  "segment": "Shopping",
+  "title": "comparison lines up the facts",
+  "name": "Products can be compared side by side — VTEX",
+  "rule": "For products people choose by their specs, let them tick a few in the list and see the same facts lined up in rows.",
+  "citation": [
+    {
+      "source": "VTEX — Product comparison app",
+      "url": "https://developers.vtex.com/docs/apps/vtex.product-comparison"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Products can be picked from the list.",
+    "Each row shows one fact for every product."
+  ],
+  "fail_when": [
+    "People have to open tabs and remember."
+  ],
+  "severity": "minor",
+  "container": "layout_and_data_display",
+  "card": "judge_a_product",
+  "facet": "product_is_hard_to_judge",
+  "leaf": "compare_products",
+  "overview": "Tick, then compare row by row.",
+  "apply_when": "Phones, appliances, tools and other goods with specs.",
+  "not_when": "Goods chosen by looks, such as clothes.",
+  "agent_hint": "Offer compare only in categories with specs, and keep the rows in the same order.",
+  "description": "VTEX's app adds a checkbox to the list and a page that lines up specifications by group, and lets the shop hide rows that don't help.",
+  "do_not_claim": "How many products to compare at once."
+}

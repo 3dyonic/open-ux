@@ -29,8 +29,8 @@
     "The message apologizes but gives no date or no way to cancel."
   ],
   "severity": "major",
-  "container": "multi_step_flows",
-  "card": "shape_a_purchase",
+  "container": "feedback_and_status",
+  "card": "follow_or_return_an_order",
   "facet": "order_goes_quiet",
   "leaf": "keep_people_posted",
   "overview": "Late orders are announced, dated and cancellable.",

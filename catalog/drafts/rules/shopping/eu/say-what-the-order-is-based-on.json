@@ -29,8 +29,8 @@
     "A paid place looks like any other result."
   ],
   "severity": "major",
-  "container": "multi_step_flows",
-  "card": "shape_a_purchase",
+  "container": "navigation_and_wayfinding",
+  "card": "find_a_product",
   "facet": "list_is_hard_to_narrow",
   "leaf": "narrow_and_order_the_list",
   "overview": "The order of a list is named, honest and changeable.",

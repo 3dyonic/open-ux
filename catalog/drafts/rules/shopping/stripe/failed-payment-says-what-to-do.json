@@ -1,0 +1,39 @@
+{
+  "id": "stripe.failed-payment-says-what-to-do",
+  "category": "Shopping",
+  "segment": "Shopping",
+  "title": "failed payment says what to do",
+  "name": "A failed payment says what to do next — Stripe, web.dev",
+  "rule": "When a payment fails, say that nothing was charged if that is true, what to try next, and keep the cart and the form filled in.",
+  "citation": [
+    {
+      "source": "Stripe — Card decline codes",
+      "url": "https://docs.stripe.com/declines/codes"
+    },
+    {
+      "source": "web.dev — Payment and address form best practices",
+      "url": "https://web.dev/articles/payment-and-address-form-best-practices"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "The message gives a next step: check a detail, use another card or call the bank.",
+    "Nothing has to be typed again except the card."
+  ],
+  "fail_when": [
+    "“Something went wrong.”",
+    "The cart or address is lost.",
+    "The message tells a stranger the card was reported stolen."
+  ],
+  "severity": "blocker",
+  "container": "multi_step_flows",
+  "card": "pay_for_an_order",
+  "facet": "paying_is_hard",
+  "leaf": "recover_from_a_failed_payment",
+  "overview": "What happened, what to try, nothing lost.",
+  "apply_when": "Designing payment errors.",
+  "not_when": "Payments still being processed: say that, and don't ask to pay again.",
+  "agent_hint": "Map the decline code to a next step. Keep suspected fraud as a plain “card declined”.",
+  "description": "Stripe lists what to do for each kind of decline, from fixing a number to calling the bank, and says to show suspected fraud as a plain decline. web.dev says to explain what went wrong and how to fix it.",
+  "do_not_claim": "That the bank will give a reason every time: many declines come without one."
+}

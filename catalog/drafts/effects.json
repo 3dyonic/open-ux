@@ -161,6 +161,463 @@
      "url": "https://gwern.net/doc/economics/advertising/2017-browne.pdf"
     }
    ]
+  },
+  {
+   "id": "google.popups-wait-and-close",
+   "evidence": "related",
+   "summary": "Mixed. 91 tests of pop-ups averaged no change in revenue, but single results varied a lot.",
+   "findings": [
+    {
+     "result": "Average change in revenue per visitor: 0.0%, across 91 tests of pop-ups.",
+     "quote": "popup 0.0% 2.0% 50% 34% 91",
+     "setting": "Live tests at many shops, by a company that sells testing software",
+     "read": "full",
+     "source": "Browne and Swarbrick Jones, Qubit (2017): What works in e-commerce",
+     "url": "https://gwern.net/doc/economics/advertising/2017-browne.pdf"
+    }
+   ]
+  },
+  {
+   "id": "amazon.personal-picks-say-why",
+   "evidence": "none",
+   "summary": "No test found of explaining personal picks.",
+   "findings": []
+  },
+  {
+   "id": "shopify.search-suggests-and-forgives-typos",
+   "evidence": "related",
+   "summary": "Expect little. 219 tests of search changes averaged almost no change in revenue. They cover the box and the results, not typos alone.",
+   "findings": [
+    {
+     "result": "Average change in revenue per visitor: −0.2%, across 219 tests of search changes.",
+     "quote": "search -0.2% 0.3% 20% 60% 219",
+     "setting": "Live tests at many shops, by a company that sells testing software",
+     "read": "full",
+     "source": "Browne and Swarbrick Jones, Qubit (2017): What works in e-commerce",
+     "url": "https://gwern.net/doc/economics/advertising/2017-browne.pdf"
+    }
+   ]
+  },
+  {
+   "id": "carbon.empty-results-give-a-way-on",
+   "evidence": "none",
+   "summary": "No test found of no-results pages alone.",
+   "findings": []
+  },
+  {
+   "id": "google.long-lists-load-on-request",
+   "evidence": "none",
+   "summary": "No open test found that compares the three in a shop.",
+   "findings": []
+  },
+  {
+   "id": "google.sale-price-shows-both-prices",
+   "evidence": "related",
+   "summary": "Showing both prices isn’t tested here. One fashion shop raised margins and sales by making discounts harder to find.",
+   "findings": [
+    {
+     "result": "Making discounts harder to find raised one shop’s margins, and even its sales.",
+     "quote": "can improve online retailers’ margins and even increase conversion",
+     "setting": "Live tests at a fashion shop",
+     "read": "abstract",
+     "source": "Ngwe, Ferreira and Teixeira, Journal of Marketing Research (2019): Increasing Search Frictions",
+     "url": "https://doi.org/10.1177/0022243719865516"
+    }
+   ]
+  },
+  {
+   "id": "google.unit-price-beside-price",
+   "evidence": "none",
+   "summary": "No test found.",
+   "findings": []
+  },
+  {
+   "id": "shopify.choosing-an-option-updates-the-page",
+   "evidence": "none",
+   "summary": "No test found.",
+   "findings": []
+  },
+  {
+   "id": "google.photos-show-angles-and-zoom",
+   "evidence": "related",
+   "summary": "Expect little from small changes. 105 tests of images averaged almost no change in revenue. None compares one photo with several.",
+   "findings": [
+    {
+     "result": "Average change in revenue per visitor: −0.2%, across 105 tests of images.",
+     "quote": "image -0.2% 0.4% 34% 40% 105",
+     "setting": "Live tests at many shops, by a company that sells testing software",
+     "read": "full",
+     "source": "Browne and Swarbrick Jones, Qubit (2017): What works in e-commerce",
+     "url": "https://gwern.net/doc/economics/advertising/2017-browne.pdf"
+    }
+   ]
+  },
+  {
+   "id": "google.page-answers-the-buying-questions",
+   "evidence": "none",
+   "summary": "No open test found.",
+   "findings": []
+  },
+  {
+   "id": "google.reviews-show-the-spread",
+   "evidence": "related",
+   "summary": "Likely helpful. 119 tests that showed what other shoppers do averaged 2.3% more revenue. They cover more than reviews.",
+   "findings": [
+    {
+     "result": "Average change in revenue per visitor: +2.3%, across 119 tests of showing what other shoppers do.",
+     "quote": "social proof 2.3% 2.5% 82% 63% 119",
+     "setting": "Live tests at many shops, by a company that sells testing software",
+     "read": "full",
+     "source": "Browne and Swarbrick Jones, Qubit (2017): What works in e-commerce",
+     "url": "https://gwern.net/doc/economics/advertising/2017-browne.pdf"
+    }
+   ]
+  },
+  {
+   "id": "ftc.bad-reviews-are-not-hidden",
+   "evidence": "none",
+   "summary": "No open test found of hiding or showing bad reviews.",
+   "findings": []
+  },
+  {
+   "id": "google.delivery-date-and-cost-before-buying",
+   "evidence": "related",
+   "summary": "Expect little from messages alone. 65 tests of free delivery offers averaged almost no change in revenue. None tests showing a date.",
+   "findings": [
+    {
+     "result": "Average change in revenue per visitor: −0.2%, across 65 tests of free delivery offers.",
+     "quote": "free delivery -0.2% 1.3% 44% 50% 65",
+     "setting": "Live tests at many shops, by a company that sells testing software",
+     "read": "full",
+     "source": "Browne and Swarbrick Jones, Qubit (2017): What works in e-commerce",
+     "url": "https://gwern.net/doc/economics/advertising/2017-browne.pdf"
+    }
+   ]
+  },
+  {
+   "id": "google.pickup-shows-store-and-stock",
+   "evidence": "none",
+   "summary": "No open test found.",
+   "findings": []
+  },
+  {
+   "id": "google.order-ahead-shows-the-date",
+   "evidence": "none",
+   "summary": "No test found.",
+   "findings": []
+  },
+  {
+   "id": "eu.countdowns-and-low-stock-are-true",
+   "evidence": "related",
+   "summary": "Urgency sells, which is why honesty needs a rule. Low-stock notes averaged 2.9% more revenue, countdowns 1.5%. The tests don’t say whether the claims were true.",
+   "findings": [
+    {
+     "result": "Average change in revenue per visitor: +2.9%, across 125 tests of low-stock notes.",
+     "quote": "scarcity 2.9% 2.8% 84% 38% 125",
+     "setting": "Live tests at many shops, by a company that sells testing software",
+     "read": "full",
+     "source": "Browne and Swarbrick Jones, Qubit (2017): What works in e-commerce",
+     "url": "https://gwern.net/doc/economics/advertising/2017-browne.pdf"
+    },
+    {
+     "result": "Average change in revenue per visitor: +1.5%, across 119 tests of time limits.",
+     "quote": "urgency 1.5% 2.8% 70% 36% 119",
+     "setting": "Live tests at many shops, by a company that sells testing software",
+     "read": "full",
+     "source": "Browne and Swarbrick Jones, Qubit (2017): What works in e-commerce",
+     "url": "https://gwern.net/doc/economics/advertising/2017-browne.pdf"
+    }
+   ]
+  },
+  {
+   "id": "google.related-products-before-paying",
+   "evidence": "tested",
+   "summary": "A small gain. 119 tests of product suggestions averaged 0.4% more revenue.",
+   "findings": [
+    {
+     "result": "Average change in revenue per visitor: +0.4%, across 119 tests of product suggestions.",
+     "quote": "product recommendations 0.4% ( 0.1, 0.7) 0.5% ( 0.1, 1.0) 76%",
+     "setting": "Live tests at many shops, by a company that sells testing software",
+     "read": "full",
+     "source": "Browne and Swarbrick Jones, Qubit (2017): What works in e-commerce",
+     "url": "https://gwern.net/doc/economics/advertising/2017-browne.pdf"
+    }
+   ]
+  },
+  {
+   "id": "ebay.save-for-later-without-pressure",
+   "evidence": "none",
+   "summary": "No open test found.",
+   "findings": []
+  },
+  {
+   "id": "google.shop-pages-load-fast",
+   "evidence": "tested",
+   "summary": "Faster pages paid off at two big companies, in cases Google published. Vodafone’s faster page sold 8% more in a live test. eBay saw more items added to carts as search got faster.",
+   "findings": [
+    {
+     "result": "A page with 31% better loading time led to 8% more sales.",
+     "quote": "Vodafone determined that optimizing for Web Vitals generated 8% more sales",
+     "setting": "Live test, published by Google with Vodafone",
+     "read": "full",
+     "source": "web.dev: A 31% improvement in LCP increased sales by 8% (Vodafone)",
+     "url": "https://web.dev/case-studies/vodafone"
+    },
+    {
+     "result": "Every 100 milliseconds faster in search came with 0.5% more items added to carts.",
+     "quote": "for every 100 milliseconds improvement in search page loading time, eBay saw a 0.5% increase",
+     "setting": "eBay’s own figures, published by Google",
+     "read": "full",
+     "source": "web.dev: Shopping for speed on eBay",
+     "url": "https://web.dev/case-studies/shopping-for-speed-on-ebay"
+    }
+   ]
+  },
+  {
+   "id": "google.adding-confirms-and-stays",
+   "evidence": "none",
+   "summary": "No open test found.",
+   "findings": []
+  },
+  {
+   "id": "shopify.cart-can-be-changed-in-place",
+   "evidence": "none",
+   "summary": "No open test found.",
+   "findings": []
+  },
+  {
+   "id": "adobe.cart-is-still-there-later",
+   "evidence": "none",
+   "summary": "No open test found. Adobe says a kept cart can increase sales, and gives no numbers.",
+   "findings": []
+  },
+  {
+   "id": "google.nothing-is-added-unasked",
+   "evidence": "related",
+   "summary": "Expect little. 58 tests of changing default settings averaged almost no change in revenue. They don’t single out paid extras.",
+   "findings": [
+    {
+     "result": "Average change in revenue per visitor: −0.2%, across 58 tests of default settings.",
+     "quote": "default setting changes -0.2% 2.0% 45% 50% 58",
+     "setting": "Live tests at many shops, by a company that sells testing software",
+     "read": "full",
+     "source": "Browne and Swarbrick Jones, Qubit (2017): What works in e-commerce",
+     "url": "https://gwern.net/doc/economics/advertising/2017-browne.pdf"
+    }
+   ]
+  },
+  {
+   "id": "shopify.discounts-show-where-they-apply",
+   "evidence": "none",
+   "summary": "No open test found.",
+   "findings": []
+  },
+  {
+   "id": "google.codes-apply-in-place",
+   "evidence": "none",
+   "summary": "No open test found.",
+   "findings": []
+  },
+  {
+   "id": "vtex.cart-says-what-changed",
+   "evidence": "none",
+   "summary": "No open test found.",
+   "findings": []
+  },
+  {
+   "id": "google.minimums-show-in-the-cart",
+   "evidence": "none",
+   "summary": "No open test found of showing what is missing.",
+   "findings": []
+  },
+  {
+   "id": "google.several-ways-to-pay",
+   "evidence": "none",
+   "summary": "No independent open test found. Payment companies publish their own figures, and they sell the product.",
+   "findings": []
+  },
+  {
+   "id": "google.fast-pay-comes-first",
+   "evidence": "none",
+   "summary": "No independent test found. Google says this raises sales, but sells the button and shows no figures here.",
+   "findings": []
+  },
+  {
+   "id": "google.checkout-is-safe-and-says-so",
+   "evidence": "none",
+   "summary": "No open test found.",
+   "findings": []
+  },
+  {
+   "id": "shopify.delivery-choices-compare-at-a-glance",
+   "evidence": "none",
+   "summary": "No open test found.",
+   "findings": []
+  },
+  {
+   "id": "w3c.order-can-be-checked-and-fixed",
+   "evidence": "none",
+   "summary": "No open test found.",
+   "findings": []
+  },
+  {
+   "id": "eu.last-button-says-pay",
+   "evidence": "related",
+   "summary": "Expect little. 172 tests of button and link wording averaged almost no change in revenue. None singles out the pay button.",
+   "findings": [
+    {
+     "result": "Average change in revenue per visitor: −0.3%, across 172 tests of wording.",
+     "quote": "calls to action -0.3% 0.5% 24% 71% 172",
+     "setting": "Live tests at many shops, by a company that sells testing software",
+     "read": "full",
+     "source": "Browne and Swarbrick Jones, Qubit (2017): What works in e-commerce",
+     "url": "https://gwern.net/doc/economics/advertising/2017-browne.pdf"
+    }
+   ]
+  },
+  {
+   "id": "stripe.failed-payment-says-what-to-do",
+   "evidence": "none",
+   "summary": "No open test found.",
+   "findings": []
+  },
+  {
+   "id": "google.subscription-terms-beside-the-price",
+   "evidence": "none",
+   "summary": "No open test found.",
+   "findings": []
+  },
+  {
+   "id": "google.confirmation-sums-up-the-order",
+   "evidence": "none",
+   "summary": "No open test found.",
+   "findings": []
+  },
+  {
+   "id": "ebay.cancel-until-it-ships",
+   "evidence": "none",
+   "summary": "No open test found.",
+   "findings": []
+  },
+  {
+   "id": "google.help-stays-in-one-place",
+   "evidence": "none",
+   "summary": "No open test found.",
+   "findings": []
+  },
+  {
+   "id": "amazon.return-terms-before-buying",
+   "evidence": "related",
+   "summary": "Free returns raised sales. This test is about who pays, not about where the terms show.",
+   "findings": [
+    {
+     "result": "Offering free returns late in the visit raised purchases by 31.6%, among people who had left without buying.",
+     "quote": "led to significant increases in both purchase rates (18.6% and 31.6%)",
+     "setting": "Live test at an online shop",
+     "read": "abstract",
+     "source": "Manufacturing & Service Operations Management (2025): From Stopping to Shopping",
+     "url": "https://doi.org/10.1287/msom.2024.0779"
+    }
+   ]
+  },
+  {
+   "id": "amazon.refund-shows-amount-and-date",
+   "evidence": "none",
+   "summary": "No open test found.",
+   "findings": []
+  },
+  {
+   "id": "google.menu-leads-to-every-product",
+   "evidence": "related",
+   "summary": "Expect little from small changes. 216 tests of navigation averaged almost no change in revenue.",
+   "findings": [
+    {
+     "result": "Average change in revenue per visitor: −0.2%, across 216 tests of navigation.",
+     "quote": "navigation -0.2% 0.7% 35% 62% 216",
+     "setting": "Live tests at many shops, by a company that sells testing software",
+     "read": "full",
+     "source": "Browne and Swarbrick Jones, Qubit (2017): What works in e-commerce",
+     "url": "https://gwern.net/doc/economics/advertising/2017-browne.pdf"
+    }
+   ]
+  },
+  {
+   "id": "google.shopping-chat-keeps-products-in-view",
+   "evidence": "none",
+   "summary": "No open test found.",
+   "findings": []
+  },
+  {
+   "id": "ebay.clothes-show-real-sizes",
+   "evidence": "none",
+   "summary": "No open test found.",
+   "findings": []
+  },
+  {
+   "id": "vtex.comparison-lines-up-the-facts",
+   "evidence": "none",
+   "summary": "No open test found.",
+   "findings": []
+  },
+  {
+   "id": "vtex.sold-out-offers-an-alert",
+   "evidence": "none",
+   "summary": "No open test found.",
+   "findings": []
+  },
+  {
+   "id": "shopify.video-and-3d-are-marked",
+   "evidence": "none",
+   "summary": "No open test found of marking media.",
+   "findings": []
+  },
+  {
+   "id": "google.shop-says-who-runs-it",
+   "evidence": "none",
+   "summary": "No open test found.",
+   "findings": []
+  },
+  {
+   "id": "shopify.country-and-currency-can-be-changed",
+   "evidence": "none",
+   "summary": "No open test found.",
+   "findings": []
+  },
+  {
+   "id": "shopify.pay-in-parts-shows-the-terms",
+   "evidence": "none",
+   "summary": "No independent open test found.",
+   "findings": []
+  },
+  {
+   "id": "shopify.gift-card-asks-who-and-when",
+   "evidence": "none",
+   "summary": "No open test found.",
+   "findings": []
+  },
+  {
+   "id": "adobe.gifts-can-be-wrapped-and-signed",
+   "evidence": "none",
+   "summary": "No open test found.",
+   "findings": []
+  },
+  {
+   "id": "amazon.return-offers-an-exchange",
+   "evidence": "none",
+   "summary": "No open test found.",
+   "findings": []
+  },
+  {
+   "id": "google.marketing-is-a-separate-choice",
+   "evidence": "none",
+   "summary": "No open test found.",
+   "findings": []
+  },
+  {
+   "id": "ebay.a-problem-can-be-reported-from-the-order",
+   "evidence": "none",
+   "summary": "No open test found.",
+   "findings": []
   }
  ]
 }

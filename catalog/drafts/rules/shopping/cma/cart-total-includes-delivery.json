@@ -28,8 +28,8 @@
     "The cart shows only a subtotal, and delivery is added at checkout."
   ],
   "severity": "major",
-  "container": "multi_step_flows",
-  "card": "shape_a_purchase",
+  "container": "layout_and_data_display",
+  "card": "trust_the_price",
   "facet": "cost_is_a_surprise",
   "leaf": "show_the_full_cost",
   "overview": "Delivery is in the total from the cart onward.",

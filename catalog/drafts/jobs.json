@@ -85,45 +85,36 @@
    ]
   },
   {
-   "id": "shape_a_purchase",
-   "title": "Shape a purchase",
-   "container": "multi_step_flows",
-   "overview": "Help someone choose, pay, follow and return an order without surprises.",
+   "id": "find_a_product",
+   "title": "Find a product",
+   "container": "navigation_and_wayfinding",
+   "overview": "Help someone get from Home or search to a short list of products worth opening.",
    "when": [
     "shop home page",
+    "shop menu or categories",
     "product card",
-    "product page or size picker",
+    "product search",
     "category page filters or sorting",
-    "cart or order summary",
-    "guest checkout",
-    "order status or late delivery",
-    "returns and cancellations"
+    "shop pop-up or promo"
    ],
    "reject": [
     {
-     "id": "design_a_form",
-     "why": "address, payment or other fields"
-    },
-    {
-     "id": "build_a_multi_step_flow",
-     "why": "step order or progress in checkout"
-    },
-    {
      "id": "compose_search",
      "why": "where the search box goes"
+    },
+    {
+     "id": "orient_in_the_place",
+     "why": "menus and breadcrumbs outside a shop"
     }
    ],
    "hints": [
     "shop",
     "store",
     "ecommerce",
-    "e-commerce",
-    "add to cart",
-    "basket",
-    "sold out",
-    "out of stock",
-    "shipping cost",
-    "refund"
+    "catalog",
+    "category",
+    "merchandising",
+    "homepage"
    ],
    "facets": [
     {
@@ -139,25 +130,49 @@
      ]
     },
     {
-     "id": "cards_hide_what_people_compare",
-     "title": "Cards hide what people compare",
+     "id": "something_is_in_the_way",
+     "title": "Something is in the way",
      "leaves": [
       {
-       "id": "show_the_basics_on_every_card",
+       "id": "keep_popups_out_of_the_way",
        "guideline_ids": [
-        "vtex.product-card-shows-the-basics"
+        "google.popups-wait-and-close"
+       ]
+      },
+      {
+       "id": "explain_personal_picks",
+       "guideline_ids": [
+        "amazon.personal-picks-say-why"
+       ]
+      },
+      {
+       "id": "load_fast",
+       "guideline_ids": [
+        "google.shop-pages-load-fast"
        ]
       }
      ]
     },
     {
-     "id": "choice_is_gone_without_a_word",
-     "title": "A choice is gone without a word",
+     "id": "search_gives_nothing_back",
+     "title": "Search gives nothing back",
      "leaves": [
       {
-       "id": "show_what_is_sold_out",
+       "id": "help_people_search",
        "guideline_ids": [
-        "google.sold-out-option-stays-visible"
+        "shopify.search-suggests-and-forgives-typos"
+       ]
+      },
+      {
+       "id": "help_when_nothing_is_found",
+       "guideline_ids": [
+        "carbon.empty-results-give-a-way-on"
+       ]
+      },
+      {
+       "id": "let_people_shop_by_chat",
+       "guideline_ids": [
+        "google.shopping-chat-keeps-products-in-view"
        ]
       }
      ]
@@ -172,9 +187,223 @@
         "carbon.applied-filters-show-and-clear",
         "eu.say-what-the-order-is-based-on"
        ]
+      },
+      {
+       "id": "link_the_whole_range",
+       "guideline_ids": [
+        "google.menu-leads-to-every-product"
+       ]
       }
      ]
     },
+    {
+     "id": "list_has_no_end",
+     "title": "The list has no end",
+     "leaves": [
+      {
+       "id": "show_the_list_in_parts",
+       "guideline_ids": [
+        "google.long-lists-load-on-request"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "cards_hide_what_people_compare",
+     "title": "Cards hide what people compare",
+     "leaves": [
+      {
+       "id": "show_the_basics_on_every_card",
+       "guideline_ids": [
+        "vtex.product-card-shows-the-basics"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "judge_a_product",
+   "title": "Judge if it's right",
+   "container": "layout_and_data_display",
+   "overview": "Help someone decide if this product fits them and when it can arrive.",
+   "when": [
+    "product page",
+    "size or color picker",
+    "product photos",
+    "reviews and ratings",
+    "size chart",
+    "delivery date on a product page"
+   ],
+   "reject": [
+    {
+     "id": "design_a_form",
+     "why": "the fields of a review form"
+    },
+    {
+     "id": "compose_a_data_display",
+     "why": "tables outside a shop"
+    }
+   ],
+   "hints": [
+    "product page",
+    "PDP",
+    "gallery",
+    "variant",
+    "sold out",
+    "out of stock",
+    "reviews"
+   ],
+   "facets": [
+    {
+     "id": "product_is_hard_to_judge",
+     "title": "The product is hard to judge",
+     "leaves": [
+      {
+       "id": "show_it_clearly",
+       "guideline_ids": [
+        "google.photos-show-angles-and-zoom"
+       ]
+      },
+      {
+       "id": "give_the_details",
+       "guideline_ids": [
+        "google.page-answers-the-buying-questions"
+       ]
+      },
+      {
+       "id": "suggest_related_products",
+       "guideline_ids": [
+        "google.related-products-before-paying"
+       ]
+      },
+      {
+       "id": "let_people_save_for_later",
+       "guideline_ids": [
+        "ebay.save-for-later-without-pressure"
+       ]
+      },
+      {
+       "id": "help_people_get_the_size_right",
+       "guideline_ids": [
+        "ebay.clothes-show-real-sizes"
+       ]
+      },
+      {
+       "id": "compare_products",
+       "guideline_ids": [
+        "vtex.comparison-lines-up-the-facts"
+       ]
+      },
+      {
+       "id": "mark_video_and_3d",
+       "guideline_ids": [
+        "shopify.video-and-3d-are-marked"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "choice_is_gone_without_a_word",
+     "title": "A choice is gone without a word",
+     "leaves": [
+      {
+       "id": "show_what_is_sold_out",
+       "guideline_ids": [
+        "google.sold-out-option-stays-visible"
+       ]
+      },
+      {
+       "id": "update_when_an_option_changes",
+       "guideline_ids": [
+        "shopify.choosing-an-option-updates-the-page"
+       ]
+      },
+      {
+       "id": "offer_a_back_in_stock_alert",
+       "guideline_ids": [
+        "vtex.sold-out-offers-an-alert"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "reviews_cannot_be_trusted",
+     "title": "Reviews can't be trusted",
+     "leaves": [
+      {
+       "id": "show_reviews_usefully",
+       "guideline_ids": [
+        "google.reviews-show-the-spread"
+       ]
+      },
+      {
+       "id": "keep_reviews_honest",
+       "guideline_ids": [
+        "ftc.bad-reviews-are-not-hidden"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "delivery_is_a_guess",
+     "title": "Delivery is a guess",
+     "leaves": [
+      {
+       "id": "say_when_it_arrives",
+       "guideline_ids": [
+        "google.delivery-date-and-cost-before-buying"
+       ]
+      },
+      {
+       "id": "offer_store_pickup",
+       "guideline_ids": [
+        "google.pickup-shows-store-and-stock"
+       ]
+      },
+      {
+       "id": "date_what_is_not_here_yet",
+       "guideline_ids": [
+        "google.order-ahead-shows-the-date"
+       ]
+      },
+      {
+       "id": "compare_delivery_choices",
+       "guideline_ids": [
+        "shopify.delivery-choices-compare-at-a-glance"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trust_the_price",
+   "title": "Trust the price and the shop",
+   "container": "layout_and_data_display",
+   "overview": "Show the full price, real savings and who is selling, without pressure.",
+   "when": [
+    "price on a product page",
+    "sale or discount",
+    "countdown or low stock",
+    "paid extras",
+    "who runs the shop"
+   ],
+   "reject": [
+    {
+     "id": "write_the_interface",
+     "why": "wording outside prices and offers"
+    }
+   ],
+   "hints": [
+    "price",
+    "discount",
+    "coupon",
+    "fees",
+    "shipping cost",
+    "urgency"
+   ],
+   "facets": [
     {
      "id": "cost_is_a_surprise",
      "title": "The cost is a surprise",
@@ -184,6 +413,148 @@
        "guideline_ids": [
         "cma.cart-total-includes-delivery",
         "cma.full-price-before-buying"
+       ]
+      },
+      {
+       "id": "show_order_minimums",
+       "guideline_ids": [
+        "google.minimums-show-in-the-cart"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "price_is_hard_to_judge",
+     "title": "The price is hard to judge",
+     "leaves": [
+      {
+       "id": "show_the_saving",
+       "guideline_ids": [
+        "google.sale-price-shows-both-prices"
+       ]
+      },
+      {
+       "id": "show_the_unit_price",
+       "guideline_ids": [
+        "google.unit-price-beside-price"
+       ]
+      },
+      {
+       "id": "show_discounts_line_by_line",
+       "guideline_ids": [
+        "shopify.discounts-show-where-they-apply"
+       ]
+      },
+      {
+       "id": "accept_codes_in_place",
+       "guideline_ids": [
+        "google.codes-apply-in-place"
+       ]
+      },
+      {
+       "id": "let_people_change_country",
+       "guideline_ids": [
+        "shopify.country-and-currency-can-be-changed"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "pressure_is_not_honest",
+     "title": "Pressure isn't honest",
+     "leaves": [
+      {
+       "id": "keep_urgency_true",
+       "guideline_ids": [
+        "eu.countdowns-and-low-stock-are-true"
+       ]
+      },
+      {
+       "id": "add_nothing_unasked",
+       "guideline_ids": [
+        "google.nothing-is-added-unasked"
+       ]
+      },
+      {
+       "id": "say_who_runs_the_shop",
+       "guideline_ids": [
+        "google.shop-says-who-runs-it"
+       ]
+      },
+      {
+       "id": "ask_before_marketing",
+       "guideline_ids": [
+        "google.marketing-is-a-separate-choice"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pay_for_an_order",
+   "title": "Pay without a fight",
+   "container": "multi_step_flows",
+   "overview": "Take someone from cart to a paid order with little typing and no doubt.",
+   "when": [
+    "cart or mini cart",
+    "guest checkout",
+    "payment options",
+    "order review",
+    "failed payment",
+    "subscription signup"
+   ],
+   "reject": [
+    {
+     "id": "design_a_form",
+     "why": "address, payment or other fields"
+    },
+    {
+     "id": "build_a_multi_step_flow",
+     "why": "step order or progress in checkout"
+    }
+   ],
+   "hints": [
+    "add to cart",
+    "basket",
+    "checkout",
+    "payment",
+    "wallet",
+    "subscription"
+   ],
+   "facets": [
+    {
+     "id": "cart_fights_back",
+     "title": "The cart fights back",
+     "leaves": [
+      {
+       "id": "confirm_what_was_added",
+       "guideline_ids": [
+        "google.adding-confirms-and-stays"
+       ]
+      },
+      {
+       "id": "let_people_change_the_cart",
+       "guideline_ids": [
+        "shopify.cart-can-be-changed-in-place"
+       ]
+      },
+      {
+       "id": "keep_the_cart",
+       "guideline_ids": [
+        "adobe.cart-is-still-there-later"
+       ]
+      },
+      {
+       "id": "say_what_changed",
+       "guideline_ids": [
+        "vtex.cart-says-what-changed"
+       ]
+      },
+      {
+       "id": "send_an_order_as_a_gift",
+       "guideline_ids": [
+        "adobe.gifts-can-be-wrapped-and-signed"
        ]
       }
      ]
@@ -201,6 +572,110 @@
      ]
     },
     {
+     "id": "paying_is_hard",
+     "title": "Paying is hard",
+     "leaves": [
+      {
+       "id": "offer_ways_to_pay",
+       "guideline_ids": [
+        "google.several-ways-to-pay"
+       ]
+      },
+      {
+       "id": "put_fast_pay_first",
+       "guideline_ids": [
+        "google.fast-pay-comes-first"
+       ]
+      },
+      {
+       "id": "show_it_is_safe",
+       "guideline_ids": [
+        "google.checkout-is-safe-and-says-so"
+       ]
+      },
+      {
+       "id": "recover_from_a_failed_payment",
+       "guideline_ids": [
+        "stripe.failed-payment-says-what-to-do"
+       ]
+      },
+      {
+       "id": "send_a_gift_card",
+       "guideline_ids": [
+        "shopify.gift-card-asks-who-and-when"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "last_step_is_unclear",
+     "title": "The last step is unclear",
+     "leaves": [
+      {
+       "id": "let_people_check_the_order",
+       "guideline_ids": [
+        "w3c.order-can-be-checked-and-fixed"
+       ]
+      },
+      {
+       "id": "say_what_the_button_does",
+       "guideline_ids": [
+        "eu.last-button-says-pay"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "subscription_is_a_trap",
+     "title": "The terms are a trap",
+     "leaves": [
+      {
+       "id": "state_the_terms",
+       "guideline_ids": [
+        "google.subscription-terms-beside-the-price"
+       ]
+      },
+      {
+       "id": "explain_paying_in_parts",
+       "guideline_ids": [
+        "shopify.pay-in-parts-shows-the-terms"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "follow_or_return_an_order",
+   "title": "Follow, change or return it",
+   "container": "feedback_and_status",
+   "overview": "Keep someone informed after paying, and let them cancel, return or get help.",
+   "when": [
+    "order confirmation",
+    "order status or late delivery",
+    "canceling an order",
+    "returns, exchanges and refunds",
+    "shop help"
+   ],
+   "reject": [
+    {
+     "id": "compose_feedback",
+     "why": "short messages outside an order"
+    },
+    {
+     "id": "protect_destructive_and_leave",
+     "why": "confirming a delete"
+    }
+   ],
+   "hints": [
+    "order",
+    "tracking",
+    "refund",
+    "return",
+    "cancel"
+   ],
+   "facets": [
+    {
      "id": "order_goes_quiet",
      "title": "The order goes quiet",
      "leaves": [
@@ -209,6 +684,18 @@
        "guideline_ids": [
         "ftc.late-delivery-offers-wait-or-cancel",
         "google.order-shows-step-date-and-tracking"
+       ]
+      },
+      {
+       "id": "confirm_the_order",
+       "guideline_ids": [
+        "google.confirmation-sums-up-the-order"
+       ]
+      },
+      {
+       "id": "keep_help_in_reach",
+       "guideline_ids": [
+        "google.help-stays-in-one-place"
        ]
       }
      ]
@@ -221,6 +708,36 @@
        "id": "make_returns_easy_to_start",
        "guideline_ids": [
         "eu.return-starts-from-the-order"
+       ]
+      },
+      {
+       "id": "cancel_before_it_ships",
+       "guideline_ids": [
+        "ebay.cancel-until-it-ships"
+       ]
+      },
+      {
+       "id": "show_return_terms_early",
+       "guideline_ids": [
+        "amazon.return-terms-before-buying"
+       ]
+      },
+      {
+       "id": "follow_the_refund",
+       "guideline_ids": [
+        "amazon.refund-shows-amount-and-date"
+       ]
+      },
+      {
+       "id": "offer_an_exchange",
+       "guideline_ids": [
+        "amazon.return-offers-an-exchange"
+       ]
+      },
+      {
+       "id": "report_a_problem",
+       "guideline_ids": [
+        "ebay.a-problem-can-be-reported-from-the-order"
        ]
       }
      ]

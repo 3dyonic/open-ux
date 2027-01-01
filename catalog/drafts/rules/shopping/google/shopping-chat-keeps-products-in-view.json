@@ -1,0 +1,35 @@
+{
+  "id": "google.shopping-chat-keeps-products-in-view",
+  "category": "Shopping",
+  "segment": "Shopping",
+  "title": "shopping chat keeps products in view",
+  "name": "A shopping chat keeps the products in view — Google Cloud",
+  "rule": "A chat or assistant shows real products as cards or updates the list beside it. It asks when a request is vague, and people can fold it away.",
+  "citation": [
+    {
+      "source": "Google Cloud — Conversational search: user experience guide",
+      "url": "https://docs.cloud.google.com/retail/conversational_search_backup/conversational-commerce-ux-guide"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "Products stay visible and usable while the chat is open.",
+    "A vague request gets a question, not a random list.",
+    "When it can't help, it says so and offers another way."
+  ],
+  "fail_when": [
+    "The chat covers the whole shop.",
+    "It answers in text with no products to open."
+  ],
+  "severity": "major",
+  "container": "navigation_and_wayfinding",
+  "card": "find_a_product",
+  "facet": "search_gives_nothing_back",
+  "leaf": "let_people_shop_by_chat",
+  "overview": "Products in view, questions when vague, easy to close.",
+  "apply_when": "Adding an AI assistant or chat to a shop.",
+  "not_when": "Customer service chat about an order.",
+  "agent_hint": "Put the chat in a side panel, and update the product list as it answers.",
+  "description": "Google Cloud's guide for shopping by conversation asks for collapsible panels, results in cards or the main list, clarifying questions, and alternatives in place of “no results”.",
+  "do_not_claim": "That shoppers want a chat. Google sells this product."
+}

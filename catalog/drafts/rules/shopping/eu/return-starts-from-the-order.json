@@ -29,8 +29,8 @@
     "A reason is required to continue."
   ],
   "severity": "major",
-  "container": "multi_step_flows",
-  "card": "shape_a_purchase",
+  "container": "feedback_and_status",
+  "card": "follow_or_return_an_order",
   "facet": "way_back_is_hidden",
   "leaf": "make_returns_easy_to_start",
   "overview": "Starting a return is as easy as buying.",

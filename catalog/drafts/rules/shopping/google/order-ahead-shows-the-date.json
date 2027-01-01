@@ -1,0 +1,37 @@
+{
+  "id": "google.order-ahead-shows-the-date",
+  "category": "Shopping",
+  "segment": "Shopping",
+  "title": "order ahead shows the date",
+  "name": "Items to order ahead show when they ship — Google, US FTC",
+  "rule": "A product that can be ordered but isn't in stock says so, and shows the date it is expected to ship, before the buy button.",
+  "citation": [
+    {
+      "source": "Google — Merchant Center: landing page requirements",
+      "url": "https://support.google.com/merchants/answer/4752265"
+    },
+    {
+      "source": "US FTC — Mail, Internet, or Telephone Order Merchandise Rule, 16 CFR 435.2(b)",
+      "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-435"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "The page says preorder or backorder in words.",
+    "An expected date or month is shown."
+  ],
+  "fail_when": [
+    "The delay shows up only in an email after paying."
+  ],
+  "severity": "major",
+  "container": "layout_and_data_display",
+  "card": "judge_a_product",
+  "facet": "delivery_is_a_guess",
+  "leaf": "date_what_is_not_here_yet",
+  "overview": "Say it's not here yet, and when it will be.",
+  "apply_when": "Selling anything before it is in stock.",
+  "not_when": "Sold-out goods nobody can order: see the sold-out rule.",
+  "agent_hint": "Change the button to “Preorder” and write “Ships May 6” above it.",
+  "description": "Google requires the expected shipping date on the page for preorders and backorders, or an estimate when the date isn't exact. US rules let a shop take an order only if it reasonably expects to ship in the time it states, or 30 days.",
+  "do_not_claim": "What to do when the date slips: the late delivery rule covers that. That this is legal advice, or that it applies outside the regions named in the sources."
+}

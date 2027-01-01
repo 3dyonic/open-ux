@@ -1,0 +1,37 @@
+{
+  "id": "adobe.cart-is-still-there-later",
+  "category": "Shopping",
+  "segment": "Shopping",
+  "title": "cart is still there later",
+  "name": "The cart is still there when people come back — Adobe Commerce, W3C",
+  "rule": "A cart stays filled when someone leaves and comes back, even after being signed out. If it will expire, say when.",
+  "citation": [
+    {
+      "source": "Adobe Commerce — Cart persistence",
+      "url": "https://experienceleague.adobe.com/en/docs/commerce-admin/stores-sales/point-of-purchase/cart/cart-persistent"
+    },
+    {
+      "source": "W3C — WCAG 2.2: Timeouts",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/timeouts.html"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Items are still there the next day on the same device.",
+    "If there is a time limit, it is shown."
+  ],
+  "fail_when": [
+    "The cart empties when the session ends, with no warning."
+  ],
+  "severity": "major",
+  "container": "multi_step_flows",
+  "card": "pay_for_an_order",
+  "facet": "cart_fights_back",
+  "leaf": "keep_the_cart",
+  "overview": "Keep the cart, or say when it ends.",
+  "apply_when": "Designing carts, sign-out and sessions.",
+  "not_when": "Held seats or tickets, which need a clear timer.",
+  "agent_hint": "Save the cart on the device for guests and in the account for members.",
+  "description": "Adobe Commerce can keep a cart after the signed-in session ends. W3C asks sites to warn people when inactivity will lose their data, unless it is kept for more than 20 hours.",
+  "do_not_claim": "How many days to keep it. Adobe's feature covers signed-in customers, not guests."
+}

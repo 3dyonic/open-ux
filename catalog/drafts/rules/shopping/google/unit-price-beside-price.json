@@ -1,0 +1,37 @@
+{
+  "id": "google.unit-price-beside-price",
+  "category": "Shopping",
+  "segment": "Shopping",
+  "title": "unit price beside price",
+  "name": "Goods sold by weight or size show a unit price — Google, Shopify",
+  "rule": "Food, drink, cosmetics and other goods sold by weight, volume or length show the price per unit beside the price, on cards and on the page.",
+  "citation": [
+    {
+      "source": "Google — Merchant Center: unit pricing",
+      "url": "https://support.google.com/merchants/answer/6324455"
+    },
+    {
+      "source": "Shopify — Unit pricing",
+      "url": "https://shopify.dev/docs/storefronts/themes/pricing-payments/unit-pricing"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "The price per kilo, liter or meter sits beside the price.",
+    "Similar products use the same unit."
+  ],
+  "fail_when": [
+    "Two pack sizes can only be compared by doing the math."
+  ],
+  "severity": "minor",
+  "container": "layout_and_data_display",
+  "card": "trust_the_price",
+  "facet": "price_is_hard_to_judge",
+  "leaf": "show_the_unit_price",
+  "overview": "Price per unit, next to the price.",
+  "apply_when": "Selling food, perfume, flooring, office supplies or anything in several pack sizes.",
+  "not_when": "One-off items, such as a chair.",
+  "agent_hint": "Add “$4.20 / kg” under the price, with one unit per category.",
+  "description": "Google says the unit price lets people see the exact cost per unit, and that the EU, UK, Australia and New Zealand require it for some goods. Shopify supports unit prices for each product option.",
+  "do_not_claim": "Which goods need it: that is set by each country. That this is legal advice, or that it applies outside the regions named in the sources."
+}

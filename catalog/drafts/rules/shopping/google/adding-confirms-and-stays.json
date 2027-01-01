@@ -1,0 +1,42 @@
+{
+  "id": "google.adding-confirms-and-stays",
+  "category": "Shopping",
+  "segment": "Shopping",
+  "title": "adding confirms and stays",
+  "name": "Adding to the cart is confirmed, and people stay where they are — Google, W3C, VTEX FastStore",
+  "rule": "After “Add to cart”, say what was added, update the cart count and stay on the page. Screen readers hear it too.",
+  "citation": [
+    {
+      "source": "Google — Mobile Principles of Retail Apps and Sites (2016)",
+      "url": "https://www.thinkwithgoogle.com/_qs/documents/98/mobile-retail-apps-and-sites-designing-better-experience-for-shoppers.pdf"
+    },
+    {
+      "source": "W3C — WCAG 2.2: Status messages",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html"
+    },
+    {
+      "source": "VTEX FastStore — Cart sidebar",
+      "url": "https://developers.vtex.com/docs/guides/faststore/organisms-cart-sidebar"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "A message names the product, and the count goes up.",
+    "People can keep shopping without going back."
+  ],
+  "fail_when": [
+    "Adding jumps straight to the cart or checkout.",
+    "Nothing visible changes."
+  ],
+  "severity": "major",
+  "container": "multi_step_flows",
+  "card": "pay_for_an_order",
+  "facet": "cart_fights_back",
+  "leaf": "confirm_what_was_added",
+  "overview": "Confirm, count, and stay.",
+  "apply_when": "Designing the add to cart button and mini cart.",
+  "not_when": "“Buy now” buttons, which go to checkout on purpose.",
+  "agent_hint": "Show “Added: blue shirt, M” with links to the cart and to keep shopping.",
+  "description": "Google's study of shop sites says to confirm the item was added and let people keep shopping. W3C uses a cart count as its example of a message screen readers must announce. FastStore opens a side panel over the page.",
+  "do_not_claim": "That staying on the page sells more than going to the cart."
+}

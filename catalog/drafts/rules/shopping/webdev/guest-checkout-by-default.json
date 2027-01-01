@@ -28,7 +28,7 @@
   ],
   "severity": "major",
   "container": "multi_step_flows",
-  "card": "shape_a_purchase",
+  "card": "pay_for_an_order",
   "facet": "buying_needs_an_account",
   "leaf": "let_people_buy_as_guests",
   "overview": "Guest checkout is the default.",

@@ -1,0 +1,36 @@
+{
+  "id": "google.minimums-show-in-the-cart",
+  "category": "Shopping",
+  "segment": "Shopping",
+  "title": "minimums show in the cart",
+  "name": "Order minimums show before checkout — VTEX FastStore, Google",
+  "rule": "If an order has a minimum, or delivery is free above an amount, the cart says so and how much is missing.",
+  "citation": [
+    {
+      "source": "VTEX FastStore — Cart sidebar",
+      "url": "https://developers.vtex.com/docs/guides/faststore/organisms-cart-sidebar"
+    },
+    {
+      "source": "Google — Merchant Center: checkout requirements",
+      "url": "https://support.google.com/merchants/answer/9158778"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "The cart shows the minimum and the amount still missing."
+  ],
+  "fail_when": [
+    "The minimum shows up as an error at checkout."
+  ],
+  "severity": "major",
+  "container": "layout_and_data_display",
+  "card": "trust_the_price",
+  "facet": "cost_is_a_surprise",
+  "leaf": "show_order_minimums",
+  "overview": "Say the minimum, and how far off it is.",
+  "apply_when": "Shops with a minimum order or a free delivery level.",
+  "not_when": "Shops with neither.",
+  "agent_hint": "Write “$12 more for free delivery” above the total.",
+  "description": "Google asks shops to declare any minimum order value. FastStore uses the message bar in its cart for free delivery levels.",
+  "do_not_claim": "That a free delivery level raises the order size."
+}

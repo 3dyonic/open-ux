@@ -1,0 +1,33 @@
+{
+  "id": "vtex.sold-out-offers-an-alert",
+  "category": "Shopping",
+  "segment": "Shopping",
+  "title": "sold out offers an alert",
+  "name": "A sold-out product offers an email when it is back — VTEX FastStore",
+  "rule": "When a product or option is sold out but will return, show an email field in place of the buy button, and say what the email will be used for.",
+  "citation": [
+    {
+      "source": "VTEX FastStore — Out of stock",
+      "url": "https://developers.vtex.com/docs/guides/faststore/organisms-out-of-stock"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "The sold-out page has a way to be told.",
+    "The message names the exact option."
+  ],
+  "fail_when": [
+    "A dead end: “Sold out” and nothing else."
+  ],
+  "severity": "minor",
+  "container": "layout_and_data_display",
+  "card": "judge_a_product",
+  "facet": "choice_is_gone_without_a_word",
+  "leaf": "offer_a_back_in_stock_alert",
+  "overview": "Sold out, with a way to hear when it's back.",
+  "apply_when": "Products that will be restocked.",
+  "not_when": "Products gone for good: suggest similar ones.",
+  "agent_hint": "Write “Tell me when M is back”, and use the address only for that.",
+  "description": "FastStore's out-of-stock part tells people the product is out and offers to notify them by email.",
+  "do_not_claim": "That alerts lead to sales. Using the address only for this is our advice."
+}

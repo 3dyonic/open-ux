@@ -33,8 +33,8 @@
     "Gray styling is the only sign that an option is sold out."
   ],
   "severity": "major",
-  "container": "multi_step_flows",
-  "card": "shape_a_purchase",
+  "container": "layout_and_data_display",
+  "card": "judge_a_product",
   "facet": "choice_is_gone_without_a_word",
   "leaf": "show_what_is_sold_out",
   "overview": "Sold-out options stay in view, turned off and named.",

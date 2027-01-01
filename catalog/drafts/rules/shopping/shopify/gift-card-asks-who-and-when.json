@@ -1,0 +1,33 @@
+{
+  "id": "shopify.gift-card-asks-who-and-when",
+  "category": "Shopping",
+  "segment": "Shopping",
+  "title": "gift card asks who and when",
+  "name": "A gift card asks who it's for and when to send it — Shopify",
+  "rule": "When buying a gift card, people can add the recipient's name and email, a message and a sending date. Without a date, say it is sent right away.",
+  "citation": [
+    {
+      "source": "Shopify — Gift card recipient form",
+      "url": "https://shopify.dev/docs/storefronts/themes/product-merchandising/gift-cards"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Name, email, message and date are on the product page.",
+    "The page says when it will be sent."
+  ],
+  "fail_when": [
+    "The card goes to the buyer, who wasn't told."
+  ],
+  "severity": "minor",
+  "container": "multi_step_flows",
+  "card": "pay_for_an_order",
+  "facet": "paying_is_hard",
+  "leaf": "send_a_gift_card",
+  "overview": "Who, what to say, and when.",
+  "apply_when": "Selling digital gift cards.",
+  "not_when": "Cards people print or carry.",
+  "agent_hint": "Start with “Send to someone else?” and open the four fields.",
+  "description": "Shopify's gift card form has exactly these fields: the recipient's email and name, a message, and a date. With no date, the card goes out at once.",
+  "do_not_claim": "How to design a printed gift card."
+}

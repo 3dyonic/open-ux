@@ -1,0 +1,42 @@
+{
+  "id": "google.subscription-terms-beside-the-price",
+  "category": "Shopping",
+  "segment": "Shopping",
+  "title": "subscription terms beside the price",
+  "name": "A subscription says what it costs, how often, and how it ends — Google, US Congress",
+  "rule": "Beside the price, say how much is charged, how often, when a trial turns paid and how to cancel. Repeat it by the pay button, before card details.",
+  "citation": [
+    {
+      "source": "Google — Merchant Center: subscription cost",
+      "url": "https://support.google.com/merchants/answer/7437904"
+    },
+    {
+      "source": "US Congress — Online subscriptions law, 15 U.S.C. 8403",
+      "url": "https://www.law.cornell.edu/uscode/text/15/8403"
+    },
+    {
+      "source": "Google — Play policy: subscriptions",
+      "url": "https://support.google.com/googleplay/android-developer/answer/9900533"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Price, period, renewal and how to cancel are beside the price.",
+    "A one-time purchase is clearly separate."
+  ],
+  "fail_when": [
+    "“Free trial” with the later price in small print.",
+    "Subscribe is picked by default and not pointed out."
+  ],
+  "severity": "blocker",
+  "container": "multi_step_flows",
+  "card": "pay_for_an_order",
+  "facet": "subscription_is_a_trap",
+  "leaf": "state_the_terms",
+  "overview": "Amount, period, renewal, exit.",
+  "apply_when": "Selling anything that charges again.",
+  "not_when": "One-time purchases.",
+  "agent_hint": "Write “$18 every month. Cancel any time in your account” under the price.",
+  "description": "Google asks for the subscription price and period on the page, with each option kept separate. US law requires all key terms before card details are taken, and clear consent.",
+  "do_not_claim": "Every country's rules on renewals and reminders. That this is legal advice, or that it applies outside the regions named in the sources."
+}

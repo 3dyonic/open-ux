@@ -1,0 +1,42 @@
+{
+  "id": "google.related-products-before-paying",
+  "category": "Shopping",
+  "segment": "Shopping",
+  "title": "related products before paying",
+  "name": "Related products show while people are still choosing — Google, Shopify, Adobe Commerce",
+  "rule": "Show similar products and add-ons on the product page or in the cart, below the main content and labelled as suggestions. Not after paying.",
+  "citation": [
+    {
+      "source": "Google — Mobile Principles of Retail Apps and Sites (2016)",
+      "url": "https://www.thinkwithgoogle.com/_qs/documents/98/mobile-retail-apps-and-sites-designing-better-experience-for-shoppers.pdf"
+    },
+    {
+      "source": "Shopify — Related products",
+      "url": "https://shopify.dev/docs/storefronts/themes/product-merchandising/recommendations/related-products"
+    },
+    {
+      "source": "Adobe Commerce — Product relationships",
+      "url": "https://experienceleague.adobe.com/en/docs/commerce-admin/marketing/promotions/product-relationships/product-relationships"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "Suggestions sit below the product or the cart items.",
+    "The title says what they are, such as “Goes with this”."
+  ],
+  "fail_when": [
+    "Suggestions push the product or the total out of view.",
+    "They only show after the order is placed."
+  ],
+  "severity": "minor",
+  "container": "layout_and_data_display",
+  "card": "judge_a_product",
+  "facet": "product_is_hard_to_judge",
+  "leaf": "suggest_related_products",
+  "overview": "Suggest while choosing, without getting in the way.",
+  "apply_when": "Adding recommendations to a shop.",
+  "not_when": "The payment step: keep it clear.",
+  "agent_hint": "Alternatives on the product page, add-ons in the cart.",
+  "description": "Google's study of shop sites found suggestions help on product pages and in the cart, and do nothing after paying. Shopify puts them on the product page under “You might also like”. Adobe Commerce splits them into related, better and last-minute products.",
+  "do_not_claim": "How many to show."
+}

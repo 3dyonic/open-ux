@@ -1,0 +1,38 @@
+{
+  "id": "ebay.cancel-until-it-ships",
+  "category": "Shopping",
+  "segment": "Shopping",
+  "title": "cancel until it ships",
+  "name": "An order can be canceled until it ships — eBay, Shopify",
+  "rule": "Until an order ships, its page shows a cancel option. Once it has shipped, the page says so and points to returns instead.",
+  "citation": [
+    {
+      "source": "eBay — How buyers can cancel an order",
+      "url": "https://www.ebay.com/help/buying/buy-now/canceling-order?id=4004"
+    },
+    {
+      "source": "Shopify — Self-serve returns and cancellations",
+      "url": "https://help.shopify.com/en/manual/orders/self-serve-returns"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Cancel is on the order page while it can still work.",
+    "After that, the page says why not and what to do."
+  ],
+  "fail_when": [
+    "Canceling means finding an email address.",
+    "The option is gone with no reason."
+  ],
+  "severity": "major",
+  "container": "feedback_and_status",
+  "card": "follow_or_return_an_order",
+  "facet": "way_back_is_hidden",
+  "leaf": "cancel_before_it_ships",
+  "overview": "Cancel until it ships, then point to returns.",
+  "apply_when": "Designing order pages and order emails.",
+  "not_when": "Goods made to order, if said before buying.",
+  "agent_hint": "Show “Cancel order” until dispatch, then swap it for “Return when it arrives”.",
+  "description": "eBay puts cancel in the purchase history and explains when it no longer works. Shopify lets customers ask to cancel what hasn't shipped, from the order page.",
+  "do_not_claim": "That every request must be accepted: on eBay the seller decides. That this is legal advice, or that it applies outside the regions named in the sources."
+}

@@ -1,0 +1,42 @@
+{
+  "id": "google.pickup-shows-store-and-stock",
+  "category": "Shopping",
+  "segment": "Shopping",
+  "title": "pickup shows store and stock",
+  "name": "Store pickup shows which store has it, and when — Google, Shopify",
+  "rule": "If people can pick up in a store, the product page says which store has this exact option and when it will be ready. People can change the store.",
+  "citation": [
+    {
+      "source": "Google — Mobile Principles of Retail Apps and Sites (2016)",
+      "url": "https://www.thinkwithgoogle.com/_qs/documents/98/mobile-retail-apps-and-sites-designing-better-experience-for-shoppers.pdf"
+    },
+    {
+      "source": "Shopify — Pickup availability",
+      "url": "https://shopify.dev/docs/storefronts/themes/delivery-fulfillment/pickup-availability"
+    },
+    {
+      "source": "Google — Merchant Center: landing page requirements",
+      "url": "https://support.google.com/merchants/answer/4752265"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Stock is shown for a named store and the picked option.",
+    "The store can be changed without leaving the page."
+  ],
+  "fail_when": [
+    "Pickup shows up only at checkout.",
+    "The nearest store is set and can't be changed."
+  ],
+  "severity": "major",
+  "container": "layout_and_data_display",
+  "card": "judge_a_product",
+  "facet": "delivery_is_a_guess",
+  "leaf": "offer_store_pickup",
+  "overview": "Named store, this option, ready when.",
+  "apply_when": "Shops with physical stores or pickup points.",
+  "not_when": "Online-only shops.",
+  "agent_hint": "Show “Ready today at Main Street” with a “Change store” link.",
+  "description": "Google's study of shop sites asks for store stock on the product page and an easy way to pick another store. Shopify shows where the current option can be picked up and how long it takes.",
+  "do_not_claim": "That pickup raises sales."
+}

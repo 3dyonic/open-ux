@@ -1,0 +1,37 @@
+{
+  "id": "amazon.personal-picks-say-why",
+  "category": "Shopping",
+  "segment": "Shopping",
+  "title": "personal picks say why",
+  "name": "Personal picks say what they are based on — Amazon, eBay",
+  "rule": "A row of personal picks says what it is based on, such as what you looked at, and links to a way to change or remove picks.",
+  "citation": [
+    {
+      "source": "Amazon — Recommendations",
+      "url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=GE4KRSZ4KAZZB4BV"
+    },
+    {
+      "source": "eBay — Recommender systems at eBay",
+      "url": "https://www.ebay.ie/help/account/recommender-services-ebay/recommender-systems-ebay?id=5415"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "The row's title or a link beside it says why these products are shown.",
+    "People can remove a pick or change the settings."
+  ],
+  "fail_when": [
+    "A row says “For you” and nothing explains it."
+  ],
+  "severity": "minor",
+  "container": "navigation_and_wayfinding",
+  "card": "find_a_product",
+  "facet": "something_is_in_the_way",
+  "leaf": "explain_personal_picks",
+  "overview": "Say why it was picked, and let people change it.",
+  "apply_when": "Showing recommended or recently viewed products.",
+  "not_when": "Rows everyone sees, such as new arrivals: name them as that.",
+  "agent_hint": "Title the row by its reason, for example “Because you viewed running shoes”.",
+  "description": "Amazon and eBay both publish what their picks are based on. Amazon helps people remove items from their recommendations, and eBay lets people adjust how their activity is used. Neither says how the row itself should be worded: that part is ours.",
+  "do_not_claim": "That Amazon or eBay word each row this way, or that explaining picks raises sales."
+}

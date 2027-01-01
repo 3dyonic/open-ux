@@ -1,0 +1,37 @@
+{
+  "id": "google.long-lists-load-on-request",
+  "category": "Shopping",
+  "segment": "Shopping",
+  "title": "long lists load on request",
+  "name": "Long lists load more when people ask — GOV.UK Design System, Google",
+  "rule": "Long product lists use pages or a “load more” button, and show how many products there are. They don't load forever on their own.",
+  "citation": [
+    {
+      "source": "GOV.UK Design System — Pagination",
+      "url": "https://design-system.service.gov.uk/components/pagination/"
+    },
+    {
+      "source": "Google — Search Central: pagination and loading more",
+      "url": "https://developers.google.com/search/docs/specialty/ecommerce/pagination-and-incremental-page-loading"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "People can reach the footer.",
+    "The total number of products is shown."
+  ],
+  "fail_when": [
+    "New products load by themselves each time someone nears the bottom."
+  ],
+  "severity": "minor",
+  "container": "navigation_and_wayfinding",
+  "card": "find_a_product",
+  "facet": "list_has_no_end",
+  "leaf": "show_the_list_in_parts",
+  "overview": "Pages or “load more”, with a total.",
+  "apply_when": "Designing category or search result lists.",
+  "not_when": "Short lists that fit on one page.",
+  "agent_hint": "Use a “load more” button that says “24 of 132”.",
+  "description": "GOV.UK says to avoid loading content by itself as people near the end of the page. Google sets out the trade-offs: pages show how big the list is and where you are, and a “load more” button can carry the total.",
+  "do_not_claim": "That endless scroll always fails; Google calls it intuitive and lists its costs too."
+}

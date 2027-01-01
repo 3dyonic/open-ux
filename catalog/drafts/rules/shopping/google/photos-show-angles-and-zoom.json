@@ -1,0 +1,42 @@
+{
+  "id": "google.photos-show-angles-and-zoom",
+  "category": "Shopping",
+  "segment": "Shopping",
+  "title": "photos show angles and zoom",
+  "name": "Several photos, from different angles, that people can zoom — Google, eBay",
+  "rule": "Show the exact product in several photos: different angles, details and the product in use. Let people zoom as far as they like.",
+  "citation": [
+    {
+      "source": "Google — Merchant Center: additional images",
+      "url": "https://support.google.com/merchants/answer/6324370"
+    },
+    {
+      "source": "eBay — Adding pictures to your listings",
+      "url": "https://www.ebay.com/help/selling/listings/adding-pictures-listings?id=4148"
+    },
+    {
+      "source": "Google — Mobile Principles of Retail Apps and Sites (2016)",
+      "url": "https://www.thinkwithgoogle.com/_qs/documents/98/mobile-retail-apps-and-sites-designing-better-experience-for-shoppers.pdf"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "There is more than one photo, including one in use or for scale.",
+    "People control how far and where to zoom."
+  ],
+  "fail_when": [
+    "One small photo.",
+    "Zoom jumps to a fixed size or spot."
+  ],
+  "severity": "major",
+  "container": "layout_and_data_display",
+  "card": "judge_a_product",
+  "facet": "product_is_hard_to_judge",
+  "leaf": "show_it_clearly",
+  "overview": "Several real photos, with zoom people control.",
+  "apply_when": "Designing a product gallery.",
+  "not_when": "Goods with nothing to see, such as a gift card.",
+  "agent_hint": "Order the photos: whole product, angles, details, in use. Add pinch and click zoom.",
+  "description": "Google Merchant Center uses extra images for angles and for the product in use. eBay says several good pictures are one of the best ways to attract buyers. Google's study of shop sites found a fixed zoom level frustrates people. FastStore has a gallery with thumbnails.",
+  "do_not_claim": "How many photos are enough, or that more photos raise sales."
+}

@@ -1,0 +1,42 @@
+{
+  "id": "google.page-answers-the-buying-questions",
+  "category": "Shopping",
+  "segment": "Shopping",
+  "title": "page answers the buying questions",
+  "name": "The page answers what it is, what it's made of and if it fits — Google, UK CMA",
+  "rule": "The product page says what the product is, its size, material, main features and what is in the box, in plain words.",
+  "citation": [
+    {
+      "source": "Google — Merchant Center: product description",
+      "url": "https://support.google.com/merchants/answer/6324468"
+    },
+    {
+      "source": "Google — Mobile Principles of Retail Apps and Sites (2016)",
+      "url": "https://www.thinkwithgoogle.com/_qs/documents/98/mobile-retail-apps-and-sites-designing-better-experience-for-shoppers.pdf"
+    },
+    {
+      "source": "UK CMA — Unfair commercial practices guidance (CMA207), invitations to purchase",
+      "url": "https://www.gov.uk/government/publications/unfair-commercial-practices-cma207/unfair-commercial-practices"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "Size, material and main features are on the page as text.",
+    "Clothes and furniture show real measurements."
+  ],
+  "fail_when": [
+    "Key facts are only inside a picture.",
+    "Measurements are missing."
+  ],
+  "severity": "major",
+  "container": "layout_and_data_display",
+  "card": "judge_a_product",
+  "facet": "product_is_hard_to_judge",
+  "leaf": "give_the_details",
+  "overview": "The facts people need to decide, as text.",
+  "apply_when": "Writing or laying out a product page.",
+  "not_when": "Marketing stories: they can sit lower down.",
+  "agent_hint": "List the facts first: what it is, size, material, what's included.",
+  "description": "Google asks for features, technical details and how the product looks. Its study of shop sites found missing details frustrate people. UK guidance says an offer with a price must give the main characteristics.",
+  "do_not_claim": "Exactly which facts each kind of product needs. That this is legal advice, or that it applies outside the regions named in the sources."
+}

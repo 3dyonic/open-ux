@@ -1,0 +1,37 @@
+{
+  "id": "shopify.discounts-show-where-they-apply",
+  "category": "Shopping",
+  "segment": "Shopping",
+  "title": "discounts show where they apply",
+  "name": "Each discount shows where it applies — Shopify, VTEX FastStore",
+  "rule": "Show a discount on the item it belongs to, and a discount on the whole order between subtotal and total. Name each one and its amount.",
+  "citation": [
+    {
+      "source": "Shopify — Discounts",
+      "url": "https://shopify.dev/docs/storefronts/themes/pricing-payments/discounts"
+    },
+    {
+      "source": "VTEX FastStore — Order summary",
+      "url": "https://developers.vtex.com/docs/guides/faststore/molecules-order-summary"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Every discount has a name and an amount.",
+    "Order discounts sit between subtotal and total."
+  ],
+  "fail_when": [
+    "The total is lower than the sum and nothing says why."
+  ],
+  "severity": "major",
+  "container": "layout_and_data_display",
+  "card": "trust_the_price",
+  "facet": "price_is_hard_to_judge",
+  "leaf": "show_discounts_line_by_line",
+  "overview": "Name it, price it, put it where it applies.",
+  "apply_when": "Designing a cart, checkout or receipt with discounts.",
+  "not_when": "Orders with no discounts.",
+  "agent_hint": "Cross out the old line price, name the discount under it, and list order discounts above the total.",
+  "description": "Shopify's rules put item discounts with the item and order discounts between subtotal and total, each with its amount. FastStore's order summary lists discounts too.",
+  "do_not_claim": "That showing discounts raises sales."
+}

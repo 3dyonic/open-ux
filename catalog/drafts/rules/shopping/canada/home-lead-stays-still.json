@@ -29,14 +29,14 @@
     "A banner changes by itself and can't be stopped."
   ],
   "severity": "major",
-  "container": "multi_step_flows",
-  "card": "shape_a_purchase",
+  "container": "navigation_and_wayfinding",
+  "card": "find_a_product",
   "facet": "home_hides_its_main_message",
   "leaf": "lead_home_with_something_still",
   "overview": "Lead Home with one thing that doesn't move.",
   "apply_when": "Designing the top of a shop's Home.",
   "not_when": "An image gallery people chose to open.",
   "agent_hint": "Choose one lead, show it as a still block with a plain link, and put the rest in rows below it.",
-  "description": "In a Canadian government study, 89% of participants failed to find a checklist shown in a banner carousel; with a plain text link instead, all of them found it. web.dev says autoplay is rarely a good choice, and WCAG asks for a way to pause such movement. ",
+  "description": "In a Canadian government study, 89% of participants failed to find a checklist shown in a banner carousel; with a plain text link instead, all of them found it. web.dev says autoplay is rarely a good choice, and WCAG asks for a way to pause such movement.",
   "do_not_claim": "Whether offers, categories or personal picks should lead; no fair test was found. That these sources tested shops."
 }

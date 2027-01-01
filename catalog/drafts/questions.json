@@ -1,0 +1,67 @@
+{
+ "ask": [
+  {
+   "id": "trying_to",
+   "question": "Who is this for, and what are they trying to get done?"
+  },
+  {
+   "id": "stuck_when",
+   "question": "Where do they get stuck or give up?"
+  },
+  {
+   "id": "business_wants",
+   "question": "Where does the business want something different from them?"
+  },
+  {
+   "id": "mistake_costs",
+   "question": "What does a mistake cost them?"
+  }
+ ],
+ "topics": [
+  {
+   "container": "e_commerce",
+   "jobs": [
+    {
+     "card": "find_a_product",
+     "hard_part": "Too much to look through, and things in the way.",
+     "trying_to": "Find a few products worth a look, with or without a name in mind.",
+     "stuck_when": "Search finds nothing, filters reset, or a pop-up covers the page.",
+     "business_wants": "To push certain products, offers and sign-ups.",
+     "mistake_costs": "Time. People leave thinking the shop doesn’t have it."
+    },
+    {
+     "card": "judge_a_product",
+     "hard_part": "They can’t touch it, try it on or ask anyone.",
+     "trying_to": "Be sure it fits, suits them and comes in time.",
+     "stuck_when": "The size is a guess, photos are few, or reviews look too good.",
+     "business_wants": "To hide weak spots: bad reviews, low stock, slow delivery.",
+     "mistake_costs": "The wrong item, then a return."
+    },
+    {
+     "card": "trust_the_price",
+     "hard_part": "What earns the shop more can mislead the shopper.",
+     "trying_to": "Know what they will really pay, and to whom.",
+     "stuck_when": "Fees show up late, or a timer rushes them.",
+     "business_wants": "To show a low price first and add to it later.",
+     "mistake_costs": "Money, and trust in the shop."
+    },
+    {
+     "card": "pay_for_an_order",
+     "hard_part": "Typing, doubt and dead ends, right at the end.",
+     "trying_to": "Pay quickly and safely, and be done.",
+     "stuck_when": "An account is forced, the card fails, or the cart is gone.",
+     "business_wants": "To collect accounts, data and extra sales.",
+     "mistake_costs": "Paying twice, or the wrong order, or none at all."
+    },
+    {
+     "card": "follow_or_return_an_order",
+     "hard_part": "Once the shop has the money, it can go quiet.",
+     "trying_to": "Know where it is, and get out if it goes wrong.",
+     "stuck_when": "Nobody says it is late, or how to send it back.",
+     "business_wants": "To keep the money and avoid calls.",
+     "mistake_costs": "Money, and having to chase the shop for it."
+    }
+   ]
+  }
+ ]
+}

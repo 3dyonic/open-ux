@@ -1,0 +1,42 @@
+{
+  "id": "ftc.bad-reviews-are-not-hidden",
+  "category": "Shopping",
+  "segment": "Shopping",
+  "title": "bad reviews are not hidden",
+  "name": "Bad reviews aren't hidden, and the shop says how it checks reviews — US Federal Trade Commission, European Union, Amazon",
+  "rule": "Never hide, edit or hold back reviews because they are negative. Say how you check that reviewers are real buyers, and mark reviews that were paid for.",
+  "citation": [
+    {
+      "source": "US Federal Trade Commission — Consumer reviews rule, 16 CFR 465.7",
+      "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-465"
+    },
+    {
+      "source": "European Union, Your Europe — Unfair commercial practices",
+      "url": "https://europa.eu/youreurope/citizens/consumers/unfair-treatment/unfair-commercial-practices/index_en.htm"
+    },
+    {
+      "source": "Amazon — Customer reviews",
+      "url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=G3UA5WC5S5UUKB5G"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "Low scores are published under the same rules as high ones.",
+    "The page says how reviews are checked."
+  ],
+  "fail_when": [
+    "Negative reviews are held back or buried.",
+    "The wording of a review was changed by the shop."
+  ],
+  "severity": "blocker",
+  "container": "layout_and_data_display",
+  "card": "judge_a_product",
+  "facet": "reviews_cannot_be_trusted",
+  "leaf": "keep_reviews_honest",
+  "overview": "Publish the bad with the good, and say how you check.",
+  "apply_when": "Showing any customer reviews or ratings.",
+  "not_when": "Removing reviews for abuse or spam, under one rule for all scores.",
+  "agent_hint": "Add a line by the reviews: “All reviews are from verified buyers. We publish every score.”",
+  "description": "US rules ban giving the impression that reviews shown are all of them when negative ones are held back. The EU requires shops to say how they check that reviewers are real buyers, and bans changing reviews. Amazon asks for favorable and unfavorable opinions.",
+  "do_not_claim": "That honesty costs or earns sales. That this is legal advice, or that it applies outside the regions named in the sources."
+}

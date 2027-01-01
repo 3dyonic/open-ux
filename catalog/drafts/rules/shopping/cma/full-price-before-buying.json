@@ -27,8 +27,8 @@
     "A charge that cannot be avoided first appears in the cart or at checkout."
   ],
   "severity": "blocker",
-  "container": "multi_step_flows",
-  "card": "shape_a_purchase",
+  "container": "layout_and_data_display",
+  "card": "trust_the_price",
   "facet": "cost_is_a_surprise",
   "leaf": "show_the_full_cost",
   "overview": "No unavoidable charge appears later than the price.",

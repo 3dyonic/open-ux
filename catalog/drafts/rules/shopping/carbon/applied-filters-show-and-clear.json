@@ -29,8 +29,8 @@
     "Filters can only be undone one by one inside the panel."
   ],
   "severity": "major",
-  "container": "multi_step_flows",
-  "card": "shape_a_purchase",
+  "container": "navigation_and_wayfinding",
+  "card": "find_a_product",
   "facet": "list_is_hard_to_narrow",
   "leaf": "narrow_and_order_the_list",
   "overview": "People can see and undo what narrows the list.",

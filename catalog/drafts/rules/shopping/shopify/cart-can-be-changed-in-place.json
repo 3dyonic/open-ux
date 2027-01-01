@@ -1,0 +1,41 @@
+{
+  "id": "shopify.cart-can-be-changed-in-place",
+  "category": "Shopping",
+  "segment": "Shopping",
+  "title": "cart can be changed in place",
+  "name": "Quantity and removal work in the cart itself — Shopify, Google, VTEX FastStore",
+  "rule": "In the cart, people can change the quantity and remove an item right there. The total updates at once.",
+  "citation": [
+    {
+      "source": "Shopify — Cart template",
+      "url": "https://shopify.dev/docs/storefronts/themes/architecture/templates/cart"
+    },
+    {
+      "source": "Google — Mobile Principles of Retail Apps and Sites (2016)",
+      "url": "https://www.thinkwithgoogle.com/_qs/documents/98/mobile-retail-apps-and-sites-designing-better-experience-for-shoppers.pdf"
+    },
+    {
+      "source": "VTEX FastStore — Cart item",
+      "url": "https://developers.vtex.com/docs/guides/faststore/molecules-cart-item"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Every line has a quantity control and a labelled way to remove it.",
+    "Totals change without going back a step."
+  ],
+  "fail_when": [
+    "Changing the quantity means returning to the product page."
+  ],
+  "severity": "major",
+  "container": "multi_step_flows",
+  "card": "pay_for_an_order",
+  "facet": "cart_fights_back",
+  "leaf": "let_people_change_the_cart",
+  "overview": "Edit in place, total follows.",
+  "apply_when": "Designing a cart or mini cart.",
+  "not_when": "Goods sold one per person: show the limit.",
+  "agent_hint": "Put quantity and “Remove” on every line, and offer undo after removing.",
+  "description": "Shopify says customers should be able to remove an item and change its quantity in the cart. Google's study of shop sites found people get frustrated when they can't fix mistakes there. FastStore builds the quantity control into the cart line.",
+  "do_not_claim": "That an undo step is required; none of the sources asks for it."
+}

@@ -1,0 +1,34 @@
+{
+  "id": "amazon.return-offers-an-exchange",
+  "category": "Shopping",
+  "segment": "Shopping",
+  "title": "return offers an exchange",
+  "name": "A return offers an exchange, not only a refund — Amazon",
+  "rule": "When someone returns a product, offer another size, color or a replacement beside the refund. The refund stays just as easy to pick.",
+  "citation": [
+    {
+      "source": "Amazon — Refund timelines",
+      "url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=GKQNFKFK5CF3C54B"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Exchange and refund sit side by side.",
+    "The new item's stock and date show before choosing."
+  ],
+  "fail_when": [
+    "Only store credit is offered.",
+    "Refund is hidden behind the exchange."
+  ],
+  "severity": "minor",
+  "container": "feedback_and_status",
+  "card": "follow_or_return_an_order",
+  "facet": "way_back_is_hidden",
+  "leaf": "offer_an_exchange",
+  "overview": "Swap or refund, equally easy.",
+  "apply_when": "Designing the return steps.",
+  "not_when": "Goods that can't be swapped, such as one-offs.",
+  "agent_hint": "Ask what people want: another size, the same again, or the money back.",
+  "description": "Amazon offers a replacement or an exchange in place of a refund for some items.",
+  "do_not_claim": "That exchanges keep sales. Keeping the refund equally easy is our addition."
+}

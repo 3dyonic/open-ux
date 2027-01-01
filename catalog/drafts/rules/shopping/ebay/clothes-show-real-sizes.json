@@ -1,0 +1,38 @@
+{
+  "id": "ebay.clothes-show-real-sizes",
+  "category": "Shopping",
+  "segment": "Shopping",
+  "title": "clothes show real sizes",
+  "name": "Clothes come with a size chart, and the size the model wears — eBay, Google",
+  "rule": "Beside the size picker, link to a size chart for this product or brand, and say what size the model is wearing.",
+  "citation": [
+    {
+      "source": "eBay — Checklist for a clothing listing",
+      "url": "https://export.ebay.com/en/first-steps/manage-listings/the-perfect-clothing-ad/"
+    },
+    {
+      "source": "Google — Mobile Principles of Retail Apps and Sites (2016)",
+      "url": "https://www.thinkwithgoogle.com/_qs/documents/98/mobile-retail-apps-and-sites-designing-better-experience-for-shoppers.pdf"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "The chart is one click from the picker, and comes back to the same place.",
+    "The photo says the model's size."
+  ],
+  "fail_when": [
+    "One general chart for every brand.",
+    "The chart opens another page and loses the choice."
+  ],
+  "severity": "major",
+  "container": "layout_and_data_display",
+  "card": "judge_a_product",
+  "facet": "product_is_hard_to_judge",
+  "leaf": "help_people_get_the_size_right",
+  "overview": "A chart for this product, by the picker.",
+  "apply_when": "Selling clothes, shoes or anything worn.",
+  "not_when": "One-size products.",
+  "agent_hint": "Link “Size chart” beside the sizes. Add “Model wears M”. Show what buyers say about fit.",
+  "description": "eBay tells clothing sellers that size charts differ between models even in one country, and to write which size the model wears. Google's study of shop sites says collected feedback about sizing helps people decide.",
+  "do_not_claim": "Which measurements to list, or that a chart cuts returns. Where to place the link is our advice."
+}

@@ -1,0 +1,41 @@
+{
+  "id": "eu.last-button-says-pay",
+  "category": "Shopping",
+  "segment": "Shopping",
+  "title": "last button says pay",
+  "name": "The last button says that it charges you — European Union, GOV.UK, Google",
+  "rule": "The button that places the order says so: “Pay $48” or “Order and pay”. The total is right beside it. Earlier buttons never charge.",
+  "citation": [
+    {
+      "source": "European Union — E-commerce and distance selling",
+      "url": "https://europa.eu/youreurope/business/selling-in-eu/selling-goods-services/ecommerce-distance-selling/index_en.htm"
+    },
+    {
+      "source": "GOV.UK — Online and distance selling for businesses",
+      "url": "https://www.gov.uk/online-and-distance-selling-for-businesses"
+    },
+    {
+      "source": "Google — Google Pay: UX best practices",
+      "url": "https://developers.google.com/pay/api/web/guides/ux-best-practices"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "The final button uses the word pay or buy.",
+    "The total sits next to it."
+  ],
+  "fail_when": [
+    "The button that charges the card says “Continue” or “Confirm”."
+  ],
+  "severity": "blocker",
+  "container": "multi_step_flows",
+  "card": "pay_for_an_order",
+  "facet": "last_step_is_unclear",
+  "leaf": "say_what_the_button_does",
+  "overview": "Say pay, next to the total.",
+  "apply_when": "Labelling checkout buttons.",
+  "not_when": "Saving a card without charging it: say that instead.",
+  "agent_hint": "Label it “Pay” with the amount. Call earlier steps by where they lead.",
+  "description": "EU guidance says the button must show its function and gives “Order & Pay” as an example. UK guidance suggests “pay now”. Google Pay shows “Pay” instead of “Continue” when it charges at once.",
+  "do_not_claim": "That the amount has to be inside the button; that is our advice. That this is legal advice, or that it applies outside the regions named in the sources."
+}

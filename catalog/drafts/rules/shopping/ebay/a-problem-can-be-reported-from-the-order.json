@@ -1,0 +1,38 @@
+{
+  "id": "ebay.a-problem-can-be-reported-from-the-order",
+  "category": "Shopping",
+  "segment": "Shopping",
+  "title": "a problem can be reported from the order",
+  "name": "A missing, broken or wrong item can be reported from the order — eBay, GOV.UK",
+  "rule": "The order page has a way to say the item never came, is broken or isn't what was ordered. It offers a replacement or a full refund.",
+  "citation": [
+    {
+      "source": "eBay — How buyers can cancel an order",
+      "url": "https://www.ebay.com/help/buying/buy-now/canceling-order?id=4004"
+    },
+    {
+      "source": "GOV.UK — Accepting returns and giving refunds",
+      "url": "https://www.gov.uk/accepting-returns-and-giving-refunds"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Each of the three problems can be picked from the order.",
+    "The page says what happens next and by when."
+  ],
+  "fail_when": [
+    "The only choice is a normal return at the buyer's cost.",
+    "The problem has to be explained by email."
+  ],
+  "severity": "blocker",
+  "container": "feedback_and_status",
+  "card": "follow_or_return_an_order",
+  "facet": "way_back_is_hidden",
+  "leaf": "report_a_problem",
+  "overview": "Three problems, one place, a real fix.",
+  "apply_when": "Designing order pages and help.",
+  "not_when": "Changed your mind: that is a normal return.",
+  "agent_hint": "Add “Problem with this order?” beside tracking, and lead with what went wrong.",
+  "description": "eBay lets buyers report an item that hasn't arrived once the delivery date has passed. UK rules require a full refund for items that are faulty, not as described or don't do what they should.",
+  "do_not_claim": "Which proof a shop may ask for. That this is legal advice, or that it applies outside the regions named in the sources."
+}

@@ -1,0 +1,37 @@
+{
+  "id": "ebay.save-for-later-without-pressure",
+  "category": "Shopping",
+  "segment": "Shopping",
+  "title": "save for later without pressure",
+  "name": "People can save a product without buying it — eBay, VTEX",
+  "rule": "Cards and product pages have a labelled way to save a product to a list. The list is easy to find, and shows when something saved is no longer for sale.",
+  "citation": [
+    {
+      "source": "eBay — Your Watchlist",
+      "url": "https://www.ebay.com/help/buying/search-tips/watchlist?id=4046"
+    },
+    {
+      "source": "VTEX — Wishlist app",
+      "url": "https://developers.vtex.com/docs/apps/vtex.wish-list"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Saving works from both the card and the product page.",
+    "The list has a place in the menu or account."
+  ],
+  "fail_when": [
+    "The only way to keep a product is to put it in the cart."
+  ],
+  "severity": "minor",
+  "container": "layout_and_data_display",
+  "card": "judge_a_product",
+  "facet": "product_is_hard_to_judge",
+  "leaf": "let_people_save_for_later",
+  "overview": "Save, find again, and see what changed.",
+  "apply_when": "Shops where people compare or come back.",
+  "not_when": "Quick repeat buys, such as groceries: reorder fits better.",
+  "agent_hint": "Put a heart with the label “Save” on cards and pages, and a “Saved” link by the cart.",
+  "description": "eBay's Watchlist lets people keep an item while they decide, and filter active from ended listings. VTEX's wishlist app adds a heart to product lists and pages, and a page for the list in the account.",
+  "do_not_claim": "That saving leads to buying."
+}

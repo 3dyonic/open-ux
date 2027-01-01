@@ -1,0 +1,33 @@
+{
+  "id": "shopify.country-and-currency-can-be-changed",
+  "category": "Shopping",
+  "segment": "Shopping",
+  "title": "country and currency can be changed",
+  "name": "People can change country, language and currency — Shopify",
+  "rule": "If the shop sells in several countries, show the current one in the header or footer and let people change it. Country and language are separate choices.",
+  "citation": [
+    {
+      "source": "Shopify — Country and language selectors",
+      "url": "https://shopify.dev/docs/storefronts/themes/markets/multiple-currencies-languages"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "The current country and currency are visible.",
+    "Changing them keeps the person on the same product."
+  ],
+  "fail_when": [
+    "People are sent to another country's shop and can't go back."
+  ],
+  "severity": "major",
+  "container": "layout_and_data_display",
+  "card": "trust_the_price",
+  "facet": "price_is_hard_to_judge",
+  "leaf": "let_people_change_country",
+  "overview": "Show the guess, let people change it.",
+  "apply_when": "Shops that sell in several countries or languages.",
+  "not_when": "Shops that sell in one.",
+  "agent_hint": "Write “Ships to Canada, CAD” in the header with a link to change it.",
+  "description": "Shopify says that when a shop has several currencies or languages, customers should be able to choose, with one selector for each. It suggests the header, footer or menu.",
+  "do_not_claim": "That guessing by location is wrong: Shopify does it, and keeps the choice."
+}

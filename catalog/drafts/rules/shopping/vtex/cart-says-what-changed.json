@@ -1,0 +1,42 @@
+{
+  "id": "vtex.cart-says-what-changed",
+  "category": "Shopping",
+  "segment": "Shopping",
+  "title": "cart says what changed",
+  "name": "The cart says when stock or price has changed — VTEX FastStore, Shopify, Google",
+  "rule": "If an item in the cart sells out, runs short or changes price, say so on that line before checkout. Don't remove or swap it without a word.",
+  "citation": [
+    {
+      "source": "VTEX FastStore — Cart item",
+      "url": "https://developers.vtex.com/docs/guides/faststore/molecules-cart-item"
+    },
+    {
+      "source": "Shopify — Cart API",
+      "url": "https://shopify.dev/docs/api/ajax/reference/cart"
+    },
+    {
+      "source": "Google — Merchant Center: checkout requirements",
+      "url": "https://support.google.com/merchants/answer/9158778"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "A sold-out item is marked on its line.",
+    "If fewer are left than asked for, the cart says how many it kept."
+  ],
+  "fail_when": [
+    "An item is gone with no message.",
+    "The problem shows up only after paying."
+  ],
+  "severity": "major",
+  "container": "multi_step_flows",
+  "card": "pay_for_an_order",
+  "facet": "cart_fights_back",
+  "leaf": "say_what_changed",
+  "overview": "Say what changed, on the line it changed.",
+  "apply_when": "Designing carts that can sit for hours or days.",
+  "not_when": "Goods held for the buyer until a timer ends.",
+  "agent_hint": "Mark the line “Sold out”, leave it out of the total, and offer to save or replace it.",
+  "description": "FastStore says to mark clearly when a cart item is no longer available. Shopify keeps as many as it has when someone asks for too many, and returns a message to show. Google says the price must not go up at checkout.",
+  "do_not_claim": "That the shop has to hold stock for a cart."
+}

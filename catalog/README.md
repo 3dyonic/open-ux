@@ -102,8 +102,9 @@ Citation and rationale are two verticals. A **rule** says who recommends somethi
 `drafts/` holds cited guidelines, and the job for them, waiting for review. The loader only reads `rules/` and the live `jobs.json`, so no MCP tool, pack or index returns a draft.
 
 - `drafts/rules/{category}/{source}/{file}.json`: same shape as a rule.
-- `drafts/jobs.json`: two draft Cards. `set_type_and_color` (Set type and color) has three Leaves: `set_readable_text`, `keep_enough_contrast`, `back_up_color`. `shape_a_purchase` (Shape a purchase) has eight: `lead_home_with_something_still`, `show_the_basics_on_every_card`, `show_what_is_sold_out`, `narrow_and_order_the_list`, `show_the_full_cost`, `let_people_buy_as_guests`, `keep_people_posted`, `make_returns_easy_to_start`. The two hierarchy drafts point at the live Card `compose_the_layout`.
+- `drafts/jobs.json`: six draft Cards. `set_type_and_color` (Set type and color) has three Leaves: `set_readable_text`, `keep_enough_contrast`, `back_up_color`. Five follow a shopper: `find_a_product`, `judge_a_product`, `trust_the_price`, `pay_for_an_order`, `follow_or_return_an_order`. The two hierarchy drafts point at the live Card `compose_the_layout`.
 
+- `drafts/questions.json`: the four questions every topic starts from, and the answers for each shopping job. See *Start from the job*.
 - `drafts/effects.json`: what each shopping draft does to sales. `evidence` is `tested` (this rule), `related` (something close) or `none`. A finding is a fact with a link, never a promise of return, and it never decides a rule: full prices up front cost one site about 20% of revenue, and the rule stays. `read` says whether the paper or only its abstract was read.
 - `drafts/places.json`: where the live rules apply, across 15 containers and their parts.
 
@@ -111,7 +112,20 @@ Place tags work in two layers. A rule is `shared` unless its own text limits it 
 
 To publish a draft rule: move it under `rules/` and add its id to its Leaf in `jobs.json`. To publish the Card: move it into `jobs.json`, and add its id and Leaves to the locked lists in `jobs.py` and `schema.json`. Then point `text_legibility`, `visual_crowding`, `text_contrast` and `color_vision_deficiency` at its Leaves: until then they link to the closest live Leaf.
 
-The eleven shopping drafts cite two to four sources each. Companies that run or serve shops and design systems come first, then law and official guidance; a study stands alone only when it is a real authority. Company pages show practice, not proof of sales, and most have no open license: link to them and keep quotes short. Several drafts rest on law for the US, UK or EU: `do_not_claim` says where a rule stops.
+The 65 shopping drafts cite one to four sources each. Companies that run or serve shops and design systems come first, then law and official guidance; a study stands alone only when it is a real authority. One good source is enough to start a rule; eleven rest on one source page and need a second. Company pages show practice, not proof of sales, and most have no open license: link to them and keep quotes short. Several drafts rest on law for the US, UK or EU: `do_not_claim` says where a rule stops.
+
+### Start from the job
+
+Curating a topic starts with four questions, before any source is opened:
+
+1. Who is this for, and what are they trying to get done?
+2. Where do they get stuck or give up?
+3. Where does the business want something different from them?
+4. What does a mistake cost them?
+
+The answers name the jobs, the jobs become Cards, and each place people get stuck should end up as a Leaf with a rule. A job with no rule, or rules with one source, is where to look next. The answers in `drafts/questions.json` are ours, not citations.
+
+The same four questions are meant to open the MCP harness: an agent would answer them for its own task, then pull the rules for the jobs they point at. No tool returns them yet.
 
 Three drafts give different line lengths (45–90, 65 and 75 characters). That is on purpose: each is what its source says.
 

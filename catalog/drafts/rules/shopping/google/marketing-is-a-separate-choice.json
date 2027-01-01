@@ -1,0 +1,34 @@
+{
+  "id": "google.marketing-is-a-separate-choice",
+  "category": "Shopping",
+  "segment": "Shopping",
+  "title": "marketing is a separate choice",
+  "name": "Marketing is a separate choice, never part of paying — Google",
+  "rule": "Buying never signs someone up for emails or texts. Ask on its own, with the box empty, and let the order go through either way.",
+  "citation": [
+    {
+      "source": "Google — Google Pay: UX best practices",
+      "url": "https://developers.google.com/pay/api/web/guides/ux-best-practices"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "The marketing box starts empty.",
+    "The order works the same if it stays empty."
+  ],
+  "fail_when": [
+    "Placing the order signs people up.",
+    "The box is ticked, or its wording is turned around."
+  ],
+  "severity": "major",
+  "container": "layout_and_data_display",
+  "card": "trust_the_price",
+  "facet": "pressure_is_not_honest",
+  "leaf": "ask_before_marketing",
+  "overview": "Ask separately, start empty.",
+  "apply_when": "Checkout, accounts and order emails.",
+  "not_when": "Messages about the order itself, such as tracking.",
+  "agent_hint": "Ask after paying: “Want news from us?” with an empty box.",
+  "description": "Google Pay lets shops use its data only for the current order, and asks for separate, clear consent outside checkout for anything else.",
+  "do_not_claim": "What consent law requires in each country. Google's rule covers data from its own button. That this is legal advice, or that it applies outside the regions named in the sources."
+}
