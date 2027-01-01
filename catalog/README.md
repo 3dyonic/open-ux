@@ -102,7 +102,7 @@ Citation and rationale are two verticals. A **rule** says who recommends somethi
 `drafts/` holds cited guidelines, and the job for them, waiting for review. The loader only reads `rules/` and the live `jobs.json`, so no MCP tool, pack or index returns a draft.
 
 - `drafts/rules/{category}/{source}/{file}.json`: same shape as a rule.
-- `drafts/jobs.json`: two draft Cards. `set_type_and_color` (Set type and color) has three Leaves: `set_readable_text`, `keep_enough_contrast`, `back_up_color`. `shape_a_purchase` (Shape a purchase) has six: `show_what_is_sold_out`, `narrow_and_order_the_list`, `show_the_full_cost`, `let_people_buy_as_guests`, `keep_people_posted`, `make_returns_easy_to_start`. The two hierarchy drafts point at the live Card `compose_the_layout`.
+- `drafts/jobs.json`: two draft Cards. `set_type_and_color` (Set type and color) has three Leaves: `set_readable_text`, `keep_enough_contrast`, `back_up_color`. `shape_a_purchase` (Shape a purchase) has eight: `lead_home_with_something_still`, `show_the_basics_on_every_card`, `show_what_is_sold_out`, `narrow_and_order_the_list`, `show_the_full_cost`, `let_people_buy_as_guests`, `keep_people_posted`, `make_returns_easy_to_start`. The two hierarchy drafts point at the live Card `compose_the_layout`.
 
 - `drafts/places.json`: where the live rules apply, across 15 containers and their parts.
 
@@ -110,7 +110,7 @@ Place tags work in two layers. A rule is `shared` unless its own text limits it 
 
 To publish a draft rule: move it under `rules/` and add its id to its Leaf in `jobs.json`. To publish the Card: move it into `jobs.json`, and add its id and Leaves to the locked lists in `jobs.py` and `schema.json`. Then point `text_legibility`, `visual_crowding`, `text_contrast` and `color_vision_deficiency` at its Leaves: until then they link to the closest live Leaf.
 
-The nine shopping drafts each cite at least three sources for one claim. Several are law or official guidance for the US, UK, EU or Ireland: `do_not_claim` says where a rule stops. The `webdev.guest-checkout-by-default` draft cites a consultation version of the EDPB text; check for a final one before publishing.
+The eleven shopping drafts each cite at least three sources for one claim. Several are law or official guidance for the US, UK, EU or Ireland: `do_not_claim` says where a rule stops. The `webdev.guest-checkout-by-default` draft cites a consultation version of the EDPB text; check for a final one before publishing.
 
 Three drafts give different line lengths (45–90, 65 and 75 characters). That is on purpose: each is what its source says.
 

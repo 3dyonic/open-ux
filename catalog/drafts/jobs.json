@@ -90,6 +90,8 @@
    "container": "multi_step_flows",
    "overview": "Help someone choose, pay, follow and return an order without surprises.",
    "when": [
+    "shop home page",
+    "product card",
     "product page or size picker",
     "category page filters or sorting",
     "cart or order summary",
@@ -124,6 +126,30 @@
     "refund"
    ],
    "facets": [
+    {
+     "id": "home_hides_its_main_message",
+     "title": "Home hides its main message",
+     "leaves": [
+      {
+       "id": "lead_home_with_something_still",
+       "guideline_ids": [
+        "canada.home-lead-stays-still"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "cards_hide_what_people_compare",
+     "title": "Cards hide what people compare",
+     "leaves": [
+      {
+       "id": "show_the_basics_on_every_card",
+       "guideline_ids": [
+        "vtex.product-card-shows-the-basics"
+       ]
+      }
+     ]
+    },
     {
      "id": "choice_is_gone_without_a_word",
      "title": "A choice is gone without a word",

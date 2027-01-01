@@ -1,0 +1,46 @@
+{
+  "id": "canada.home-lead-stays-still",
+  "category": "Shopping",
+  "segment": "Shopping",
+  "title": "home lead stays still",
+  "name": "The main thing on Home sits near the top and stays still — Government of Canada, web.dev, W3C, De Leon-Martinez and others (2026)",
+  "rule": "The most important thing on Home sits near the top and stays still. It is not one slide in a banner that moves by itself.",
+  "citation": [
+    {
+      "source": "Government of Canada — Avoid promotional carousels",
+      "url": "https://blog.canada.ca/2021/10/08/promotional-carousels.html"
+    },
+    {
+      "source": "web.dev — Best practices for carousels",
+      "url": "https://web.dev/articles/carousel-best-practices"
+    },
+    {
+      "source": "W3C — Understanding WCAG 2.2, 2.2.2 Pause, Stop, Hide",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html"
+    },
+    {
+      "source": "De Leon-Martinez and others (2026) — Eye tracking of carousel browsing",
+      "url": "https://arxiv.org/abs/2507.10135"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "The main message or link is visible on arrival, without waiting or swiping.",
+    "Anything that moves by itself for more than five seconds can be paused."
+  ],
+  "fail_when": [
+    "The main offer is only on a later slide.",
+    "A banner changes by itself and can't be stopped."
+  ],
+  "severity": "major",
+  "container": "multi_step_flows",
+  "card": "shape_a_purchase",
+  "facet": "home_hides_its_main_message",
+  "leaf": "lead_home_with_something_still",
+  "overview": "Lead Home with one thing that doesn't move.",
+  "apply_when": "Designing the top of a shop's Home.",
+  "not_when": "An image gallery people chose to open.",
+  "agent_hint": "Choose one lead, show it as a still block with a plain link, and put the rest in rows below it.",
+  "description": "In a Canadian government study, 89% of participants failed to find a checklist shown in a banner carousel; with a plain text link instead, all of them found it. web.dev says autoplay is rarely a good choice, and WCAG asks for a way to pause such movement. An eye-tracking study of a film site found the top two rows deserve special attention.",
+  "do_not_claim": "Whether offers, categories or personal picks should lead; no fair test was found. That these sources tested shops."
+}
