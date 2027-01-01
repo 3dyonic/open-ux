@@ -1,0 +1,37 @@
+{
+  "id": "primer.long-jobs-run-in-the-background",
+  "category": "SaaS",
+  "segment": "SaaS",
+  "title": "long jobs run in the background",
+  "name": "Long jobs run in the background and say when done — GitHub Primer, GitLab",
+  "rule": "Show progress when it takes more than three seconds. If it takes longer than people will wait, let them leave, and tell them when it's done or failed.",
+  "citation": [
+    {
+      "source": "GitHub Primer — Loading",
+      "url": "https://primer.style/product/ui-patterns/loading/"
+    },
+    {
+      "source": "GitLab — Import issues from CSV",
+      "url": "https://docs.gitlab.com/user/project/issues/csv_import/"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "People can move on while it runs.",
+    "The result reaches them where they are."
+  ],
+  "fail_when": [
+    "“Please don't close this window.”"
+  ],
+  "severity": "major",
+  "container": "actions_and_decisions",
+  "card": "work_on_a_record",
+  "facet": "did_my_change_save",
+  "leaf": "report_on_long_jobs",
+  "overview": "Show progress, let people go, report back.",
+  "apply_when": "Imports, exports, reports and builds.",
+  "not_when": "Anything under a second: show nothing.",
+  "agent_hint": "Keep a list of running jobs, with results.",
+  "description": "Primer shows nothing under a second and progress from about three. GitLab runs imports in the background and emails the result.",
+  "do_not_claim": "How long people will wait. The list of jobs is our addition."
+}

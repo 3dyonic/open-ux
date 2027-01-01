@@ -1,0 +1,41 @@
+{
+  "id": "gitlab.to-dos-wait-until-done",
+  "category": "SaaS",
+  "segment": "SaaS",
+  "title": "to dos wait until done",
+  "name": "Things to act on wait in one list until done — GitLab Pajamas, GitLab, Linear",
+  "rule": "What needs action goes to a list that stays until it's done or put off. News goes elsewhere and can be cleared at once.",
+  "citation": [
+    {
+      "source": "GitLab Pajamas — Notifications",
+      "url": "https://design.gitlab.com/patterns/notifications"
+    },
+    {
+      "source": "GitLab — To-Do List",
+      "url": "https://docs.gitlab.com/user/todos/"
+    },
+    {
+      "source": "Linear — Inbox",
+      "url": "https://linear.app/docs/inbox"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Items can be finished or put off.",
+    "Opening one doesn't make it vanish."
+  ],
+  "fail_when": [
+    "A request scrolls away between updates."
+  ],
+  "severity": "major",
+  "container": "layout_and_data_display",
+  "card": "find_my_work",
+  "facet": "too_many_notifications",
+  "leaf": "keep_a_list_of_my_tasks",
+  "overview": "A list for action, apart from news.",
+  "apply_when": "Products with assignments, mentions or approvals.",
+  "not_when": "Products where nobody waits for anyone.",
+  "agent_hint": "Two tabs: “For you to do” and “Updates”. Add “Remind me later”.",
+  "description": "GitLab keeps To-Dos for things that need action and lets people snooze them. Linear separates priority items and has snooze.",
+  "do_not_claim": "That one list suits every team."
+}

@@ -1,0 +1,33 @@
+{
+  "id": "microsoft.reports-can-arrive-on-a-schedule",
+  "category": "SaaS",
+  "segment": "SaaS",
+  "title": "reports can arrive on a schedule",
+  "name": "A report can arrive by email when people choose — Microsoft",
+  "rule": "People can have a report sent on days and times they pick, with a link to the live one. Each email says how to stop.",
+  "citation": [
+    {
+      "source": "Microsoft — Power BI: email subscriptions",
+      "url": "https://learn.microsoft.com/en-us/power-bi/collaborate-share/end-user-subscribe"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Time and time zone are shown.",
+    "Anyone receiving it can stop it."
+  ],
+  "fail_when": [
+    "Only an admin can stop the weekly email."
+  ],
+  "severity": "minor",
+  "container": "layout_and_data_display",
+  "card": "see_how_things_stand",
+  "facet": "numbers_do_not_leave_the_tool",
+  "leaf": "send_reports_on_a_schedule",
+  "overview": "Pick a time, get a link, stop anytime.",
+  "apply_when": "Numbers people check regularly.",
+  "not_when": "Urgent changes: send an alert.",
+  "agent_hint": "Offer “Send me this every Monday” on the report.",
+  "description": "Power BI sends a snapshot and a link on a schedule people set.",
+  "do_not_claim": "Stopping it from the email is our addition."
+}

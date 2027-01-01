@@ -1,0 +1,41 @@
+{
+  "id": "cloudscape.a-number-opens-what-is-behind-it",
+  "category": "SaaS",
+  "segment": "SaaS",
+  "title": "a number opens what is behind it",
+  "name": "A number opens the records behind it — AWS Cloudscape, IBM Carbon",
+  "rule": "Click a total or a bar to get the list it counts, with the same dates and filters already on. The two counts match.",
+  "citation": [
+    {
+      "source": "AWS Cloudscape — Service dashboard",
+      "url": "https://cloudscape.design/patterns/general/service-dashboard/"
+    },
+    {
+      "source": "AWS Cloudscape — Dashboard items",
+      "url": "https://cloudscape.design/patterns/general/service-dashboard/dashboard-items/"
+    },
+    {
+      "source": "IBM Carbon — Dashboards",
+      "url": "https://carbondesignsystem.com/data-visualization/dashboards/"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "The list keeps the filters.",
+    "The number and the list agree."
+  ],
+  "fail_when": [
+    "“37 overdue” that leads nowhere."
+  ],
+  "severity": "major",
+  "container": "layout_and_data_display",
+  "card": "see_how_things_stand",
+  "facet": "numbers_do_not_help_decide",
+  "leaf": "open_what_is_behind_a_number",
+  "overview": "From a number to its records.",
+  "apply_when": "Totals and charts built from records.",
+  "not_when": "Numbers from outside data.",
+  "agent_hint": "Make the number a link to the filtered list.",
+  "description": "Cloudscape describes drilling down to the cause and links each item to its full list. Carbon names drill down for dashboards people explore.",
+  "do_not_claim": "Matching counts is our addition."
+}

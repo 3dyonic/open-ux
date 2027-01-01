@@ -1,0 +1,37 @@
+{
+  "id": "w3c.it-works-however-the-phone-is-held",
+  "category": "Mobile apps",
+  "segment": "Mobile apps",
+  "title": "it works however the phone is held",
+  "name": "It works upright, sideways and on a tablet — W3C, Google",
+  "rule": "Everything works upright and sideways. Turning or unfolding keeps the place, the text and the scroll. Wide screens use the space.",
+  "citation": [
+    {
+      "source": "W3C — WCAG 2.2: Orientation",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/orientation.html"
+    },
+    {
+      "source": "Google, Android — Core app quality",
+      "url": "https://developer.android.com/docs/quality-guidelines/core-app-quality"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Turning loses nothing.",
+    "Nothing is locked to one position."
+  ],
+  "fail_when": [
+    "“Please rotate your device.”"
+  ],
+  "severity": "major",
+  "container": "navigation_and_wayfinding",
+  "card": "get_around_on_a_phone",
+  "facet": "the_small_screen_hides_things",
+  "leaf": "work_in_any_position",
+  "overview": "Any position, nothing lost.",
+  "apply_when": "Every app.",
+  "not_when": "Games, pianos and check scanning.",
+  "agent_hint": "Test by turning the phone halfway through a form.",
+  "description": "WCAG bans locking unless it is essential, because some phones are mounted. Android tests that turning and folding keep their state.",
+  "do_not_claim": "The layout for each size."
+}

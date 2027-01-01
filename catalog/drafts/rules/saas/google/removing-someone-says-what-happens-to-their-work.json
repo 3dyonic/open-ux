@@ -1,0 +1,41 @@
+{
+  "id": "google.removing-someone-says-what-happens-to-their-work",
+  "category": "SaaS",
+  "segment": "SaaS",
+  "title": "removing someone says what happens to their work",
+  "name": "Before someone is removed, say what happens to their work — Google, Slack, GitHub",
+  "rule": "Removing a person says what they lose, who gets their work, and how long it can be undone. Hand over their records first.",
+  "citation": [
+    {
+      "source": "Google — Workspace: delete or remove a user",
+      "url": "https://support.google.com/a/answer/33314"
+    },
+    {
+      "source": "Slack — Deactivate a member",
+      "url": "https://slack.com/help/articles/204475027"
+    },
+    {
+      "source": "GitHub — Removing a member",
+      "url": "https://docs.github.com/en/organizations/managing-membership-in-your-organization/removing-a-member-from-your-organization"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "A new owner can be picked in the same step.",
+    "Suspending is offered beside deleting."
+  ],
+  "fail_when": [
+    "Their scheduled reports stop and nobody knows why."
+  ],
+  "severity": "blocker",
+  "container": "navigation_and_wayfinding",
+  "card": "run_the_account",
+  "facet": "access_is_hard_to_understand",
+  "leaf": "remove_a_person_safely",
+  "overview": "What they lose, who takes over, how to undo.",
+  "apply_when": "Removing members, staff or guests.",
+  "not_when": "People leaving a shared file.",
+  "agent_hint": "List what they own, with “Move to…” for each.",
+  "description": "Google deletes what isn't transferred and keeps some for 20 days. Slack keeps messages and files. GitHub cancels invites the person sent.",
+  "do_not_claim": "What law says about keeping personal data."
+}

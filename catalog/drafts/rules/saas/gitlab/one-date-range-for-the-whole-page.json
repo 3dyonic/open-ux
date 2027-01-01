@@ -1,0 +1,37 @@
+{
+  "id": "gitlab.one-date-range-for-the-whole-page",
+  "category": "SaaS",
+  "segment": "SaaS",
+  "title": "one date range for the whole page",
+  "name": "One date range and one set of filters run the whole page — GitLab Pajamas, IBM Carbon",
+  "rule": "Dates and filters at the top change every chart. A chart may narrow further, but never use other dates without saying so.",
+  "citation": [
+    {
+      "source": "GitLab Pajamas — Dashboards",
+      "url": "https://design.gitlab.com/patterns/dashboards"
+    },
+    {
+      "source": "IBM Carbon — Dashboards",
+      "url": "https://carbondesignsystem.com/data-visualization/dashboards/"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "The range is always visible.",
+    "All charts change together."
+  ],
+  "fail_when": [
+    "Two charts side by side show different months."
+  ],
+  "severity": "major",
+  "container": "layout_and_data_display",
+  "card": "see_how_things_stand",
+  "facet": "numbers_do_not_help_decide",
+  "leaf": "filter_a_whole_dashboard",
+  "overview": "Set once, applied everywhere.",
+  "apply_when": "Pages with several charts.",
+  "not_when": "One chart alone.",
+  "agent_hint": "Put range and filters in one bar that stays in view.",
+  "description": "Pajamas lets a chart's own filter narrow the page's filter but not replace it. Carbon asks related charts to move together.",
+  "do_not_claim": "Which range to start with."
+}

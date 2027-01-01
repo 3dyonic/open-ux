@@ -1,0 +1,33 @@
+{
+  "id": "stripe.try-it-without-real-consequences",
+  "category": "SaaS",
+  "segment": "SaaS",
+  "title": "try it without real consequences",
+  "name": "People can try it without touching real data — Stripe",
+  "rule": "If an action moves money, messages people or changes live data, offer a test place, and mark on every page that it is a test.",
+  "citation": [
+    {
+      "source": "Stripe — Sandboxes",
+      "url": "https://docs.stripe.com/sandboxes"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Test and live are never mixed.",
+    "Every test page says so."
+  ],
+  "fail_when": [
+    "The only way to learn is on real customers."
+  ],
+  "severity": "minor",
+  "container": "multi_step_flows",
+  "card": "set_up_a_workspace",
+  "facet": "nothing_is_set_up_yet",
+  "leaf": "offer_a_safe_place_to_try",
+  "overview": "A test place, clearly marked.",
+  "apply_when": "Payments, messaging, automation and integrations.",
+  "not_when": "Tools where everything can be undone.",
+  "agent_hint": "Put a colored bar with “Test” at the top of every test page.",
+  "description": "Stripe gives accounts a sandbox where payments aren't real.",
+  "do_not_claim": "Marking every page is our addition."
+}

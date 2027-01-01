@@ -1,0 +1,38 @@
+{
+  "id": "stripe.home-shows-what-needs-you",
+  "category": "SaaS",
+  "segment": "SaaS",
+  "title": "home shows what needs you",
+  "name": "Home shows what needs attention and a way to act — Stripe, Shopify",
+  "rule": "For people who come back, Home leads with what needs them now, then key numbers. Each item opens the thing itself.",
+  "citation": [
+    {
+      "source": "Stripe — Dashboard basics",
+      "url": "https://docs.stripe.com/dashboard/basics"
+    },
+    {
+      "source": "Shopify — App home and onboarding",
+      "url": "https://shopify.dev/docs/apps/design/user-experience/onboarding"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "Items that need action come first.",
+    "Each has a link to act."
+  ],
+  "fail_when": [
+    "A welcome banner every day.",
+    "Charts with nothing to do about them."
+  ],
+  "severity": "major",
+  "container": "layout_and_data_display",
+  "card": "find_my_work",
+  "facet": "home_says_nothing_useful",
+  "leaf": "show_what_needs_attention",
+  "overview": "What needs you, then the numbers.",
+  "apply_when": "Home of a product people use often.",
+  "not_when": "First visit: show setup.",
+  "agent_hint": "List overdue, blocked and waiting-for-you items before any chart.",
+  "description": "Stripe's Home shows charts and brings up disputes and checks that need attention. Shopify asks app homes for information people can act on.",
+  "do_not_claim": "Which numbers matter to your users."
+}

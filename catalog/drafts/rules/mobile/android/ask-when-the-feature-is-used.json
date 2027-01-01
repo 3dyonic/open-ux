@@ -1,0 +1,41 @@
+{
+  "id": "android.ask-when-the-feature-is-used",
+  "category": "Mobile apps",
+  "segment": "Mobile apps",
+  "title": "ask when the feature is used",
+  "name": "Ask for access when the feature is used, not at the start — Google",
+  "rule": "Ask for access at the moment someone uses the feature that needs it, and say in one sentence what it's for.",
+  "citation": [
+    {
+      "source": "Google, Android — Core app quality",
+      "url": "https://developer.android.com/docs/quality-guidelines/core-app-quality"
+    },
+    {
+      "source": "Google, Android — Request permissions",
+      "url": "https://developer.android.com/training/permissions/requesting"
+    },
+    {
+      "source": "Google, web.dev — Permissions best practices",
+      "url": "https://web.dev/articles/permissions-best-practices"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "No access is asked on first open.",
+    "The reason comes before the system's question."
+  ],
+  "fail_when": [
+    "Camera, contacts and location asked in a row at first start."
+  ],
+  "severity": "blocker",
+  "container": "feedback_and_status",
+  "card": "allow_access_and_alerts",
+  "facet": "the_app_asks_too_much",
+  "leaf": "ask_in_context",
+  "overview": "At the moment of need, with a reason.",
+  "apply_when": "Camera, location, contacts, microphone, files.",
+  "not_when": "Apps that are useless without it, such as a camera app.",
+  "agent_hint": "Show why, then the system's question. Always offer “Not now”.",
+  "description": "Android asks for permission requests in context and never at startup. Google's web guide compares asking on load to a shop asking for private details at the door.",
+  "do_not_claim": "Which access your app needs."
+}

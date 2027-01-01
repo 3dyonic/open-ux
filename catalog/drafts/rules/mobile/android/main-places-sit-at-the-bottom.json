@@ -1,0 +1,33 @@
+{
+  "id": "android.main-places-sit-at-the-bottom",
+  "category": "Mobile apps",
+  "segment": "Mobile apps",
+  "title": "main places sit at the bottom",
+  "name": "Three to five main places sit at the bottom — Google",
+  "rule": "On a phone, put the three to five main places in a bar at the bottom, with words. On wider screens, move them to the side.",
+  "citation": [
+    {
+      "source": "Google, Android — Layout and navigation patterns",
+      "url": "https://developer.android.com/design/ui/mobile/guides/layout-and-content/layout-and-nav-patterns"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Each has a label.",
+    "The same bar is on every main screen."
+  ],
+  "fail_when": [
+    "Everything hides behind a menu icon at the top."
+  ],
+  "severity": "major",
+  "container": "navigation_and_wayfinding",
+  "card": "get_around_on_a_phone",
+  "facet": "hard_to_get_around_with_one_hand",
+  "leaf": "place_the_main_navigation",
+  "overview": "Three to five, at the bottom, labeled.",
+  "apply_when": "Apps with several main sections.",
+  "not_when": "Apps with one main screen.",
+  "agent_hint": "Put the rest under “More”, or inside the sections.",
+  "description": "Android's guide gives the bar three to five places and explains that a drawer makes people reach for the top.",
+  "do_not_claim": "Which places to choose. Labels and the same bar everywhere are our wording."
+}

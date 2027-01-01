@@ -1,0 +1,41 @@
+{
+  "id": "github.more-than-one-owner",
+  "category": "SaaS",
+  "segment": "SaaS",
+  "title": "more than one owner",
+  "name": "An account is never left with one owner who can vanish — GitHub, Microsoft, Slack",
+  "rule": "Suggest a second owner early. Don't let the last one leave or be removed before handing over.",
+  "citation": [
+    {
+      "source": "GitHub — Ownership continuity",
+      "url": "https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/maintaining-ownership-continuity-for-your-organization"
+    },
+    {
+      "source": "Microsoft — Azure: access control best practices",
+      "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/best-practices"
+    },
+    {
+      "source": "Slack — Deactivate a member",
+      "url": "https://slack.com/help/articles/204475027"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "The last owner can't be removed.",
+    "Accounts with one owner get a reminder."
+  ],
+  "fail_when": [
+    "The only owner left the company, and nobody can pay the bill."
+  ],
+  "severity": "major",
+  "container": "navigation_and_wayfinding",
+  "card": "run_the_account",
+  "facet": "access_is_hard_to_understand",
+  "leaf": "keep_an_owner",
+  "overview": "Two owners, and a handover.",
+  "apply_when": "Team accounts.",
+  "not_when": "Personal accounts.",
+  "agent_hint": "After the third teammate joins, ask “Who else can manage this?”",
+  "description": "GitHub recommends at least two owners. Microsoft advises at most three. Slack makes the owner hand over first.",
+  "do_not_claim": "When to remind is our suggestion."
+}

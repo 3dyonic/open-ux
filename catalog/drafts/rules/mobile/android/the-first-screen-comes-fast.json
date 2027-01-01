@@ -1,0 +1,33 @@
+{
+  "id": "android.the-first-screen-comes-fast",
+  "category": "Mobile apps",
+  "segment": "Mobile apps",
+  "title": "the first screen comes fast",
+  "name": "The first screen comes fast and can be used at once — Google",
+  "rule": "Opening the app leads quickly to a screen people can use. If content is still loading, the frame shows first.",
+  "citation": [
+    {
+      "source": "Google, Android — App startup time",
+      "url": "https://developer.android.com/topic/performance/vitals/launch-time"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Something useful shows before any notice or offer.",
+    "It is tested from a cold start."
+  ],
+  "fail_when": [
+    "A logo animation that plays while nothing loads."
+  ],
+  "severity": "major",
+  "container": "multi_step_flows",
+  "card": "start_using_an_app",
+  "facet": "the_start_is_slow_or_pushy",
+  "leaf": "start_fast",
+  "overview": "Useful first, and quickly.",
+  "apply_when": "Any app.",
+  "not_when": "Games that must load a level first.",
+  "agent_hint": "Measure two moments: the first thing shown, and the first time it can be used.",
+  "description": "Android counts both the first frame and the moment the app is usable, and advises tuning for a cold start.",
+  "do_not_claim": "A number of seconds: this page gives none we can quote for all apps."
+}

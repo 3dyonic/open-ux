@@ -1,0 +1,37 @@
+{
+  "id": "google.ask-to-notify-when-it-helps",
+  "category": "Mobile apps",
+  "segment": "Mobile apps",
+  "title": "ask to notify when it helps",
+  "name": "Ask to send notifications when the benefit is clear — Google",
+  "rule": "Ask after someone does something worth hearing about, such as placing an order. Say what will be sent.",
+  "citation": [
+    {
+      "source": "Google, web.dev — Push permission UX",
+      "url": "https://web.dev/articles/push-notifications-permissions-ux"
+    },
+    {
+      "source": "Google, Android — Notification permission",
+      "url": "https://developer.android.com/develop/ui/views/notifications/notification-permission"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "The request follows an action.",
+    "It names what will be sent."
+  ],
+  "fail_when": [
+    "“Allow notifications?” before the first screen."
+  ],
+  "severity": "major",
+  "container": "feedback_and_status",
+  "card": "allow_access_and_alerts",
+  "facet": "the_phone_will_not_stop_buzzing",
+  "leaf": "ask_to_notify",
+  "overview": "After an action, with a reason.",
+  "apply_when": "Any app that notifies.",
+  "not_when": "Apps whose point is the alert, such as an alarm.",
+  "agent_hint": "After an order: “Tell you when it ships?”",
+  "description": "Google's web guide suggests asking when the benefit is obvious, such as after a purchase. Android suggests waiting until people know the app.",
+  "do_not_claim": "How many people will say yes."
+}

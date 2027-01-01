@@ -1,0 +1,38 @@
+{
+  "id": "google.offline-says-so-and-keeps-working",
+  "category": "Mobile apps",
+  "segment": "Mobile apps",
+  "title": "offline says so and keeps working",
+  "name": "Without a connection it says so, and keeps working — Google",
+  "rule": "Say when the connection drops. Keep showing what was loaded, with its time. Save what people do and send it later. Block only what truly needs the network, and say why.",
+  "citation": [
+    {
+      "source": "Google, web.dev — Offline UX guidelines",
+      "url": "https://web.dev/articles/offline-ux-design-guidelines"
+    },
+    {
+      "source": "Google, Android — Build an offline-first app",
+      "url": "https://developer.android.com/topic/architecture/data-layer/offline-first"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Loaded content stays readable.",
+    "Waiting changes are marked until sent."
+  ],
+  "fail_when": [
+    "A spinner that never ends.",
+    "“Something went wrong” and the text is gone."
+  ],
+  "severity": "major",
+  "container": "feedback_and_status",
+  "card": "stop_and_come_back",
+  "facet": "people_get_interrupted",
+  "leaf": "work_offline",
+  "overview": "Say so, show what you have, send later.",
+  "apply_when": "Apps used on the move.",
+  "not_when": "Live video and payments: say they need a connection.",
+  "agent_hint": "Mark unsent items “Waiting to send”. Say when they're sent.",
+  "description": "Google's offline guide asks to tell people at once and explain what works, using words and not only an icon. Android asks that at least reading works.",
+  "do_not_claim": "Which parts can work offline."
+}

@@ -1,0 +1,42 @@
+{
+  "id": "cloudscape.no-access-says-why-and-who-can-help",
+  "category": "SaaS",
+  "segment": "SaaS",
+  "title": "no access says why and who can help",
+  "name": "When something is off limits, say why and what would change it — AWS Cloudscape, GitLab Pajamas, IBM Carbon",
+  "rule": "If people could get access, show the action as unavailable with the reason and who can grant it. If they never could, leave it out. Values they can't edit stay readable.",
+  "citation": [
+    {
+      "source": "AWS Cloudscape — Disabled and read-only states",
+      "url": "https://cloudscape.design/patterns/general/disabled-and-read-only-states/"
+    },
+    {
+      "source": "GitLab Pajamas — Settings management",
+      "url": "https://design.gitlab.com/patterns/settings-management"
+    },
+    {
+      "source": "IBM Carbon — Read-only states",
+      "url": "https://carbondesignsystem.com/patterns/read-only-states-pattern/"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "The reason is one sentence, in place.",
+    "It names who to ask."
+  ],
+  "fail_when": [
+    "A gray button with no reason.",
+    "A blank page for a link someone shared."
+  ],
+  "severity": "major",
+  "container": "navigation_and_wayfinding",
+  "card": "run_the_account",
+  "facet": "access_is_hard_to_understand",
+  "leaf": "explain_no_access",
+  "overview": "Why, and who can change it.",
+  "apply_when": "Actions limited by role, plan or state.",
+  "not_when": "Secrets: don't reveal they exist.",
+  "agent_hint": "Write “Only billing admins can change this. Ask Dana.”",
+  "description": "Cloudscape gives reasons for disabled items, and hides what people could never use. Carbon keeps uneditable values readable. Pajamas asks for an explanation of locked settings.",
+  "do_not_claim": "Naming the person to ask is our addition."
+}

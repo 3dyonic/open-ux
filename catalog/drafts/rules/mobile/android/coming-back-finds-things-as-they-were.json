@@ -1,0 +1,37 @@
+{
+  "id": "android.coming-back-finds-things-as-they-were",
+  "category": "Mobile apps",
+  "segment": "Mobile apps",
+  "title": "coming back finds things as they were",
+  "name": "Coming back finds things as they were — Google",
+  "rule": "After a call or another app, the same screen is there with the same text and scroll. After a long time, start from Home but keep the unfinished work.",
+  "citation": [
+    {
+      "source": "Google, Android — Core app quality",
+      "url": "https://developer.android.com/docs/quality-guidelines/core-app-quality"
+    },
+    {
+      "source": "Google, Android — Save UI states",
+      "url": "https://developer.android.com/topic/libraries/architecture/saving-states"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Typed text survives an hour away.",
+    "The cart and draft survive a restart."
+  ],
+  "fail_when": [
+    "A form is empty after answering a message."
+  ],
+  "severity": "blocker",
+  "container": "feedback_and_status",
+  "card": "stop_and_come_back",
+  "facet": "people_get_interrupted",
+  "leaf": "keep_the_place",
+  "overview": "Same place, same text.",
+  "apply_when": "Every app.",
+  "not_when": "Banking: lock after a while, but keep the work.",
+  "agent_hint": "Save what people type as they type, on the phone.",
+  "description": "Android asks apps to keep state on leaving, restore it closely after minutes, and as closely as possible later.",
+  "do_not_claim": "How long is long."
+}

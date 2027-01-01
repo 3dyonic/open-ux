@@ -1,0 +1,41 @@
+{
+  "id": "microsoft.dashboard-leads-with-the-decision",
+  "category": "SaaS",
+  "segment": "SaaS",
+  "title": "dashboard leads with the decision",
+  "name": "A dashboard leads with the numbers people decide on — Microsoft, IBM Carbon, GitLab Pajamas",
+  "rule": "Put the few numbers people act on at the top, largest. Show the change over time beside each. Leave out what nobody acts on.",
+  "citation": [
+    {
+      "source": "Microsoft — Power BI: dashboard design tips",
+      "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/service-dashboards-design-tips"
+    },
+    {
+      "source": "IBM Carbon — Dashboards",
+      "url": "https://carbondesignsystem.com/data-visualization/dashboards/"
+    },
+    {
+      "source": "GitLab Pajamas — Dashboards",
+      "url": "https://design.gitlab.com/patterns/dashboards"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "The main number is the biggest thing.",
+    "Each number has a comparison."
+  ],
+  "fail_when": [
+    "Twelve charts of the same size."
+  ],
+  "severity": "major",
+  "container": "layout_and_data_display",
+  "card": "see_how_things_stand",
+  "facet": "numbers_do_not_help_decide",
+  "leaf": "lead_with_key_numbers",
+  "overview": "Few numbers, biggest first, with a trend.",
+  "apply_when": "Overview pages and reports.",
+  "not_when": "Tools for exploring data.",
+  "agent_hint": "Ask for each tile: what would you do if it changed?",
+  "description": "Power BI's tips ask what helps people decide and suggest one screen. Carbon gives the most important data the most space. Pajamas asks for trends.",
+  "do_not_claim": "Which numbers matter, or how many is too many."
+}

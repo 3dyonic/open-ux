@@ -1,0 +1,37 @@
+{
+  "id": "linear.a-queue-is-cleared-one-by-one",
+  "category": "SaaS",
+  "segment": "SaaS",
+  "title": "a queue is cleared one by one",
+  "name": "A queue has a few clear answers for each item — Linear, Microsoft",
+  "rule": "Each item in a queue takes one of a few answers: accept, decline, ask or later. After answering, the next one opens.",
+  "citation": [
+    {
+      "source": "Linear — Triage",
+      "url": "https://linear.app/docs/triage"
+    },
+    {
+      "source": "Microsoft — Power Automate: approvals",
+      "url": "https://learn.microsoft.com/en-us/power-automate/get-started-approvals"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Every item leaves the queue with an answer.",
+    "Declining asks for a reason the sender sees."
+  ],
+  "fail_when": [
+    "Items stay because there's no way to say no."
+  ],
+  "severity": "major",
+  "container": "actions_and_decisions",
+  "card": "work_on_a_record",
+  "facet": "deciding_without_the_facts",
+  "leaf": "work_through_a_queue",
+  "overview": "Accept, decline, ask, later. Then the next.",
+  "apply_when": "Support, review, intake and approval queues.",
+  "not_when": "Lists people only read.",
+  "agent_hint": "Give each answer a key, and show how many are left.",
+  "description": "Linear's triage has accept, decline, duplicate and snooze, each on a key, and keeps items while asking for more. Power Automate says if one or all approvers must answer.",
+  "do_not_claim": "The order of a queue. Opening the next item and the reason are our additions."
+}

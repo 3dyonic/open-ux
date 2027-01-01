@@ -1,0 +1,37 @@
+{
+  "id": "slack.invites-show-who-has-not-joined",
+  "category": "SaaS",
+  "segment": "SaaS",
+  "title": "invites show who has not joined",
+  "name": "An invite shows its role, when it ends and who hasn't joined — Slack, GitHub",
+  "rule": "Inviting takes several emails at once and a role. A list shows who hasn't accepted, when the invite ends, and a button to send it again.",
+  "citation": [
+    {
+      "source": "Slack — Invite new members",
+      "url": "https://slack.com/help/articles/201330256"
+    },
+    {
+      "source": "GitHub — Inviting people",
+      "url": "https://docs.github.com/en/organizations/managing-membership-in-your-organization/inviting-users-to-join-your-organization"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Role is chosen before sending.",
+    "Waiting invites can be resent or withdrawn."
+  ],
+  "fail_when": [
+    "An invite ends and nobody is told."
+  ],
+  "severity": "major",
+  "container": "multi_step_flows",
+  "card": "set_up_a_workspace",
+  "facet": "nothing_is_set_up_yet",
+  "leaf": "invite_the_team",
+  "overview": "Role first, then a list of who is waiting.",
+  "apply_when": "Adding people to a workspace.",
+  "not_when": "Accounts created by a company directory.",
+  "agent_hint": "Show “Sent 3 days ago, ends in 4” beside each name.",
+  "description": "Slack's invites last 30 days and admins can resend them. GitHub's end after seven, and ask for a role.",
+  "do_not_claim": "How long an invite should last: the two disagree."
+}

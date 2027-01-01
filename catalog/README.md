@@ -102,11 +102,12 @@ Citation and rationale are two verticals. A **rule** says who recommends somethi
 `drafts/` holds cited guidelines, and the job for them, waiting for review. The loader only reads `rules/` and the live `jobs.json`, so no MCP tool, pack or index returns a draft.
 
 - `drafts/rules/{category}/{source}/{file}.json`: same shape as a rule.
-- `drafts/jobs.json`: six draft Cards. `set_type_and_color` (Set type and color) has three Leaves: `set_readable_text`, `keep_enough_contrast`, `back_up_color`. Five follow a shopper: `find_a_product`, `judge_a_product`, `trust_the_price`, `pay_for_an_order`, `follow_or_return_an_order`. The two hierarchy drafts point at the live Card `compose_the_layout`.
+- `drafts/jobs.json`: sixteen draft Cards. `set_type_and_color` (Set type and color) has three Leaves: `set_readable_text`, `keep_enough_contrast`, `back_up_color`. Five follow a shopper: `find_a_product`, `judge_a_product`, `trust_the_price`, `pay_for_an_order`, `follow_or_return_an_order`. Five follow someone in a work tool: `set_up_a_workspace`, `find_my_work`, `work_on_a_record`, `see_how_things_stand`, `run_the_account`. Five belong to mobile apps: `start_using_an_app`, `allow_access_and_alerts`, `get_around_on_a_phone`, `tap_and_type`, `stop_and_come_back`. The two hierarchy drafts point at the live Card `compose_the_layout`.
 
-- `drafts/questions.json`: the four questions every topic starts from, and the answers for each shopping job. See *Start from the job*.
+- `drafts/questions.json`: the eight questions every topic starts from, and the answers for each shopping, SaaS and mobile job. See *Start from the job*.
 - `drafts/effects.json`: what each shopping draft does to sales. `evidence` is `tested` (this rule), `related` (something close) or `none`. A finding is a fact with a link, never a promise of return, and it never decides a rule: full prices up front cost one site about 20% of revenue, and the rule stays. `read` says whether the paper or only its abstract was read.
-- `drafts/places.json`: where the live rules apply, across 15 containers and their parts.
+- `drafts/touch_points.json`: a phone is a topic (`mobile_apps`) and a touch point. Each mobile rule is written once, under `rules/mobile`, and `also_for` names the shopping and SaaS Cards it applies to.
+- `drafts/places.json`: where the live rules apply, across 16 containers and their parts.
 
 Place tags work in two layers. A rule is `shared` unless its own text limits it to a kind of product or page; then it lists `places` and says `why`. Who published it is not a reason. A part lists the `jobs` that happen there, so shared rules still narrow; `any_part` jobs happen everywhere, and `any_product` jobs belong to the product, not one part. Two passes tagged the rules separately, and a rule is tied only where both agreed. Where they split, it stays shared with a `review` question.
 
@@ -114,18 +115,24 @@ To publish a draft rule: move it under `rules/` and add its id to its Leaf in `j
 
 The 65 shopping drafts cite one to four sources each. Companies that run or serve shops and design systems come first, then law and official guidance; a study stands alone only when it is a real authority. One good source is enough to start a rule; eleven rest on one source page and need a second. Company pages show practice, not proof of sales, and most have no open license: link to them and keep quotes short. Several drafts rest on law for the US, UK or EU: `do_not_claim` says where a rule stops.
 
+The 44 SaaS drafts and 21 mobile drafts follow the same policy and have no sales effects. Eight SaaS and eight mobile drafts rest on one source page. The mobile drafts come from Google and W3C only: Apple's guidelines stay out of the catalog, so habits special to the iPhone are not covered.
+
 ### Start from the job
 
-Curating a topic starts with four questions, before any source is opened:
+Curating a topic starts with eight questions, before any source is opened:
 
 1. Who is this for, and what are they trying to get done?
 2. Where do they get stuck or give up?
 3. Where does the business want something different from them?
 4. What does a mistake cost them?
+5. How often do they do this?
+6. Who else is affected by what they do?
+7. What do they need to know before they act?
+8. Where are they, and on what screen?
 
 The answers name the jobs, the jobs become Cards, and each place people get stuck should end up as a Leaf with a rule. A job with no rule, or rules with one source, is where to look next. The answers in `drafts/questions.json` are ours, not citations.
 
-The same four questions are meant to open the MCP harness: an agent would answer them for its own task, then pull the rules for the jobs they point at. No tool returns them yet.
+The same questions are meant to open the MCP harness: an agent would answer them for its own task, then pull the rules for the jobs they point at. No tool returns them yet.
 
 Three drafts give different line lengths (45–90, 65 and 75 characters). That is on purpose: each is what its source says.
 

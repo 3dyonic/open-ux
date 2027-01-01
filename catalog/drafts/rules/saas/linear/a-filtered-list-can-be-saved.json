@@ -1,0 +1,38 @@
+{
+  "id": "linear.a-filtered-list-can-be-saved",
+  "category": "SaaS",
+  "segment": "SaaS",
+  "title": "a filtered list can be saved",
+  "name": "A filtered list can be saved and shared — Linear, Notion",
+  "rule": "Once a list is filtered, offer to save it with a name, and ask if it's for me or everyone. Changing it for myself never changes it for others.",
+  "citation": [
+    {
+      "source": "Linear — Custom views",
+      "url": "https://linear.app/docs/custom-views"
+    },
+    {
+      "source": "Notion — Views, filters and sorts",
+      "url": "https://www.notion.com/help/views-filters-and-sorts"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Save appears once a filter is on.",
+    "Mine and everyone's are separate."
+  ],
+  "fail_when": [
+    "Filters reset on every visit.",
+    "One person's sort changes the whole team's list."
+  ],
+  "severity": "major",
+  "container": "layout_and_data_display",
+  "card": "find_my_work",
+  "facet": "the_right_record_is_hard_to_find",
+  "leaf": "save_a_view",
+  "overview": "Save it, for me or for everyone.",
+  "apply_when": "Lists people return to daily.",
+  "not_when": "One-off lookups.",
+  "agent_hint": "Put saved views as tabs over the list.",
+  "description": "Linear saves any filtered list as a view to share. Notion asks whether a filter is for everyone.",
+  "do_not_claim": "How many views a team can keep tidy."
+}

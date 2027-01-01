@@ -1,0 +1,34 @@
+{
+  "id": "cloudscape.columns-can-be-chosen",
+  "category": "SaaS",
+  "segment": "SaaS",
+  "title": "columns can be chosen",
+  "name": "People can choose columns, and the choice is kept — AWS Cloudscape",
+  "rule": "Start with the few columns people compare. Let them sort, show, hide and set rows per page, and keep the choice.",
+  "citation": [
+    {
+      "source": "AWS Cloudscape — Table view",
+      "url": "https://cloudscape.design/patterns/resource-management/view/table-view/"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Every sortable heading says its order.",
+    "Choices are still there tomorrow."
+  ],
+  "fail_when": [
+    "Twenty columns by default.",
+    "The choice is lost on reload."
+  ],
+  "severity": "minor",
+  "container": "layout_and_data_display",
+  "card": "find_my_work",
+  "facet": "the_right_record_is_hard_to_find",
+  "leaf": "choose_columns_and_sorting",
+  "overview": "Few by default, the rest by choice.",
+  "apply_when": "Tables with many properties.",
+  "not_when": "Tables with four columns or fewer.",
+  "agent_hint": "Put settings in one place, above the table, with “Reset”.",
+  "description": "Cloudscape has preferences for what a table shows, and sorts by one column by default.",
+  "do_not_claim": "Which columns to start with. Keeping the choice and “Reset” are our wording."
+}

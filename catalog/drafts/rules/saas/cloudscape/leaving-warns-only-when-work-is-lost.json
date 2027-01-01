@@ -1,0 +1,42 @@
+{
+  "id": "cloudscape.leaving-warns-only-when-work-is-lost",
+  "category": "SaaS",
+  "segment": "SaaS",
+  "title": "leaving warns only when work is lost",
+  "name": "Leaving a form warns only when work would be lost — AWS Cloudscape, GitLab Pajamas, Linear",
+  "rule": "Warn before leaving only if something was changed and not saved. Long work saves as a draft, with the time it was saved.",
+  "citation": [
+    {
+      "source": "AWS Cloudscape — Unsaved changes",
+      "url": "https://cloudscape.design/patterns/general/unsaved-changes/"
+    },
+    {
+      "source": "GitLab Pajamas — Saving and feedback",
+      "url": "https://design.gitlab.com/patterns/saving-and-feedback"
+    },
+    {
+      "source": "Linear — Select issues",
+      "url": "https://linear.app/docs/select-issues"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "No change, no warning.",
+    "A draft can be found again later."
+  ],
+  "fail_when": [
+    "A warning on every exit.",
+    "A closed tab loses an hour of writing."
+  ],
+  "severity": "major",
+  "container": "actions_and_decisions",
+  "card": "work_on_a_record",
+  "facet": "mistakes_are_hard_to_take_back",
+  "leaf": "protect_unfinished_work",
+  "overview": "Warn when it matters, or keep a draft.",
+  "apply_when": "Forms, editors and builders.",
+  "not_when": "Pages that save as you go.",
+  "agent_hint": "Write “Draft saved 1 min ago”, and list drafts in one place.",
+  "description": "Cloudscape warns only when there are changes. Pajamas saves drafts with a time. Linear keeps drafts across devices.",
+  "do_not_claim": "That people read the warning."
+}

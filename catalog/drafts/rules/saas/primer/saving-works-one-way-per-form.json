@@ -1,0 +1,37 @@
+{
+  "id": "primer.saving-works-one-way-per-form",
+  "category": "SaaS",
+  "segment": "SaaS",
+  "title": "saving works one way per form",
+  "name": "A form either saves itself or has a Save button, never both — GitHub Primer, GitLab Pajamas",
+  "rule": "Use a Save button by default. If changes save themselves, say “Saving” then “Saved” beside them, and keep a failed change on screen with “Try again”.",
+  "citation": [
+    {
+      "source": "GitHub Primer — Saving",
+      "url": "https://primer.style/product/ui-patterns/saving/"
+    },
+    {
+      "source": "GitLab Pajamas — Settings management",
+      "url": "https://design.gitlab.com/patterns/settings-management"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "One way of saving in each form.",
+    "A failed save keeps what was typed."
+  ],
+  "fail_when": [
+    "Some switches save at once and others wait for a button."
+  ],
+  "severity": "major",
+  "container": "actions_and_decisions",
+  "card": "work_on_a_record",
+  "facet": "did_my_change_save",
+  "leaf": "say_how_it_saves",
+  "overview": "One way per form, and it says so.",
+  "apply_when": "Forms and settings.",
+  "not_when": "Writing tools, where drafts save all the time.",
+  "agent_hint": "Save by default. Save at once only for a single switch that affects only me.",
+  "description": "Primer and Pajamas both say never to mix the two in one form. Pajamas defaults to manual and describes the “Saving… Saved” signs.",
+  "do_not_claim": "That one way is always better. Microsoft's Fluent leans to saving at once, and has its own live rule."
+}

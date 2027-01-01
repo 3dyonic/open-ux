@@ -1,0 +1,37 @@
+{
+  "id": "stripe.search-finds-anything-by-what-you-have",
+  "category": "SaaS",
+  "segment": "SaaS",
+  "title": "search finds anything by what you have",
+  "name": "One search finds any record by whatever you have — Stripe, Linear",
+  "rule": "One search covers every kind of record, takes a name, number, email or date, and groups results by kind.",
+  "citation": [
+    {
+      "source": "Stripe — Dashboard search",
+      "url": "https://docs.stripe.com/dashboard/search"
+    },
+    {
+      "source": "Linear — Search",
+      "url": "https://linear.app/docs/search"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Pasting an ID opens the record.",
+    "Results say what kind each one is."
+  ],
+  "fail_when": [
+    "A separate search for each section."
+  ],
+  "severity": "major",
+  "container": "layout_and_data_display",
+  "card": "find_my_work",
+  "facet": "the_right_record_is_hard_to_find",
+  "leaf": "search_everything",
+  "overview": "One box, any clue, grouped results.",
+  "apply_when": "Products with several kinds of records.",
+  "not_when": "Tools with one list.",
+  "agent_hint": "Open it with “/”, and show recent items before typing.",
+  "description": "Stripe searches across its records, accepts many date forms, and goes straight to a record by ID. Linear opens search with “/”.",
+  "do_not_claim": "How to rank results."
+}

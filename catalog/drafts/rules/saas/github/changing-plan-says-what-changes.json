@@ -1,0 +1,42 @@
+{
+  "id": "github.changing-plan-says-what-changes",
+  "category": "SaaS",
+  "segment": "SaaS",
+  "title": "changing plan says what changes",
+  "name": "Changing plan says what you lose, pay and when — GitHub, Stripe",
+  "rule": "Before a plan change, show what will stop working, what is charged today, the next bill and the date. Going down is as easy to find as going up.",
+  "citation": [
+    {
+      "source": "GitHub — Downgrading a plan",
+      "url": "https://docs.github.com/en/billing/how-tos/manage-plan-and-licenses/downgrade-plan"
+    },
+    {
+      "source": "Stripe — Change a subscription",
+      "url": "https://docs.stripe.com/billing/subscriptions/upgrade-downgrade"
+    },
+    {
+      "source": "Stripe — Customer portal",
+      "url": "https://docs.stripe.com/customer-management"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Lost features are listed by name.",
+    "Today's charge is an exact amount."
+  ],
+  "fail_when": [
+    "“Contact sales” is the only way down.",
+    "The charge shows up later."
+  ],
+  "severity": "blocker",
+  "container": "navigation_and_wayfinding",
+  "card": "run_the_account",
+  "facet": "plan_and_bill_surprise",
+  "leaf": "change_a_plan",
+  "overview": "What stops, what it costs, from when.",
+  "apply_when": "Upgrade, downgrade, seats and cancel.",
+  "not_when": "Free products.",
+  "agent_hint": "Name what this team uses that will stop, with numbers.",
+  "description": "GitHub lists the features that go and the date. Stripe suggests previewing the charge, and offers canceling in the customer's own portal.",
+  "do_not_claim": "What consumer law says on canceling."
+}

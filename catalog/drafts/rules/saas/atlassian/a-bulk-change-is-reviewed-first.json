@@ -1,0 +1,33 @@
+{
+  "id": "atlassian.a-bulk-change-is-reviewed-first",
+  "category": "SaaS",
+  "segment": "SaaS",
+  "title": "a bulk change is reviewed first",
+  "name": "A change to many records is reviewed before it runs — Atlassian",
+  "rule": "Before changing many records, show what will change, on how many, and if people will be emailed. Then ask to confirm. Keep what people entered if some fail.",
+  "citation": [
+    {
+      "source": "Atlassian — Edit many work items at once",
+      "url": "https://support.atlassian.com/jira-software-cloud/docs/edit-multiple-issues-at-the-same-time/"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "The review lists fields and count.",
+    "Emails can be turned off."
+  ],
+  "fail_when": [
+    "200 people get an email each because one field changed."
+  ],
+  "severity": "blocker",
+  "container": "actions_and_decisions",
+  "card": "work_on_a_record",
+  "facet": "one_change_hits_many_records",
+  "leaf": "review_a_bulk_change",
+  "overview": "What, how many, who hears about it.",
+  "apply_when": "Bulk edit, delete, move or send.",
+  "not_when": "Bulk actions that undo in one click.",
+  "agent_hint": "End with “48 updated, 2 failed” and a link to the two.",
+  "description": "Jira has people review a bulk operation, then confirm, and choose if emails go out.",
+  "do_not_claim": "The final report and keeping entries are our additions."
+}

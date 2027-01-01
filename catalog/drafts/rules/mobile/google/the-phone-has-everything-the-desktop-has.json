@@ -1,0 +1,37 @@
+{
+  "id": "google.the-phone-has-everything-the-desktop-has",
+  "category": "Mobile apps",
+  "segment": "Mobile apps",
+  "title": "the phone has everything the desktop has",
+  "name": "The phone has everything the desktop has — Google, W3C",
+  "rule": "Cut nothing people need. Fold, stack or move it behind a tap. Text never needs scrolling sideways, and a wide table scrolls inside itself.",
+  "citation": [
+    {
+      "source": "Google — Search Central: mobile-first indexing",
+      "url": "https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing"
+    },
+    {
+      "source": "W3C — WCAG 2.2: Reflow",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Every fact and action is on both.",
+    "No sideways scrolling at 320 wide."
+  ],
+  "fail_when": [
+    "“View on desktop to edit.”"
+  ],
+  "severity": "major",
+  "container": "navigation_and_wayfinding",
+  "card": "get_around_on_a_phone",
+  "facet": "the_small_screen_hides_things",
+  "leaf": "keep_content_on_small_screens",
+  "overview": "Rearrange, don't remove.",
+  "apply_when": "Web and app versions of one product.",
+  "not_when": "Tools that need a big screen, such as video editing: say so early.",
+  "agent_hint": "Turn table rows into cards, with the two facts people compare on top.",
+  "description": "Google asks for the same content on mobile and desktop, moved into tabs if needed. WCAG asks for no sideways scrolling at 320, except tables and maps.",
+  "do_not_claim": "That a complex tool is pleasant on a phone. Google's reason is search."
+}

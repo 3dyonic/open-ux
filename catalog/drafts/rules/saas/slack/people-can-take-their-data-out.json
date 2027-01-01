@@ -1,0 +1,33 @@
+{
+  "id": "slack.people-can-take-their-data-out",
+  "category": "SaaS",
+  "segment": "SaaS",
+  "title": "people can take their data out",
+  "name": "A team can take its data out — Slack",
+  "rule": "An admin can export the workspace's data without asking support. Say what is included, what isn't, and how long it takes.",
+  "citation": [
+    {
+      "source": "Slack — Export your data",
+      "url": "https://slack.com/help/articles/201658943"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Export is in settings.",
+    "What is left out is listed."
+  ],
+  "fail_when": [
+    "Export is offered only after canceling, or by email to support."
+  ],
+  "severity": "major",
+  "container": "navigation_and_wayfinding",
+  "card": "run_the_account",
+  "facet": "plan_and_bill_surprise",
+  "leaf": "let_data_leave",
+  "overview": "Export, what's in it, what isn't.",
+  "apply_when": "Products that hold a team's work.",
+  "not_when": "Tools that store nothing.",
+  "agent_hint": "Link to it from the cancel page.",
+  "description": "Slack lets workspaces export their data, with options by plan.",
+  "do_not_claim": "What data law requires. Linking from cancel is our addition."
+}

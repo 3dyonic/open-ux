@@ -1,0 +1,158 @@
+{
+ "touch_points": [
+  {
+   "id": "phone",
+   "title": "Phone",
+   "container": "mobile_apps",
+   "rules": [
+    {
+     "id": "android.the-first-screen-comes-fast",
+     "also_for": [
+      "find_a_product",
+      "find_my_work"
+     ]
+    },
+    {
+     "id": "android.sign-in-takes-one-tap",
+     "also_for": [
+      "pay_for_an_order",
+      "set_up_a_workspace"
+     ]
+    },
+    {
+     "id": "android.ask-when-the-feature-is-used",
+     "also_for": [
+      "find_a_product",
+      "set_up_a_workspace"
+     ]
+    },
+    {
+     "id": "android.a-no-still-leaves-a-working-app",
+     "also_for": [
+      "find_a_product"
+     ]
+    },
+    {
+     "id": "android.take-only-what-was-picked",
+     "also_for": [
+      "follow_or_return_an_order",
+      "work_on_a_record"
+     ]
+    },
+    {
+     "id": "google.ask-to-notify-when-it-helps",
+     "also_for": [
+      "follow_or_return_an_order",
+      "find_my_work"
+     ]
+    },
+    {
+     "id": "android.notifications-are-never-ads",
+     "also_for": [
+      "follow_or_return_an_order",
+      "find_my_work"
+     ]
+    },
+    {
+     "id": "android.main-places-sit-at-the-bottom",
+     "also_for": [
+      "find_a_product",
+      "find_my_work"
+     ]
+    },
+    {
+     "id": "android.back-does-what-people-expect",
+     "also_for": [
+      "pay_for_an_order",
+      "work_on_a_record"
+     ]
+    },
+    {
+     "id": "android.links-open-the-right-screen",
+     "also_for": [
+      "follow_or_return_an_order",
+      "find_my_work"
+     ]
+    },
+    {
+     "id": "w3c.touch-targets-fit-a-thumb",
+     "also_for": [
+      "find_a_product",
+      "judge_a_product",
+      "pay_for_an_order",
+      "find_my_work",
+      "work_on_a_record"
+     ]
+    },
+    {
+     "id": "w3c.every-swipe-has-a-button",
+     "also_for": [
+      "judge_a_product",
+      "work_on_a_record"
+     ]
+    },
+    {
+     "id": "android.the-keyboard-fits-the-field",
+     "also_for": [
+      "pay_for_an_order",
+      "set_up_a_workspace"
+     ]
+    },
+    {
+     "id": "google.the-phone-has-everything-the-desktop-has",
+     "also_for": [
+      "find_a_product",
+      "judge_a_product",
+      "pay_for_an_order",
+      "find_my_work",
+      "see_how_things_stand"
+     ]
+    },
+    {
+     "id": "w3c.it-works-however-the-phone-is-held",
+     "also_for": [
+      "pay_for_an_order",
+      "see_how_things_stand"
+     ]
+    },
+    {
+     "id": "android.coming-back-finds-things-as-they-were",
+     "also_for": [
+      "pay_for_an_order",
+      "work_on_a_record"
+     ]
+    },
+    {
+     "id": "google.offline-says-so-and-keeps-working",
+     "also_for": [
+      "find_a_product",
+      "work_on_a_record"
+     ]
+    },
+    {
+     "id": "google.ask-for-ratings-and-installs-between-tasks",
+     "also_for": [
+      "pay_for_an_order",
+      "find_my_work"
+     ]
+    },
+    {
+     "id": "android.updates-rarely-stop-people",
+     "also_for": []
+    },
+    {
+     "id": "google.an-account-can-be-deleted-in-the-app",
+     "also_for": [
+      "run_the_account"
+     ]
+    },
+    {
+     "id": "android.share-uses-the-phones-own-sheet",
+     "also_for": [
+      "judge_a_product"
+     ]
+    }
+   ]
+  }
+ ]
+}

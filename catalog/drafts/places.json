@@ -144,6 +144,57 @@
    ]
   },
   {
+   "id": "mobile_apps",
+   "title": "Mobile apps",
+   "parts": [
+    {
+     "id": "first_open",
+     "title": "First open",
+     "jobs": [
+      "build_a_multi_step_flow"
+     ]
+    },
+    {
+     "id": "permissions",
+     "title": "Permissions",
+     "jobs": [
+      "choose_an_overlay"
+     ]
+    },
+    {
+     "id": "notifications",
+     "title": "Notifications",
+     "jobs": [
+      "orient_in_the_place"
+     ]
+    },
+    {
+     "id": "moving_around",
+     "title": "Moving around",
+     "jobs": [
+      "orient_in_the_place",
+      "compose_search",
+      "choose_an_overlay"
+     ]
+    },
+    {
+     "id": "input_and_touch",
+     "title": "Input and touch",
+     "jobs": [
+      "design_a_form",
+      "handle_form_errors"
+     ]
+    },
+    {
+     "id": "offline_and_coming_back",
+     "title": "Offline and coming back",
+     "jobs": [
+      "protect_destructive_and_leave"
+     ]
+    }
+   ]
+  },
+  {
    "id": "dashboards_and_monitoring",
    "title": "Dashboards and monitoring",
    "parts": [

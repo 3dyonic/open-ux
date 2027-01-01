@@ -35,7 +35,7 @@ def test_a_rule_is_shared_or_tied_with_a_reason(places: dict) -> None:
 
 
 def test_every_job_has_a_place(places: dict) -> None:
-    assert len(places["containers"]) == 15
+    assert len(places["containers"]) == 16
     jobs = {job for c in places["containers"] for part in c["parts"] for job in part["jobs"]}
     jobs |= {*places["any_part"], *places["any_product"]}
     assert jobs == set(CARD_IDS)

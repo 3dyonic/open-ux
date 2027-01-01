@@ -1,0 +1,37 @@
+{
+  "id": "android.links-open-the-right-screen",
+  "category": "Mobile apps",
+  "segment": "Mobile apps",
+  "title": "links open the right screen",
+  "name": "A link opens the right screen in the app — Google",
+  "rule": "Links in emails and messages open the exact order, product or record. Back then leads to a sensible place in the app. Without the app, the web page opens.",
+  "citation": [
+    {
+      "source": "Google, Android — Deep links",
+      "url": "https://developer.android.com/training/app-links"
+    },
+    {
+      "source": "Google, Android — Principles of navigation",
+      "url": "https://developer.android.com/guide/navigation/principles"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "The link survives signing in.",
+    "The web shows the same thing."
+  ],
+  "fail_when": [
+    "Every link opens Home."
+  ],
+  "severity": "major",
+  "container": "navigation_and_wayfinding",
+  "card": "get_around_on_a_phone",
+  "facet": "hard_to_get_around_with_one_hand",
+  "leaf": "open_links_in_place",
+  "overview": "The exact screen, with a way back.",
+  "apply_when": "Apps with a matching website.",
+  "not_when": "Apps with nothing to link to.",
+  "agent_hint": "After sign-in, go on to the linked screen, not Home.",
+  "description": "Android's deep links bring people straight to content, and its navigation rules cover where Up leads from there.",
+  "do_not_claim": "That people prefer the app to the web. Surviving sign-in is our addition."
+}

@@ -1,0 +1,37 @@
+{
+  "id": "notion.history-shows-who-changed-what",
+  "category": "SaaS",
+  "segment": "SaaS",
+  "title": "history shows who changed what",
+  "name": "History shows who changed what, and can bring it back — Notion, Google",
+  "rule": "Shared records keep a history: who, when, and the old and new value. Before restoring, show what will change.",
+  "citation": [
+    {
+      "source": "Notion — Delete and restore",
+      "url": "https://www.notion.com/help/duplicate-delete-and-restore-content"
+    },
+    {
+      "source": "Google — Docs: see what changed in a file",
+      "url": "https://support.google.com/docs/answer/190843"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Each change has a name and a time.",
+    "Restoring shows a preview first."
+  ],
+  "fail_when": [
+    "“Updated” with no name or value."
+  ],
+  "severity": "major",
+  "container": "actions_and_decisions",
+  "card": "work_on_a_record",
+  "facet": "did_my_change_save",
+  "leaf": "show_what_changed",
+  "overview": "Who, when, from what to what.",
+  "apply_when": "Records more than one person edits.",
+  "not_when": "Private notes.",
+  "agent_hint": "Write “Dana changed Due date from 3 May to 10 May”.",
+  "description": "Notion highlights changes, names who made them and previews a restore. Google shows who edited last and older versions.",
+  "do_not_claim": "How long to keep history."
+}

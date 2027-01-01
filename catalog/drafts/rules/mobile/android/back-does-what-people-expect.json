@@ -1,0 +1,34 @@
+{
+  "id": "android.back-does-what-people-expect",
+  "category": "Mobile apps",
+  "segment": "Mobile apps",
+  "title": "back does what people expect",
+  "name": "Back goes back one step and never loses work — Google",
+  "rule": "The phone's own Back closes what is open, then goes one screen back. It keeps what people typed. Don't block it.",
+  "citation": [
+    {
+      "source": "Google, Android — Core app quality",
+      "url": "https://developer.android.com/docs/quality-guidelines/core-app-quality"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Back closes a sheet before leaving the screen.",
+    "Typed text survives."
+  ],
+  "fail_when": [
+    "Back leaves the app in the middle of a form.",
+    "A second, custom back button."
+  ],
+  "severity": "blocker",
+  "container": "navigation_and_wayfinding",
+  "card": "get_around_on_a_phone",
+  "facet": "hard_to_get_around_with_one_hand",
+  "leaf": "make_back_work",
+  "overview": "Close, then step back, lose nothing.",
+  "apply_when": "Every screen.",
+  "not_when": "Live payment in progress: explain the wait.",
+  "agent_hint": "Test Back on each screen, with something half filled in.",
+  "description": "Android asks apps to support the standard Back and swipe, with no custom back prompts, and to prevent loss.",
+  "do_not_claim": "How other systems handle it: this is from Android."
+}

@@ -1,0 +1,38 @@
+{
+  "id": "github.limits-warn-before-they-stop-work",
+  "category": "SaaS",
+  "segment": "SaaS",
+  "title": "limits warn before they stop work",
+  "name": "A limit warns before it stops anyone's work — GitHub, Slack",
+  "rule": "Show use against the limit, and warn admins before it's reached. At the limit, say what stops, what still works and how to go on. Never delete work.",
+  "citation": [
+    {
+      "source": "GitHub — Budgets and alerts",
+      "url": "https://docs.github.com/en/billing/concepts/budgets-and-alerts"
+    },
+    {
+      "source": "Slack — Limits on free workspaces",
+      "url": "https://slack.com/help/articles/115002422943"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Use and limit show together.",
+    "A warning comes before the stop."
+  ],
+  "fail_when": [
+    "Upload fails with “Upgrade now”.",
+    "A surprise bill for going over."
+  ],
+  "severity": "major",
+  "container": "navigation_and_wayfinding",
+  "card": "run_the_account",
+  "facet": "plan_and_bill_surprise",
+  "leaf": "warn_before_a_limit",
+  "overview": "Use, warning, then a clear stop.",
+  "apply_when": "Plans with limits or charges by use.",
+  "not_when": "Plans with no limits.",
+  "agent_hint": "Warn at 75% and 90%, and say who can change the plan.",
+  "description": "GitHub emails as spending nears a budget and lets people stop use there. Slack lists what free workspaces limit.",
+  "do_not_claim": "The 75% and 90% points, and never deleting work, are our suggestions."
+}

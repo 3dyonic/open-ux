@@ -1,0 +1,41 @@
+{
+  "id": "w3c.every-swipe-has-a-button",
+  "category": "Mobile apps",
+  "segment": "Mobile apps",
+  "title": "every swipe has a button",
+  "name": "Every swipe or drag also has a button — W3C, Google",
+  "rule": "Anything done by swiping, pinching or dragging can also be done by tapping something people can see.",
+  "citation": [
+    {
+      "source": "W3C — WCAG 2.2: Pointer gestures",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/pointer-gestures.html"
+    },
+    {
+      "source": "W3C — WCAG 2.2: Dragging movements",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html"
+    },
+    {
+      "source": "Google, Android — Edge-to-edge design",
+      "url": "https://developer.android.com/design/ui/mobile/guides/layout-and-content/edge-to-edge"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Swipe to delete also has a menu.",
+    "Dragging has “Move up” and “Move down”."
+  ],
+  "fail_when": [
+    "The only way to archive is a swipe nobody mentions."
+  ],
+  "severity": "blocker",
+  "container": "forms_and_input",
+  "card": "tap_and_type",
+  "facet": "small_things_are_hard_to_hit",
+  "leaf": "offer_a_button_for_gestures",
+  "overview": "A visible way to do the same.",
+  "apply_when": "Lists, maps, carousels, sortable items.",
+  "not_when": "Drawing and signatures.",
+  "agent_hint": "Put the same actions in a “…” menu on each row.",
+  "description": "WCAG asks for a one-finger way without a path, and a way without dragging. Android warns not to place gestures at screen edges.",
+  "do_not_claim": "That people find the swipe. They may not."
+}

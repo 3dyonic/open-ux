@@ -1,0 +1,43 @@
+{
+  "id": "atlassian.import-maps-and-checks-before-it-runs",
+  "category": "SaaS",
+  "segment": "SaaS",
+  "title": "import maps and checks before it runs",
+  "name": "An import is matched and checked before it runs — Atlassian, Shopify, GitLab",
+  "rule": "Before an import starts, show which column goes to which field and what will be overwritten. Afterwards, say which rows failed and why.",
+  "citation": [
+    {
+      "source": "Atlassian — Import data from a CSV file",
+      "url": "https://support.atlassian.com/jira-cloud-administration/docs/import-data-from-a-csv-file/"
+    },
+    {
+      "source": "Shopify — Importing products",
+      "url": "https://help.shopify.com/en/manual/products/import-export/import-products"
+    },
+    {
+      "source": "GitLab — Import issues from CSV",
+      "url": "https://docs.gitlab.com/user/project/issues/csv_import/"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "Columns can be matched by hand.",
+    "The person confirms before anything changes.",
+    "Errors name the row."
+  ],
+  "fail_when": [
+    "The file runs on upload.",
+    "“Import failed” with no row."
+  ],
+  "severity": "major",
+  "container": "multi_step_flows",
+  "card": "set_up_a_workspace",
+  "facet": "nothing_is_set_up_yet",
+  "leaf": "bring_data_in",
+  "overview": "Match, confirm, then report by row.",
+  "apply_when": "Uploading a file of records.",
+  "not_when": "Live connections between systems.",
+  "agent_hint": "Show the first rows as they'll look. Let people download the failed rows.",
+  "description": "Jira maps file columns to fields before “Begin import”. Shopify has people review first and warns an import can't be canceled. GitLab emails a result.",
+  "do_not_claim": "That every import can be undone. Naming the row and the download are our step further."
+}

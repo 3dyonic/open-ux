@@ -1,0 +1,42 @@
+{
+  "id": "github.notifications-say-why-and-can-stop",
+  "category": "SaaS",
+  "segment": "SaaS",
+  "title": "notifications say why and can stop",
+  "name": "A notification says why you got it, and how to stop — GitHub, IBM Carbon, Slack",
+  "rule": "Notify people about what is assigned to them, mentions them or waits for them. Each one says why it came and has a way to stop it. Let people choose where and when.",
+  "citation": [
+    {
+      "source": "GitHub — About notifications",
+      "url": "https://docs.github.com/en/subscriptions-and-notifications/concepts/about-notifications"
+    },
+    {
+      "source": "IBM Carbon — Notification pattern",
+      "url": "https://carbondesignsystem.com/patterns/notification-pattern/"
+    },
+    {
+      "source": "Slack — Notifications",
+      "url": "https://slack.com/help/articles/201355156"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "The reason is in the message.",
+    "Topic, channel and hours can be set."
+  ],
+  "fail_when": [
+    "Everyone hears about everything.",
+    "The only choice is all or nothing."
+  ],
+  "severity": "major",
+  "container": "layout_and_data_display",
+  "card": "find_my_work",
+  "facet": "too_many_notifications",
+  "leaf": "control_notifications",
+  "overview": "Only what concerns me, with a way out.",
+  "apply_when": "Any product that sends notifications.",
+  "not_when": "Security and billing notices people can't turn off.",
+  "agent_hint": "Start narrow: assigned, mentioned, waiting. Let people add more.",
+  "description": "GitHub lets people leave one conversation or change types. Carbon asks for preferences and restraint. Slack adds hours.",
+  "do_not_claim": "How many a day is too many. Giving the reason in each message is our step further."
+}

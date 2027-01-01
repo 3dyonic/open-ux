@@ -1,0 +1,33 @@
+{
+  "id": "github.sessions-can-be-seen-and-ended",
+  "category": "SaaS",
+  "segment": "SaaS",
+  "title": "sessions can be seen and ended",
+  "name": "People can see where they're signed in, and end it — GitHub",
+  "rule": "Security settings list each device signed in, with place and last use, and a button to sign it out.",
+  "citation": [
+    {
+      "source": "GitHub — Viewing your sessions",
+      "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/viewing-and-managing-your-sessions"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "This device is marked.",
+    "One button signs out all others."
+  ],
+  "fail_when": [
+    "Changing the password is the only way."
+  ],
+  "severity": "major",
+  "container": "navigation_and_wayfinding",
+  "card": "run_the_account",
+  "facet": "settings_are_a_maze",
+  "leaf": "show_signed_in_devices",
+  "overview": "Every device, with a way to end it.",
+  "apply_when": "Products with accounts.",
+  "not_when": "Tools behind a company sign-in that handles this.",
+  "agent_hint": "Put it beside password and two-step sign-in.",
+  "description": "GitHub lists devices and sessions and lets people revoke any.",
+  "do_not_claim": "Signing out all at once is our addition."
+}

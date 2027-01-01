@@ -1,0 +1,37 @@
+{
+  "id": "primer.a-broken-part-does-not-look-empty",
+  "category": "SaaS",
+  "segment": "SaaS",
+  "title": "a broken part does not look empty",
+  "name": "When a part fails, the page says so and the rest works — GitHub Primer, AWS Cloudscape",
+  "rule": "If one part can't load, say so in its place and keep the rest. Never show “Nothing here” for data that exists.",
+  "citation": [
+    {
+      "source": "GitHub Primer — Degraded experiences",
+      "url": "https://primer.style/product/ui-patterns/degraded-experiences/"
+    },
+    {
+      "source": "AWS Cloudscape — Empty states",
+      "url": "https://cloudscape.design/patterns/general/empty-states/"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "The failed part names itself and offers “Try again”.",
+    "Numbers that couldn't load show no zero."
+  ],
+  "fail_when": [
+    "A failed list looks like an empty one."
+  ],
+  "severity": "major",
+  "container": "actions_and_decisions",
+  "card": "work_on_a_record",
+  "facet": "did_my_change_save",
+  "leaf": "fail_in_one_place",
+  "overview": "Name the failure, keep the rest.",
+  "apply_when": "Pages that load from several places.",
+  "not_when": "When the main content is down: show an error page.",
+  "agent_hint": "Write “Invoices couldn't load. They are safe.”",
+  "description": "Primer keeps the page when secondary parts fail, and warns that an empty screen can look like lost data. Cloudscape bans empty states for errors.",
+  "do_not_claim": "That trying again will work."
+}

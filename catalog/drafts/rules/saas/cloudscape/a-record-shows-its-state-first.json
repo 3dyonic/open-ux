@@ -1,0 +1,33 @@
+{
+  "id": "cloudscape.a-record-shows-its-state-first",
+  "category": "SaaS",
+  "segment": "SaaS",
+  "title": "a record shows its state first",
+  "name": "A record opens on what it is, its state and what to do — AWS Cloudscape",
+  "rule": "The top shows name, state and main actions. Details follow in groups, with tabs only when there are separate tasks. Related records are links.",
+  "citation": [
+    {
+      "source": "AWS Cloudscape — Resource details",
+      "url": "https://cloudscape.design/patterns/resource-management/details/"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "State and main action show without scrolling.",
+    "Each record has its own address."
+  ],
+  "fail_when": [
+    "Twenty fields in the order they were added to the database."
+  ],
+  "severity": "major",
+  "container": "actions_and_decisions",
+  "card": "work_on_a_record",
+  "facet": "one_record_is_hard_to_read",
+  "leaf": "lay_out_a_record",
+  "overview": "Name, state, action, then groups.",
+  "apply_when": "Pages for a customer, order, ticket or project.",
+  "not_when": "Quick looks: use a side panel.",
+  "agent_hint": "Put what people check most at the top, and history at the bottom.",
+  "description": "Cloudscape gives each record a page with actions, says to show everything at once if possible, and uses tabs for separate tasks.",
+  "do_not_claim": "The order of groups for your users. State first is our reading."
+}

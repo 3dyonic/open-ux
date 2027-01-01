@@ -1,0 +1,38 @@
+{
+  "id": "shopify.setup-is-a-short-checklist",
+  "category": "SaaS",
+  "segment": "SaaS",
+  "title": "setup is a short checklist",
+  "name": "Setup is a short checklist people can leave and finish later — Shopify, AWS Cloudscape",
+  "rule": "A new account sees up to five setup steps that tick themselves off. People can close the list and come back to it.",
+  "citation": [
+    {
+      "source": "Shopify — App home and onboarding",
+      "url": "https://shopify.dev/docs/apps/design/user-experience/onboarding"
+    },
+    {
+      "source": "AWS Cloudscape — Onboarding",
+      "url": "https://cloudscape.design/patterns/general/onboarding/"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "Five steps or fewer, each marked done on its own.",
+    "The product can be used before the list is finished."
+  ],
+  "fail_when": [
+    "A forced tour before anything works.",
+    "Steps stay open after they're done."
+  ],
+  "severity": "major",
+  "container": "multi_step_flows",
+  "card": "set_up_a_workspace",
+  "facet": "nothing_is_set_up_yet",
+  "leaf": "show_a_setup_checklist",
+  "overview": "Up to five steps, done in any sitting.",
+  "apply_when": "First run of a new account.",
+  "not_when": "Joining a workspace that is already set up.",
+  "agent_hint": "Pick the steps that lead to a first result. Put the rest in help.",
+  "description": "Shopify asks for a quick start with steps that complete themselves, no more than five, and a way to finish later. Cloudscape says guidance shouldn't get in the way.",
+  "do_not_claim": "That a checklist makes people stay. Five is Shopify's number, for its own apps."
+}

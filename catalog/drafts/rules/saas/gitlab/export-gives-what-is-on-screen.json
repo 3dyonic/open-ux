@@ -1,0 +1,41 @@
+{
+  "id": "gitlab.export-gives-what-is-on-screen",
+  "category": "SaaS",
+  "segment": "SaaS",
+  "title": "export gives what is on screen",
+  "name": "An export holds what is on screen, or says what differs — GitLab, Google, Microsoft",
+  "rule": "Export uses the current filters and columns, and says the format, the number of rows and any limit before it starts.",
+  "citation": [
+    {
+      "source": "GitLab — Export issues to CSV",
+      "url": "https://docs.gitlab.com/user/project/issues/csv_export/"
+    },
+    {
+      "source": "Google — Analytics: share and export reports",
+      "url": "https://support.google.com/analytics/answer/9317657"
+    },
+    {
+      "source": "Microsoft — Power BI: export data",
+      "url": "https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-export-data"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "The file matches the filtered list.",
+    "A limit is stated, not discovered."
+  ],
+  "fail_when": [
+    "The file stops at 10,000 rows without a word."
+  ],
+  "severity": "major",
+  "container": "layout_and_data_display",
+  "card": "see_how_things_stand",
+  "facet": "numbers_do_not_leave_the_tool",
+  "leaf": "export_what_people_see",
+  "overview": "Same filters, stated limits.",
+  "apply_when": "Lists and reports.",
+  "not_when": "Full backups: a separate job.",
+  "agent_hint": "Write “Export 1,240 rows as CSV” on the button.",
+  "description": "GitLab exports the filtered list. Google Analytics states its row limit. Power BI only exports what a person is allowed to see.",
+  "do_not_claim": "Which formats your users need."
+}

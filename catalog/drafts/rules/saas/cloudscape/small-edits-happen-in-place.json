@@ -1,0 +1,33 @@
+{
+  "id": "cloudscape.small-edits-happen-in-place",
+  "category": "SaaS",
+  "segment": "SaaS",
+  "title": "small edits happen in place",
+  "name": "A single value can be changed where it is — AWS Cloudscape",
+  "rule": "Values people change often can be edited in place, with a visible sign, a way to save and a way to cancel. An edited row stays put until refresh.",
+  "citation": [
+    {
+      "source": "AWS Cloudscape — Inline edit",
+      "url": "https://cloudscape.design/patterns/resource-management/edit/inline-edit/"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "The edit sign shows before hover on touch screens.",
+    "The error shows beside the value."
+  ],
+  "fail_when": [
+    "The row jumps away after the edit, because of sorting."
+  ],
+  "severity": "minor",
+  "container": "actions_and_decisions",
+  "card": "work_on_a_record",
+  "facet": "one_record_is_hard_to_read",
+  "leaf": "edit_in_place",
+  "overview": "Edit here, save or cancel, stay put.",
+  "apply_when": "Status, owner, date and other small values.",
+  "not_when": "Several fields that depend on each other: use a form.",
+  "agent_hint": "Unsort the column after an edit instead of moving the row.",
+  "description": "Cloudscape asks for a sign, save and discard, errors in place, and keeps the edited item in view.",
+  "do_not_claim": "That editing in place is faster."
+}

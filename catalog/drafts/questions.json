@@ -15,6 +15,22 @@
   {
    "id": "mistake_costs",
    "question": "What does a mistake cost them?"
+  },
+  {
+   "id": "how_often",
+   "question": "How often do they do this?"
+  },
+  {
+   "id": "who_else",
+   "question": "Who else is affected by what they do?"
+  },
+  {
+   "id": "need_to_know",
+   "question": "What do they need to know before they act?"
+  },
+  {
+   "id": "where_they_are",
+   "question": "Where are they, and on what screen?"
   }
  ],
  "topics": [
@@ -27,7 +43,11 @@
      "trying_to": "Find a few products worth a look, with or without a name in mind.",
      "stuck_when": "Search finds nothing, filters reset, or a pop-up covers the page.",
      "business_wants": "To push certain products, offers and sign-ups.",
-     "mistake_costs": "Time. People leave thinking the shop doesn’t have it."
+     "mistake_costs": "Time. People leave thinking the shop doesn’t have it.",
+     "how_often": "Often, and mostly without buying.",
+     "who_else": "Anyone they are buying for.",
+     "need_to_know": "What the shop sells, and if it ships to them.",
+     "where_they_are": "On a phone, in spare minutes."
     },
     {
      "card": "judge_a_product",
@@ -35,7 +55,11 @@
      "trying_to": "Be sure it fits, suits them and comes in time.",
      "stuck_when": "The size is a guess, photos are few, or reviews look too good.",
      "business_wants": "To hide weak spots: bad reviews, low stock, slow delivery.",
-     "mistake_costs": "The wrong item, then a return."
+     "mistake_costs": "The wrong item, then a return.",
+     "how_often": "A few products for each thing bought.",
+     "who_else": "Whoever will wear or use it.",
+     "need_to_know": "Size, real photos, stock and delivery date.",
+     "where_they_are": "On a phone, switching between shops."
     },
     {
      "card": "trust_the_price",
@@ -43,7 +67,11 @@
      "trying_to": "Know what they will really pay, and to whom.",
      "stuck_when": "Fees show up late, or a timer rushes them.",
      "business_wants": "To show a low price first and add to it later.",
-     "mistake_costs": "Money, and trust in the shop."
+     "mistake_costs": "Money, and trust in the shop.",
+     "how_often": "Every time they buy.",
+     "who_else": "Whoever shares the bill.",
+     "need_to_know": "Every fee, and when an offer ends.",
+     "where_they_are": "On a phone, comparing tabs."
     },
     {
      "card": "pay_for_an_order",
@@ -51,7 +79,11 @@
      "trying_to": "Pay quickly and safely, and be done.",
      "stuck_when": "An account is forced, the card fails, or the cart is gone.",
      "business_wants": "To collect accounts, data and extra sales.",
-     "mistake_costs": "Paying twice, or the wrong order, or none at all."
+     "mistake_costs": "Paying twice, or the wrong order, or none at all.",
+     "how_often": "Once per order.",
+     "who_else": "Whoever receives the parcel.",
+     "need_to_know": "The total, the date and how to return it.",
+     "where_they_are": "On a phone, often in public, card not at hand."
     },
     {
      "card": "follow_or_return_an_order",
@@ -59,7 +91,141 @@
      "trying_to": "Know where it is, and get out if it goes wrong.",
      "stuck_when": "Nobody says it is late, or how to send it back.",
      "business_wants": "To keep the money and avoid calls.",
-     "mistake_costs": "Money, and having to chase the shop for it."
+     "mistake_costs": "Money, and having to chase the shop for it.",
+     "how_often": "A few times per order. Returns are rare.",
+     "who_else": "Whoever is waiting at home, and support.",
+     "need_to_know": "Where it is, and the last day to return.",
+     "where_they_are": "On a phone, from an email or message."
+    }
+   ]
+  },
+  {
+   "container": "saas_and_internal_tools",
+   "jobs": [
+    {
+     "card": "set_up_a_workspace",
+     "hard_part": "Nothing works until there is data and a team.",
+     "trying_to": "Get to a first useful result.",
+     "stuck_when": "Everything is empty, the import fails, or the team isn’t in yet.",
+     "business_wants": "To show every feature and ask for a card early.",
+     "mistake_costs": "The trial ends before it was any use.",
+     "how_often": "Once per team.",
+     "who_else": "The whole team, who inherit the setup.",
+     "need_to_know": "How long it takes and what they need at hand.",
+     "where_they_are": "At a desk, with files to bring in."
+    },
+    {
+     "card": "find_my_work",
+     "hard_part": "Hundreds of records, and only three matter today.",
+     "trying_to": "Get to what needs them, now.",
+     "stuck_when": "The list is long, filters reset, and news hides the real request.",
+     "business_wants": "More time in the app and more emails sent.",
+     "mistake_costs": "Something important is missed.",
+     "how_often": "Many times a day.",
+     "who_else": "Whoever is waiting for them.",
+     "need_to_know": "What is new, late or blocked.",
+     "where_they_are": "At a desk, and on a phone between meetings."
+    },
+    {
+     "card": "work_on_a_record",
+     "hard_part": "One wrong click can change other people’s work.",
+     "trying_to": "Change it once and be sure it worked.",
+     "stuck_when": "They can’t tell if it saved, or what a click will do.",
+     "business_wants": "More fields filled in, for reports.",
+     "mistake_costs": "Other people’s work is changed or lost.",
+     "how_often": "Many times a day.",
+     "who_else": "Everyone who uses the record.",
+     "need_to_know": "What will change, and for how many.",
+     "where_they_are": "At a desk. Quick approvals on a phone."
+    },
+    {
+     "card": "see_how_things_stand",
+     "hard_part": "A number with no date, source or next step.",
+     "trying_to": "Know if it’s going well, and what to do next.",
+     "stuck_when": "Numbers disagree, are old, or lead nowhere.",
+     "business_wants": "To show growth and hide gaps.",
+     "mistake_costs": "A wrong decision, made with confidence.",
+     "how_often": "Daily or weekly.",
+     "who_else": "The people who get the report.",
+     "need_to_know": "What is counted, and since when.",
+     "where_they_are": "At a desk, in a meeting, or in an email."
+    },
+    {
+     "card": "run_the_account",
+     "hard_part": "Done rarely, by one person, and it affects everyone.",
+     "trying_to": "Keep the right people in and the bill right.",
+     "stuck_when": "Roles are vague, and settings don’t say who they affect.",
+     "business_wants": "To sell a bigger plan and make leaving hard.",
+     "mistake_costs": "A leak, a lockout or a surprise bill.",
+     "how_often": "Rarely, so nothing is remembered.",
+     "who_else": "Everyone in the company.",
+     "need_to_know": "Who it affects, and if it can be undone.",
+     "where_they_are": "At a desk, often in a hurry."
+    }
+   ]
+  },
+  {
+   "container": "mobile_apps",
+   "jobs": [
+    {
+     "card": "start_using_an_app",
+     "hard_part": "People decide in moments, and have a hundred other apps.",
+     "trying_to": "Do the one thing they opened it for.",
+     "stuck_when": "It is slow, or asks for an account first.",
+     "business_wants": "A sign-up, a card and every permission on day one.",
+     "mistake_costs": "The app is deleted.",
+     "how_often": "Every time, and first impressions once.",
+     "who_else": "Nobody.",
+     "need_to_know": "What it does, and if it needs an account.",
+     "where_they_are": "Anywhere, often standing."
+    },
+    {
+     "card": "allow_access_and_alerts",
+     "hard_part": "A no is hard to undo, and a yes is easy to abuse.",
+     "trying_to": "Use a feature, and hear about what matters.",
+     "stuck_when": "A question comes before they know why.",
+     "business_wants": "As much access and attention as it can get.",
+     "mistake_costs": "Privacy lost, or an alert that matters turned off.",
+     "how_often": "Once per question. Alerts come daily.",
+     "who_else": "People in their photos and contacts.",
+     "need_to_know": "What it is for, and what happens after a no.",
+     "where_they_are": "In the middle of something else."
+    },
+    {
+     "card": "get_around_on_a_phone",
+     "hard_part": "Small screen, one thumb, and the phone has gestures of its own.",
+     "trying_to": "Reach the right screen with one thumb.",
+     "stuck_when": "The menu is out of reach, or Back does something odd.",
+     "business_wants": "To fit every section into the menu.",
+     "mistake_costs": "They get lost and give up.",
+     "how_often": "Many times a day.",
+     "who_else": "Whoever gets the link they share.",
+     "need_to_know": "Where they are, and how to go back.",
+     "where_they_are": "On the move, one hand busy."
+    },
+    {
+     "card": "tap_and_type",
+     "hard_part": "Thumbs are wide and keyboards cover half the screen.",
+     "trying_to": "Enter something short without mistakes.",
+     "stuck_when": "The wrong thing is tapped, or the wrong keyboard opens.",
+     "business_wants": "More fields and more buttons.",
+     "mistake_costs": "A wrong order, or a deleted item.",
+     "how_often": "Many times a day.",
+     "who_else": "Whoever receives the mistake.",
+     "need_to_know": "What a tap will do.",
+     "where_they_are": "On a bus, in the sun, or with gloves."
+    },
+    {
+     "card": "stop_and_come_back",
+     "hard_part": "People are interrupted all day, and the signal drops.",
+     "trying_to": "Pick up where they left off.",
+     "stuck_when": "The text is gone, or a spinner never ends.",
+     "business_wants": "To bring them back with reminders and prompts.",
+     "mistake_costs": "Work lost, and trust with it.",
+     "how_often": "Many times a day.",
+     "who_else": "People waiting for what was never sent.",
+     "need_to_know": "If it was saved and sent.",
+     "where_they_are": "In a lift, on a train, or a week later."
     }
    ]
   }

@@ -1,0 +1,37 @@
+{
+  "id": "github.the-log-says-who-did-what",
+  "category": "SaaS",
+  "segment": "SaaS",
+  "title": "the log says who did what",
+  "name": "Admins can see who did what, and when — GitHub, Linear",
+  "rule": "Keep a log of changes to access, settings and billing: who, what, when. It can be filtered and exported, and says how far back it goes.",
+  "citation": [
+    {
+      "source": "GitHub — Audit log",
+      "url": "https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/reviewing-the-audit-log-for-your-organization"
+    },
+    {
+      "source": "Linear — Audit log",
+      "url": "https://linear.app/docs/audit-log"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Each row has person, action and time.",
+    "The log can't be edited."
+  ],
+  "fail_when": [
+    "A role changed and nobody can say who did it."
+  ],
+  "severity": "major",
+  "container": "navigation_and_wayfinding",
+  "card": "run_the_account",
+  "facet": "settings_are_a_maze",
+  "leaf": "keep_an_audit_log",
+  "overview": "Who, what, when, and how far back.",
+  "apply_when": "Team accounts with admins.",
+  "not_when": "Personal tools.",
+  "agent_hint": "Filter by person and by action first.",
+  "description": "GitHub's log lists who, what and when for 180 days and exports to a file. Linear keeps 90 days and adds the place.",
+  "do_not_claim": "What your industry's rules ask for."
+}

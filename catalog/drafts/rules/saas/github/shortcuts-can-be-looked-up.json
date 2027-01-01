@@ -1,0 +1,37 @@
+{
+  "id": "github.shortcuts-can-be-looked-up",
+  "category": "SaaS",
+  "segment": "SaaS",
+  "title": "shortcuts can be looked up",
+  "name": "Frequent actions have shortcuts people can look up — GitHub, Linear",
+  "rule": "Actions done many times a day have a key, shown in the menu. “?” lists them all. People can turn single-key shortcuts off.",
+  "citation": [
+    {
+      "source": "GitHub — Keyboard shortcuts",
+      "url": "https://docs.github.com/en/get-started/accessibility/keyboard-shortcuts"
+    },
+    {
+      "source": "Linear — Select issues",
+      "url": "https://linear.app/docs/select-issues"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "“?” opens the list.",
+    "Everything also works without shortcuts."
+  ],
+  "fail_when": [
+    "Shortcuts only in the documentation."
+  ],
+  "severity": "minor",
+  "container": "layout_and_data_display",
+  "card": "find_my_work",
+  "facet": "daily_work_takes_too_many_steps",
+  "leaf": "speed_up_frequent_work",
+  "overview": "Keys for frequent work, easy to look up.",
+  "apply_when": "Tools used all day.",
+  "not_when": "Tools opened once a month.",
+  "agent_hint": "Show the key beside the menu item, and add a command menu.",
+  "description": "GitHub opens a list with “?”, has a command palette, and lets people turn character keys off. Linear gives each action a key, a command menu and a right-click menu.",
+  "do_not_claim": "That shortcuts save a given amount of time."
+}

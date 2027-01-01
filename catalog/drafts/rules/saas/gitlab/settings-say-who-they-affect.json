@@ -1,0 +1,37 @@
+{
+  "id": "gitlab.settings-say-who-they-affect",
+  "category": "SaaS",
+  "segment": "SaaS",
+  "title": "settings say who they affect",
+  "name": "A setting says who it affects and who can change it — GitLab Pajamas, IBM Carbon",
+  "rule": "Keep my settings apart from everyone's. Each page says who it affects. A setting locked from above says so, and features link to their own settings.",
+  "citation": [
+    {
+      "source": "GitLab Pajamas — Settings management",
+      "url": "https://design.gitlab.com/patterns/settings-management"
+    },
+    {
+      "source": "IBM Carbon — Global header",
+      "url": "https://carbondesignsystem.com/patterns/global-header/"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "“Affects everyone in Acme” is on the page.",
+    "A locked setting names who locked it."
+  ],
+  "fail_when": [
+    "A person changes the time zone for the whole company by mistake."
+  ],
+  "severity": "major",
+  "container": "navigation_and_wayfinding",
+  "card": "run_the_account",
+  "facet": "settings_are_a_maze",
+  "leaf": "say_who_a_setting_affects",
+  "overview": "Mine, the team's, the company's: kept apart.",
+  "apply_when": "Products with teams.",
+  "not_when": "Single-user tools.",
+  "agent_hint": "Two entries: “Your settings” and “Acme settings”.",
+  "description": "Pajamas separates user, project, group and admin settings, wants locks explained, and links features to settings. Carbon splits system-wide settings out.",
+  "do_not_claim": "How to group within a page: there is a live rule for that."
+}

@@ -1,0 +1,41 @@
+{
+  "id": "cloudscape.deleting-is-as-hard-as-it-is-serious",
+  "category": "SaaS",
+  "segment": "SaaS",
+  "title": "deleting is as hard as it is serious",
+  "name": "Deleting gets harder as the damage grows — AWS Cloudscape, GitLab Pajamas, GitHub",
+  "rule": "Easy-to-replace things go in one click. Things that take work get a confirmation that says what will be lost. Things others depend on need the name typed.",
+  "citation": [
+    {
+      "source": "AWS Cloudscape — Delete patterns",
+      "url": "https://cloudscape.design/patterns/resource-management/delete/"
+    },
+    {
+      "source": "GitLab Pajamas — Destructive actions",
+      "url": "https://design.gitlab.com/patterns/destructive-actions"
+    },
+    {
+      "source": "GitHub — Deleting a repository",
+      "url": "https://docs.github.com/en/repositories/creating-and-managing-repositories/deleting-a-repository"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "The dialog names what else goes with it.",
+    "Typing is asked only for the serious few."
+  ],
+  "fail_when": [
+    "The same dialog for a draft and for the whole account."
+  ],
+  "severity": "blocker",
+  "container": "actions_and_decisions",
+  "card": "work_on_a_record",
+  "facet": "mistakes_are_hard_to_take_back",
+  "leaf": "match_friction_to_damage",
+  "overview": "One click, confirm, or type the name.",
+  "apply_when": "Any delete.",
+  "not_when": "Removing from a list without destroying: offer undo.",
+  "agent_hint": "Ask: what breaks, what does it cost to rebuild, who else uses it?",
+  "description": "Cloudscape sets three levels by severity. Pajamas asks for the name when more goes with it. GitHub has people type a repository's name.",
+  "do_not_claim": "Exactly where each level starts."
+}

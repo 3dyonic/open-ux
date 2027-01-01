@@ -743,6 +743,848 @@
      ]
     }
    ]
+  },
+  {
+   "id": "set_up_a_workspace",
+   "title": "Get set up",
+   "container": "multi_step_flows",
+   "overview": "Take a new account from empty to a first useful result.",
+   "when": [
+    "first run of a business tool",
+    "empty account",
+    "importing data",
+    "inviting a team",
+    "announcing a feature"
+   ],
+   "reject": [
+    {
+     "id": "compose_sign_in",
+     "why": "signing in"
+    },
+    {
+     "id": "build_a_multi_step_flow",
+     "why": "step order or progress"
+    }
+   ],
+   "hints": [
+    "SaaS",
+    "onboarding",
+    "setup",
+    "import",
+    "invite",
+    "empty state"
+   ],
+   "facets": [
+    {
+     "id": "nothing_is_set_up_yet",
+     "title": "Nothing is set up yet",
+     "leaves": [
+      {
+       "id": "show_a_setup_checklist",
+       "guideline_ids": [
+        "shopify.setup-is-a-short-checklist"
+       ]
+      },
+      {
+       "id": "start_from_an_empty_screen",
+       "guideline_ids": [
+        "cloudscape.empty-screen-gives-the-first-step"
+       ]
+      },
+      {
+       "id": "bring_data_in",
+       "guideline_ids": [
+        "atlassian.import-maps-and-checks-before-it-runs"
+       ]
+      },
+      {
+       "id": "invite_the_team",
+       "guideline_ids": [
+        "slack.invites-show-who-has-not-joined"
+       ]
+      },
+      {
+       "id": "offer_a_safe_place_to_try",
+       "guideline_ids": [
+        "stripe.try-it-without-real-consequences"
+       ]
+      },
+      {
+       "id": "introduce_a_new_feature",
+       "guideline_ids": [
+        "primer.feature-tips-can-be-dismissed-for-good"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "find_my_work",
+   "title": "Find my work",
+   "container": "layout_and_data_display",
+   "overview": "Help someone who comes back every day get to the thing that needs them.",
+   "when": [
+    "home of a business tool",
+    "table or list of records",
+    "filters, columns or saved views",
+    "notifications and to-dos",
+    "keyboard shortcuts"
+   ],
+   "reject": [
+    {
+     "id": "compose_search",
+     "why": "where the search box goes"
+    },
+    {
+     "id": "compose_a_data_display",
+     "why": "charts"
+    }
+   ],
+   "hints": [
+    "admin panel",
+    "internal tool",
+    "table",
+    "list view",
+    "filter",
+    "notifications",
+    "inbox"
+   ],
+   "facets": [
+    {
+     "id": "home_says_nothing_useful",
+     "title": "Home says nothing useful",
+     "leaves": [
+      {
+       "id": "show_what_needs_attention",
+       "guideline_ids": [
+        "stripe.home-shows-what-needs-you"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "the_right_record_is_hard_to_find",
+     "title": "The right record is hard to find",
+     "leaves": [
+      {
+       "id": "filter_a_long_list",
+       "guideline_ids": [
+        "cloudscape.filters-fit-the-data"
+       ]
+      },
+      {
+       "id": "save_a_view",
+       "guideline_ids": [
+        "linear.a-filtered-list-can-be-saved"
+       ]
+      },
+      {
+       "id": "choose_columns_and_sorting",
+       "guideline_ids": [
+        "cloudscape.columns-can-be-chosen"
+       ]
+      },
+      {
+       "id": "search_everything",
+       "guideline_ids": [
+        "stripe.search-finds-anything-by-what-you-have"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "daily_work_takes_too_many_steps",
+     "title": "Daily work takes too many steps",
+     "leaves": [
+      {
+       "id": "speed_up_frequent_work",
+       "guideline_ids": [
+        "github.shortcuts-can-be-looked-up"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "too_many_notifications",
+     "title": "Too many notifications",
+     "leaves": [
+      {
+       "id": "control_notifications",
+       "guideline_ids": [
+        "github.notifications-say-why-and-can-stop"
+       ]
+      },
+      {
+       "id": "keep_a_list_of_my_tasks",
+       "guideline_ids": [
+        "gitlab.to-dos-wait-until-done"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "work_on_a_record",
+   "title": "Do the work, and trust it",
+   "container": "actions_and_decisions",
+   "overview": "Let someone change records, one or many, and be sure it worked.",
+   "when": [
+    "record or detail page",
+    "editing and saving",
+    "bulk edit",
+    "change history",
+    "approval or review queue"
+   ],
+   "reject": [
+    {
+     "id": "design_a_form",
+     "why": "single fields"
+    },
+    {
+     "id": "handle_form_errors",
+     "why": "field errors"
+    },
+    {
+     "id": "protect_destructive_and_leave",
+     "why": "the wording of a delete dialog"
+    }
+   ],
+   "hints": [
+    "record",
+    "detail page",
+    "bulk edit",
+    "approval",
+    "history",
+    "autosave",
+    "undo"
+   ],
+   "facets": [
+    {
+     "id": "one_record_is_hard_to_read",
+     "title": "One record is hard to read",
+     "leaves": [
+      {
+       "id": "lay_out_a_record",
+       "guideline_ids": [
+        "cloudscape.a-record-shows-its-state-first"
+       ]
+      },
+      {
+       "id": "edit_in_place",
+       "guideline_ids": [
+        "cloudscape.small-edits-happen-in-place"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "did_my_change_save",
+     "title": "Did my change save?",
+     "leaves": [
+      {
+       "id": "say_how_it_saves",
+       "guideline_ids": [
+        "primer.saving-works-one-way-per-form"
+       ]
+      },
+      {
+       "id": "show_what_changed",
+       "guideline_ids": [
+        "notion.history-shows-who-changed-what"
+       ]
+      },
+      {
+       "id": "report_on_long_jobs",
+       "guideline_ids": [
+        "primer.long-jobs-run-in-the-background"
+       ]
+      },
+      {
+       "id": "fail_in_one_place",
+       "guideline_ids": [
+        "primer.a-broken-part-does-not-look-empty"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "mistakes_are_hard_to_take_back",
+     "title": "Mistakes are hard to take back",
+     "leaves": [
+      {
+       "id": "offer_undo",
+       "guideline_ids": [
+        "microsoft.undo-before-asking-are-you-sure"
+       ]
+      },
+      {
+       "id": "match_friction_to_damage",
+       "guideline_ids": [
+        "cloudscape.deleting-is-as-hard-as-it-is-serious"
+       ]
+      },
+      {
+       "id": "protect_unfinished_work",
+       "guideline_ids": [
+        "cloudscape.leaving-warns-only-when-work-is-lost"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "one_change_hits_many_records",
+     "title": "One change hits many records",
+     "leaves": [
+      {
+       "id": "act_on_many_at_once",
+       "guideline_ids": [
+        "patternfly.bulk-actions-say-how-many"
+       ]
+      },
+      {
+       "id": "review_a_bulk_change",
+       "guideline_ids": [
+        "atlassian.a-bulk-change-is-reviewed-first"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "deciding_without_the_facts",
+     "title": "Deciding without the facts",
+     "leaves": [
+      {
+       "id": "show_what_an_approver_needs",
+       "guideline_ids": [
+        "github.approver-sees-what-changes"
+       ]
+      },
+      {
+       "id": "work_through_a_queue",
+       "guideline_ids": [
+        "linear.a-queue-is-cleared-one-by-one"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "see_how_things_stand",
+   "title": "See how things stand",
+   "container": "layout_and_data_display",
+   "overview": "Show numbers people can trust and act on.",
+   "when": [
+    "dashboard or report",
+    "date range or dashboard filters",
+    "exporting a report",
+    "scheduled report"
+   ],
+   "reject": [
+    {
+     "id": "compose_a_data_display",
+     "why": "which chart to use"
+    }
+   ],
+   "hints": [
+    "dashboard",
+    "report",
+    "metrics",
+    "KPI",
+    "export"
+   ],
+   "facets": [
+    {
+     "id": "numbers_do_not_help_decide",
+     "title": "Numbers don't help decide",
+     "leaves": [
+      {
+       "id": "lead_with_key_numbers",
+       "guideline_ids": [
+        "microsoft.dashboard-leads-with-the-decision"
+       ]
+      },
+      {
+       "id": "say_how_fresh_data_is",
+       "guideline_ids": [
+        "google.numbers-say-how-fresh-they-are"
+       ]
+      },
+      {
+       "id": "open_what_is_behind_a_number",
+       "guideline_ids": [
+        "cloudscape.a-number-opens-what-is-behind-it"
+       ]
+      },
+      {
+       "id": "filter_a_whole_dashboard",
+       "guideline_ids": [
+        "gitlab.one-date-range-for-the-whole-page"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "numbers_do_not_leave_the_tool",
+     "title": "Numbers don't leave the tool",
+     "leaves": [
+      {
+       "id": "export_what_people_see",
+       "guideline_ids": [
+        "gitlab.export-gives-what-is-on-screen"
+       ]
+      },
+      {
+       "id": "send_reports_on_a_schedule",
+       "guideline_ids": [
+        "microsoft.reports-can-arrive-on-a-schedule"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "run_the_account",
+   "title": "Run the account",
+   "container": "navigation_and_wayfinding",
+   "overview": "Let an admin handle people, settings, security and the bill.",
+   "when": [
+    "roles and permissions",
+    "removing a member",
+    "workspace settings",
+    "audit log or API keys",
+    "plan, limits and billing"
+   ],
+   "reject": [
+    {
+     "id": "design_a_form",
+     "why": "single settings fields"
+    },
+    {
+     "id": "protect_destructive_and_leave",
+     "why": "delete wording"
+    }
+   ],
+   "hints": [
+    "admin",
+    "settings",
+    "permissions",
+    "roles",
+    "billing",
+    "plan",
+    "API key",
+    "audit log"
+   ],
+   "facets": [
+    {
+     "id": "access_is_hard_to_understand",
+     "title": "Access is hard to understand",
+     "leaves": [
+      {
+       "id": "explain_roles",
+       "guideline_ids": [
+        "github.roles-say-what-they-can-do"
+       ]
+      },
+      {
+       "id": "explain_no_access",
+       "guideline_ids": [
+        "cloudscape.no-access-says-why-and-who-can-help"
+       ]
+      },
+      {
+       "id": "remove_a_person_safely",
+       "guideline_ids": [
+        "google.removing-someone-says-what-happens-to-their-work"
+       ]
+      },
+      {
+       "id": "keep_an_owner",
+       "guideline_ids": [
+        "github.more-than-one-owner"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "settings_are_a_maze",
+     "title": "Settings are a maze",
+     "leaves": [
+      {
+       "id": "say_who_a_setting_affects",
+       "guideline_ids": [
+        "gitlab.settings-say-who-they-affect"
+       ]
+      },
+      {
+       "id": "keep_an_audit_log",
+       "guideline_ids": [
+        "github.the-log-says-who-did-what"
+       ]
+      },
+      {
+       "id": "handle_secret_keys",
+       "guideline_ids": [
+        "stripe.a-secret-key-shows-once"
+       ]
+      },
+      {
+       "id": "show_signed_in_devices",
+       "guideline_ids": [
+        "github.sessions-can-be-seen-and-ended"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "plan_and_bill_surprise",
+     "title": "The plan or bill is a surprise",
+     "leaves": [
+      {
+       "id": "warn_before_a_limit",
+       "guideline_ids": [
+        "github.limits-warn-before-they-stop-work"
+       ]
+      },
+      {
+       "id": "change_a_plan",
+       "guideline_ids": [
+        "github.changing-plan-says-what-changes"
+       ]
+      },
+      {
+       "id": "let_data_leave",
+       "guideline_ids": [
+        "slack.people-can-take-their-data-out"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "start_using_an_app",
+   "title": "Open it and start",
+   "container": "multi_step_flows",
+   "overview": "Get someone from the icon to something useful, fast.",
+   "when": [
+    "opening a mobile app",
+    "app start or splash screen",
+    "signing in on a phone"
+   ],
+   "reject": [
+    {
+     "id": "compose_sign_in",
+     "why": "password fields"
+    }
+   ],
+   "hints": [
+    "mobile app",
+    "Android",
+    "iPhone",
+    "launch",
+    "splash",
+    "passkey"
+   ],
+   "facets": [
+    {
+     "id": "the_start_is_slow_or_pushy",
+     "title": "The start is slow or pushy",
+     "leaves": [
+      {
+       "id": "start_fast",
+       "guideline_ids": [
+        "android.the-first-screen-comes-fast"
+       ]
+      },
+      {
+       "id": "sign_in_with_the_phone",
+       "guideline_ids": [
+        "android.sign-in-takes-one-tap"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "allow_access_and_alerts",
+   "title": "Decide what it may do",
+   "container": "feedback_and_status",
+   "overview": "Ask for access and attention only when it helps the person.",
+   "when": [
+    "camera, location or photo access",
+    "push notifications",
+    "notification settings on a phone"
+   ],
+   "reject": [
+    {
+     "id": "compose_feedback",
+     "why": "messages inside the app"
+    }
+   ],
+   "hints": [
+    "permissions",
+    "push",
+    "camera",
+    "location",
+    "notifications"
+   ],
+   "facets": [
+    {
+     "id": "the_app_asks_too_much",
+     "title": "The app asks too much",
+     "leaves": [
+      {
+       "id": "ask_in_context",
+       "guideline_ids": [
+        "android.ask-when-the-feature-is-used"
+       ]
+      },
+      {
+       "id": "work_without_access",
+       "guideline_ids": [
+        "android.a-no-still-leaves-a-working-app"
+       ]
+      },
+      {
+       "id": "ask_for_less",
+       "guideline_ids": [
+        "android.take-only-what-was-picked"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "the_phone_will_not_stop_buzzing",
+     "title": "The phone won't stop buzzing",
+     "leaves": [
+      {
+       "id": "ask_to_notify",
+       "guideline_ids": [
+        "google.ask-to-notify-when-it-helps"
+       ]
+      },
+      {
+       "id": "send_only_useful_notifications",
+       "guideline_ids": [
+        "android.notifications-are-never-ads"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "get_around_on_a_phone",
+   "title": "Get around on a small screen",
+   "container": "navigation_and_wayfinding",
+   "overview": "Move through an app with one hand, and never get lost.",
+   "when": [
+    "bottom navigation",
+    "back gesture",
+    "deep links",
+    "phone, tablet or foldable layout",
+    "sharing from an app"
+   ],
+   "reject": [
+    {
+     "id": "orient_in_the_place",
+     "why": "breadcrumbs and web menus"
+    }
+   ],
+   "hints": [
+    "mobile",
+    "responsive",
+    "tab bar",
+    "bottom navigation",
+    "tablet",
+    "small screen"
+   ],
+   "facets": [
+    {
+     "id": "hard_to_get_around_with_one_hand",
+     "title": "Hard to get around with one hand",
+     "leaves": [
+      {
+       "id": "place_the_main_navigation",
+       "guideline_ids": [
+        "android.main-places-sit-at-the-bottom"
+       ]
+      },
+      {
+       "id": "make_back_work",
+       "guideline_ids": [
+        "android.back-does-what-people-expect"
+       ]
+      },
+      {
+       "id": "open_links_in_place",
+       "guideline_ids": [
+        "android.links-open-the-right-screen"
+       ]
+      },
+      {
+       "id": "share_the_usual_way",
+       "guideline_ids": [
+        "android.share-uses-the-phones-own-sheet"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "the_small_screen_hides_things",
+     "title": "The small screen hides things",
+     "leaves": [
+      {
+       "id": "keep_content_on_small_screens",
+       "guideline_ids": [
+        "google.the-phone-has-everything-the-desktop-has"
+       ]
+      },
+      {
+       "id": "work_in_any_position",
+       "guideline_ids": [
+        "w3c.it-works-however-the-phone-is-held"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tap_and_type",
+   "title": "Tap and type",
+   "container": "forms_and_input",
+   "overview": "Make every tap land and cut typing to almost nothing.",
+   "when": [
+    "touch targets",
+    "swipe or drag actions",
+    "typing on a phone"
+   ],
+   "reject": [
+    {
+     "id": "design_a_form",
+     "why": "labels and help text"
+    },
+    {
+     "id": "design_actions_and_ctas",
+     "why": "which button is primary"
+    }
+   ],
+   "hints": [
+    "touch",
+    "tap",
+    "thumb",
+    "swipe",
+    "keyboard",
+    "autofill"
+   ],
+   "facets": [
+    {
+     "id": "small_things_are_hard_to_hit",
+     "title": "Small things are hard to hit",
+     "leaves": [
+      {
+       "id": "size_things_to_tap",
+       "guideline_ids": [
+        "w3c.touch-targets-fit-a-thumb"
+       ]
+      },
+      {
+       "id": "offer_a_button_for_gestures",
+       "guideline_ids": [
+        "w3c.every-swipe-has-a-button"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "typing_is_slow_on_a_phone",
+     "title": "Typing is slow on a phone",
+     "leaves": [
+      {
+       "id": "bring_the_right_keyboard",
+       "guideline_ids": [
+        "android.the-keyboard-fits-the-field"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stop_and_come_back",
+   "title": "Stop, come back, or leave",
+   "container": "feedback_and_status",
+   "overview": "Survive calls, tunnels and long gaps without losing anything.",
+   "when": [
+    "no connection",
+    "returning to an app",
+    "rating or install prompt",
+    "app update",
+    "deleting an account"
+   ],
+   "reject": [
+    {
+     "id": "protect_destructive_and_leave",
+     "why": "the wording of a leave warning"
+    }
+   ],
+   "hints": [
+    "offline",
+    "sync",
+    "resume",
+    "app update",
+    "delete account"
+   ],
+   "facets": [
+    {
+     "id": "people_get_interrupted",
+     "title": "People get interrupted",
+     "leaves": [
+      {
+       "id": "keep_the_place",
+       "guideline_ids": [
+        "android.coming-back-finds-things-as-they-were"
+       ]
+      },
+      {
+       "id": "work_offline",
+       "guideline_ids": [
+        "google.offline-says-so-and-keeps-working"
+       ]
+      },
+      {
+       "id": "ask_for_favors_politely",
+       "guideline_ids": [
+        "google.ask-for-ratings-and-installs-between-tasks"
+       ]
+      },
+      {
+       "id": "update_without_stopping_people",
+       "guideline_ids": [
+        "android.updates-rarely-stop-people"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "leaving_is_hard",
+     "title": "Leaving is hard",
+     "leaves": [
+      {
+       "id": "delete_an_account",
+       "guideline_ids": [
+        "google.an-account-can-be-deleted-in-the-app"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

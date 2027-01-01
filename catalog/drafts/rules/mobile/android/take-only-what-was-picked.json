@@ -1,0 +1,32 @@
+{
+  "id": "android.take-only-what-was-picked",
+  "category": "Mobile apps",
+  "segment": "Mobile apps",
+  "title": "take only what was picked",
+  "name": "Take only the photo, contact or file people pick — Google",
+  "rule": "Use the phone's own picker to get one photo or file, in place of asking for the whole library.",
+  "citation": [
+    {
+      "source": "Google, Android — Photo picker",
+      "url": "https://developer.android.com/training/data-storage/shared/photopicker"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Adding a photo asks for no access."
+  ],
+  "fail_when": [
+    "A profile picture needs access to every photo."
+  ],
+  "severity": "major",
+  "container": "feedback_and_status",
+  "card": "allow_access_and_alerts",
+  "facet": "the_app_asks_too_much",
+  "leaf": "ask_for_less",
+  "overview": "One item, no full access.",
+  "apply_when": "Adding photos and files.",
+  "not_when": "Gallery and backup apps.",
+  "agent_hint": "Check if the phone has a picker before asking for anything.",
+  "description": "Android's photo picker shares only what a person selects.",
+  "do_not_claim": "That it fits apps that manage all photos."
+}

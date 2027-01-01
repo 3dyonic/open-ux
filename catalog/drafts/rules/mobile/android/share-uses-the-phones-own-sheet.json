@@ -1,0 +1,32 @@
+{
+  "id": "android.share-uses-the-phones-own-sheet",
+  "category": "Mobile apps",
+  "segment": "Mobile apps",
+  "title": "share uses the phones own sheet",
+  "name": "Sharing uses the phone's own share sheet — Google",
+  "rule": "“Share” opens the phone's own list of people and apps. Don't build your own.",
+  "citation": [
+    {
+      "source": "Google, Android — Send simple data",
+      "url": "https://developer.android.com/training/sharing/send"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "The familiar sheet opens."
+  ],
+  "fail_when": [
+    "Six social icons, none of them the one I use."
+  ],
+  "severity": "minor",
+  "container": "navigation_and_wayfinding",
+  "card": "get_around_on_a_phone",
+  "facet": "hard_to_get_around_with_one_hand",
+  "leaf": "share_the_usual_way",
+  "overview": "The phone's list, not yours.",
+  "apply_when": "Sharing products, files and links.",
+  "not_when": "Sharing inside a team tool: use its own members.",
+  "agent_hint": "Send a link that opens the same thing for someone without the app.",
+  "description": "Android asks apps to use its share sheet and not make their own.",
+  "do_not_claim": "That people share more."
+}

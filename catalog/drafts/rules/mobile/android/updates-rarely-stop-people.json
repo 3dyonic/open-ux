@@ -1,0 +1,32 @@
+{
+  "id": "android.updates-rarely-stop-people",
+  "category": "Mobile apps",
+  "segment": "Mobile apps",
+  "title": "updates rarely stop people",
+  "name": "An update rarely stops what people are doing — Google",
+  "rule": "Let updates download while people go on. Stop them only when the old version can't work or isn't safe, and say why.",
+  "citation": [
+    {
+      "source": "Google, Android — In-app updates",
+      "url": "https://developer.android.com/guide/playcore/in-app-updates"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "Most updates can wait."
+  ],
+  "fail_when": [
+    "A full-screen “Update now” for a new icon."
+  ],
+  "severity": "minor",
+  "container": "feedback_and_status",
+  "card": "stop_and_come_back",
+  "facet": "people_get_interrupted",
+  "leaf": "update_without_stopping_people",
+  "overview": "In the background, except when it's critical.",
+  "apply_when": "Apps with regular releases.",
+  "not_when": "Web apps.",
+  "agent_hint": "Offer “Restart to update” after the task.",
+  "description": "Android has two ways: one in the background, and a full screen one for critical updates.",
+  "do_not_claim": "How long to support old versions."
+}

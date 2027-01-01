@@ -1,0 +1,41 @@
+{
+  "id": "github.roles-say-what-they-can-do",
+  "category": "SaaS",
+  "segment": "SaaS",
+  "title": "roles say what they can do",
+  "name": "A role says in plain words what it can and can't do — Notion, Microsoft, Slack",
+  "rule": "Where a role is picked, each one says what it can do and can't do. Start from the smallest role that fits the work.",
+  "citation": [
+    {
+      "source": "Notion — Sharing and permissions",
+      "url": "https://www.notion.com/help/sharing-and-permissions"
+    },
+    {
+      "source": "Microsoft — Azure: access control best practices",
+      "url": "https://learn.microsoft.com/en-us/azure/role-based-access-control/best-practices"
+    },
+    {
+      "source": "Slack — Types of roles",
+      "url": "https://slack.com/help/articles/360018112273"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "The description sits beside the choice.",
+    "The default isn't an admin."
+  ],
+  "fail_when": [
+    "“Editor”, “Manager”, “Contributor” with no difference shown."
+  ],
+  "severity": "major",
+  "container": "navigation_and_wayfinding",
+  "card": "run_the_account",
+  "facet": "access_is_hard_to_understand",
+  "leaf": "explain_roles",
+  "overview": "What it can do, what it can't, smallest first.",
+  "apply_when": "Inviting people and changing access.",
+  "not_when": "Products with one kind of user.",
+  "agent_hint": "Write “Can edit invoices. Can't see bank details.”",
+  "description": "Notion says for each level what people can and can't do. Microsoft asks for the least access needed. Slack splits admin roles from the rest.",
+  "do_not_claim": "How many roles a product needs."
+}

@@ -1,0 +1,37 @@
+{
+  "id": "patternfly.bulk-actions-say-how-many",
+  "category": "SaaS",
+  "segment": "SaaS",
+  "title": "bulk actions say how many",
+  "name": "Selecting many says how many, and whether it's all pages — Red Hat PatternFly, AWS Cloudscape",
+  "rule": "Show the number selected at all times. “Select all” says if it means this page or every page. The action button repeats the number.",
+  "citation": [
+    {
+      "source": "Red Hat PatternFly — Bulk selection",
+      "url": "https://www.patternfly.org/patterns/bulk-selection/"
+    },
+    {
+      "source": "AWS Cloudscape — Table view",
+      "url": "https://cloudscape.design/patterns/resource-management/view/table-view/"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "“50 of 1,240 selected” stays in view.",
+    "This page and all pages are separate choices."
+  ],
+  "fail_when": [
+    "The box in the heading selects rows nobody can see."
+  ],
+  "severity": "major",
+  "container": "actions_and_decisions",
+  "card": "work_on_a_record",
+  "facet": "one_change_hits_many_records",
+  "leaf": "act_on_many_at_once",
+  "overview": "How many, and from where.",
+  "apply_when": "Tables with checkboxes.",
+  "not_when": "Lists with no shared actions.",
+  "agent_hint": "Write “Archive 50 invoices” on the button. Report how many worked and which didn't.",
+  "description": "PatternFly separates page from all and counts across pages. Cloudscape's heading box only takes visible rows.",
+  "do_not_claim": "A safe upper limit."
+}

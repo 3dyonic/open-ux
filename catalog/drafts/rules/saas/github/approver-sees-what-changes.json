@@ -1,0 +1,37 @@
+{
+  "id": "github.approver-sees-what-changes",
+  "category": "SaaS",
+  "segment": "SaaS",
+  "title": "approver sees what changes",
+  "name": "An approver sees what is asked, by whom and what it does — Microsoft, GitHub",
+  "rule": "The request shows who asks, what will change, why, and what happens if nothing is done. Approve, decline and ask are all there.",
+  "citation": [
+    {
+      "source": "Microsoft — Entra: approve or deny requests",
+      "url": "https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-request-approve"
+    },
+    {
+      "source": "GitHub — Pull request reviews",
+      "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "The change itself is on the page.",
+    "The reason is visible before deciding."
+  ],
+  "fail_when": [
+    "“Approve request #4821?” in an email and nothing else."
+  ],
+  "severity": "blocker",
+  "container": "actions_and_decisions",
+  "card": "work_on_a_record",
+  "facet": "deciding_without_the_facts",
+  "leaf": "show_what_an_approver_needs",
+  "overview": "Who, what, why, then the choice.",
+  "apply_when": "Access, spending, leave and content approvals.",
+  "not_when": "Automatic checks with no person deciding.",
+  "agent_hint": "Lead with the change. Put history and policy below.",
+  "description": "Entra lets approvers open details before deciding. GitHub shows the change and offers comment, approve or request changes.",
+  "do_not_claim": "That more detail gives better decisions. What happens if nothing is done is our addition."
+}

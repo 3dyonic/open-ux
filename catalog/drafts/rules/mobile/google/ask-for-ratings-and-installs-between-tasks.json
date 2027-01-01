@@ -1,0 +1,38 @@
+{
+  "id": "google.ask-for-ratings-and-installs-between-tasks",
+  "category": "Mobile apps",
+  "segment": "Mobile apps",
+  "title": "ask for ratings and installs between tasks",
+  "name": "Ask for a rating or install between tasks, and take no for an answer — Google",
+  "rule": "Ask only when a task is finished, never in the middle. One tap closes it, and it stays away.",
+  "citation": [
+    {
+      "source": "Google, Android — In-app reviews",
+      "url": "https://developer.android.com/guide/playcore/in-app-review"
+    },
+    {
+      "source": "Google, web.dev — Promoting installation",
+      "url": "https://web.dev/articles/promote-install"
+    }
+  ],
+  "check": "deterministic",
+  "pass_when": [
+    "It never covers a task.",
+    "A no is remembered."
+  ],
+  "fail_when": [
+    "“Enjoying the app?” before the rating card.",
+    "An install banner over the Buy button."
+  ],
+  "severity": "minor",
+  "container": "feedback_and_status",
+  "card": "stop_and_come_back",
+  "facet": "people_get_interrupted",
+  "leaf": "ask_for_favors_politely",
+  "overview": "After the task, once, easy to refuse.",
+  "apply_when": "Ratings, install banners, surveys.",
+  "not_when": "Updates people need for safety.",
+  "agent_hint": "Show it on the “done” screen.",
+  "description": "Google's store rules limit how often apps may ask, ban questions before the rating card, and say not to add a button for it. The web guide keeps install offers out of tasks.",
+  "do_not_claim": "That asking later brings better ratings."
+}
