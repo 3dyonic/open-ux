@@ -3132,6 +3132,69 @@
      ]
     }
    ]
+  },
+  {
+   "id": "keep_only_what_helps",
+   "title": "Keep only what helps",
+   "container": "layout_and_data_display",
+   "overview": "Say it once, cut what nobody would miss, and make nothing up.",
+   "when": [
+    "a page that is getting long",
+    "the same facts in several sections",
+    "missing product facts, reviews or numbers",
+    "a last check before handing over"
+   ],
+   "reject": [
+    {
+     "id": "write_the_interface",
+     "why": "wording of labels and messages"
+    },
+    {
+     "id": "compose_the_layout",
+     "why": "order and grouping of sections"
+    }
+   ],
+   "hints": [
+    "too long",
+    "repetition",
+    "shorter",
+    "cut",
+    "filler",
+    "placeholder",
+    "invented"
+   ],
+   "facets": [
+    {
+     "id": "the_page_says_too_much",
+     "title": "The page says too much",
+     "leaves": [
+      {
+       "id": "say_it_once",
+       "guideline_ids": [
+        "shopify.a-fact-is-said-once"
+       ]
+      },
+      {
+       "id": "cut_what_does_not_help",
+       "guideline_ids": [
+        "canada.everything-earns-its-place"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "facts_nobody_gave",
+     "title": "It states facts nobody gave",
+     "leaves": [
+      {
+       "id": "use_only_real_facts",
+       "guideline_ids": [
+        "ftc.nothing-is-made-up"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

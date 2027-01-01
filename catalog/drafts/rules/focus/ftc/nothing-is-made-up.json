@@ -1,0 +1,38 @@
+{
+  "id": "ftc.nothing-is-made-up",
+  "category": "Focus",
+  "segment": "Focus",
+  "title": "nothing is made up",
+  "name": "Nothing on the page is made up — US Federal Trade Commission, UK Competition and Markets Authority",
+  "rule": "Use only facts you were given or can look up. Never write reviews, ratings, customers, numbers, certificates or product specs to fill a gap. Leave the part out, or mark it clearly as an example and tell the person what is missing.",
+  "citation": [
+    {
+      "source": "US Federal Trade Commission — Consumer reviews rule, 16 CFR 465.2",
+      "url": "https://www.law.cornell.edu/cfr/text/16/465.2"
+    },
+    {
+      "source": "UK Competition and Markets Authority — Unfair commercial practices guidance",
+      "url": "https://www.gov.uk/government/publications/unfair-commercial-practices-cma207/unfair-commercial-practices"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "Every number and name can be traced to the brief or the data.",
+    "Gaps are listed for the person who asked."
+  ],
+  "fail_when": [
+    "Invented customer reviews under a real average score.",
+    "Made-up measurements in a size guide."
+  ],
+  "severity": "blocker",
+  "container": "layout_and_data_display",
+  "card": "keep_only_what_helps",
+  "facet": "facts_nobody_gave",
+  "leaf": "use_only_real_facts",
+  "overview": "No fact, no section.",
+  "apply_when": "Any page built from a brief, especially by an AI.",
+  "not_when": "Sample data in an empty demo that is clearly marked as a sample.",
+  "agent_hint": "Mark missing facts in the page as “Example: replace before launch”, and list them in your reply.",
+  "description": "US rules ban writing a review by someone who doesn’t exist. UK guidance lists fake reviews among the practices that are always unfair. A reader can’t tell a made-up spec from a real one.",
+  "do_not_claim": "That the laws cover every made-up detail: they are about reviews and misleading claims. Specs and numbers are our addition. This is not legal advice."
+}

@@ -1,0 +1,38 @@
+{
+  "id": "shopify.a-fact-is-said-once",
+  "category": "Focus",
+  "segment": "Focus",
+  "title": "a fact is said once",
+  "name": "A fact is said once — Shopify, Microsoft",
+  "rule": "Say each fact once, where people need it to decide. Repeat it only where it can change, such as a total after a new quantity, or right before they agree to pay.",
+  "citation": [
+    {
+      "source": "Shopify — Product content principles",
+      "url": "https://shopify.dev/docs/apps/design/content"
+    },
+    {
+      "source": "Microsoft — Top 10 tips for style and voice",
+      "url": "https://learn.microsoft.com/en-us/style-guide/top-10-tips-style-voice"
+    }
+  ],
+  "check": "llm_judgment",
+  "pass_when": [
+    "Each price, date and condition has one home on the page.",
+    "A later mention adds something new."
+  ],
+  "fail_when": [
+    "The same terms sit in the cards, in a table and in the questions below.",
+    "A review step repeats a summary that never left the screen."
+  ],
+  "severity": "major",
+  "container": "layout_and_data_display",
+  "card": "keep_only_what_helps",
+  "facet": "the_page_says_too_much",
+  "leaf": "say_it_once",
+  "overview": "One fact, one place.",
+  "apply_when": "Every page with more than one section.",
+  "not_when": "Totals and terms people must see again before paying or deleting.",
+  "agent_hint": "List every fact on the page. Where one shows up twice, keep the better place.",
+  "description": "Shopify says not to present the same content in different ways on one page. Microsoft says to give just enough to decide with confidence, and to cut the rest.",
+  "do_not_claim": "That a page must be short. That repeating a price before payment is wrong: some laws require it."
+}

@@ -1,0 +1,451 @@
+{
+ "every_job": [
+  "shopify.a-fact-is-said-once",
+  "canada.everything-earns-its-place",
+  "ftc.nothing-is-made-up"
+ ],
+ "jobs": [
+  {
+   "card": "set_type_and_color",
+   "do_first": [
+    "wcag.text-contrast-4-5-to-1",
+    "wcag.text-resizes-to-200-percent",
+    "wcag.color-not-only-signal"
+   ],
+   "leave_out": [
+    "More than two typefaces",
+    "A color legend for states that already have words"
+   ]
+  },
+  {
+   "card": "find_a_product",
+   "do_first": [
+    "shopify.search-suggests-and-forgives-typos",
+    "carbon.applied-filters-show-and-clear",
+    "vtex.product-card-shows-the-basics",
+    "carbon.empty-results-give-a-way-on"
+   ],
+   "leave_out": [
+    "Filters that match almost everything or almost nothing",
+    "Delivery and return terms on every product card",
+    "Moving banners"
+   ]
+  },
+  {
+   "card": "judge_a_product",
+   "do_first": [
+    "google.page-answers-the-buying-questions",
+    "shopify.choosing-an-option-updates-the-page",
+    "google.sold-out-option-stays-visible",
+    "google.delivery-date-and-cost-before-buying"
+   ],
+   "leave_out": [
+    "A second block with the same delivery and return terms",
+    "Specs that don’t help anyone choose",
+    "Related products above the main button"
+   ]
+  },
+  {
+   "card": "trust_the_price",
+   "do_first": [
+    "cma.full-price-before-buying",
+    "cma.cart-total-includes-delivery",
+    "google.nothing-is-added-unasked"
+   ],
+   "leave_out": [
+    "Trust badges nobody asked about",
+    "The same offer on the page, in the panel and in the cart"
+   ]
+  },
+  {
+   "card": "pay_for_an_order",
+   "do_first": [
+    "google.adding-confirms-and-stays",
+    "shopify.cart-can-be-changed-in-place",
+    "webdev.guest-checkout-by-default",
+    "w3c.order-can-be-checked-and-fixed",
+    "eu.last-button-says-pay"
+   ],
+   "leave_out": [
+    "A panel and a cart page that show the same total",
+    "A review page when the whole order is already in view",
+    "Fields the order doesn’t need"
+   ]
+  },
+  {
+   "card": "follow_or_return_an_order",
+   "do_first": [
+    "google.order-shows-step-date-and-tracking",
+    "eu.return-starts-from-the-order",
+    "amazon.refund-shows-amount-and-date",
+    "ebay.a-problem-can-be-reported-from-the-order"
+   ],
+   "leave_out": [
+    "Product offers above the order’s state",
+    "Steps that have no date and no action"
+   ]
+  },
+  {
+   "card": "set_up_a_workspace",
+   "do_first": [
+    "shopify.setup-is-a-short-checklist",
+    "cloudscape.empty-screen-gives-the-first-step",
+    "atlassian.import-maps-and-checks-before-it-runs"
+   ],
+   "leave_out": [
+    "A tour of every feature",
+    "Settings that have a good default"
+   ]
+  },
+  {
+   "card": "find_my_work",
+   "do_first": [
+    "stripe.home-shows-what-needs-you",
+    "cloudscape.filters-fit-the-data",
+    "gitlab.to-dos-wait-until-done"
+   ],
+   "leave_out": [
+    "Charts on a page where people come to act",
+    "Filters for a list that fits on one screen"
+   ]
+  },
+  {
+   "card": "work_on_a_record",
+   "do_first": [
+    "cloudscape.a-record-shows-its-state-first",
+    "microsoft.undo-before-asking-are-you-sure",
+    "cloudscape.deleting-is-as-hard-as-it-is-serious",
+    "primer.saving-works-one-way-per-form"
+   ],
+   "leave_out": [
+    "“Are you sure?” on things that can be undone",
+    "The full history in the main view"
+   ]
+  },
+  {
+   "card": "see_how_things_stand",
+   "do_first": [
+    "microsoft.dashboard-leads-with-the-decision",
+    "cloudscape.a-number-opens-what-is-behind-it",
+    "google.numbers-say-how-fresh-they-are"
+   ],
+   "leave_out": [
+    "Numbers nobody acts on",
+    "Two charts of the same number"
+   ]
+  },
+  {
+   "card": "run_the_account",
+   "do_first": [
+    "google.removing-someone-says-what-happens-to-their-work",
+    "github.roles-say-what-they-can-do",
+    "github.changing-plan-says-what-changes",
+    "gitlab.settings-say-who-they-affect"
+   ],
+   "leave_out": [
+    "A confirmation that only repeats the button",
+    "Rare settings next to daily ones"
+   ]
+  },
+  {
+   "card": "start_using_an_app",
+   "do_first": [
+    "android.try-it-before-an-account",
+    "material.the-first-screen-has-something-to-do",
+    "android.an-intro-can-be-skipped",
+    "android.sign-up-asks-for-the-least"
+   ],
+   "leave_out": [
+    "Welcome slides",
+    "Questions whose answers change nothing"
+   ]
+  },
+  {
+   "card": "allow_access_and_alerts",
+   "do_first": [
+    "android.ask-when-the-feature-is-used",
+    "android.a-no-still-leaves-a-working-app",
+    "android.notifications-are-never-ads"
+   ],
+   "leave_out": [
+    "A screen of our own before every system question",
+    "Permissions nothing uses yet"
+   ]
+  },
+  {
+   "card": "get_around_on_a_phone",
+   "do_first": [
+    "android.main-places-sit-at-the-bottom",
+    "android.back-does-what-people-expect",
+    "w3c.it-works-however-the-phone-is-held"
+   ],
+   "leave_out": [
+    "A menu that repeats the bottom bar",
+    "A home screen that only links elsewhere"
+   ]
+  },
+  {
+   "card": "tap_and_type",
+   "do_first": [
+    "w3c.touch-targets-fit-a-thumb",
+    "android.the-keyboard-fits-the-field",
+    "w3c.every-swipe-has-a-button"
+   ],
+   "leave_out": [
+    "Gestures without a visible button",
+    "Typing what the phone already knows"
+   ]
+  },
+  {
+   "card": "fit_the_phone",
+   "do_first": [
+    "android.it-works-with-big-text",
+    "samsung.it-can-be-heard",
+    "samsung.what-you-tap-sits-low"
+   ],
+   "leave_out": [
+    "A theme setting that only copies the phone’s",
+    "Sound or buzzing on everyday taps"
+   ]
+  },
+  {
+   "card": "pay_in_the_app",
+   "do_first": [
+    "google.the-offer-says-what-will-be-charged",
+    "google.an-offer-can-be-closed",
+    "google.cancel-from-inside-the-app"
+   ],
+   "leave_out": [
+    "A list of every feature above the price",
+    "A second offer after a no"
+   ]
+  },
+  {
+   "card": "see_it_without_opening",
+   "do_first": [
+    "android.a-widget-does-one-useful-thing",
+    "android.a-widget-is-never-stale",
+    "android.the-lock-screen-keeps-secrets"
+   ],
+   "leave_out": [
+    "A widget that only opens the app",
+    "More than one message for the same event"
+   ]
+  },
+  {
+   "card": "stop_and_come_back",
+   "do_first": [
+    "android.coming-back-finds-things-as-they-were",
+    "google.offline-says-so-and-keeps-working",
+    "wechat.a-problem-comes-with-a-way-out",
+    "google.an-account-can-be-deleted-in-the-app"
+   ],
+   "leave_out": [
+    "A welcome back screen",
+    "A rating request in the middle of a task"
+   ]
+  },
+  {
+   "card": "put_ai_where_it_helps",
+   "do_first": [
+    "pair.start-from-the-problem",
+    "pajamas.pick-the-form-that-fits",
+    "vscode.a-suggestion-is-easy-to-ignore"
+   ],
+   "leave_out": [
+    "A chat box beside a form that already works",
+    "Sparkle icons on ordinary functions"
+   ]
+  },
+  {
+   "card": "ask_for_something",
+   "do_first": [
+    "pair.say-what-it-can-and-cannot-do",
+    "microsoft.offer-starting-prompts",
+    "cloudscape.ask-back-when-it-is-unclear"
+   ],
+   "leave_out": [
+    "Questions whose answer wouldn’t change the result",
+    "A long introduction by the assistant"
+   ]
+  },
+  {
+   "card": "let_it_work",
+   "do_first": [
+    "cloudscape.stop-at-any-moment",
+    "microsoft.say-what-was-done-before-the-stop",
+    "cloudscape.name-the-step-it-is-on",
+    "claude-code.show-the-plan-first"
+   ],
+   "leave_out": [
+    "A plan to approve for a small task that can be undone",
+    "A running log in the main view"
+   ]
+  },
+  {
+   "card": "trust_the_answer",
+   "do_first": [
+    "pair.say-when-it-is-not-sure",
+    "github.show-changes-before-they-land",
+    "cloudscape.link-claims-to-sources",
+    "microsoft.make-checking-easy"
+   ],
+   "leave_out": [
+    "A reason beside every certain, harmless result",
+    "A confidence number nobody can act on",
+    "The same AI label on every line"
+   ]
+  },
+  {
+   "card": "fix_what_it_did",
+   "do_first": [
+    "claude-code.undo-what-it-did",
+    "notion.fix-just-one-part",
+    "pair.leave-a-way-without-ai",
+    "cfpb.reach-a-person"
+   ],
+   "leave_out": [
+    "A feedback form after each answer",
+    "A second warning about something already checked"
+   ]
+  },
+  {
+   "card": "decide_what_it_may_do",
+   "do_first": [
+    "cloudscape.ask-in-step-with-the-risk",
+    "cloudscape.start-with-the-smallest-yes",
+    "cloudscape.say-what-a-yes-will-do",
+    "github.take-access-back"
+   ],
+   "leave_out": [
+    "A yes for each item when one yes can cover a harmless group",
+    "Asking again on the last screen",
+    "Settings for the future in the middle of today’s task"
+   ]
+  },
+  {
+   "card": "leave_it_running",
+   "do_first": [
+    "openai.list-what-runs-on-its-own",
+    "notion.keep-a-log-people-can-read",
+    "openai.tell-people-when-it-needs-them"
+   ],
+   "leave_out": [
+    "A message for every success",
+    "Every past run laid open on the page"
+   ]
+  },
+  {
+   "card": "control_what_it_keeps",
+   "do_first": [
+    "openai.see-and-delete-what-it-remembers",
+    "openai.say-what-delete-leaves",
+    "openai.let-people-say-no-to-training"
+   ],
+   "leave_out": [
+    "Privacy text that changes nothing people can do",
+    "A memory notice on every message"
+   ]
+  },
+  {
+   "card": "arrive_on_the_page",
+   "do_first": [
+    "google.the-page-keeps-the-ads-promise",
+    "google.nothing-covers-the-page-on-arrival",
+    "google.the-main-thing-shows-fast"
+   ],
+   "leave_out": [
+    "A welcome message",
+    "Offers that have nothing to do with the link"
+   ]
+  },
+  {
+   "card": "understand_the_offer",
+   "do_first": [
+    "shopify.the-top-says-what-it-is-and-who-for",
+    "microsoft.most-important-first",
+    "hubspot.pictures-show-the-thing"
+   ],
+   "leave_out": [
+    "A feature grid that says the headline again",
+    "The company’s story before the offer"
+   ]
+  },
+  {
+   "card": "recognise_the_brand",
+   "do_first": [
+    "ibm.recognisable-without-the-logo",
+    "mailchimp.clear-before-clever",
+    "mailchimp.one-voice-many-tones"
+   ],
+   "leave_out": [
+    "A section about the brand’s values on a page with another job",
+    "Decoration in every block"
+   ]
+  },
+  {
+   "card": "remember_the_experience",
+   "do_first": [
+    "ibm.motion-has-a-job",
+    "w3c.people-can-stop-the-movement",
+    "w3c.words-stay-readable-over-pictures",
+    "hubspot.choose-the-feeling-first"
+   ],
+   "leave_out": [
+    "Motion on every section",
+    "An intro people must sit through"
+   ]
+  },
+  {
+   "card": "believe_the_claims",
+   "do_first": [
+    "cap.back-up-every-claim",
+    "cap.quotes-are-real-and-named",
+    "uslaw.say-when-someone-was-paid"
+   ],
+   "leave_out": [
+    "Logos, quotes and numbers that prove the same point",
+    "Proof you don’t have"
+   ]
+  },
+  {
+   "card": "compare_plans_and_prices",
+   "do_first": [
+    "cap.the-price-is-the-whole-price",
+    "cap.say-the-commitment-by-the-price",
+    "stripe.few-plans-side-by-side",
+    "alibaba.say-how-the-price-is-made"
+   ],
+   "leave_out": [
+    "A full table that repeats the plan cards",
+    "The trial and refund terms in more than one section",
+    "Features every plan has, listed on each plan"
+   ]
+  },
+  {
+   "card": "take_the_next_step",
+   "do_first": [
+    "google.the-button-says-what-you-get",
+    "hubspot.ask-only-what-you-need",
+    "hubspot.say-what-happens-after"
+   ],
+   "leave_out": [
+    "A second main button",
+    "Fields “for later”",
+    "A step that only repeats the last one"
+   ]
+  },
+  {
+   "card": "say_yes_or_no",
+   "do_first": [
+    "govuk.no-is-as-easy-as-yes",
+    "mailchimp.say-what-they-sign-up-for",
+    "uslaw.leaving-takes-one-step"
+   ],
+   "leave_out": [
+    "A reason form before people can leave",
+    "The same question again after a no"
+   ]
+  }
+ ]
+}
