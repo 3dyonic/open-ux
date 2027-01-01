@@ -1,0 +1,482 @@
+{
+ "jobs": [
+  {
+   "card": "set_type_and_color",
+   "links": [
+    {
+     "rationale": "text_contrast",
+     "rule": "wcag.text-contrast-4-5-to-1",
+     "why": "Faint text shuts out people with low vision first."
+    },
+    {
+     "rationale": "color_vision_deficiency",
+     "rule": "wcag.color-not-only-signal",
+     "why": "Red and green can look the same."
+    },
+    {
+     "rationale": "visual_crowding",
+     "rule": "uswds.line-height-min-1-5-long-text",
+     "why": "Lines that touch are hard to tell apart."
+    }
+   ]
+  },
+  {
+   "card": "find_a_product",
+   "links": [
+    {
+     "rationale": "gulf_of_execution",
+     "rule": "carbon.empty-results-give-a-way-on",
+     "why": "People still want something, and the page gives them nothing to do."
+    },
+    {
+     "rationale": "working_memory_capacity",
+     "rule": "carbon.applied-filters-show-and-clear",
+     "why": "Nobody should have to remember which filters are on."
+    }
+   ]
+  },
+  {
+   "card": "judge_a_product",
+   "links": [
+    {
+     "rationale": "gulf_of_evaluation",
+     "rule": "shopify.choosing-an-option-updates-the-page",
+     "why": "After a choice, people look for proof that it counted."
+    },
+    {
+     "rationale": "working_memory_capacity",
+     "rule": "vtex.comparison-lines-up-the-facts",
+     "why": "Comparing across tabs means remembering facts."
+    }
+   ]
+  },
+  {
+   "card": "trust_the_price",
+   "links": [
+    {
+     "rationale": "cognitive_load",
+     "rule": "cma.cart-total-includes-delivery",
+     "why": "Adding up fees is work the page can do."
+    }
+   ]
+  },
+  {
+   "card": "pay_for_an_order",
+   "links": [
+    {
+     "rationale": "gulf_of_evaluation",
+     "rule": "google.adding-confirms-and-stays",
+     "why": "Without a sign, people add it again."
+    },
+    {
+     "rationale": "gulf_of_execution",
+     "rule": "stripe.failed-payment-says-what-to-do",
+     "why": "They still want to pay and need a next step."
+    }
+   ]
+  },
+  {
+   "card": "follow_or_return_an_order",
+   "links": [
+    {
+     "rationale": "gulf_of_evaluation",
+     "rule": "google.order-shows-step-date-and-tracking",
+     "why": "People come to find out what state it is in."
+    },
+    {
+     "rationale": "gulf_of_execution",
+     "rule": "ebay.a-problem-can-be-reported-from-the-order",
+     "why": "Something is wrong, and they need a way to act."
+    }
+   ]
+  },
+  {
+   "card": "set_up_a_workspace",
+   "links": [
+    {
+     "rationale": "gulf_of_execution",
+     "rule": "cloudscape.empty-screen-gives-the-first-step",
+     "why": "An empty screen offers nothing to do."
+    },
+    {
+     "rationale": "cognitive_load",
+     "rule": "shopify.setup-is-a-short-checklist",
+     "why": "Everything is new, so show a little at a time."
+    }
+   ]
+  },
+  {
+   "card": "find_my_work",
+   "links": [
+    {
+     "rationale": "working_memory_capacity",
+     "rule": "gitlab.to-dos-wait-until-done",
+     "why": "A list remembers, so people don’t have to."
+    },
+    {
+     "rationale": "visual_hierarchy",
+     "rule": "stripe.home-shows-what-needs-you",
+     "why": "What needs them should be the thing they see first."
+    }
+   ]
+  },
+  {
+   "card": "work_on_a_record",
+   "links": [
+    {
+     "rationale": "gulf_of_evaluation",
+     "rule": "cloudscape.a-record-shows-its-state-first",
+     "why": "People need the state before they can act."
+    },
+    {
+     "rationale": "loss",
+     "rule": "microsoft.undo-before-asking-are-you-sure",
+     "why": "What people can get back, they don’t have to fear losing."
+    }
+   ]
+  },
+  {
+   "card": "see_how_things_stand",
+   "links": [
+    {
+     "rationale": "visual_hierarchy",
+     "rule": "microsoft.dashboard-leads-with-the-decision",
+     "why": "The number that matters should be the largest."
+    }
+   ]
+  },
+  {
+   "card": "run_the_account",
+   "links": [
+    {
+     "rationale": "loss",
+     "rule": "google.removing-someone-says-what-happens-to-their-work",
+     "why": "Someone’s work may go, and not come back."
+    },
+    {
+     "rationale": "gulf_of_execution",
+     "rule": "cloudscape.no-access-says-why-and-who-can-help",
+     "why": "A closed door needs to say who has the key."
+    }
+   ]
+  },
+  {
+   "card": "start_using_an_app",
+   "links": [
+    {
+     "rationale": "cognitive_load",
+     "rule": "material.teach-a-feature-when-it-is-used",
+     "why": "A tour asks people to learn before they need it."
+    },
+    {
+     "rationale": "gulf_of_execution",
+     "rule": "material.the-first-screen-has-something-to-do",
+     "why": "They opened it to do something."
+    }
+   ]
+  },
+  {
+   "card": "allow_access_and_alerts",
+   "links": [
+    {
+     "rationale": "gulf_of_execution",
+     "rule": "android.a-no-still-leaves-a-working-app",
+     "why": "After a no, there must still be a way forward."
+    }
+   ]
+  },
+  {
+   "card": "get_around_on_a_phone",
+   "links": [
+    {
+     "rationale": "fitts",
+     "rule": "android.main-places-sit-at-the-bottom",
+     "why": "The thumb is already there."
+    },
+    {
+     "rationale": "loss",
+     "rule": "android.back-does-what-people-expect",
+     "why": "One wrong tap shouldn’t cost them their work."
+    }
+   ]
+  },
+  {
+   "card": "tap_and_type",
+   "links": [
+    {
+     "rationale": "fitts",
+     "rule": "w3c.touch-targets-fit-a-thumb",
+     "why": "Small targets take longer to hit."
+    },
+    {
+     "rationale": "affordance",
+     "rule": "w3c.every-swipe-has-a-button",
+     "why": "A swipe shows no sign that it exists."
+    }
+   ]
+  },
+  {
+   "card": "fit_the_phone",
+   "links": [
+    {
+     "rationale": "fitts",
+     "rule": "samsung.what-you-tap-sits-low",
+     "why": "Far targets take longer to reach."
+    },
+    {
+     "rationale": "text_legibility",
+     "rule": "android.it-works-with-big-text",
+     "why": "Larger text takes less effort to read."
+    }
+   ]
+  },
+  {
+   "card": "pay_in_the_app",
+   "links": [
+    {
+     "rationale": "fitts",
+     "rule": "google.an-offer-can-be-closed",
+     "why": "A tiny close button is a hard one to hit."
+    }
+   ]
+  },
+  {
+   "card": "see_it_without_opening",
+   "links": [
+    {
+     "rationale": "gulf_of_evaluation",
+     "rule": "android.a-widget-is-never-stale",
+     "why": "Old data gives people the wrong picture."
+    },
+    {
+     "rationale": "visual_hierarchy",
+     "rule": "android.a-widget-does-one-useful-thing",
+     "why": "At a glance, the largest thing is noticed first."
+    }
+   ]
+  },
+  {
+   "card": "stop_and_come_back",
+   "links": [
+    {
+     "rationale": "working_memory_capacity",
+     "rule": "android.coming-back-finds-things-as-they-were",
+     "why": "After a break, people have forgotten where they were."
+    },
+    {
+     "rationale": "gulf_of_execution",
+     "rule": "wechat.a-problem-comes-with-a-way-out",
+     "why": "They need a next step, not only bad news."
+    }
+   ]
+  },
+  {
+   "card": "put_ai_where_it_helps",
+   "links": [
+    {
+     "rationale": "cognitive_load",
+     "rule": "pajamas.pick-the-form-that-fits",
+     "why": "Writing a request can be more work than pressing a button."
+    }
+   ]
+  },
+  {
+   "card": "ask_for_something",
+   "links": [
+    {
+     "rationale": "affordance",
+     "rule": "cloudscape.show-if-a-suggestion-sends-or-fills",
+     "why": "People should see what a tap will do."
+    },
+    {
+     "rationale": "gulf_of_execution",
+     "rule": "microsoft.offer-starting-prompts",
+     "why": "An empty box doesn’t show what’s possible."
+    }
+   ]
+  },
+  {
+   "card": "let_it_work",
+   "links": [
+    {
+     "rationale": "gulf_of_evaluation",
+     "rule": "cloudscape.name-the-step-it-is-on",
+     "why": "A spinner doesn’t say what is happening."
+    },
+    {
+     "rationale": "cognitive_load",
+     "rule": "cloudscape.keep-the-details-folded",
+     "why": "A running log is a lot to take in."
+    }
+   ]
+  },
+  {
+   "card": "trust_the_answer",
+   "links": [
+    {
+     "rationale": "cognitive_load",
+     "rule": "microsoft.make-checking-easy",
+     "why": "Checking should cost effort on the facts, not on finding them."
+    },
+    {
+     "rationale": "working_memory_capacity",
+     "rule": "github.show-changes-before-they-land",
+     "why": "Side by side, nobody has to remember the old version."
+    }
+   ]
+  },
+  {
+   "card": "fix_what_it_did",
+   "links": [
+    {
+     "rationale": "loss",
+     "rule": "claude-code.undo-what-it-did",
+     "why": "People need to know they can get it back."
+    },
+    {
+     "rationale": "gulf_of_execution",
+     "rule": "pair.leave-a-way-without-ai",
+     "why": "The job is still there when the AI fails."
+    }
+   ]
+  },
+  {
+   "card": "decide_what_it_may_do",
+   "links": [
+    {
+     "rationale": "loss",
+     "rule": "cloudscape.ask-in-step-with-the-risk",
+     "why": "Ask more where more can be lost."
+    },
+    {
+     "rationale": "gulf_of_evaluation",
+     "rule": "github.take-access-back",
+     "why": "People should see what it can do right now."
+    }
+   ]
+  },
+  {
+   "card": "leave_it_running",
+   "links": [
+    {
+     "rationale": "gulf_of_evaluation",
+     "rule": "notion.keep-a-log-people-can-read",
+     "why": "It worked while nobody was looking."
+    }
+   ]
+  },
+  {
+   "card": "control_what_it_keeps",
+   "links": [
+    {
+     "rationale": "gulf_of_evaluation",
+     "rule": "openai.see-and-delete-what-it-remembers",
+     "why": "What it knows is invisible until it’s shown."
+    },
+    {
+     "rationale": "loss",
+     "rule": "openai.say-what-delete-leaves",
+     "why": "People should know what is gone, and what isn’t."
+    }
+   ]
+  },
+  {
+   "card": "arrive_on_the_page",
+   "links": [
+    {
+     "rationale": "cognitive_load",
+     "rule": "google.nothing-covers-the-page-on-arrival",
+     "why": "Clearing things away is work nobody came for."
+    }
+   ]
+  },
+  {
+   "card": "understand_the_offer",
+   "links": [
+    {
+     "rationale": "visual_hierarchy",
+     "rule": "microsoft.most-important-first",
+     "why": "The main point should also be the largest."
+    },
+    {
+     "rationale": "cognitive_load",
+     "rule": "shopify.the-top-says-what-it-is-and-who-for",
+     "why": "Vague words leave people to work it out."
+    }
+   ]
+  },
+  {
+   "card": "recognise_the_brand",
+   "links": [
+    {
+     "rationale": "gestalt_grouping",
+     "rule": "gitlab.one-picture-style",
+     "why": "Things that look alike are seen as one family."
+    }
+   ]
+  },
+  {
+   "card": "remember_the_experience",
+   "links": [
+    {
+     "rationale": "text_contrast",
+     "rule": "w3c.words-stay-readable-over-pictures",
+     "why": "A busy picture can make the words faint."
+    }
+   ]
+  },
+  {
+   "card": "compare_plans_and_prices",
+   "links": [
+    {
+     "rationale": "working_memory_capacity",
+     "rule": "stripe.few-plans-side-by-side",
+     "why": "People compare what they see, not what they remember."
+    },
+    {
+     "rationale": "gestalt_grouping",
+     "rule": "cap.say-the-commitment-by-the-price",
+     "why": "What sits by the price is read as part of it."
+    }
+   ]
+  },
+  {
+   "card": "take_the_next_step",
+   "links": [
+    {
+     "rationale": "gulf_of_evaluation",
+     "rule": "hubspot.say-what-happens-after",
+     "why": "Without an answer, people send it again."
+    },
+    {
+     "rationale": "affordance",
+     "rule": "google.the-button-says-what-you-get",
+     "why": "People should know what a tap does before they tap."
+    }
+   ]
+  },
+  {
+   "card": "say_yes_or_no",
+   "links": [
+    {
+     "rationale": "visual_hierarchy",
+     "rule": "govuk.no-is-as-easy-as-yes",
+     "why": "A larger yes pulls the eye away from no."
+    }
+   ]
+  },
+  {
+   "card": "keep_only_what_helps",
+   "links": [
+    {
+     "rationale": "cognitive_load",
+     "rule": "canada.everything-earns-its-place",
+     "why": "Every extra section takes effort away from the task."
+    }
+   ]
+  }
+ ],
+ "no_fit": [
+  "believe_the_claims"
+ ]
+}

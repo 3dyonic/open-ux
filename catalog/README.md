@@ -106,6 +106,7 @@ Citation and rationale are two verticals. A **rule** says who recommends somethi
 
 - `drafts/questions.json`: the eight questions every topic starts from, and the answers for each shopping, SaaS, mobile, AI and marketing job. See *Start from the job*.
 - `drafts/focus.json`: for each draft job, `do_first` (three to five of its own rules) and `leave_out` (two or three things to skip). `every_job` lists the three rules of `keep_only_what_helps`. Both lists are our judgment, not a citation. A rule that isn't in `do_first` still applies when its `apply_when` fits, and a blocker is never skipped.
+- `drafts/reasons.json`: one to three rationales for each draft job, each tied to one of its rules, with a one-line `why`. The `why` is ours, and applies the rationale to screens. `no_fit` lists jobs where none of the rationales belongs.
 - `drafts/effects.json`: what each shopping draft does to sales. `evidence` is `tested` (this rule), `related` (something close) or `none`. A finding is a fact with a link, never a promise of return, and it never decides a rule: full prices up front cost one site about 20% of revenue, and the rule stays. `read` says whether the paper or only its abstract was read.
 - `drafts/touch_points.json`: a phone is a topic (`mobile_apps`) and a touch point. Each mobile rule is written once, under `rules/mobile`, and `also_for` names the shopping and SaaS Cards it applies to.
 - `drafts/places.json`: where the live rules apply, across 16 containers and their parts.
