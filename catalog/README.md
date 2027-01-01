@@ -24,7 +24,7 @@ Example: `copy/polar/dont-duplicate-content.json` still has `"id": "polar.dont-d
 | `components/` | 38 component records (keywords, vs, variants, accessibility, keyboard) |
 | `rationale.json` | Closed rationale registry `{id, title, path}` |
 | `rationale/` | 15 rationale records: why a choice works. Not cited rules |
-| `drafts/rules/` | 12 draft guidelines on typography, color and hierarchy. Not loaded, not in any tool |
+| `drafts/` | 12 draft guidelines and 1 draft Card on typography, color and hierarchy. Not loaded, not in any tool |
 | `index.json` | Generated `{id,title,name,jobs,lane,container,card,facet,leaf?}` |
 | `manifest.json` / `MANIFEST.md` | Generated category → source map for agents. No rule bodies |
 | `schema.json` | One guideline object |
@@ -97,13 +97,14 @@ Citation and rationale are two verticals. A **rule** says who recommends somethi
 
 **Known gap:** dual-process (System 1 / System 2) has no Leaf it honestly points at, so it has no record.
 
-## Draft rules
+## Drafts
 
-`drafts/rules/{category}/{source}/{file}.json` holds cited guidelines waiting for review. The loader only reads `rules/`, so no MCP tool, pack or index returns a draft.
+`drafts/` holds cited guidelines, and the job for them, waiting for review. The loader only reads `rules/` and the live `jobs.json`, so no MCP tool, pack or index returns a draft.
 
-A draft has the same shape as a rule, but may leave out `card`, `facet` and `leaf`. The typography and color drafts do: no Card covers them yet. The two hierarchy drafts point at `compose_the_layout`.
+- `drafts/rules/{category}/{source}/{file}.json`: same shape as a rule.
+- `drafts/jobs.json`: one draft Card, `set_type_and_color` (Set type and color), with three Leaves: `set_readable_text`, `keep_enough_contrast`, `back_up_color`. The two hierarchy drafts point at the live Card `compose_the_layout`.
 
-To publish one: give it a working Leaf, move it under `rules/`, and add its id to that Leaf in `jobs.json`.
+To publish a draft rule: move it under `rules/` and add its id to its Leaf in `jobs.json`. To publish the Card: move it into `jobs.json`, and add its id and Leaves to the locked lists in `jobs.py` and `schema.json`. Then point `text_legibility`, `visual_crowding`, `text_contrast` and `color_vision_deficiency` at its Leaves: until then they link to the closest live Leaf.
 
 Three drafts give different line lengths (45–90, 65 and 75 characters). That is on purpose: each is what its source says.
 

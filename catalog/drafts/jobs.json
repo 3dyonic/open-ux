@@ -1,0 +1,88 @@
+{
+ "cards": [
+  {
+   "id": "set_type_and_color",
+   "title": "Set type and color",
+   "container": "layout_and_data_display",
+   "overview": "Make text easy to read and color safe to rely on.",
+   "when": [
+    "font size, line height, or line length",
+    "text is hard to read",
+    "text and background colors",
+    "contrast",
+    "dark mode colors",
+    "status shown with color"
+   ],
+   "reject": [
+    {
+     "id": "compose_the_layout",
+     "why": "headings or page structure"
+    },
+    {
+     "id": "compose_a_data_display",
+     "why": "chart or map colors"
+    },
+    {
+     "id": "write_the_interface",
+     "why": "voice or link wording"
+    }
+   ],
+   "hints": [
+    "typography",
+    "font",
+    "type scale",
+    "line height",
+    "contrast",
+    "palette",
+    "dark mode",
+    "color blind",
+    "colour"
+   ],
+   "facets": [
+    {
+     "id": "text_is_tiring_to_read",
+     "title": "Text is tiring to read",
+     "leaves": [
+      {
+       "id": "set_readable_text",
+       "guideline_ids": [
+        "canada.line-length-65-characters",
+        "govuk.line-length-max-75-characters",
+        "uswds.avoid-long-bold-italic",
+        "uswds.avoid-long-uppercase",
+        "uswds.line-height-min-1-5-long-text",
+        "uswds.line-length-45-90-characters",
+        "wcag.text-resizes-to-200-percent"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "text_or_controls_fade",
+     "title": "Text or controls fade into the background",
+     "leaves": [
+      {
+       "id": "keep_enough_contrast",
+       "guideline_ids": [
+        "wcag.non-text-contrast-3-to-1",
+        "wcag.text-contrast-4-5-to-1"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "color_carries_the_meaning_alone",
+     "title": "Color carries the meaning alone",
+     "leaves": [
+      {
+       "id": "back_up_color",
+       "guideline_ids": [
+        "wcag.color-not-only-signal"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
