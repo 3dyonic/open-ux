@@ -1,0 +1,1641 @@
+{
+ "about": "How a plain LLM answered each question without us (one model, one try, graded against our sources). got: same, part, miss or against. weight: 3 they can't finish or lose something, 2 they get stuck, 1 small. Used only for ranking, never shown as a fact.",
+ "answers": {
+  "allow_access_and_alerts.ask_access_camera_contacts_location": {
+   "got": "same",
+   "weight": 2
+  },
+  "allow_access_and_alerts.ask_send_notifications": {
+   "got": "same",
+   "weight": 2
+  },
+  "allow_access_and_alerts.control_notifications": {
+   "got": "same",
+   "weight": 2
+  },
+  "allow_access_and_alerts.exact_location_ask": {
+   "got": "part",
+   "weight": 2
+  },
+  "allow_access_and_alerts.give_photo": {
+   "got": "same",
+   "weight": 2
+  },
+  "allow_access_and_alerts.happens_someone_says_no_access": {
+   "got": "same",
+   "weight": 2
+  },
+  "allow_access_and_alerts.notification_about": {
+   "got": "part",
+   "weight": 2
+  },
+  "allow_access_and_alerts.protect_payments_private_information": {
+   "got": "part",
+   "weight": 2
+  },
+  "arrive_on_the_page.fast_top_marketing_page_show": {
+   "got": "part",
+   "weight": 1
+  },
+  "arrive_on_the_page.language_visitor_site_get": {
+   "got": "part",
+   "weight": 2
+  },
+  "arrive_on_the_page.marketing_page_show_offers_newsletter": {
+   "got": "same",
+   "weight": 2
+  },
+  "arrive_on_the_page.page_called_browser_search": {
+   "got": "same",
+   "weight": 1
+  },
+  "arrive_on_the_page.someone_came_ad_see_first": {
+   "got": "part",
+   "weight": 2
+  },
+  "ask_for_something.chat": {
+   "got": "same",
+   "weight": 2
+  },
+  "ask_for_something.first_things_try_ai": {
+   "got": "part",
+   "weight": 1
+  },
+  "ask_for_something.happens_ai_cant_handle_request": {
+   "got": "same",
+   "weight": 2
+  },
+  "ask_for_something.happens_request_vague": {
+   "got": "part",
+   "weight": 2
+  },
+  "ask_for_something.someone_see_before_first_question": {
+   "got": "part",
+   "weight": 2
+  },
+  "ask_for_something.suggested_answers_look": {
+   "got": "same",
+   "weight": 1
+  },
+  "believe_the_claims.compare_ourselves_someone_else": {
+   "got": "same",
+   "weight": 3
+  },
+  "believe_the_claims.know_behind_site": {
+   "got": "part",
+   "weight": 2
+  },
+  "believe_the_claims.make_claim": {
+   "got": "same",
+   "weight": 3
+  },
+  "believe_the_claims.makes_customer_quote_believable": {
+   "got": "part",
+   "weight": 1
+  },
+  "believe_the_claims.marketing_page_end": {
+   "got": "part",
+   "weight": 1
+  },
+  "believe_the_claims.person_praises_was_paid_works": {
+   "got": "same",
+   "weight": 3
+  },
+  "believe_the_claims.show_customer_partner_logos": {
+   "got": "same",
+   "weight": 2
+  },
+  "build_a_multi_step_flow.buttons_between_steps_say": {
+   "got": "part",
+   "weight": 1
+  },
+  "build_a_multi_step_flow.know_far": {
+   "got": "part",
+   "weight": 1
+  },
+  "build_a_multi_step_flow.question_answered_slider": {
+   "got": "against",
+   "weight": 2
+  },
+  "choose_an_overlay.bottom_window": {
+   "got": "against",
+   "weight": 2
+  },
+  "choose_an_overlay.details_show_as_point_something": {
+   "got": "part",
+   "weight": 1
+  },
+  "choose_an_overlay.fold_away": {
+   "got": "part",
+   "weight": 2
+  },
+  "choose_an_overlay.follow_up_question_show": {
+   "got": "same",
+   "weight": 2
+  },
+  "choose_an_overlay.form_window_need_code": {
+   "got": "part",
+   "weight": 2
+  },
+  "choose_an_overlay.happens_press_outside_small_box": {
+   "got": "part",
+   "weight": 3
+  },
+  "choose_an_overlay.tools_one_object_go": {
+   "got": "part",
+   "weight": 1
+  },
+  "choose_an_overlay.window_have_block_page": {
+   "got": "part",
+   "weight": 2
+  },
+  "choose_an_overlay.window_passing_message_page": {
+   "got": "part",
+   "weight": 2
+  },
+  "compare_plans_and_prices.many_plans_sit_side_side": {
+   "got": "part",
+   "weight": 2
+  },
+  "compare_plans_and_prices.price_depends_customer": {
+   "got": "same",
+   "weight": 3
+  },
+  "compare_plans_and_prices.price_plan_say": {
+   "got": "part",
+   "weight": 3
+  },
+  "compare_plans_and_prices.put_deadline_plan_price": {
+   "got": "same",
+   "weight": 3
+  },
+  "compose_a_data_display.bar_axis_start": {
+   "got": "same",
+   "weight": 3
+  },
+  "compose_a_data_display.category_names_long": {
+   "got": "same",
+   "weight": 1
+  },
+  "compose_a_data_display.chart_title_time_unit_sentence": {
+   "got": "miss",
+   "weight": 2
+  },
+  "compose_a_data_display.colors_chart_use": {
+   "got": "same",
+   "weight": 1
+  },
+  "compose_a_data_display.deal_privacy_security_data_product": {
+   "got": "part",
+   "weight": 3
+  },
+  "compose_a_data_display.happens_someone_picks_place_map": {
+   "got": "part",
+   "weight": 2
+  },
+  "compose_a_data_display.many_lines_slices_segments_fit": {
+   "got": "part",
+   "weight": 2
+  },
+  "compose_a_data_display.map_enough_itself": {
+   "got": "part",
+   "weight": 2
+  },
+  "compose_a_data_display.need_chart_all": {
+   "got": "same",
+   "weight": 1
+  },
+  "compose_a_data_display.read_exact_values": {
+   "got": "part",
+   "weight": 2
+  },
+  "compose_a_data_display.stacked_bars_add_up_100": {
+   "got": "same",
+   "weight": 2
+  },
+  "compose_a_data_display.tell_parts_chart_apart": {
+   "got": "same",
+   "weight": 2
+  },
+  "compose_a_data_display.tells_lines_areas_apart_besides": {
+   "got": "part",
+   "weight": 2
+  },
+  "compose_feedback.alert_pages_code_before_its": {
+   "got": "against",
+   "weight": 2
+  },
+  "compose_feedback.alert_question_before_something_destructive": {
+   "got": "same",
+   "weight": 3
+  },
+  "compose_feedback.error_message_say": {
+   "got": "part",
+   "weight": 1
+  },
+  "compose_feedback.every_service_look_same": {
+   "got": "part",
+   "weight": 1
+  },
+  "compose_feedback.goes_passing_message": {
+   "got": "part",
+   "weight": 1
+  },
+  "compose_feedback.know_kind_message": {
+   "got": "same",
+   "weight": 2
+  },
+  "compose_feedback.long_passing_message_stay": {
+   "got": "part",
+   "weight": 1
+  },
+  "compose_feedback.many_messages_show_once": {
+   "got": "part",
+   "weight": 1
+  },
+  "compose_feedback.message_page_one_pops": {
+   "got": "part",
+   "weight": 2
+  },
+  "compose_feedback.much_steer_peoples_choice": {
+   "got": "part",
+   "weight": 2
+  },
+  "compose_feedback.need": {
+   "got": "part",
+   "weight": 2
+  },
+  "compose_feedback.passing_message_show": {
+   "got": "part",
+   "weight": 1
+  },
+  "compose_feedback.screen_reader_hear_wait_over": {
+   "got": "same",
+   "weight": 2
+  },
+  "compose_feedback.see_far_long_application": {
+   "got": "part",
+   "weight": 2
+  },
+  "compose_feedback.tell_everyone_something_about_whole": {
+   "got": "part",
+   "weight": 1
+  },
+  "compose_feedback.tell_something_did_product_worked": {
+   "got": "part",
+   "weight": 2
+  },
+  "compose_feedback.tell_something_important_failed": {
+   "got": "part",
+   "weight": 2
+  },
+  "compose_feedback.tone_change": {
+   "got": "part",
+   "weight": 1
+  },
+  "compose_feedback.turn_messages_off": {
+   "got": "part",
+   "weight": 1
+  },
+  "compose_feedback.window_asks_something_need": {
+   "got": "part",
+   "weight": 2
+  },
+  "compose_feedback.write_new": {
+   "got": "part",
+   "weight": 1
+  },
+  "compose_feedback.write_shortened_words": {
+   "got": "part",
+   "weight": 1
+  },
+  "compose_search.browser_remember_change_search_box": {
+   "got": "part",
+   "weight": 2
+  },
+  "compose_search.clear_search": {
+   "got": "same",
+   "weight": 1
+  },
+  "compose_search.happens_search_nothing": {
+   "got": "part",
+   "weight": 2
+  },
+  "compose_search.search_box_go": {
+   "got": "part",
+   "weight": 1
+  },
+  "compose_search.search_box_need_label": {
+   "got": "part",
+   "weight": 2
+  },
+  "compose_search.simple_search_advanced": {
+   "got": "same",
+   "weight": 2
+  },
+  "compose_sign_in.password_hidden": {
+   "got": "same",
+   "weight": 2
+  },
+  "compose_sign_in.paste_password": {
+   "got": "same",
+   "weight": 3
+  },
+  "compose_sign_in.type_new_password_twice": {
+   "got": "against",
+   "weight": 2
+  },
+  "compose_the_layout.action_rarely_need_look": {
+   "got": "part",
+   "weight": 1
+  },
+  "compose_the_layout.comes_first_page": {
+   "got": "part",
+   "weight": 2
+  },
+  "compose_the_layout.headings_divide_page": {
+   "got": "part",
+   "weight": 1
+  },
+  "compose_the_layout.headings_look_same_everywhere": {
+   "got": "part",
+   "weight": 1
+  },
+  "compose_the_layout.makes_good_page_title": {
+   "got": "same",
+   "weight": 1
+  },
+  "compose_the_layout.much_space_goes_around_heading": {
+   "got": "same",
+   "weight": 1
+  },
+  "compose_the_layout.page_start_its_main_task": {
+   "got": "part",
+   "weight": 2
+  },
+  "control_what_it_keeps.happens_start_long_chat": {
+   "got": "part",
+   "weight": 2
+  },
+  "control_what_it_keeps.know_ai_used_something_before": {
+   "got": "same",
+   "weight": 2
+  },
+  "control_what_it_keeps.much_choose_ai_see": {
+   "got": "part",
+   "weight": 2
+  },
+  "control_what_it_keeps.say_before_ai_collects_peoples": {
+   "got": "part",
+   "weight": 3
+  },
+  "control_what_it_keeps.warn_ai_plan_running_out": {
+   "got": "part",
+   "weight": 2
+  },
+  "decide_what_it_may_do.ai_have_ask_first": {
+   "got": "same",
+   "weight": 3
+  },
+  "decide_what_it_may_do.ai_reach": {
+   "got": "part",
+   "weight": 3
+  },
+  "decide_what_it_may_do.ais_request_yes_show": {
+   "got": "same",
+   "weight": 3
+  },
+  "decide_what_it_may_do.far_one_yes_go": {
+   "got": "part",
+   "weight": 3
+  },
+  "decide_what_it_may_do.make_ai_change_something": {
+   "got": "part",
+   "weight": 3
+  },
+  "decide_what_it_may_do.nobody_answers_ais_request": {
+   "got": "part",
+   "weight": 2
+  },
+  "decide_what_it_may_do.see_remove_apps_reach_data": {
+   "got": "same",
+   "weight": 3
+  },
+  "design_a_form.about_question_hard_answer_open": {
+   "got": "same",
+   "weight": 2
+  },
+  "design_a_form.add_several_items_same_kind": {
+   "got": "part",
+   "weight": 1
+  },
+  "design_a_form.browser_fill_details": {
+   "got": "part",
+   "weight": 1
+  },
+  "design_a_form.button_link": {
+   "got": "part",
+   "weight": 2
+  },
+  "design_a_form.checkbox_switch": {
+   "got": "same",
+   "weight": 2
+  },
+  "design_a_form.cursor_jump_day_month_year": {
+   "got": "same",
+   "weight": 2
+  },
+  "design_a_form.date_time_sit_together": {
+   "got": "part",
+   "weight": 1
+  },
+  "design_a_form.enter_date": {
+   "got": "part",
+   "weight": 2
+  },
+  "design_a_form.example_date_look_like": {
+   "got": "same",
+   "weight": 1
+  },
+  "design_a_form.extra_fields_one_option_show": {
+   "got": "same",
+   "weight": 2
+  },
+  "design_a_form.field_go_without_background": {
+   "got": "part",
+   "weight": 1
+  },
+  "design_a_form.field_off_only_reading": {
+   "got": "same",
+   "weight": 2
+  },
+  "design_a_form.fill": {
+   "got": "same",
+   "weight": 3
+  },
+  "design_a_form.happens_tab_into_filled_field": {
+   "got": "same",
+   "weight": 1
+  },
+  "design_a_form.help_field_go": {
+   "got": "miss",
+   "weight": 1
+  },
+  "design_a_form.know_pick_one_several": {
+   "got": "same",
+   "weight": 2
+  },
+  "design_a_form.label_go": {
+   "got": "same",
+   "weight": 2
+  },
+  "design_a_form.label_its_field_read_awkwardly": {
+   "got": "miss",
+   "weight": 1
+  },
+  "design_a_form.label_written": {
+   "got": "same",
+   "weight": 1
+  },
+  "design_a_form.limit_much_type": {
+   "got": "against",
+   "weight": 2
+  },
+  "design_a_form.long_list_points": {
+   "got": "part",
+   "weight": 1
+  },
+  "design_a_form.long_picker_menu_open": {
+   "got": "against",
+   "weight": 2
+  },
+  "design_a_form.mark_required_fields": {
+   "got": "same",
+   "weight": 2
+  },
+  "design_a_form.one_box_several_long_number": {
+   "got": "same",
+   "weight": 2
+  },
+  "design_a_form.one_column_two": {
+   "got": "same",
+   "weight": 2
+  },
+  "design_a_form.one_option_unlike_others": {
+   "got": "same",
+   "weight": 2
+  },
+  "design_a_form.one_question_time_all_together": {
+   "got": "part",
+   "weight": 1
+  },
+  "design_a_form.pick_several_things": {
+   "got": "same",
+   "weight": 2
+  },
+  "design_a_form.radio_buttons_dropdown": {
+   "got": "same",
+   "weight": 2
+  },
+  "design_a_form.save_off_while_form_not": {
+   "got": "same",
+   "weight": 2
+  },
+  "design_a_form.see_upload_file": {
+   "got": "part",
+   "weight": 2
+  },
+  "design_a_form.settings_save_once_button": {
+   "got": "against",
+   "weight": 3
+  },
+  "design_a_form.show_answer_right_not_wrong": {
+   "got": "part",
+   "weight": 1
+  },
+  "design_a_form.shows_several_selected_items_have": {
+   "got": "part",
+   "weight": 1
+  },
+  "design_a_form.sit_inside_label": {
+   "got": "same",
+   "weight": 1
+  },
+  "design_a_form.slider_number": {
+   "got": "same",
+   "weight": 2
+  },
+  "design_a_form.something_already_chosen_arrive": {
+   "got": "against",
+   "weight": 2
+  },
+  "design_a_form.split_form_into_groups": {
+   "got": "part",
+   "weight": 1
+  },
+  "design_a_form.text_inside_empty_field_enough": {
+   "got": "same",
+   "weight": 3
+  },
+  "design_a_form.type_pick": {
+   "got": "same",
+   "weight": 2
+  },
+  "design_a_form.wide_field_picker": {
+   "got": "same",
+   "weight": 2
+  },
+  "design_a_form.works_press_label": {
+   "got": "same",
+   "weight": 2
+  },
+  "design_actions_and_ctas.action_stands_out": {
+   "got": "same",
+   "weight": 2
+  },
+  "design_actions_and_ctas.back_cancel_go": {
+   "got": "part",
+   "weight": 1
+  },
+  "design_actions_and_ctas.button_built_code": {
+   "got": "same",
+   "weight": 2
+  },
+  "design_actions_and_ctas.button_deletes_look": {
+   "got": "same",
+   "weight": 3
+  },
+  "design_actions_and_ctas.button_ends_task_say": {
+   "got": "part",
+   "weight": 1
+  },
+  "design_actions_and_ctas.button_finishes_go": {
+   "got": "part",
+   "weight": 2
+  },
+  "design_actions_and_ctas.button_making_something_new_called": {
+   "got": "against",
+   "weight": 1
+  },
+  "design_actions_and_ctas.button_say": {
+   "got": "same",
+   "weight": 2
+  },
+  "design_actions_and_ctas.button_small_menu_beside_say": {
+   "got": "part",
+   "weight": 1
+  },
+  "design_actions_and_ctas.button_turned_off": {
+   "got": "part",
+   "weight": 2
+  },
+  "design_actions_and_ctas.buttons_group_set_apart": {
+   "got": "same",
+   "weight": 1
+  },
+  "design_actions_and_ctas.filled_outlined_buttons_differ": {
+   "got": "part",
+   "weight": 1
+  },
+  "design_actions_and_ctas.happens_press_submit": {
+   "got": "same",
+   "weight": 3
+  },
+  "design_actions_and_ctas.icon_words_both": {
+   "got": "part",
+   "weight": 1
+  },
+  "design_actions_and_ctas.many_calls_action_fit_apps": {
+   "got": "against",
+   "weight": 2
+  },
+  "design_actions_and_ctas.menu_say_about_will_act": {
+   "got": "same",
+   "weight": 2
+  },
+  "design_actions_and_ctas.order_screen_ask_something_warn": {
+   "got": "against",
+   "weight": 2
+  },
+  "design_actions_and_ctas.press_checkbox_radio_button": {
+   "got": "part",
+   "weight": 1
+  },
+  "design_actions_and_ctas.save_series_steps_repeat": {
+   "got": "against",
+   "weight": 2
+  },
+  "design_actions_and_ctas.see_already_did": {
+   "got": "same",
+   "weight": 2
+  },
+  "design_actions_and_ctas.see_before_commit_something": {
+   "got": "same",
+   "weight": 3
+  },
+  "design_actions_and_ctas.side_radio_button_go": {
+   "got": "same",
+   "weight": 1
+  },
+  "design_actions_and_ctas.there_many_actions": {
+   "got": "part",
+   "weight": 2
+  },
+  "design_actions_and_ctas.whole_card_become_something_press": {
+   "got": "same",
+   "weight": 2
+  },
+  "design_actions_and_ctas.wide_button": {
+   "got": "same",
+   "weight": 1
+  },
+  "design_actions_and_ctas.work_outside_form_such_as": {
+   "got": "same",
+   "weight": 3
+  },
+  "find_a_product.cover_shop_page_arrive": {
+   "got": "same",
+   "weight": 2
+  },
+  "find_a_product.fast_shop_page_show_its": {
+   "got": "same",
+   "weight": 2
+  },
+  "find_a_product.filtered_list_show": {
+   "got": "same",
+   "weight": 2
+  },
+  "find_a_product.helps_while_someone_types_search": {
+   "got": "part",
+   "weight": 1
+  },
+  "find_a_product.long_product_list_go": {
+   "got": "same",
+   "weight": 2
+  },
+  "find_a_product.order_results_come_say_why": {
+   "got": "same",
+   "weight": 3
+  },
+  "find_a_product.product_card_list_say": {
+   "got": "part",
+   "weight": 3
+  },
+  "find_a_product.reach_every_product": {
+   "got": "part",
+   "weight": 2
+  },
+  "find_a_product.show_picks_made_one_person": {
+   "got": "same",
+   "weight": 1
+  },
+  "find_a_product.someone_see_nothing_matches": {
+   "got": "same",
+   "weight": 2
+  },
+  "find_a_product.there_shopping_chat_answer": {
+   "got": "part",
+   "weight": 2
+  },
+  "find_my_work.find_one_item_name": {
+   "got": "part",
+   "weight": 1
+  },
+  "find_my_work.much_filtering_list_need": {
+   "got": "same",
+   "weight": 1
+  },
+  "find_my_work.notify_about": {
+   "got": "part",
+   "weight": 2
+  },
+  "find_my_work.offer_keyboard_shortcuts": {
+   "got": "same",
+   "weight": 2
+  },
+  "find_my_work.work_waits_someone_go": {
+   "got": "part",
+   "weight": 2
+  },
+  "fit_the_phone.changes_wide_folding_screen": {
+   "got": "same",
+   "weight": 2
+  },
+  "fit_the_phone.happens_someone_uses_larger_text": {
+   "got": "same",
+   "weight": 3
+  },
+  "fit_the_phone.light_dark": {
+   "got": "same",
+   "weight": 1
+  },
+  "fit_the_phone.phone_buzz": {
+   "got": "part",
+   "weight": 1
+  },
+  "fit_the_phone.run_download_background": {
+   "got": "part",
+   "weight": 1
+  },
+  "fit_the_phone.screen_reader_say": {
+   "got": "same",
+   "weight": 3
+  },
+  "fit_the_phone.search_box_go_phone": {
+   "got": "miss",
+   "weight": 1
+  },
+  "fix_what_it_did.correction_next_time": {
+   "got": "part",
+   "weight": 2
+  },
+  "fix_what_it_did.fix_ai_result_nearly_right": {
+   "got": "part",
+   "weight": 2
+  },
+  "fix_what_it_did.fix_same_mistake_many_places": {
+   "got": "part",
+   "weight": 2
+  },
+  "fix_what_it_did.happens_someone_changes_value_ai": {
+   "got": "same",
+   "weight": 2
+  },
+  "fix_what_it_did.reach_human_bot": {
+   "got": "part",
+   "weight": 2
+  },
+  "fix_what_it_did.say_ai_answer_was_good": {
+   "got": "same",
+   "weight": 1
+  },
+  "fix_what_it_did.undo_ai_did": {
+   "got": "part",
+   "weight": 3
+  },
+  "follow_or_return_an_order.cancel": {
+   "got": "part",
+   "weight": 3
+  },
+  "follow_or_return_an_order.help": {
+   "got": "part",
+   "weight": 2
+  },
+  "follow_or_return_an_order.learn_cancel_return": {
+   "got": "part",
+   "weight": 3
+  },
+  "follow_or_return_an_order.see_while_order_its_way": {
+   "got": "part",
+   "weight": 2
+  },
+  "follow_or_return_an_order.shows_while_return_being_handled": {
+   "got": "same",
+   "weight": 2
+  },
+  "follow_or_return_an_order.someone_ask_send_something_back": {
+   "got": "part",
+   "weight": 3
+  },
+  "follow_or_return_an_order.someone_see_right_after_paying": {
+   "got": "part",
+   "weight": 2
+  },
+  "follow_or_return_an_order.tells_buyer_order_late": {
+   "got": "part",
+   "weight": 2
+  },
+  "get_around_on_a_phone.back": {
+   "got": "same",
+   "weight": 3
+  },
+  "get_around_on_a_phone.leave_out_phone": {
+   "got": "part",
+   "weight": 2
+  },
+  "get_around_on_a_phone.link_into_app_open": {
+   "got": "same",
+   "weight": 2
+  },
+  "get_around_on_a_phone.main_places_go_phone": {
+   "got": "same",
+   "weight": 2
+  },
+  "get_around_on_a_phone.share_open": {
+   "got": "same",
+   "weight": 1
+  },
+  "get_around_on_a_phone.shows_someone_taps_search_box": {
+   "got": "part",
+   "weight": 2
+  },
+  "get_around_on_a_phone.work_upright_sideways": {
+   "got": "same",
+   "weight": 2
+  },
+  "handle_form_errors.error_go_field_help_text": {
+   "got": "against",
+   "weight": 1
+  },
+  "handle_form_errors.error_message_written": {
+   "got": "part",
+   "weight": 2
+  },
+  "handle_form_errors.errors_show_after_sending": {
+   "got": "same",
+   "weight": 2
+  },
+  "handle_form_errors.field_show_error": {
+   "got": "against",
+   "weight": 2
+  },
+  "handle_form_errors.fields_side_side_stay_aligned": {
+   "got": "same",
+   "weight": 1
+  },
+  "handle_form_errors.focus_go_after_failed_send": {
+   "got": "part",
+   "weight": 2
+  },
+  "handle_form_errors.helps_make_good_new_password": {
+   "got": "same",
+   "weight": 2
+  },
+  "handle_form_errors.icon_shows_field_both_valid": {
+   "got": "same",
+   "weight": 2
+  },
+  "handle_form_errors.leave_errors_browser": {
+   "got": "same",
+   "weight": 2
+  },
+  "handle_form_errors.long_error_stay": {
+   "got": "same",
+   "weight": 2
+  },
+  "judge_a_product.changes_someone_picks_another_version": {
+   "got": "part",
+   "weight": 3
+  },
+  "judge_a_product.extra_products_get_offered": {
+   "got": "part",
+   "weight": 1
+  },
+  "judge_a_product.happens_one_option_out_such": {
+   "got": "part",
+   "weight": 2
+  },
+  "judge_a_product.learn_delivery_costs_long_takes": {
+   "got": "part",
+   "weight": 3
+  },
+  "judge_a_product.product_page_say_before_anything": {
+   "got": "part",
+   "weight": 2
+  },
+  "judge_a_product.reviews_see": {
+   "got": "part",
+   "weight": 3
+  },
+  "judge_a_product.say_about_shipping_order_taken": {
+   "got": "part",
+   "weight": 3
+  },
+  "judge_a_product.someone_see_whole_product_sold": {
+   "got": "same",
+   "weight": 2
+  },
+  "keep_only_what_helps.have_no_proof_claim_review": {
+   "got": "same",
+   "weight": 3
+  },
+  "keep_only_what_helps.say_twice": {
+   "got": "same",
+   "weight": 1
+  },
+  "keep_only_what_helps.stays_page_goes": {
+   "got": "same",
+   "weight": 2
+  },
+  "leave_it_running.see_ai_tasks_run_themselves": {
+   "got": "same",
+   "weight": 2
+  },
+  "leave_it_running.stays_behind_after_ai_run": {
+   "got": "part",
+   "weight": 2
+  },
+  "leave_it_running.updates_running_work_reach": {
+   "got": "part",
+   "weight": 2
+  },
+  "let_it_work.cancel_steps_already_under_way": {
+   "got": "same",
+   "weight": 3
+  },
+  "let_it_work.correct_ai_without_stopping": {
+   "got": "part",
+   "weight": 2
+  },
+  "let_it_work.follow_longer_work_ai_agent": {
+   "got": "part",
+   "weight": 2
+  },
+  "let_it_work.happens_ai_work_fails": {
+   "got": "same",
+   "weight": 3
+  },
+  "let_it_work.list_move_while_results_come": {
+   "got": "part",
+   "weight": 1
+  },
+  "let_it_work.screen_reader_hear_ai": {
+   "got": "same",
+   "weight": 2
+  },
+  "let_it_work.shows_while_ai_works_answer": {
+   "got": "same",
+   "weight": 2
+  },
+  "let_it_work.stop_ai": {
+   "got": "part",
+   "weight": 3
+  },
+  "let_it_work.type_while_ai_works_offers": {
+   "got": "same",
+   "weight": 2
+  },
+  "orient_in_the_place.decides_something_belongs_page": {
+   "got": "part",
+   "weight": 1
+  },
+  "orient_in_the_place.know_government_site_real": {
+   "got": "part",
+   "weight": 1
+  },
+  "orient_in_the_place.link_leads_somewhere_not_everyone": {
+   "got": "same",
+   "weight": 2
+  },
+  "orient_in_the_place.make_separate_site_phones": {
+   "got": "part",
+   "weight": 1
+  },
+  "orient_in_the_place.move_through_long_list_pages": {
+   "got": "part",
+   "weight": 2
+  },
+  "orient_in_the_place.page_links_topics_look": {
+   "got": "part",
+   "weight": 1
+  },
+  "orient_in_the_place.publish_link_knows": {
+   "got": "same",
+   "weight": 2
+  },
+  "orient_in_the_place.repeat_pages_name_menu": {
+   "got": "same",
+   "weight": 1
+  },
+  "orient_in_the_place.show_path_page_top": {
+   "got": "part",
+   "weight": 1
+  },
+  "orient_in_the_place.sits_very_bottom_government_site": {
+   "got": "part",
+   "weight": 1
+  },
+  "pay_for_an_order.ask_billing_address": {
+   "got": "same",
+   "weight": 2
+  },
+  "pay_for_an_order.button_charges_them_say": {
+   "got": "part",
+   "weight": 3
+  },
+  "pay_for_an_order.check_before_pay": {
+   "got": "same",
+   "weight": 3
+  },
+  "pay_for_an_order.choose_pickup_place": {
+   "got": "part",
+   "weight": 2
+  },
+  "pay_for_an_order.each_pickup_place_shows": {
+   "got": "part",
+   "weight": 2
+  },
+  "pay_for_an_order.gift_message_asks": {
+   "got": "part",
+   "weight": 2
+  },
+  "pay_for_an_order.gift_receiver_sees_price": {
+   "got": "part",
+   "weight": 2
+  },
+  "pay_for_an_order.gifts_work": {
+   "got": "part",
+   "weight": 1
+  },
+  "pay_for_an_order.happens_after_add_cart": {
+   "got": "part",
+   "weight": 2
+  },
+  "pay_for_an_order.long_cart_stay_filled": {
+   "got": "same",
+   "weight": 2
+  },
+  "pay_for_an_order.need_account_buy": {
+   "got": "same",
+   "weight": 2
+  },
+  "pay_for_an_order.say_payment_fails": {
+   "got": "same",
+   "weight": 3
+  },
+  "pay_for_an_order.show_price_paid_every_month": {
+   "got": "part",
+   "weight": 3
+  },
+  "pay_for_an_order.still_change_payment_page": {
+   "got": "part",
+   "weight": 2
+  },
+  "pay_for_an_order.wallet_button_go": {
+   "got": "part",
+   "weight": 3
+  },
+  "pay_for_an_order.ways_pay_offer": {
+   "got": "part",
+   "weight": 2
+  },
+  "pay_in_the_app.happens_price_goes_up": {
+   "got": "against",
+   "weight": 3
+  },
+  "pay_in_the_app.often_show_offer": {
+   "got": "against",
+   "weight": 1
+  },
+  "pay_in_the_app.see_before_subscribe": {
+   "got": "part",
+   "weight": 3
+  },
+  "pay_in_the_app.stop_subscription": {
+   "got": "part",
+   "weight": 3
+  },
+  "pay_in_the_app.way_pay_comes_first_app": {
+   "got": "part",
+   "weight": 3
+  },
+  "protect_destructive_and_leave.button_stands_out_ask_about": {
+   "got": "against",
+   "weight": 3
+  },
+  "protect_destructive_and_leave.cancel_window_changes": {
+   "got": "part",
+   "weight": 1
+  },
+  "protect_destructive_and_leave.far_back_undo_go": {
+   "got": "same",
+   "weight": 3
+  },
+  "protect_destructive_and_leave.happens_press_delete": {
+   "got": "part",
+   "weight": 2
+  },
+  "protect_destructive_and_leave.leave_any_page_window_unsaved": {
+   "got": "same",
+   "weight": 3
+  },
+  "protect_destructive_and_leave.stop_something_takes_long": {
+   "got": "part",
+   "weight": 3
+  },
+  "protect_destructive_and_leave.title_question_say": {
+   "got": "same",
+   "weight": 2
+  },
+  "put_ai_where_it_helps.need_ai": {
+   "got": "same",
+   "weight": 1
+  },
+  "put_ai_where_it_helps.suggestion_show_while_someone_types": {
+   "got": "part",
+   "weight": 2
+  },
+  "put_ai_where_it_helps.switch_off_ai_help_shows": {
+   "got": "part",
+   "weight": 2
+  },
+  "put_ai_where_it_helps.tip_about_ai_feature_show": {
+   "got": "same",
+   "weight": 1
+  },
+  "recognise_the_brand.keep_pictures_drawings_consistent": {
+   "got": "same",
+   "weight": 1
+  },
+  "recognise_the_brand.voice_change_page_page": {
+   "got": "same",
+   "weight": 2
+  },
+  "recognise_the_brand.words_use": {
+   "got": "same",
+   "weight": 2
+  },
+  "remember_the_experience.promise_ask_act": {
+   "got": "same",
+   "weight": 3
+  },
+  "remember_the_experience.read_text_top_picture": {
+   "got": "same",
+   "weight": 3
+  },
+  "remember_the_experience.something_page_move": {
+   "got": "part",
+   "weight": 1
+  },
+  "remember_the_experience.stop_things_move": {
+   "got": "same",
+   "weight": 3
+  },
+  "run_the_account.ask_someone_makes_key": {
+   "got": "part",
+   "weight": 3
+  },
+  "run_the_account.did_account": {
+   "got": "same",
+   "weight": 2
+  },
+  "run_the_account.happens_someones_work_removed": {
+   "got": "part",
+   "weight": 3
+  },
+  "run_the_account.many_owners_team_account_have": {
+   "got": "same",
+   "weight": 2
+  },
+  "run_the_account.personal_settings_go": {
+   "got": "part",
+   "weight": 1
+  },
+  "run_the_account.role_new_person_get": {
+   "got": "same",
+   "weight": 3
+  },
+  "run_the_account.see_before_move_smaller_plan": {
+   "got": "part",
+   "weight": 3
+  },
+  "run_the_account.sign_out_lost_device": {
+   "got": "same",
+   "weight": 3
+  },
+  "run_the_account.someone_see_cant_change_setting": {
+   "got": "same",
+   "weight": 2
+  },
+  "run_the_account.take_data_out": {
+   "got": "same",
+   "weight": 2
+  },
+  "run_the_account.warn_use_near_its_limit": {
+   "got": "part",
+   "weight": 2
+  },
+  "say_yes_or_no.cookie_message_offer": {
+   "got": "same",
+   "weight": 3
+  },
+  "say_yes_or_no.cookie_message_sit": {
+   "got": "part",
+   "weight": 2
+  },
+  "say_yes_or_no.know_email_phone_number_right": {
+   "got": "same",
+   "weight": 3
+  },
+  "say_yes_or_no.stop_marketing_emails": {
+   "got": "same",
+   "weight": 3
+  },
+  "see_how_things_stand.export_include": {
+   "got": "part",
+   "weight": 3
+  },
+  "see_how_things_stand.goes_top_dashboard": {
+   "got": "part",
+   "weight": 2
+  },
+  "see_how_things_stand.know_data_comes_old": {
+   "got": "part",
+   "weight": 2
+  },
+  "see_how_things_stand.number_dashboard_lead": {
+   "got": "same",
+   "weight": 2
+  },
+  "see_how_things_stand.pages_dates_filters_change": {
+   "got": "same",
+   "weight": 3
+  },
+  "see_it_without_opening.many_shortcuts_sit_app_icon": {
+   "got": "same",
+   "weight": 1
+  },
+  "see_it_without_opening.shows_locked_phone_private_message": {
+   "got": "same",
+   "weight": 3
+  },
+  "see_it_without_opening.use_live_update_lock_screen": {
+   "got": "same",
+   "weight": 1
+  },
+  "see_it_without_opening.widget": {
+   "got": "part",
+   "weight": 1
+  },
+  "see_it_without_opening.widget_stay_true": {
+   "got": "part",
+   "weight": 2
+  },
+  "set_type_and_color.color_alone_say": {
+   "got": "same",
+   "weight": 2
+  },
+  "set_type_and_color.happens_make_text_twice_as": {
+   "got": "part",
+   "weight": 1
+  },
+  "set_type_and_color.much_space_goes_between_lines": {
+   "got": "part",
+   "weight": 1
+  },
+  "set_type_and_color.stress_something_text": {
+   "got": "same",
+   "weight": 1
+  },
+  "set_type_and_color.strong_contrast_icons_field_borders": {
+   "got": "same",
+   "weight": 2
+  },
+  "set_type_and_color.strong_contrast_text": {
+   "got": "same",
+   "weight": 2
+  },
+  "set_type_and_color.use_capitals_only": {
+   "got": "same",
+   "weight": 1
+  },
+  "set_type_and_color.wide_block_text": {
+   "got": "part",
+   "weight": 1
+  },
+  "set_up_a_workspace.ask_before_use_product": {
+   "got": "part",
+   "weight": 2
+  },
+  "set_up_a_workspace.happens_bring_file": {
+   "got": "part",
+   "weight": 2
+  },
+  "set_up_a_workspace.invite_need": {
+   "got": "part",
+   "weight": 2
+  },
+  "set_up_a_workspace.shows_nothing_been_created_yet": {
+   "got": "same",
+   "weight": 2
+  },
+  "set_up_a_workspace.tip_about_feature_show": {
+   "got": "same",
+   "weight": 1
+  },
+  "set_up_a_workspace.try_new_subscription_price": {
+   "got": "against",
+   "weight": 3
+  },
+  "start_using_an_app.ask_account": {
+   "got": "same",
+   "weight": 2
+  },
+  "start_using_an_app.ask_set_app_up_someone": {
+   "got": "part",
+   "weight": 2
+  },
+  "start_using_an_app.ask_sign_up_app": {
+   "got": "same",
+   "weight": 2
+  },
+  "start_using_an_app.first_screen_ask": {
+   "got": "same",
+   "weight": 2
+  },
+  "start_using_an_app.first_thing_see": {
+   "got": "part",
+   "weight": 1
+  },
+  "start_using_an_app.setup_takes_several_screens": {
+   "got": "same",
+   "weight": 2
+  },
+  "start_using_an_app.show_intro": {
+   "got": "same",
+   "weight": 1
+  },
+  "start_using_an_app.sign_phone": {
+   "got": "part",
+   "weight": 2
+  },
+  "stop_and_come_back.ask_rating_install": {
+   "got": "part",
+   "weight": 1
+  },
+  "stop_and_come_back.carries_over_new_phone": {
+   "got": "same",
+   "weight": 2
+  },
+  "stop_and_come_back.delete_account": {
+   "got": "same",
+   "weight": 2
+  },
+  "stop_and_come_back.error_say_app": {
+   "got": "part",
+   "weight": 2
+  },
+  "stop_and_come_back.find_come_back_call_another": {
+   "got": "same",
+   "weight": 2
+  },
+  "stop_and_come_back.happens_after_someone_deletes_something": {
+   "got": "same",
+   "weight": 3
+  },
+  "stop_and_come_back.loading_show_app": {
+   "got": "same",
+   "weight": 2
+  },
+  "stop_and_come_back.make_update": {
+   "got": "part",
+   "weight": 2
+  },
+  "stop_and_come_back.works_connection_drops": {
+   "got": "part",
+   "weight": 3
+  },
+  "take_the_next_step.ask_contact_demo_newsletter_form": {
+   "got": "same",
+   "weight": 2
+  },
+  "take_the_next_step.main_button_say": {
+   "got": "part",
+   "weight": 1
+  },
+  "take_the_next_step.many_main_calls_action_page": {
+   "got": "same",
+   "weight": 2
+  },
+  "take_the_next_step.reach": {
+   "got": "part",
+   "weight": 2
+  },
+  "take_the_next_step.shows_after_someone_sends_form": {
+   "got": "part",
+   "weight": 2
+  },
+  "take_the_next_step.take_out_checkout": {
+   "got": "same",
+   "weight": 2
+  },
+  "tap_and_type.big_thing_tap": {
+   "got": "same",
+   "weight": 2
+  },
+  "tap_and_type.else_works_besides_swipe_pinch": {
+   "got": "same",
+   "weight": 2
+  },
+  "tap_and_type.enter_code_text_message": {
+   "got": "same",
+   "weight": 2
+  },
+  "tap_and_type.keyboard_opens": {
+   "got": "same",
+   "weight": 2
+  },
+  "tap_and_type.save_typing_phone": {
+   "got": "part",
+   "weight": 2
+  },
+  "trust_the_answer.change_made_ai_count": {
+   "got": "same",
+   "weight": 3
+  },
+  "trust_the_answer.check_ai_answer": {
+   "got": "part",
+   "weight": 3
+  },
+  "trust_the_answer.know_talking_ai": {
+   "got": "same",
+   "weight": 3
+  },
+  "trust_the_answer.learn_why_ai_gave_result": {
+   "got": "same",
+   "weight": 2
+  },
+  "trust_the_answer.mark_content_came_ai": {
+   "got": "part",
+   "weight": 1
+  },
+  "trust_the_answer.shared_actions_such_as_save": {
+   "got": "part",
+   "weight": 2
+  },
+  "trust_the_answer.show_ai_wrong": {
+   "got": "part",
+   "weight": 3
+  },
+  "trust_the_answer.whose_name_change_made_ai": {
+   "got": "part",
+   "weight": 2
+  },
+  "trust_the_price.charges_belong_price_see": {
+   "got": "against",
+   "weight": 3
+  },
+  "trust_the_price.discount_code_go": {
+   "got": "same",
+   "weight": 2
+  },
+  "trust_the_price.paid_extras_off_start": {
+   "got": "same",
+   "weight": 3
+  },
+  "trust_the_price.price_shows_total_depends_amount": {
+   "got": "same",
+   "weight": 3
+  },
+  "trust_the_price.product_page_show_countdown_others": {
+   "got": "same",
+   "weight": 3
+  },
+  "trust_the_price.say_theres_minimum_order": {
+   "got": "part",
+   "weight": 2
+  },
+  "trust_the_price.see_buying": {
+   "got": "part",
+   "weight": 3
+  },
+  "trust_the_price.shop_handle_currencies_its_other": {
+   "got": "against",
+   "weight": 3
+  },
+  "trust_the_price.show_old_price_next_sale": {
+   "got": "part",
+   "weight": 3
+  },
+  "trust_the_price.total_cart_show": {
+   "got": "part",
+   "weight": 3
+  },
+  "trust_the_price.use_wallet_details_marketing": {
+   "got": "part",
+   "weight": 2
+  },
+  "understand_the_offer.photos_use": {
+   "got": "part",
+   "weight": 3
+  },
+  "understand_the_offer.text_about": {
+   "got": "same",
+   "weight": 2
+  },
+  "understand_the_offer.top_page_say": {
+   "got": "part",
+   "weight": 1
+  },
+  "work_on_a_record.ask_before_changing_record_offer": {
+   "got": "part",
+   "weight": 3
+  },
+  "work_on_a_record.change_one_small_value": {
+   "got": "part",
+   "weight": 2
+  },
+  "work_on_a_record.changed_shared_record": {
+   "got": "part",
+   "weight": 3
+  },
+  "work_on_a_record.edit_record": {
+   "got": "same",
+   "weight": 2
+  },
+  "work_on_a_record.form_record_save_itself_button": {
+   "got": "part",
+   "weight": 3
+  },
+  "work_on_a_record.happens_before_many_records_change": {
+   "got": "part",
+   "weight": 3
+  },
+  "work_on_a_record.item_queue": {
+   "got": "same",
+   "weight": 2
+  },
+  "work_on_a_record.leave_record_unsaved_changes": {
+   "got": "part",
+   "weight": 2
+  },
+  "work_on_a_record.request_approval_show": {
+   "got": "part",
+   "weight": 2
+  },
+  "work_on_a_record.select_many_items": {
+   "got": "same",
+   "weight": 2
+  },
+  "work_on_a_record.shows_one_part_page_cant": {
+   "got": "same",
+   "weight": 3
+  },
+  "work_on_a_record.shows_while_something_long_runs": {
+   "got": "same",
+   "weight": 2
+  },
+  "write_the_interface.link_file_say": {
+   "got": "same",
+   "weight": 1
+  },
+  "write_the_interface.link_form_takes_away": {
+   "got": "part",
+   "weight": 3
+  },
+  "write_the_interface.link_say": {
+   "got": "part",
+   "weight": 1
+  },
+  "write_the_interface.link_terms_go": {
+   "got": "part",
+   "weight": 2
+  },
+  "write_the_interface.read_after_apply_something": {
+   "got": "part",
+   "weight": 2
+  },
+  "write_the_interface.second_language_get": {
+   "got": "part",
+   "weight": 1
+  },
+  "write_the_interface.speak": {
+   "got": "part",
+   "weight": 1
+  },
+  "write_the_interface.underlined": {
+   "got": "same",
+   "weight": 1
+  }
+ }
+}

@@ -1,0 +1,484 @@
+// Opens a finished page, walks the person's task, and measures what gets in the way.
+// node look.mjs page.html [tests.json] [--shots folder]. Prints JSON; exit 1 while something fails.
+import { createRequire } from "node:module";
+import { existsSync, readFileSync, mkdirSync } from "node:fs";
+import { createServer } from "node:http";
+import { execSync } from "node:child_process";
+import { basename, dirname, extname, join, resolve, sep } from "node:path";
+
+const require = createRequire(import.meta.url);
+const SIZES = { phone: { width: 390, height: 844 }, desktop: { width: 1280, height: 800 } };
+const MAX_BUTTONS = 30;
+const MAX_PER_PROBE = 4;
+const WORKERS = 4;
+const MIN_TESTS = 6;
+const MOMENTS = ["before", "during", "wrong", "after"];
+const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg" };
+const WAIT = 350;
+
+// Time a practised person needs, by step (keystroke-level model, seconds).
+const COST = { think: 1.35, press: 1.3, key: { phone: 0.4, desktop: 0.28 }, scroll: 1.0 };
+
+// ---- probes that read the page as it stands ----------------------------------------------------
+function readPage(size) {
+  const found = {};
+  const add = (probe, el, saw) => (found[probe] ??= []).push({ on: name(el), saw });
+  const clean = (s) => (s || "").replace(/\s+/g, " ").trim();
+  const name = (el) =>
+    clean(el.getAttribute?.("aria-label") || el.innerText || el.value || el.placeholder || el.id || el.tagName).slice(0, 50);
+  const shown = (el) => {
+    const r = el.getBoundingClientRect();
+    return r.width > 1 && r.height > 1 && el.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+  };
+  const rgba = (c) => {
+    const m = c.match(/[\d.]+/g)?.map(Number);
+    return m && c.startsWith("rgb") ? [m[0], m[1], m[2], m[3] ?? 1] : null;
+  };
+  const lum = (c) => {
+    const [r, g, b] = c.map((v) => ((v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const behind = (el) => {
+    const stack = [];
+    for (let n = el; n; n = n.parentElement) {
+      const s = getComputedStyle(n);
+      if (s.backgroundImage !== "none") return null; // a picture or gradient: not measurable here
+      const c = rgba(s.backgroundColor);
+      if (!c) return null;
+      if (c[3] > 0) stack.push(c);
+      if (c[3] === 1) break;
+    }
+    return stack.reverse().reduce((u, c) => u.map((v, i) => c[i] * c[3] + v * (1 - c[3])), [255, 255, 255]);
+  };
+  const all = [...document.querySelectorAll("body *")].filter(shown);
+  const controls = all.filter((el) => el.matches("button,a[href],input:not([type=hidden]),select,textarea,[role=button],[role=tab],[role=switch]"));
+
+  for (const el of all) {
+    const own = [...el.childNodes].some((n) => n.nodeType === 3 && clean(n.data));
+    if (!own || el.closest("[disabled],[aria-disabled=true]")) continue;
+    const s = getComputedStyle(el);
+    const px = parseFloat(s.fontSize);
+    if (px < 12) add("small_text", el, `${px}px`);
+    const fg = rgba(s.color);
+    const bg = behind(el);
+    if (fg && bg) {
+      const mixed = bg.map((v, i) => fg[i] * fg[3] + v * (1 - fg[3]));
+      const [a, b] = [lum(mixed), lum(bg)].sort((x, y) => y - x);
+      const ratio = (a + 0.05) / (b + 0.05);
+      const large = px >= 24 || (px >= 18.66 && Number(s.fontWeight) >= 700);
+      if (ratio < (large ? 3 : 4.5)) add("weak_contrast", el, `${ratio.toFixed(1)} to 1`);
+    }
+    if (el.scrollWidth > el.clientWidth + 1 && s.overflowX !== "visible" && s.textOverflow === "ellipsis") add("cut_off_text", el, "ends in …");
+  }
+  for (const el of controls) {
+    const label = el.labels?.[0];
+    const r = el.getBoundingClientRect();
+    const l = label?.getBoundingClientRect();
+    const inText = el.matches("a") && getComputedStyle(el).display === "inline";
+    if (!inText && Math.min(Math.max(r.width, l?.width ?? 0), Math.max(r.height, l?.height ?? 0)) < 24) add("small_target", el, `${Math.round(r.width)}×${Math.round(r.height)}px`);
+    if (el.matches("input,select,textarea") && !label && !el.getAttribute("aria-label") && !el.getAttribute("aria-labelledby") && !el.title) add("field_without_label", el, el.type || el.tagName);
+  }
+  const wide = document.documentElement.scrollWidth - innerWidth;
+  if (wide > 1) {
+    const worst = all.filter((el) => el.getBoundingClientRect().right > innerWidth + 1).at(-1);
+    add("wider_than_screen", worst ?? document.body, `${wide}px too wide at ${size}`);
+  }
+  return { found, screens: +(document.documentElement.scrollHeight / innerHeight).toFixed(1), fields: controls.filter((e) => e.matches("input,select,textarea")).length, heading: clean(document.querySelector("h1")?.innerText) };
+}
+
+const NEED = {
+  weak_contrast: "4.5 to 1, or 3 to 1 for large text",
+  small_text: "12px or more",
+  small_target: "24×24px or more",
+  cut_off_text: "the whole text, or a way to read it",
+  field_without_label: "a label people and screen readers can find",
+  wider_than_screen: "no sideways scrolling",
+  nothing_happens: "pressing it does something people can see",
+  covered: "nothing on top of it",
+  page_error: "no script errors",
+  moves_by_itself: "nothing jumps while people read",
+  enter_does_nothing: "pressing Enter does what the button does",
+  lost_on_reload: "what they typed is still there after a reload (never card details or passwords)",
+  no_focus_mark: "a visible mark when reached with the keyboard",
+};
+const RULE = { weak_contrast: "wcag.text-contrast-4-5-to-1" };
+
+// ---- finding things the way a person names them ------------------------------------------------
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+");
+async function firstShown(list) {
+  for (const loc of list) {
+    const n = Math.min(await loc.count(), 12);
+    for (let i = 0; i < n; i++) if (await loc.nth(i).isVisible()) return loc.nth(i);
+  }
+  return null;
+}
+function control(page, text) {
+  const exact = new RegExp(`^\\s*${esc(text)}\\s*$`, "i");
+  const loose = new RegExp(esc(text), "i");
+  const roles = ["button", "link", "radio", "checkbox", "switch", "tab", "menuitem", "option"];
+  return firstShown([
+    ...roles.map((r) => page.getByRole(r, { name: exact })),
+    page.locator("label").filter({ hasText: exact }),
+    ...roles.map((r) => page.getByRole(r, { name: loose })),
+    page.locator("label,summary").filter({ hasText: loose }),
+    page.getByText(loose),
+  ]);
+}
+const field = (page, text) => {
+  const t = new RegExp(esc(text), "i");
+  return firstShown([page.getByLabel(t), page.getByPlaceholder(t), page.getByRole("textbox", { name: t }), page.getByRole("combobox", { name: t })]);
+};
+
+// Where is this text, and can it be seen without scrolling?
+const seek = (page, text, near) =>
+  page.evaluate(
+    ([text, near]) => {
+      const norm = (s) => (s || "").replace(/[\s\u00a0]+/g, " ").replace(/[’‘]/g, "'").trim().toLowerCase();
+      const shown = (e) => e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && e.getClientRects().length;
+      const holds = (e, t) => norm(e.innerText).includes(norm(t)) || norm(e.value).includes(norm(t)) || norm(e.getAttribute("aria-label")).includes(norm(t));
+      const smallest = (t, root) => {
+        const hits = [root, ...root.querySelectorAll("*")].filter((e) => shown(e) && holds(e, t));
+        return hits.filter((e) => !hits.some((o) => o !== e && e.contains(o)));
+      };
+      let hits = smallest(text, document.body);
+      if (near) {
+        const close = [];
+        for (const n of smallest(near, document.body)) {
+          let box = n;
+          for (let i = 0; i < 6 && box && !holds(box, text); i++) box = box.parentElement;
+          if (box && holds(box, text) && box.getBoundingClientRect().height <= 320) close.push(...smallest(text, box));
+        }
+        hits = close;
+      }
+      const inView = hits.some((e) => {
+        const r = e.getBoundingClientRect();
+        return r.top >= 0 && r.bottom <= innerHeight && r.width > 0;
+      });
+      return { there: hits.length > 0, inView };
+    },
+    [text, near ?? null],
+  );
+
+async function open(browser, url, size) {
+  const page = await browser.newPage({ viewport: SIZES[size], hasTouch: size === "phone", reducedMotion: "reduce" });
+  page.errors = [];
+  page.on("pageerror", (e) => page.errors.push(String(e.message).slice(0, 120)));
+  page.on("dialog", (d) => ((page.asked = d.message()), d.accept()));
+  page.setDefaultTimeout(2500);
+  await page.goto(url);
+  await page.waitForTimeout(WAIT);
+  return page;
+}
+
+// ---- steps: one small command each ---------------------------------------------------------------
+const STEPS = {
+  async see(page, s) {
+    const end = Date.now() + (s.within ?? 1500);
+    let hit;
+    do {
+      hit = await seek(page, s.see, s.near);
+      if (hit.there && (!s.without_scroll || hit.inView)) return null;
+      await page.waitForTimeout(100);
+    } while (Date.now() < end);
+    const where = s.near ? ` near "${s.near}"` : "";
+    return hit.there ? `"${s.see}"${where} is there, but only after scrolling` : `"${s.see}"${where} is not on the screen`;
+  },
+  async not_see(page, s) {
+    return (await seek(page, s.not_see)).there ? `"${s.not_see}" is on the screen` : null;
+  },
+  async press(page, s, cost) {
+    const el = await control(page, s.press);
+    if (!el) return `nothing to press called "${s.press}"`;
+    const before = await page.evaluate(() => scrollY);
+    try {
+      await el.click();
+    } catch (e) {
+      return `"${s.press}" can't be pressed: ${/intercepts/.test(e.message) ? "something is on top of it" : "it is off or out of reach"}`;
+    }
+    const moved = Math.abs((await page.evaluate(() => scrollY)) - before) / page.viewportSize().height;
+    cost.add(COST.think + COST.press + Math.ceil(moved - 0.1) * COST.scroll);
+    cost.presses++;
+    await page.waitForTimeout(WAIT);
+    return null;
+  },
+  async type(page, s, cost) {
+    const el = await field(page, s.in);
+    if (!el) return `no field called "${s.in}"`;
+    if (await el.evaluate((e) => e.tagName === "SELECT")) await el.selectOption({ label: s.type }).catch(() => el.selectOption(s.type));
+    else await el.fill(s.type);
+    cost.add(COST.think + COST.press + s.type.length * COST.key[cost.size]);
+    cost.keys += s.type.length;
+    return null;
+  },
+  async key(page, s) {
+    await page.keyboard.press(s.key);
+    await page.waitForTimeout(WAIT);
+    return null;
+  },
+  async reload(page) {
+    await page.reload();
+    await page.waitForTimeout(WAIT);
+    return null;
+  },
+  async wait(page, s) {
+    await page.waitForTimeout(Math.min(s.wait, 8000));
+    return null;
+  },
+};
+
+async function walk(browser, url, test, size, shoot) {
+  const page = await open(browser, url, size);
+  const cost = { size, seconds: 0, presses: 0, keys: 0, add(s) { this.seconds += s; } };
+  const out = { test: test.say, pictures: [] };
+  const keep = async (when) => out.pictures.push({ say: `${test.say} (${when})`, png: (await page.screenshot()).toString("base64") });
+  for (const [i, step] of test.steps.entries()) {
+    const kind = Object.keys(STEPS).find((k) => k in step);
+    let wrong;
+    try {
+      wrong = kind ? await STEPS[kind](page, step, cost) : `unknown step ${JSON.stringify(step)}`;
+    } catch (e) {
+      wrong = String(e.message).split("\n")[0].slice(0, 160);
+    }
+    if (shoot && test.when === "wrong" && kind === "press" && !wrong && !out.pictures.length) await keep("when it goes wrong");
+    if (wrong) {
+      out.failed = `step ${i + 1}: ${wrong}`;
+      break;
+    }
+  }
+  if (!out.failed && page.errors.length) out.failed = `script error: ${page.errors[0]}`;
+  if (shoot && (cost.presses || cost.keys)) await keep("at the end");
+  if (cost.presses || cost.keys) out.effort = { seconds: Math.round(cost.seconds), presses: cost.presses, typed: cost.keys };
+  await page.close();
+  return out;
+}
+
+// ---- probes that press things --------------------------------------------------------------------
+const snapshot = (page) =>
+  page.evaluate(() => {
+    const v = [...document.querySelectorAll("input,select,textarea,details,dialog,[aria-expanded],[aria-pressed],[aria-selected]")]
+      .map((e) => `${e.value}|${e.checked}|${e.open}|${e.ariaExpanded}|${e.ariaPressed}|${e.ariaSelected}`).join();
+    return `${document.body.outerHTML}|${v}|${location.href}|${Math.round(scrollY)}|${document.activeElement?.id}`;
+  });
+
+async function pressEverything(browser, url, size) {
+  const found = {};
+  const add = (probe, on, saw) => (found[probe] ??= []).push({ on, saw });
+  const first = await open(browser, url, size);
+  const names = await first.evaluate(() =>
+    [...document.querySelectorAll("button,[role=button],a[href='#'],a[href='']")]
+      .filter((e) => e.checkVisibility() && e.getClientRects().length && !e.disabled && e.ariaDisabled !== "true")
+      .map((e) => ({ text: (e.ariaLabel || e.innerText || "").replace(/\s+/g, " ").trim(), on: e.ariaPressed === "true" || e.ariaSelected === "true" || e.ariaCurrent != null })),
+  );
+  await first.close();
+  const seen = new Set();
+  const todo = names.map((n, i) => ({ ...n, i })).filter((n) => !n.on && !seen.has(n.text) && seen.add(n.text)).slice(0, MAX_BUTTONS);
+  const queue = [...todo];
+  const worker = async () => {
+    for (let next = queue.shift(); next; next = queue.shift()) {
+      const page = await open(browser, url, size);
+      await pressOne(page, next, add).catch(() => {});
+      await page.close();
+    }
+  };
+  await Promise.all(Array.from({ length: WORKERS }, worker));
+  return { found, pressed: todo.length, of: names.length };
+}
+
+async function pressOne(page, { text, i }, add) {
+  const el = page.locator("button,[role=button],a[href='#'],a[href='']").locator("visible=true").nth(i);
+  if (((await el.count()) && (await el.evaluate((e) => (e.ariaLabel || e.innerText || "").replace(/\s+/g, " ").trim()))) !== text) return;
+  await el.scrollIntoViewIfNeeded().catch(() => {});
+  const before = await snapshot(page);
+  page.asked = null;
+  try {
+    await el.click({ timeout: 1500 });
+  } catch (e) {
+    if (/intercepts/.test(e.message)) add("covered", text, "something is on top of it");
+    return;
+  }
+  await page.waitForTimeout(WAIT);
+  if (!page.asked && (await snapshot(page)) === before) add("nothing_happens", text || "a button without a name", "pressed, and nothing changed");
+  if (page.errors.length) add("page_error", text, page.errors[0]);
+}
+
+async function keyboard(browser, url) {
+  const page = await open(browser, url, "desktop");
+  const found = [];
+  const look = () => page.evaluate(() => { const e = document.activeElement; if (!e || e === document.body) return null; const near = [e, e.parentElement, e.nextElementSibling, e.closest("label")].filter(Boolean); return { n: (e.ariaLabel || e.innerText || e.labels?.[0]?.innerText || e.id || e.tagName).trim().slice(0, 40), s: near.map((x) => { const c = getComputedStyle(x); return [c.outlineStyle === "none" ? 0 : c.outlineWidth, c.boxShadow, c.borderColor, c.backgroundColor, c.textDecorationLine].join(); }).join("|"), i: [...document.querySelectorAll("*")].indexOf(e) }; });
+  for (let k = 0; k < 15; k++) {
+    await page.keyboard.press("Tab");
+    await page.waitForTimeout(30);
+    const on = await look();
+    if (!on) break;
+    await page.evaluate(() => document.activeElement.blur());
+    const off = await page.evaluate((i) => { const e = document.querySelectorAll("*")[i]; const near = [e, e.parentElement, e.nextElementSibling, e.closest("label")].filter(Boolean); return near.map((x) => { const c = getComputedStyle(x); return [c.outlineStyle === "none" ? 0 : c.outlineWidth, c.boxShadow, c.borderColor, c.backgroundColor, c.textDecorationLine].join(); }).join("|"); }, on.i);
+    if (on.s === off) found.push({ on: on.n, saw: "no change when focused" });
+    await page.evaluate((i) => document.querySelectorAll("*")[i].focus(), on.i);
+  }
+  await page.close();
+  return found.length ? { no_focus_mark: found } : {};
+}
+
+// A lone field with a button beside it: people press Enter.
+async function enterKey(browser, url, size) {
+  const page = await open(browser, url, size);
+  const found = [];
+  const boxes = await page.evaluate(() => [...document.querySelectorAll("input")].filter((e) => !e.form && /^(text|email|tel|number|)$/.test(e.type) && e.checkVisibility() && !e.disabled && !e.readOnly).map((e) => ({ i: [...document.querySelectorAll("*")].indexOf(e), name: (e.labels?.[0]?.innerText || e.ariaLabel || e.placeholder || e.id).trim().slice(0, 40) })));
+  if (boxes.length === 1) {
+    const box = page.locator("*").nth(boxes[0].i);
+    const before = await snapshot(page);
+    await box.focus();
+    await page.keyboard.type("Sam");
+    await page.waitForTimeout(WAIT);
+    const typed = await snapshot(page);
+    const live = typed.split("|")[0] !== before.split("|")[0];
+    await page.keyboard.press("Enter");
+    await page.waitForTimeout(WAIT);
+    if (!live && (await snapshot(page)) === typed) found.push({ on: boxes[0].name, saw: "typed, pressed Enter, and nothing happened" });
+  }
+  await page.close();
+  return found.length ? { enter_does_nothing: found } : {};
+}
+
+// What has to be on the first view, at the size people mostly use.
+async function firstView(browser, url, size, words) {
+  const page = await open(browser, url, size);
+  const missing = [];
+  for (const text of words) {
+    const hit = await seek(page, text);
+    if (!hit.inView) missing.push(`"${text}" ${hit.there ? "needs scrolling" : "is not on the screen"}`);
+  }
+  await page.close();
+  return missing;
+}
+
+async function shift(browser, url, size) {
+  const page = await browser.newPage({ viewport: SIZES[size] });
+  await page.addInitScript(() => {
+    window.__s = 0;
+    new PerformanceObserver((l) => l.getEntries().forEach((e) => !e.hadRecentInput && (window.__s += e.value))).observe({ type: "layout-shift", buffered: true });
+  });
+  await page.goto(url);
+  await page.waitForTimeout(3000);
+  const s = await page.evaluate(() => window.__s);
+  await page.close();
+  return s > 0.1 ? { moves_by_itself: [{ on: "the page", saw: `shift of ${s.toFixed(2)} in three seconds, 0.1 is the limit` }] } : {};
+}
+
+// Fills the form, reloads, and looks whether the work is still there.
+async function reload(browser, url, size) {
+  const page = await open(browser, url, size);
+  const fill = () =>
+    page.evaluate(() => {
+      const secret = /cc-|password|one-time/;
+      const boxes = [...document.querySelectorAll("input:not([type]),input[type=text],input[type=email],input[type=tel],textarea")].filter(
+        (e) => e.checkVisibility() && !e.readOnly && !e.disabled && !secret.test(e.autocomplete) && !/card|cvc|cvv|security|expiry|search/i.test(`${e.id} ${e.name} ${e.placeholder} ${e.labels?.[0]?.innerText}`),
+      );
+      return boxes.map((e) => ({ i: [...document.querySelectorAll("*")].indexOf(e), long: e.tagName === "TEXTAREA", type: e.type, name: (e.labels?.[0]?.innerText || e.ariaLabel || e.placeholder || e.id).trim().slice(0, 40) }));
+    });
+  const boxes = await fill();
+  if (!(boxes.length >= 3 || boxes.some((b) => b.long))) return page.close().then(() => ({}));
+  const all = page.locator("*");
+  const typed = [];
+  for (const b of boxes.slice(0, 8)) {
+    const say = b.type === "email" ? "sam@example.com" : b.type === "tel" ? "0612345678" : "Sam Example";
+    if (await all.nth(b.i).fill(say, { timeout: 800 }).then(() => true, () => false)) typed.push({ ...b, say });
+  }
+  await page.keyboard.press("Tab");
+  await page.waitForTimeout(900);
+  await page.reload();
+  await page.waitForTimeout(WAIT);
+  const kept = await page.evaluate(() => [...document.querySelectorAll("input,textarea")].map((e) => e.value).join("|"));
+  await page.close();
+  const lost = typed.length && !/Sam Example|sam@example.com|0612345678/.test(kept);
+  return lost ? { lost_on_reload: [{ on: typed.map((b) => b.name).join(", ").slice(0, 90), saw: "typed, reloaded, and all of it was gone" }] } : {};
+}
+
+// ---- put it together -------------------------------------------------------------------------------
+// MCP clients start servers without NODE_PATH, so also look where global packages live.
+function browserTools() {
+  const roots = [undefined, process.cwd(), () => execSync("npm root -g", { encoding: "utf8" }).trim(), join(dirname(process.execPath), "..", "lib", "node_modules")];
+  for (const root of roots) {
+    try {
+      const base = typeof root === "function" ? root() : root;
+      return require(base ? require.resolve("playwright", { paths: [base, dirname(base)] }) : "playwright");
+    } catch {}
+  }
+  throw new Error("look needs Playwright: npm install -g playwright && npx playwright install chromium");
+}
+
+// The last screen of every test side by side, so contradictions show.
+async function sheet(browser, tests, size, path) {
+  const seen = new Set();
+  const pictures = tests.flatMap((t) => t.pictures).filter((p) => !seen.has(p.png) && seen.add(p.png));
+  const w = size === "phone" ? 300 : 620;
+  const page = await browser.newPage({ viewport: { width: size === "phone" ? 1260 : 1290, height: 400 } });
+  const safe = (s) => s.replace(/[&<>]/g, (c) => `&#${c.charCodeAt(0)};`);
+  await page.setContent(`<body style="margin:10px;display:flex;flex-wrap:wrap;gap:10px;font:600 14px sans-serif;background:#ccc">${pictures.map((p) => `<figure style="margin:0;width:${w}px"><figcaption>${safe(p.say)}</figcaption><img style="width:100%" src="data:image/png;base64,${p.png}"></figure>`).join("")}`);
+  await page.waitForTimeout(200);
+  await page.screenshot({ path, fullPage: true });
+  await page.close();
+}
+
+// Which people and moments no test speaks for.
+function uncovered({ first, tests }) {
+  const gaps = MOMENTS.filter((m) => !tests.some((t) => t.when === m)).map((m) => `no test for the moment "${m}"`);
+  const people = new Set(tests.map((t) => (t.who ?? "").trim().toLowerCase()).filter(Boolean));
+  if (people.size < 2) gaps.push("only one person speaks: who else receives this, answers for it or gets told?");
+  if (tests.length < MIN_TESTS) gaps.push(`${tests.length} tests, at least ${MIN_TESTS}`);
+  if (!first?.length) gaps.push("first is empty: what must they see without scrolling?");
+  return gaps;
+}
+
+async function main(args) {
+  const shots = args.includes("--shots") ? args.splice(args.indexOf("--shots"), 2)[1] : null;
+  const [file, testFile] = args;
+  const plan = testFile ? JSON.parse(readFileSync(testFile, "utf8")) : { tests: [] };
+  const main = plan.screen === "desktop" ? "desktop" : "phone";
+  // Over http, not file://, so that saving in the browser behaves as it will for people.
+  const root = dirname(resolve(file));
+  const server = createServer((ask, answer) => {
+    const path = resolve(root, `.${decodeURIComponent(new URL(ask.url, "http://x").pathname)}`);
+    if (!path.startsWith(root + sep) || !existsSync(path)) return answer.writeHead(404).end();
+    answer.writeHead(200, { "content-type": TYPES[extname(path)] ?? "application/octet-stream" }).end(readFileSync(path));
+  });
+  await new Promise((ready) => server.listen(0, "127.0.0.1", ready));
+  const url = `http://127.0.0.1:${server.address().port}/${encodeURIComponent(basename(file))}`;
+  const { chromium } = browserTools();
+  const browser = await chromium.launch();
+  const other = main === "phone" ? "desktop" : "phone";
+  const read = async (size) => {
+    const page = await open(browser, url, size);
+    const r = await page.evaluate(readPage, size);
+    r.errors = page.errors;
+    if (shots) {
+      mkdirSync(shots, { recursive: true });
+      await page.screenshot({ path: `${shots}/${size}-first.png` });
+      await page.screenshot({ path: `${shots}/${size}-all.png`, fullPage: true });
+    }
+    await page.close();
+    return r;
+  };
+  const [a, b, pressed, keys, moved, lost, enter, missing, ...tests] = await Promise.all([
+    read(main), read(other), pressEverything(browser, url, main), keyboard(browser, url), shift(browser, url, main), reload(browser, url, main), enterKey(browser, url, main), firstView(browser, url, main, plan.first ?? []),
+    ...plan.tests.map((t) => walk(browser, url, t, t.screen ?? main, shots)),
+  ]);
+  if (shots && tests.length) await sheet(browser, tests, main, `${shots}/states.png`);
+  tests.forEach((t) => delete t.pictures);
+  await browser.close();
+  server.close();
+  const problems = [];
+  const all = [[main, a.found], [other, b.found], [main, pressed.found], ["desktop", keys], [main, moved], [main, lost], [main, enter], [main, a.errors.length ? { page_error: [{ on: "the page", saw: a.errors[0] }] } : {}]];
+  const done = new Set();
+  for (const [size, found] of all)
+    for (const [probe, rows] of Object.entries(found)) {
+      const fresh = rows.filter((r) => !done.has(`${probe}|${r.on}`) && done.add(`${probe}|${r.on}`));
+      if (fresh.length) problems.push({ problem: probe, need: NEED[probe], ...(RULE[probe] && { rule: RULE[probe] }), at: size, count: fresh.length, where: fresh.slice(0, MAX_PER_PROBE) });
+    }
+  const failed = tests.filter((t) => t.failed);
+  const gaps = uncovered(plan);
+  const ok = !failed.length && !problems.length && !gaps.length && !missing.length;
+  console.log(JSON.stringify({ ok, ...(gaps.length && { nobody_asks: gaps }), ...(missing.length && { not_in_first_view: missing }), failed_tests: failed, problems, passed: tests.filter((t) => !t.failed).map((t) => (t.effort ? `${t.test} (${t.effort.presses} presses, ${t.effort.typed} characters, about ${t.effort.seconds} s)` : t.test)), size: { [main]: { screens_long: a.screens, fields: a.fields }, [other]: { screens_long: b.screens } }, pressed: `${pressed.pressed} of ${pressed.of} buttons` }, null, 1));
+  process.exit(ok ? 0 : 1);
+}
+main(process.argv.slice(2)).catch((e) => (console.error(String(e.message ?? e)), process.exit(2)));

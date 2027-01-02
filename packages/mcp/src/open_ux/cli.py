@@ -225,7 +225,7 @@ def _build_parser() -> argparse.ArgumentParser:
     helpers_sub.add_parser("list", help="List agent_helpers and contributor_wire CLIs")
 
     sub.add_parser("stdio", help="Run the local MCP server on stdio.")
-    sub.add_parser("trial", help="Run the local trial server (plan, check) on stdio.")
+    sub.add_parser("trial", help="Run the local trial server (start, look, note) on stdio.")
     sub.add_parser("http", help="Run the HTTP server.")
     validate = sub.add_parser("validate-catalog", help="Load and check the catalog.")
     validate.add_argument(

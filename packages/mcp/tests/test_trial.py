@@ -1,11 +1,14 @@
-"""The local trial: one pack per request, and nothing in it we can't back."""
+"""The local trial: worries become tests, only useful decisions, and a note nobody can fake."""
 
 from __future__ import annotations
 
 import asyncio
 import json
 import re
+import shutil
+import subprocess
 from pathlib import Path
+from typing import Any
 
 import pytest
 from fastmcp import Client
@@ -13,17 +16,41 @@ from fastmcp import Client
 from open_ux.catalog_error import CatalogError
 from open_ux.server import create_mcp
 from open_ux.trial import (
-    MAX_STUCK,
+    MAX_DECISIONS,
     TrialCatalog,
-    check,
+    _lines,
+    _sources,
     create_trial_mcp,
     load_trial,
-    plan,
+    look,
+    note,
+    start,
 )
 
-PART = "e_commerce.checkout"
-COST = "trust_the_price.cost_higher_than_expected"
-WHO = "People buying gifts on their phone"
+GIFT = "Checkout for a plant shop. Gifts with a message, and delivery is added too late."
+PAGE = """<!doctype html><html lang=en><meta name=viewport content="width=device-width"><title>t</title>
+<body style="font:16px sans-serif"><h1>Order</h1><p>Total €39.90</p>
+<form onsubmit="return false"><label>Name <input id=n style="height:30px"></label></form>
+<button style="height:40px" onclick="o.textContent='Thanks '+n.value">Pay</button> EXTRA
+<p id=o></p></body></html>"""
+DEAD = '<button style="height:40px">Help</button>'
+COST = [{"see": "€39.90", "without_scroll": True}]
+ORDER = [{"type": "Sam", "in": "Name"}, {"press": "Pay"}, {"see": "Thanks Sam"}]
+TESTS = {
+    "screen": "phone",
+    "first": ["€39.90"],
+    "tests": [
+        {"who": who, "when": when, "say": f"{who} {when}", "steps": steps}
+        for who, when, steps in (
+            ("buyer", "before", COST),
+            ("buyer", "during", ORDER),
+            ("buyer", "wrong", ORDER),
+            ("buyer", "after", ORDER),
+            ("friend", "after", ORDER),
+            ("owner", "before", COST),
+        )
+    ],
+}
 
 
 @pytest.fixture
@@ -31,93 +58,103 @@ def trial(live_catalog: Path) -> TrialCatalog:
     return load_trial()
 
 
-def _ids(trial: TrialCatalog, part: str) -> list[str]:
-    return list(plan(trial, part=part).get("stuck_points", {}))
+def _has_browser() -> bool:
+    if not shutil.which("node"):
+        return False
+    run = subprocess.run(["node", "-e", "require('playwright')"], capture_output=True, check=False)
+    return run.returncode == 0
 
 
-def test_plan_asks_before_it_answers(trial: TrialCatalog) -> None:
-    assert plan(trial)["missing"] == ["part"]
-    assert PART in plan(trial, part="e_commerce.nowhere")["parts"]
-    assert plan(trial, part="checkout")["part"] == PART
-    assert len(plan(trial, part="e_commerce")["parts"]) < len(plan(trial)["parts"])
-    first = plan(trial, part=PART)
-    assert first["ready"] is False and first["missing"] == ["who", "stuck", "on_screen"]
-    assert first["stuck_points"][COST] and "date field" in first["things"]
-    assert plan(trial, part=PART, stuck=[COST], on_screen=[])["missing"] == ["who"]
-    wrong = plan(trial, part=PART, who=WHO, stuck=["made_up"], on_screen=[])
-    assert wrong["ready"] is False and "made_up" in wrong["note"]
-    many = first["stuck_points"]
-    assert not plan(trial, part=PART, who=WHO, stuck=list(many)[: MAX_STUCK + 1], on_screen=[])[
-        "ready"
-    ]
+needs_browser = pytest.mark.skipif(not _has_browser(), reason="needs node and playwright")
 
 
-def test_pack_holds_only_what_was_asked(trial: TrialCatalog) -> None:
-    pack = plan(trial, part=PART, who=WHO, stuck=[COST], on_screen=["form"])
-    assert pack["ready"] and pack["who"] == WHO
-    decide = pack["stages"]["2_decide"]
-    assert [row["stuck"] for row in decide] == [COST]
-    assert [d["id"] for d in decide[0]["decisions"]] == trial.stuck[COST]["questions"]
-    near = pack["stages"]["1_understand"]["maybe_also_stuck"]
-    assert near and COST not in near
-    assert not any("discount" in text for text in near.values())
+def _files(folder: Path, extra: str = "", tests: dict[str, Any] = TESTS) -> tuple[str, str]:
+    page, file = folder / "index.html", folder / "tests.json"
+    page.write_text(PAGE.replace("EXTRA", extra), encoding="utf-8")
+    file.write_text(json.dumps(tests), encoding="utf-8")
+    return str(page), str(file)
 
 
-def test_every_part_gives_sourced_packs_without_links(trial: TrialCatalog) -> None:
-    for container in trial.containers:
-        for row in container["parts"]:
-            part = f"{container['id']}.{row['id']}"
-            for sid in _ids(trial, part):
-                pack = plan(trial, part=part, who=WHO, stuck=[sid], on_screen=[])
-                assert pack["ready"], sid
-                assert not re.search(r"https?:|www\.|nielsen|nn/g", json.dumps(pack), re.I), sid
-                for stage in pack["stages"]["2_decide"]:
-                    for decision in stage["decisions"]:
-                        if decision.get("no_source"):
-                            assert set(decision) == {"id", "question", "no_source"}
-                            continue
-                        lines = [decision["answer"]] if "answer" in decision else []
-                        for key in ("options", "unless", "avoid"):
-                            lines += decision.get(key, [])
-                        assert lines and all(line["sources"] for line in lines), decision["id"]
+def test_start_sends_only_what_an_llm_gets_wrong(trial: TrialCatalog) -> None:
+    rows = start(trial, parts=["checkout"], request=GIFT)["3_decisions"]["list"]
+    assert 0 < len(rows) <= MAX_DECISIONS
+    for row in rows:
+        gap = trial.gaps[row["id"]]
+        assert gap["got"] != "same" and gap["weight"] > 1
+    assert "pay_for_an_order.gift_message_asks" in [row["id"] for row in rows]
 
 
-def test_check_names_what_was_skipped(trial: TrialCatalog) -> None:
-    questions = trial.stuck[COST]["questions"]
-    base = {"part": PART, "stuck": [COST], "on_screen": []}
-    first = check(trial, **base, decided={questions[0]: "Total with delivery", "stray": "x"})
-    assert first["ready"] is False
-    assert set(first["undecided"]) == set(questions[1:])
-    assert first["compare"][0]["you_decided"] == "Total with delivery"
-    assert first["not_in_this_pack"] == ["stray"]
-    still = first["left_open_without_a_reason"]
-    assert still and not any("file" in text or "date" in text for text in still.values())
-    done = check(
-        trial,
-        **base,
-        decided={q: "Decided" for q in questions},
-        left_open={sid: "Not part of this change" for sid in still},
-    )
-    assert done["ready"] and "undecided" not in done and "look_everywhere" not in first
-    assert list(still) == list(
-        plan(trial, part=PART, who=WHO, stuck=[COST], on_screen=[])["stages"]["1_understand"][
-            "maybe_also_stuck"
-        ]
-    )
-    assert done["look_everywhere"]
-    assert check(trial, part=PART, stuck=[], on_screen=[], decided={})["missing"] == ["stuck"]
+def test_start_works_for_every_part_and_hands_out_no_links(trial: TrialCatalog) -> None:
+    for part in trial.parts:
+        text = json.dumps(start(trial, parts=[part], request="Make it clear"))
+        assert not re.search(r"https?://|www\.", text), part
+        assert len(text) < 6500, part
 
 
-def test_trial_tools_stay_out_of_the_live_server(live_catalog: Path) -> None:
-    async def names(mcp: object) -> set[str]:
-        async with Client(mcp) as client:
+def test_start_names_the_parts_when_one_is_unknown(trial: TrialCatalog) -> None:
+    assert len(start(trial, parts=["nowhere"], request="x")["parts"]) == len(trial.parts)
+    assert set(start(trial, parts=["overview"], request="x")["parts"]) > {"finance.overview"}
+
+
+def test_every_answered_question_has_a_gap(trial: TrialCatalog) -> None:
+    assert set(trial.gaps) <= set(trial.questions)
+
+
+def test_look_says_when_a_file_is_missing(tmp_path: Path) -> None:
+    seen = asyncio.run(look(str(tmp_path / "no.html"), "no.json"))
+    assert seen["ok"] is False and "no.html" in seen["note"]
+
+
+@needs_browser
+def test_look_passes_a_page_that_works_and_fails_one_that_does_not(tmp_path: Path) -> None:
+    good = asyncio.run(look(*_files(tmp_path)))
+    assert good["ok"], good
+    bad = asyncio.run(look(*_files(tmp_path, DEAD)))
+    assert [row["problem"] for row in bad["problems"]] == ["nothing_happens"]
+    lonely = [{"who": "buyer", "when": "before", "say": "Cheap?", "steps": [{"see": "€1"}]}]
+    far = {**TESTS, "tests": lonely, "first": ["Free"]}
+    seen = asyncio.run(look(*_files(tmp_path, tests=far)))
+    assert seen["not_in_first_view"] == ['"Free" is not on the screen']
+    assert seen["failed_tests"][0]["test"] == "Cheap?"
+    assert len(seen["nobody_asks"]) == 5
+
+
+@needs_browser
+def test_note_takes_sources_from_the_catalog_only(trial: TrialCatalog, tmp_path: Path) -> None:
+    page, tests = _files(tmp_path)
+    qid = "pay_for_an_order.gift_message_asks"
+    decided = [{"what": "The message is optional.", "id": qid}, {"what": "One page."}]
+    done = asyncio.run(note(trial, page=page, tests=tests, decided=decided, yours=["Gift wrap?"]))
+    assert done["ready"], done
+    assert _sources(_lines(trial.questions[qid])[0]) in done["note"]
+    assert "- One page.\n" in done["note"] and "- Gift wrap?" in done["note"]
+    made_up = [{"what": "x", "id": "made.up"}]
+    assert not asyncio.run(note(trial, page=page, tests=tests, decided=made_up, yours=[]))["ready"]
+
+
+@needs_browser
+def test_note_waits_for_a_page_that_works(trial: TrialCatalog, tmp_path: Path) -> None:
+    page, tests = _files(tmp_path, DEAD)
+    ask = {"page": page, "tests": tests, "decided": [{"what": "One page."}], "yours": []}
+    assert asyncio.run(note(trial, **ask))["open"] == ["nothing_happens"]
+    why = {"nothing_happens": "Help needs your phone number."}
+    done = asyncio.run(note(trial, **ask, explained=why))
+    assert done["ready"] and why["nothing_happens"] in done["note"]
+    long = [{"what": "word " * 160}]
+    assert not asyncio.run(note(trial, **{**ask, "decided": long}, explained=why))["ready"]
+
+
+def test_trial_is_a_separate_local_server(live_catalog: Path) -> None:
+    async def names(server: Any) -> set[str]:
+        async with Client(server) as client:
             return {tool.name for tool in await client.list_tools()}
 
-    assert asyncio.run(names(create_trial_mcp())) == {"plan", "check"}
+    assert asyncio.run(names(create_trial_mcp())) == {"start", "look", "note"}
     for hosted in (False, True):
-        assert not {"plan", "check"} & asyncio.run(names(create_mcp(hosted=hosted)))
+        assert not {"start", "look", "note"} & asyncio.run(names(create_mcp(hosted=hosted)))
 
 
-def test_trial_says_what_it_needs_without_drafts(catalog_dir: Path) -> None:
+def test_trial_needs_the_drafts(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    monkeypatch.setenv("OPEN_UX_CATALOG", str(tmp_path))
     with pytest.raises(CatalogError, match="draft catalog"):
         load_trial()
