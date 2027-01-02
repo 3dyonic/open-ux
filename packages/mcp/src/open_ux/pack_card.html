@@ -50,6 +50,7 @@ button[aria-current]{background:var(--clay);font-weight:600}
   <div class="top"><i></i><span id="count"></span></div>
   <div id="rules"></div>
 </article>
+<script type="application/json" id="own">null</script>
 <script>
 const $ = (id) => document.getElementById(id);
 const el = (tag, text, cls) => {
@@ -191,6 +192,16 @@ function results({ rules, tried, known }) {
   $("card").hidden = !rules.length;
 }
 
+function show(meta) {
+  $("asked").textContent = meta["open-ux/asked"] ?? "";
+  $("ask").hidden = !meta["open-ux/asked"];
+  if (meta["open-ux/results"]) results(meta["open-ux/results"]);
+  else if (meta["open-ux/pack"]) draw(meta["open-ux/pack"]);
+}
+
+// As a file, the card carries its own data. See _as_file in trial.py.
+const own = JSON.parse($("own").textContent);
+
 // MCP Apps: say hello to the chat app, then wait for the result of start or note.
 const send = (message) => parent.postMessage({ jsonrpc: "2.0", ...message }, "*");
 const tell = (method, params = {}) => send({ method, params });
@@ -200,13 +211,10 @@ addEventListener("message", ({ source, data }) => {
     tell("ui/notifications/initialized");
     new ResizeObserver(() => tell("ui/notifications/size-changed", { height: Math.ceil(document.documentElement.getBoundingClientRect().height) })).observe(document.documentElement);
   } else if (data.method === "ui/notifications/tool-result") {
-    const meta = data.params?._meta ?? {};
-    $("asked").textContent = meta["open-ux/asked"] ?? "";
-    $("ask").hidden = !meta["open-ux/asked"];
-    if (meta["open-ux/results"]) results(meta["open-ux/results"]);
-    else if (meta["open-ux/pack"]) draw(meta["open-ux/pack"]);
+    show(data.params?._meta ?? {});
   } else if (data.method && data.id !== undefined) send({ id: data.id, result: {} });
 });
-send({ id: 1, method: "ui/initialize", params: { protocolVersion: "2026-01-26", appInfo: { name: "Open UX pack", version: "1" }, appCapabilities: {} } });
+if (own) show(own);
+else send({ id: 1, method: "ui/initialize", params: { protocolVersion: "2026-01-26", appInfo: { name: "Open UX pack", version: "1" }, appCapabilities: {} } });
 </script>
 </html>

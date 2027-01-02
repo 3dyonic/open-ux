@@ -198,7 +198,7 @@ def test_a_rule_comes_with_its_first_page_and_hints_for_the_rest(trial: TrialCat
     assert "note" in example(trial, id="nope", page=1)
 
 
-def test_the_person_sees_the_pack_as_a_card_or_as_text() -> None:
+def test_the_person_sees_the_pack_as_a_card_or_as_a_file() -> None:
     async def call() -> tuple[Any, Any, Any]:
         async with Client(create_trial_mcp()) as client:
             tool = next(t for t in await client.list_tools() if t.name == "start")
@@ -209,15 +209,16 @@ def test_the_person_sees_the_pack_as_a_card_or_as_text() -> None:
     assert "profile=mcp-app" in page.mime_type
     assert not re.search(r"https?://|www\.", page.text)
     assert result.meta["open-ux/asked"] == DELIVERY["request"]
-    assert DELIVERY["request"] in result.structured_content["8_show"]["rules"]
     shown = result.meta["open-ux/pack"]
     told = result.structured_content["3_decisions"]["list"] + result.structured_content["4_layout"]["rules"]
     rules = shown["rules"] + shown["layout"]
     assert shown["look_for"] and shown["components"]
     assert [r["question"] for r in rules] == [r["question"] for r in told]
     assert not re.search(r"https?://|www\.", json.dumps(shown))
-    # This client never said it can show cards, so the agent is asked to show the list.
-    assert all(r["question"] in result.structured_content["8_show"]["rules"] for r in rules)
+    # This client never said it can show cards, so the agent is asked to send it as a file.
+    file = Path(result.structured_content["8_show"]["card"]).read_text(encoding="utf-8")
+    own = re.search(r'id="own">(.*?)</script>', file, re.S)
+    assert own and json.loads(own[1]) == {"open-ux/asked": DELIVERY["request"], "open-ux/pack": shown}
 
 
 @needs_browser

@@ -11,6 +11,7 @@ import asyncio
 import json
 import math
 import re
+import tempfile
 from collections import Counter
 from collections.abc import Sequence
 from dataclasses import dataclass
@@ -33,6 +34,7 @@ MIN_LINES = 2  # the note is cut from the end of each list, never below this
 LOOK = Path(__file__).with_name("look.mjs")
 LOOK_TIMEOUT = 120
 CARD = Path(__file__).with_name("pack_card.html")
+OWN = 'id="own">null<'
 CARD_URI = "ui://open-ux/pack.html"
 # How likely an LLM without us gets it wrong, from drafts/llm_gaps.json.
 MISS = {"same": 0.0, "part": 0.5, "miss": 1.0, "against": 1.0}
@@ -52,6 +54,10 @@ EMPTY = frozenset(
 )
 SAME_POINT = 0.5  # a second decision on the same stuck point is worth half
 
+SEND = (
+    "send the person this file so that it opens in the chat, with your tool for sending files. "
+    "It shows what you were given and what came of it. If you can't send files, say it in a few lines, with the sources."
+)
 COMPONENTS = (
     "Our own guide, not a source. Use the ones that fit. Before you build one, call component: it has "
     "its states, keyboard and accessibility."
@@ -335,16 +341,12 @@ def card(trial: TrialCatalog, started: dict[str, Any]) -> dict[str, list[dict[st
     }
 
 
-def _as_text(pack: dict[str, list[dict[str, Any]]]) -> str:
-    """The pack in a few lines, for chats that can't show a card."""
-    rows = []
-    for rule in pack["rules"] + pack["layout"]:
-        first = rule.get("do") or rule["options"][0]
-        rows.append(f"- **{rule['question']}** {first['text']} *({_sources(first)})*")
-    rows += [f"- **{row['ask']}** *({row['why']['source']})*" for row in pack["look_for"]]
-    if pack["components"]:
-        rows.append("- **Components to consider** " + ", ".join(row["title"] for row in pack["components"]))
-    return "\n".join(rows)
+def _as_file(name: str, meta: dict[str, Any]) -> dict[str, str]:
+    """The card as one HTML file, for chats that don't draw cards but do draw files."""
+    data = json.dumps(meta, ensure_ascii=False).replace("<", "\\u003c")
+    path = Path(tempfile.mkdtemp(prefix="open-ux-")) / name
+    path.write_text(CARD.read_text(encoding="utf-8").replace(OWN, OWN.replace("null", data)), encoding="utf-8")
+    return {"card": str(path)}
 
 
 def _part(trial: TrialCatalog, name: str) -> str | None:
@@ -440,12 +442,6 @@ def _results(trial: TrialCatalog, tests: str, seen: dict[str, Any], explained: d
             [(status, text)] = answer.items()
             rules.append({**row, "status": status, "text": text})
     return {"rules": rules, "tried": seen["passed"], "known": list(explained.values())}
-
-
-def _results_text(results: dict[str, Any]) -> str:
-    """The results card in a few lines, for chats that can't show one."""
-    say = {"found": "on the page", "unseen": "can't be seen on the page, the agent says", "looks": "the agent looked", "skip": "skipped, the agent says"}
-    return "\n".join(f"- **{r['question']}** {say[r['status']]}: {r['text']} *({r['source']})*" for r in results["rules"])
 
 
 def _open_problems(seen: dict[str, Any], explained: dict[str, str]) -> list[str]:
@@ -550,9 +546,10 @@ def create_trial_mcp(settings: Settings | None = None) -> FastMCP:
             row["id"] for row in [*pack.get("3_decisions", {}).get("list", []), *layout["rules"], *layout["look_for"]]
         ]
         shown = card(trial, pack)
+        meta = {"open-ux/asked": request.strip(), "open-ux/pack": shown}
         if shown["rules"] and not ctx.client_supports_extension(UI_EXTENSION_ID):
-            pack["8_show"] = {"do": "Show the person this list before you design.", "rules": f"The ask: {request.strip()}\n{_as_text(shown)}"}
-        return ToolResult(structured_content=pack, meta={"open-ux/asked": request.strip(), "open-ux/pack": shown})
+            pack["8_show"] = {"do": f"Now, before you design: {SEND}", **_as_file("the-pack.html", meta)}
+        return ToolResult(structured_content=pack, meta=meta)
 
     @mcp.tool(name="example")
     def example_tool(
@@ -597,8 +594,9 @@ def create_trial_mcp(settings: Settings | None = None) -> FastMCP:
         """The short note you hand over with the page. Looks once more, and adds the sources itself."""
         done = await note(trial, page=page, tests=tests, decided=decided, explained=explained, given=given)
         results = done.pop("results", None)
+        meta = {"open-ux/results": results}
         if results and results["rules"] and not ctx.client_supports_extension(UI_EXTENSION_ID):
-            done["show"] = {"do": "Show the person this list under the note.", "rules": _results_text(results)}
-        return ToolResult(structured_content=done, meta={"open-ux/results": results})
+            done["show"] = {"do": f"With the page: {SEND}", **_as_file("harness-verdict.html", meta)}
+        return ToolResult(structured_content=done, meta=meta)
 
     return mcp
