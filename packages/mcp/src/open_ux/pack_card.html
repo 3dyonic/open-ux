@@ -8,6 +8,8 @@
 *{box-sizing:border-box}
 body{margin:0;color:var(--ink);font:16px/1.5 "IBM Plex Sans",ui-sans-serif,system-ui,sans-serif}
 .card{max-width:720px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.card+.card{margin-top:12px}
+#ask .in{padding:16px 20px}#asked{margin:0}
 .top{background:var(--clay);padding:10px 20px;font-size:14px;display:flex;align-items:center;gap:8px}
 .top i{width:10px;height:10px;background:var(--pip);border-radius:50%;flex:none}
 details{border-top:1px solid var(--line)}
@@ -37,9 +39,12 @@ button:hover{background:var(--paper)}
 button[aria-current]{background:var(--clay);font-weight:600}
 :focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
 </style>
+<article class="card" id="ask" hidden>
+  <div class="top"><i></i>The ask</div>
+  <div class="in"><p id="asked"></p></div>
+</article>
 <article class="card" id="card" hidden>
   <div class="top"><i></i><span id="count"></span></div>
-  <div class="row" id="ask" hidden><p class="label">The ask</p><p id="asked"></p></div>
   <div id="rules"></div>
 </article>
 <script>
@@ -97,7 +102,7 @@ function pages(examples) {
 }
 
 function draw(rules) {
-  $("count").textContent = `Open UX gave your agent ${rules.length} ${rules.length === 1 ? "rule" : "rules"}`;
+  $("count").textContent = `The pack: Open UX gave your agent ${rules.length} ${rules.length === 1 ? "rule" : "rules"}`;
   $("rules").replaceChildren(
     ...rules.map((rule, i) => {
       const d = el("details");
@@ -119,7 +124,7 @@ function draw(rules) {
 const STATE = { found: "Found on the page", unseen: "Can’t be seen on the page", skip: "Skipped" };
 function results({ rules, tried, known }) {
   const count = (s) => rules.filter((r) => r.status === s).length;
-  $("count").textContent = `${rules.length} ${rules.length === 1 ? "rule" : "rules"}: ${[["found", "found on the page"], ["unseen", "can’t be seen"], ["skip", "skipped"]].filter(([s]) => count(s)).map(([s, say]) => `${count(s)} ${say}`).join(", ")}`;
+  $("count").textContent = `Harness verdict: passed${known.length ? `, with ${known.length} known ${known.length === 1 ? "problem" : "problems"}` : ""}. ${rules.length} ${rules.length === 1 ? "rule" : "rules"}: ${[["found", "found on the page"], ["unseen", "can’t be seen"], ["skip", "skipped"]].filter(([s]) => count(s)).map(([s, say]) => `${count(s)} ${say}`).join(", ")}`;
   const rows = rules.map((r) => {
     const row = el("div", "", "row");
     const say = el("p", r.status === "found" ? `“${r.text}”` : r.text, "say");

@@ -429,7 +429,6 @@ def create_trial_mcp(settings: Settings | None = None) -> FastMCP:
     trial = load_trial(settings)
     mcp = FastMCP(name="Open UX trial", instructions=INSTRUCTIONS, version=__version__)
     given: list[str] = []  # the rules the last start handed out: look and note want an answer for each
-    asked = ""  # and the request they were picked for, shown on both cards
     groups: dict[str, list[str]] = {}
     for name in trial.parts:
         groups.setdefault(name.split(".")[0], []).append(name.split(".")[1])
@@ -453,13 +452,11 @@ def create_trial_mcp(settings: Settings | None = None) -> FastMCP:
     ) -> ToolResult:
         """Before you design: whose worries to answer, how to test for them, and what LLMs get wrong here."""
         pack = start(trial, parts=parts, request=request)
-        nonlocal asked
-        asked = request.strip()
         given[:] = [row["id"] for row in pack.get("3_decisions", {}).get("list", [])]
         rules = card(trial, pack)
         if rules and not ctx.client_supports_extension(UI_EXTENSION_ID):
-            pack["6_show"] = {"do": "Show the person this list before you design.", "rules": f"The ask: {asked}\n{_as_text(rules)}"}
-        return ToolResult(structured_content=pack, meta={"open-ux/asked": asked, "open-ux/rules": rules})
+            pack["6_show"] = {"do": "Show the person this list before you design.", "rules": f"The ask: {request.strip()}\n{_as_text(rules)}"}
+        return ToolResult(structured_content=pack, meta={"open-ux/asked": request.strip(), "open-ux/rules": rules})
 
     @mcp.tool(name="example")
     def example_tool(
@@ -498,7 +495,7 @@ def create_trial_mcp(settings: Settings | None = None) -> FastMCP:
         done = await note(trial, page=page, tests=tests, decided=decided, explained=explained, given=given)
         results = done.pop("results", None)
         if results and results["rules"] and not ctx.client_supports_extension(UI_EXTENSION_ID):
-            done["show"] = {"do": "Show the person this list under the note.", "rules": f"The ask: {asked}\n{_results_text(results)}"}
-        return ToolResult(structured_content=done, meta={"open-ux/asked": asked, "open-ux/results": results})
+            done["show"] = {"do": "Show the person this list under the note.", "rules": _results_text(results)}
+        return ToolResult(structured_content=done, meta={"open-ux/results": results})
 
     return mcp
