@@ -13,6 +13,14 @@
     {
       "source": "GOV.UK — Online and distance selling for businesses",
       "url": "https://www.gov.uk/online-and-distance-selling-for-businesses"
+    },
+    {
+      "source": "European Union — Pricing and payments",
+      "url": "https://europa.eu/youreurope/citizens/consumers/shopping/pricing-payments/index_en.htm"
+    },
+    {
+      "source": "European Union, Your Europe — Shipping and delivery",
+      "url": "https://europa.eu/youreurope/citizens/consumers/shopping/shipping-delivery/index_en.htm"
     }
   ],
   "check": "deterministic",

@@ -13,6 +13,10 @@
     {
       "source": "European Union — Contract information",
       "url": "https://europa.eu/youreurope/citizens/consumers/shopping/contract-information/index_en.htm"
+    },
+    {
+      "source": "UK CMA — Price transparency guidance (CMA209)",
+      "url": "https://www.gov.uk/government/publications/price-transparency-cma209/providing-clear-and-accurate-information-about-prices-summary"
     }
   ],
   "check": "llm_judgment",

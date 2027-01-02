@@ -77,11 +77,11 @@ function pages(examples) {
         const item = el("li", "", key[0]);
         const text = el("div", x.show);
         if (x.why) text.append(el("small", x.why));
-        if (x.words) text.append(el("small", "The source’s own example"));
+        if (x.words) text.append(el("small", `Example from ${x.source}`));
         item.append(el("b", say), text);
         list.append(item);
       }
-    page.replaceChildren(el("p", e.hint, "label"), el("p", e.do), ...(list.children.length ? [list] : []), el("blockquote", `“${e.words}”`));
+    page.replaceChildren(el("p", e.hint, "label"), el("p", e.do), ...(list.children.length ? [list] : []), quote(e));
     buttons.forEach((b, j) => (i === j ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current")));
   };
   buttons.forEach((b, i) => (b.onclick = () => show(i)));

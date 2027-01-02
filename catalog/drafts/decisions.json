@@ -418,6 +418,82 @@
       }
      ]
     }
+   ],
+   "examples": [
+    {
+     "page": 1,
+     "hint": "The delivery fee is added to the order",
+     "do": "Show the fee, and count it in the total",
+     "source": "UK CMA — Price transparency guidance (CMA209)",
+     "words": "prominently showing the delivery fees you charge and providing a running total, including those fees",
+     "right": [
+      {
+       "show": "Cheeseburger £12.00, delivery £2.49, total £14.49",
+       "source": "UK CMA — Price transparency guidance (CMA209)",
+       "words": "The total price is £14.49 as this price includes the £12.00 cheeseburger and £2.49 delivery fee."
+      }
+     ],
+     "wrong": [
+      {
+       "show": "Delivery added after the purchase",
+       "why": "The card is charged more than the site said",
+       "source": "European Union — Pricing and payments",
+       "words": "Ewa realised the company had not included delivery costs, and had only added this on after she had completed her purchase."
+      }
+     ]
+    },
+    {
+     "page": 2,
+     "hint": "Delivery is included in the price",
+     "do": "Say so next to the price",
+     "source": "UK CMA — Price transparency guidance (CMA209)",
+     "words": "Mandatory delivery charges must be included in the invitation to purchase.",
+     "right": [
+      {
+       "show": "£90, includes standard delivery",
+       "source": "UK CMA — Price transparency guidance (CMA209)",
+       "words": "this online ad for shoes shows a price of £90 that ‘includes standard delivery’, a mandatory charge."
+      }
+     ],
+     "wrong": []
+    },
+    {
+     "page": 3,
+     "hint": "Faster delivery costs extra",
+     "do": "Show the extra separately, and let people pick it themselves",
+     "source": "UK CMA — Price transparency guidance (CMA209)",
+     "words": "Optional delivery charges (for example, next-day delivery) must also be included in the invitation to purchase, but they do not have to be part of the total cost – you can provide them separately.",
+     "right": [
+      {
+       "show": "Next-day delivery, an extra £5",
+       "source": "UK CMA — Price transparency guidance (CMA209)",
+       "words": "An optional charge for next-day delivery (an extra £5) is presented separately."
+      }
+     ],
+     "wrong": [
+      {
+       "show": "The extra is already ticked",
+       "why": "A pre-ticked box is not consent",
+       "source": "European Union, Your Europe — Shipping and delivery",
+       "words": "Using a pre-ticked box on the trader's website does not constitute such consent"
+      }
+     ]
+    },
+    {
+     "page": 4,
+     "hint": "The total depends on what each person needs",
+     "do": "Put what they need to work it out next to the price",
+     "source": "UK CMA — Price transparency guidance (CMA209)",
+     "words": "In that case, you must give the customer the information they need to be able to calculate the total price themselves.",
+     "right": [
+      {
+       "show": "Made-to-measure curtains: £25 per metre, delivery £9.95 right below",
+       "source": "UK CMA — Price transparency guidance (CMA209)",
+       "words": "the unit price of £25 per metre is shown prominently instead. The additional delivery charge of £9.95 is also shown directly below the headline price."
+      }
+     ],
+     "wrong": []
+    }
    ]
   },
   {
@@ -458,6 +534,26 @@
       }
      ]
     }
+   ],
+   "examples": [
+    {
+     "page": 1,
+     "hint": "It will ship late, and you have a new date",
+     "do": "Give the new date, and say they can cancel for a refund",
+     "source": "US FTC — Mail, Internet, or Telephone Order Merchandise Rule, 16 CFR 435.2(b)",
+     "words": "shall fully inform the buyer regarding the buyer's right to cancel the order and to obtain a prompt refund and shall provide a definite revised shipping date",
+     "right": [],
+     "wrong": []
+    },
+    {
+     "page": 2,
+     "hint": "It will ship late, and you don't know when",
+     "do": "Say you don't know how long, and that they can cancel for a refund",
+     "source": "US FTC — Mail, Internet, or Telephone Order Merchandise Rule, 16 CFR 435.2(b)",
+     "words": "where the seller lacks a reasonable basis for providing a definite revised shipping date the notice shall inform the buyer that the seller is unable to make any representation regarding the length of the delay.",
+     "right": [],
+     "wrong": []
+    }
    ]
   },
   {
@@ -481,7 +577,66 @@
       "words": "the total price of the product (including any mandatory fees, taxes, charges or other payments that the consumer must pay if they purchase the product)"
      }
     ]
-   }
+   },
+   "examples": [
+    {
+     "page": 1,
+     "hint": "There's little room",
+     "do": "Keep the total price on the page",
+     "source": "UK CMA — Unfair commercial practices guidance (CMA207), invitations to purchase",
+     "words": "a single price figure inclusive of all mandatory charges will be able to fit on or within all types of devices and media.",
+     "right": [
+      {
+       "show": "A link or QR code to the facts that truly don't fit",
+       "source": "UK CMA — Unfair commercial practices guidance (CMA207), invitations to purchase",
+       "words": "Such other means could include providing a hyperlink or QR code, or encouraging consumers to visit a website for more information."
+      }
+     ],
+     "wrong": [
+      {
+       "show": "Dropping a required fact to fit other text",
+       "why": "What people must know comes first",
+       "source": "UK CMA — Unfair commercial practices guidance (CMA207), invitations to purchase",
+       "words": "Information which is required by section 230 of DMCC Act should not be omitted in favour of other, non-mandatory, information."
+      }
+     ]
+    },
+    {
+     "page": 2,
+     "hint": "The product comes in several models",
+     "do": "Describe the one the price is for",
+     "source": "UK CMA — Unfair commercial practices guidance (CMA207), invitations to purchase",
+     "words": "The main characteristics described should correspond to the price indicated",
+     "right": [
+      {
+       "show": "The price is for the basic model, and the page says so",
+       "source": "UK CMA — Unfair commercial practices guidance (CMA207), invitations to purchase",
+       "words": "where the price given is for a basic model, the main characteristics should make clear the product is a basic model"
+      }
+     ],
+     "wrong": []
+    },
+    {
+     "page": 3,
+     "hint": "The price starts from an amount",
+     "do": "Count every charge people must pay, and say what the price covers",
+     "source": "UK CMA — Price transparency guidance (CMA209)",
+     "words": "The total price can be an ‘indicative’ or ‘from’ price as long as it includes all applicable mandatory charges and does not mislead customers about what the price covers.",
+     "right": [
+      {
+       "show": "A holiday price for 7 nights, 2 people, between set dates",
+       "source": "UK CMA — Price transparency guidance (CMA209)",
+       "words": "advertising the price of a holiday based on a 7-night stay for 2 people between specific dates"
+      },
+      {
+       "show": "Photography “from £X”",
+       "source": "UK CMA — Price transparency guidance (CMA209)",
+       "words": "advertising the price of photography services as being ‘from £X’"
+      }
+     ],
+     "wrong": []
+    }
+   ]
   },
   {
    "id": "judge_a_product.extra_products_get_offered",
@@ -611,10 +766,12 @@
      "page": 1,
      "hint": "One delivery fee for the whole order",
      "do": "Show the fee, and a running total that includes it",
+     "source": "UK CMA — Price transparency guidance (CMA209)",
      "words": "prominently showing the delivery fees you charge and providing a running total, including those fees",
      "right": [
       {
        "show": "Monitor £100, headphones £50, delivery £5, total £155",
+       "source": "UK CMA — Price transparency guidance (CMA209)",
        "words": "The basket shows a running total of the items selected (monitor £100, headphones £50) and a mandatory delivery charge of £5, reflected in the total price of £155."
       },
       {
@@ -632,6 +789,7 @@
      "page": 2,
      "hint": "People choose between delivery options",
      "do": "Count the cheapest one until they pick another",
+     "source": "UK CMA — Price transparency guidance (CMA209)",
      "words": "include the cheapest delivery option until the customer chooses a different one",
      "right": [],
      "wrong": []
@@ -640,6 +798,7 @@
      "page": 3,
      "hint": "You can't know the fee yet",
      "do": "Give enough to work it out, as prominent as the price",
+     "source": "UK CMA — Price transparency guidance (CMA209)",
      "words": "If you don’t know what the charge will be, you must include enough information in the invitation to purchase to enable the consumer to calculate the total price and this information should be presented with the same prominence as the headline price.",
      "right": [],
      "wrong": []
@@ -776,7 +935,47 @@
       "words": "Your details your identity your physical and email addresses"
      }
     ]
-   }
+   },
+   "examples": [
+    {
+     "page": 1,
+     "hint": "You sell under your own name or a shop name",
+     "do": "Either name will do",
+     "source": "UK CMA — Unfair commercial practices guidance (CMA207), invitations to purchase",
+     "words": "the identity of the trader, such as their personal or trading name",
+     "right": [],
+     "wrong": []
+    },
+    {
+     "page": 2,
+     "hint": "You sell for someone else",
+     "do": "Give their name and contact details too",
+     "source": "UK CMA — Unfair commercial practices guidance (CMA207), invitations to purchase",
+     "words": "if the trader is acting on behalf of another person (for example, as an agent, subcontractor or representative), that other person’s contact information",
+     "right": [],
+     "wrong": []
+    },
+    {
+     "page": 3,
+     "hint": "It's already clear who is selling",
+     "do": "No need to repeat it there",
+     "source": "UK CMA — Unfair commercial practices guidance (CMA207), invitations to purchase",
+     "words": "Where the required information is apparent from the context, traders do not need to provide it separately.",
+     "right": [
+      {
+       "show": "The address of a shop people are already in",
+       "source": "UK CMA — Unfair commercial practices guidance (CMA207), invitations to purchase",
+       "words": "An example of information which is likely to be apparent from the context will be the address of a shop which the consumer is already in."
+      },
+      {
+       "show": "A clearly branded ad from a well-known streaming platform",
+       "source": "UK CMA — Unfair commercial practices guidance (CMA207), invitations to purchase",
+       "words": "if a consumer views a clearly branded advert for a streaming service provided by a well-known streaming platform, the identity of the trader will be apparent from the context."
+      }
+     ],
+     "wrong": []
+    }
+   ]
   },
   {
    "id": "trust_the_price.discount_code_go",
@@ -875,6 +1074,60 @@
        "words": "Avoid automatically redirecting users from one language version of a site to a different language version of a site."
       }
      ]
+    }
+   ],
+   "examples": [
+    {
+     "page": 1,
+     "hint": "Someone opens the version for another country",
+     "do": "Suggest their version, but leave them where they are",
+     "source": "European Union — Pricing and payments",
+     "words": "Where several versions of a traders' website exist, you cannot be automatically redirected, unless you give your permission.",
+     "right": [
+      {
+       "show": "Someone in France opens the .be site and sees a suggestion to try .fr",
+       "source": "European Union — Pricing and payments",
+       "words": "if you live in France and you choose directly to go to a.be website (Belgium), the trader can suggest that you might want to consult the.fr version of their website."
+      }
+     ],
+     "wrong": [
+      {
+       "show": "Redirecting by the language you think they speak",
+       "why": "It can keep them from seeing the other versions",
+       "source": "Google Search — Multi-regional and multilingual sites",
+       "words": "don't redirect based on what you think the user's language may be. These redirections could prevent users (and search engines) from viewing all the versions of your site."
+      }
+     ]
+    },
+    {
+     "page": 2,
+     "hint": "People want to switch country or language",
+     "do": "Links to the other versions on every page",
+     "source": "Google Search — Multi-regional and multilingual sites",
+     "words": "One way to do this could be to show links on all pages for users to select their region and/or language of choice.",
+     "right": [
+      {
+       "show": "A “choose country” box",
+       "source": "European Union — Pricing and payments",
+       "words": "You should also be able to change your choice at any time – for example, via a \"choose country\" box."
+      }
+     ],
+     "wrong": []
+    },
+    {
+     "page": 3,
+     "hint": "You offer to charge in their home currency",
+     "do": "Say how much extra it costs, as a percentage",
+     "source": "European Union — Pricing and payments",
+     "words": "They should express that cost as a percentage mark-up over the latest exchange rates of the European Central Bank.",
+     "right": [
+      {
+       "show": "A hotel converts the bill at the European Central Bank rate and says what percentage it adds",
+       "source": "European Union — Pricing and payments",
+       "words": "If you choose your home currency, the hotel should convert the amount of the bill using the ECB rate and inform you of the percentage of mark-up it will add."
+      }
+     ],
+     "wrong": []
     }
    ]
   },

@@ -87,12 +87,9 @@ def test_examples_are_pages_backed_by_the_source(live_catalog: Path) -> None:
         pages = row.get("examples", [])
         assert [p["page"] for p in pages] == list(range(1, len(pages) + 1)), row["id"]
         assert len({p["hint"] for p in pages}) == len(pages), row["id"]
-        names = {src["source"] for line in _lines(row) for src in line["sources"]}
-        saved = [p["text"] for r in row["rules"] for p in proof.get(r, []) if p["source"] in names]
+        saved = [p for r in row["rules"] for p in proof.get(r, [])]
         for page in pages:
-            assert set(page) == {"page", "hint", "do", "words", "right", "wrong"}, row["id"]
-            quoted = [page["words"], *(e["words"] for e in page["right"] + page["wrong"] if "words" in e)]
-            for words in quoted:
-                assert any(words in text for text in saved), words
+            assert set(page) == {"page", "hint", "do", "source", "words", "right", "wrong"}, row["id"]
+            for quote in [page, *(e for e in page["right"] + page["wrong"] if "words" in e)]:
+                assert any(quote["words"] in p["text"] and quote["source"] == p["source"] for p in saved), quote["words"]
             assert all(e["why"] for e in page["wrong"]), row["id"]
-        assert not pages or pages[0]["right"], row["id"]

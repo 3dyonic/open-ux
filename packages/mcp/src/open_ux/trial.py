@@ -218,8 +218,8 @@ def _decision(question: dict[str, Any]) -> dict[str, Any]:
 
 def _page(page: dict[str, Any]) -> dict[str, Any]:
     """One situation as the LLM gets it: no empty lists, and the quotes stay on the card."""
-    shown = {key: [{k: v for k, v in e.items() if k != "words"} for e in page[key]] for key in ("right", "wrong") if page[key]}
-    return {"page": page["page"], "hint": page["hint"], "do": page["do"], **shown}
+    shown = {key: [{k: v for k, v in e.items() if k not in ("source", "words")} for e in page[key]] for key in ("right", "wrong") if page[key]}
+    return {"page": page["page"], "hint": page["hint"], "do": page["do"], "source": page["source"], **shown}
 
 
 def example(trial: TrialCatalog, *, id: str, page: int) -> dict[str, Any]:

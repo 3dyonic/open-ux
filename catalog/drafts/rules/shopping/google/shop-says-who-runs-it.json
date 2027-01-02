@@ -13,6 +13,10 @@
     {
       "source": "European Union — E-commerce and distance selling",
       "url": "https://europa.eu/youreurope/business/selling-in-eu/selling-goods-services/ecommerce-distance-selling/index_en.htm"
+    },
+    {
+      "source": "UK CMA — Unfair commercial practices guidance (CMA207), invitations to purchase",
+      "url": "https://www.gov.uk/government/publications/unfair-commercial-practices-cma207/unfair-commercial-practices"
     }
   ],
   "check": "deterministic",
