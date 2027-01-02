@@ -5,6 +5,19 @@
       "headers": {
         "Authorization": "Bearer ${OPEN_UX_API_KEY}"
       }
+    },
+    "open-ux-trial": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--no-project",
+        "--with-editable",
+        "./packages/mcp",
+        "python",
+        "-m",
+        "open_ux",
+        "trial"
+      ]
     }
   }
 }
