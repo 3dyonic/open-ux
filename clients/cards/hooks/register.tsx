@@ -14,21 +14,31 @@ const OWN = /<script type="application\/json" id="own">([\s\S]*?)<\/script>/
 // A slate: its band, its border and the mark before each line. The mark's shape says the same as its color.
 type Tone = { band: string; edge: string; mark: string; color: string }
 const TONES = {
-  found: { band: '#d5eedd', edge: '#1A7F37', mark: '✓', color: 'success' },
-  looks: { band: '#d8e6f6', edge: '#3b73af', mark: '●', color: 'suggestion' },
-  unseen: { band: '#f8e5bd', edge: '#b07a10', mark: '?', color: 'warning' },
+  page: { band: '#d5eedd', edge: '#1A7F37', mark: '✓', color: 'success' },
+  said: { band: '#d8e6f6', edge: '#3b73af', mark: '●', color: 'suggestion' },
   skip: { band: '#e6e2dc', edge: '#8b8177', mark: '–', color: 'inactive' },
   known: { band: '#f8d6d6', edge: '#B82A2A', mark: '!', color: 'error' },
   plain: { band: CLAY, edge: LINE, mark: '', color: 'text' },
+  color: { band: '#e9def5', edge: '#7a4fb0', mark: '', color: 'text' },
+  rationale: { band: '#f8e5bd', edge: '#b07a10', mark: '', color: 'text' },
 } satisfies Record<string, Tone>
 
-// The groups of the verdict, in the order shown.
-const GROUPS = [
-  ['found', 'On the page'],
-  ['looks', 'Your agent looked'],
-  ['unseen', 'Can’t be seen on the page'],
-  ['skip', 'Skipped'],
+// The areas of the verdict, in the order shown.
+const AREAS = [
+  ['Content', TONES.plain],
+  ['Layout', TONES.said],
+  ['Hierarchy', TONES.page],
+  ['Color', TONES.color],
+  ['Rationale', TONES.rationale],
 ] as const
+const SHOWN = { page: 'Followed, on the page', said: 'Followed, your agent says', skip: 'Skipped, and why' }
+const followed = (rows: Checked[]) => rows.filter(r => r.status !== 'skip').length
+// The definition of done: everything given was read, then followed or skipped with a reason.
+const done = (rows: Checked[]) => {
+  const skipped = rows.length - followed(rows)
+
+  return `${rows.length} given, ${rows.length} read, ${followed(rows)} followed${skipped ? `, ${skipped} skipped with a reason` : ''}`
+}
 const say = (n: number, one: string) => `${n} ${one}${n === 1 ? '' : 's'}`
 const plain = (id: string) => id.replaceAll('_', ' ')
 
@@ -78,9 +88,9 @@ const componentText = (c: Component) =>
   )
 const checkedText = (r: Checked) =>
   join(
-    `**${r.status === 'found' ? 'The page says' : 'Your agent says'}**\n\n${text(r.text)}`,
-    r.rule && `**The rule**\n\n${text(r.rule)}`,
-    `*${text(r.source)}*`,
+    `**We gave**\n\n${text(r.rule)}  \n*${text(r.source)}*`,
+    r.answer && r.status !== 'skip' && r.answer !== r.text && `**Your agent read it and answered**\n\n${text(r.answer)}`,
+    `**${SHOWN[r.status]}**\n\n${text(r.text)}`,
   )
 
 export const register: Register = on => {
@@ -176,7 +186,7 @@ export const register: Register = on => {
           ...slate('Rules for this screen', TONES.plain, pack.rules.map(rule('rule'))),
           ...slate(
             'Layout',
-            { ...TONES.looks, mark: '' },
+            { ...TONES.said, mark: '' },
             [
               ...pack.layout.map(rule('layout')),
               ...pack.look_for.map((r, i) => fold(`look-${i}`, r.ask, () => `**Why it matters**\n\n${quote(r.why)}`)),
@@ -192,17 +202,19 @@ export const register: Register = on => {
         ]}
         {results && [
           head(
-            `Harness verdict: passed${results.known.length ? `, with ${say(results.known.length, 'known problem')}` : ''}`,
+            `Harness verdict: ${done(results.rules)}${results.known.length ? `, with ${say(results.known.length, 'known problem')}` : ''}`,
           ),
           ...slate('Known problems', TONES.known, results.known.map(k => () => [<Text>{k}</Text>])),
-          ...GROUPS.flatMap(([status, title]) => {
-            const rows = results.rules.filter(r => r.status === status)
+          <Text dimColor size="footnote">
+            {'✓ the page shows it   ● your agent says so   – skipped. Whether the design is good is yours to judge.'}
+          </Text>,
+          ...AREAS.flatMap(([area, tone]) => {
+            const rows = results.rules.filter(r => r.area === area)
 
             return slate(
-              `${title}: ${rows.length}`,
-              TONES[status],
-              rows.map((r, i) => fold(`${status}-${i}`, r.question, () => checkedText(r))),
-              status === 'found' ? 'The words are there. Whether they do what the rule asks is yours to judge.' : '',
+              `${area}: ${followed(rows)} of ${rows.length} followed`,
+              tone,
+              rows.map((r, i) => () => fold(`${area}-${i}`, r.question, () => checkedText(r))(TONES[r.status])),
             )
           }),
           ...slate(

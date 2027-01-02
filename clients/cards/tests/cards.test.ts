@@ -22,7 +22,10 @@ const pack = {
 const verdict = {
   'open-ux/asked': 'A plant shop page',
   'open-ux/results': {
-    rules: [{ question: 'Q?', rule: 'R', source: 'EU', status: 'found', text: '€5.90' }],
+    rules: [
+      { area: 'Content', question: 'Q?', rule: 'R', source: 'EU', status: 'page', text: '€5.90', answer: 'a' },
+      { area: 'Color', question: 'C?', rule: 'R', source: 'W3C', status: 'skip', text: 'No text' },
+    ],
     tried: ['What will I pay?'],
     known: [],
   },
@@ -66,11 +69,11 @@ test('start and note each place a card that opens', async ($, on) => {
     await ui.unmount()
 
     const end = await at(placed[1]!)
-    expect(Boolean(await end.find({ type: 'Text', text: /Harness verdict: passed/ }))).toBe(true)
+    expect(Boolean(await end.find({ type: 'Text', text: /Harness verdict: 2 given, 2 read, 1 followed, 1 skipped with a reason/ }))).toBe(true)
     expect(Boolean(await end.find({ type: 'Markdown', text: /€5.90/ }))).toBe(false)
-    await end.press({ key: 'found-0' })
+    await end.press({ key: 'Content-0' })
     expect(Boolean(await end.find({ type: 'Markdown', text: /€5.90/ }))).toBe(true)
-    await end.press({ key: 'found-0' })
+    await end.press({ key: 'Content-0' })
     await end.unmount()
   }
 })

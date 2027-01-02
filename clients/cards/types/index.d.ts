@@ -22,7 +22,17 @@ export type Component = {
   keyboard?: Variant[]
 }
 export type Pack = { rules: Rule[]; layout: Rule[]; look_for: { ask: string; why: Cited }[]; components: Component[] }
-export type Checked = { question: string; rule?: string; source: string; status: string; text: string }
+/** One citation or rationale: what the agent answered for it (read), and what shows it was followed. */
+export type Checked = {
+  area: string
+  question: string
+  rule: string
+  source: string
+  /** page: the page shows it. said: the agent says so. skip: left out, and why. */
+  status: 'page' | 'said' | 'skip'
+  text: string
+  answer?: string
+}
 export type Verdict = { rules: Checked[]; tried: string[]; known: string[] }
 export type Card = {
   'open-ux/asked'?: string

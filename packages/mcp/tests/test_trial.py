@@ -99,7 +99,7 @@ def test_start_works_for_every_part_and_hands_out_no_links(trial: TrialCatalog) 
         for row in pack["3_decisions"]["list"] + pack["4_layout"]["rules"]:
             page = {key: row.pop(key) for key in ("example", "more", "why") if key in row}
             assert len(json.dumps(page)) < 1000, row["id"]
-        assert len(json.dumps(pack.pop("4_layout"))) < 2500, part
+        assert len(json.dumps(pack.pop("4_layout"))) < 3800, part
         assert len(json.dumps(pack.pop("5_components", []))) < 2500, part
         assert len(json.dumps(pack)) < 7200, part
 
@@ -211,6 +211,7 @@ def test_the_person_sees_the_pack_as_a_card_or_as_a_file() -> None:
     assert result.meta["open-ux/asked"] == DELIVERY["request"]
     shown = result.meta["open-ux/pack"]
     told = result.structured_content["3_decisions"]["list"] + result.structured_content["4_layout"]["rules"]
+    told += result.structured_content["4_layout"]["look_reads"]["list"]
     rules = shown["rules"] + shown["layout"]
     assert shown["look_for"] and shown["components"]
     assert [r["question"] for r in rules] == [r["question"] for r in told]
@@ -236,7 +237,31 @@ def test_every_rule_gets_an_answer_the_page_can_back(trial: TrialCatalog, tmp_pa
     assert not missing["ready"] and PRICE in missing["open"][0] and "€5.90" in missing["open"][0]
     done = hand_over({PRICE: {"shows": ["Total", "€39.90"]}, other: {"skip": "Ships now."}})
     assert done["ready"], done
-    assert [(r["status"], r["text"]) for r in done["results"]["rules"]] == [("found", "Total €39.90"), ("skip", "Ships now.")]
+    assert [(r["status"], r["text"]) for r in done["results"]["rules"]] [:2] == [
+        ("page", "“Total €39.90”"),
+        ("skip", "Ships now."),
+    ]
+
+
+@needs_browser
+def test_advice_is_read_first_then_followed(trial: TrialCatalog, tmp_path: Path) -> None:
+    color, grouping = "set_type_and_color.strong_contrast_text", "text_contrast"
+
+    def hand_over(answer: dict[str, str] | None, extra: str = "") -> dict[str, Any]:
+        rules = {color: answer, grouping: {"looks": "Black on white."}} if answer else {}
+        page, tests = _files(tmp_path, extra, {**TESTS, "rules": rules})
+        return asyncio.run(note(trial, page=page, tests=tests, decided=[{"what": "One."}], given=[color, grouping]))
+
+    faint = '<p style="color:#bbb">Ships soon</p>'
+    assert hand_over(None)["open"] == [color, grouping]  # not read
+    assert "Ships soon" in hand_over({"looks": "Black on white."}, faint)["open"][0]  # read, not followed
+    left = hand_over({"skip": "It is a hint."}, faint)
+    assert left["ready"] and left["results"]["rules"][0]["status"] == "skip"
+    done = hand_over({"looks": "Black on white."})["results"]["rules"]
+    assert [(r["area"], r["status"], r["answer"]) for r in done] == [
+        ("Color", "page", "Black on white."),
+        ("Rationale", "page", "Black on white."),
+    ]
 
 
 @needs_browser
@@ -247,7 +272,12 @@ def test_the_server_remembers_which_rules_it_gave(tmp_path: Path) -> None:
             before = await client.call_tool("look", {"page": page, "tests": tests})
             pack = (await client.call_tool("start", DELIVERY)).structured_content
             layout = pack["4_layout"]
-            told = [*pack["3_decisions"]["list"], *layout["rules"], *layout["look_for"]]
+            told = [
+                *pack["3_decisions"]["list"],
+                *layout["rules"],
+                *layout["look_reads"]["list"],
+                *layout["look_for"],
+            ]
             after = await client.call_tool("look", {"page": page, "tests": tests})
             return before.structured_content, [r["id"] for r in told], after.structured_content
 

@@ -35,7 +35,7 @@ small{display:block;font-size:14px;color:var(--muted)}
 .row{border-top:1px solid var(--line);padding:16px 20px}
 .row p{margin:0 0 4px}.row .q{font-weight:600}
 .state{display:inline-block;font-size:14px;font-weight:600;border-radius:4px;padding:1px 8px;margin:0 0 8px;background:var(--paper);border:1px solid var(--line)}
-.state.found{background:#e7f6ec;border-color:#1A7F37;color:#14602A}
+.state.page{background:#e7f6ec;border-color:#1A7F37;color:#14602A}
 .row .say{margin:12px 0 0}
 button{font:inherit;text-align:left;width:100%;border:0;border-top:1px solid var(--line);background:#fff;color:var(--ink);padding:12px 16px;min-height:48px;cursor:pointer}
 button:hover{background:var(--paper)}
@@ -163,16 +163,25 @@ function draw(pack) {
   $("card").hidden = !pack.rules.length;
 }
 
-const STATE = { found: "Found on the page", unseen: "Can’t be seen on the page", looks: "Your agent looked", skip: "Skipped" };
+const STATE = { page: "Followed, on the page", said: "Followed, your agent says", skip: "Skipped, and why" };
+const AREAS = ["Content", "Layout", "Hierarchy", "Color", "Rationale"];
+// The definition of done: everything given was read, then followed or skipped with a reason.
 function results({ rules, tried, known }) {
-  const count = (s) => rules.filter((r) => r.status === s).length;
-  $("count").textContent = `Harness verdict: passed${known.length ? `, with ${known.length} known ${known.length === 1 ? "problem" : "problems"}` : ""}. Of ${rules.length} rules and questions: ${[["found", "found on the page"], ["unseen", "can’t be seen"], ["looks", "looked at"], ["skip", "skipped"]].filter(([s]) => count(s)).map(([s, say]) => `${count(s)} ${say}`).join(", ")}`;
-  const rows = rules.map((r) => {
-    const row = el("div", "", "row");
-    const say = el("p", r.status === "found" ? `“${r.text}”` : r.text, "say");
-    say.prepend(el("small", r.status === "found" ? "The page says" : "Your agent says"));
-    row.append(el("span", STATE[r.status], `state ${r.status}`), el("p", r.question, "q"), ...(r.rule ? [el("p", r.rule)] : []), el("small", r.source), say);
-    return row;
+  const followed = (rows) => rows.filter((r) => r.status !== "skip").length;
+  const skipped = rules.length - followed(rules);
+  $("count").textContent = `Harness verdict: ${rules.length} given, ${rules.length} read, ${followed(rules)} followed${skipped ? `, ${skipped} skipped with a reason` : ""}${known.length ? `, with ${known.length} known ${known.length === 1 ? "problem" : "problems"}` : ""}`;
+  const line = (r) => {
+    const body = el("div", "", "in");
+    const part = (title, text) => body.append(el("p", title, "label"), el("p", text));
+    part("We gave", r.rule);
+    body.lastChild.append(el("small", r.source));
+    if (r.answer && r.status !== "skip" && r.answer !== r.text) part("Your agent read it and answered", r.answer);
+    body.append(el("span", STATE[r.status], `state ${r.status}`), el("p", r.text));
+    return fold(`${{ page: "✓", said: "●", skip: "–" }[r.status]} ${r.question}`, body, false);
+  };
+  const rows = AREAS.flatMap((area) => {
+    const mine = rules.filter((r) => r.area === area);
+    return mine.length ? [el("h2", `${area}: ${followed(mine)} of ${mine.length} followed`), ...mine.map(line)] : [];
   });
   const list = (title, items, open) => {
     const d = el("details");
@@ -187,7 +196,7 @@ function results({ rules, tried, known }) {
   const more = [];
   if (known.length) more.push(list("Known problems", known, true));
   if (tried.length) more.push(list(`${tried.length} things tried on the page that work`, tried, false));
-  const hint = el("div", "Found means these words are on the page. Whether they do what the rule asks is yours to judge.", "row");
+  const hint = el("div", "✓ the page shows it, ● your agent says so, – skipped. Whether the design is good is yours to judge.", "row");
   $("rules").replaceChildren(hint, ...rows, ...more);
   $("card").hidden = !rules.length;
 }

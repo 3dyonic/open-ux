@@ -45,6 +45,22 @@ MAX_LAYOUT = 2
 MAX_COMPONENTS = 5
 # The topics about how a screen looks. The pack asks the first question of each.
 LOOKS = ("gestalt", "hierarchy", "spacing", "reading", "color")
+# Advice that look reads off the page itself (readAdvice in look.mjs), by the area it is shown under.
+MEASURED = {
+    "compose_the_layout.much_space_goes_around_heading": "Layout",
+    "set_type_and_color.wide_block_text": "Layout",
+    "set_type_and_color.much_space_goes_between_lines": "Layout",
+    "compose_the_layout.headings_divide_page": "Hierarchy",
+    "compose_the_layout.headings_look_same_everywhere": "Hierarchy",
+    "compose_the_layout.page_start_its_main_task": "Hierarchy",
+    "set_type_and_color.strong_contrast_text": "Color",
+}
+# The looks that show in something look can read: the page backs the agent's answer.
+MEASURED_LOOKS = {
+    "gestalt_grouping": "compose_the_layout.much_space_goes_around_heading",
+    "visual_hierarchy": "visual_hierarchy",
+    "text_contrast": "set_type_and_color.strong_contrast_text",
+}
 EMPTY = frozenset(
     "home page screen shop about after also because been before being both could does doing don't down each every from give gives "
     "have having here into just keep keeps know like made make makes many more most much must need needs "
@@ -86,10 +102,11 @@ TESTS = {
         "the same block."
     ),
     "rules": (
-        'Every id under 3_decisions and 4_layout rules, once: {id: {"shows": [words the page shows in one block that '
-        'do what the rule says]}}, or {"skip": why it does not fit this request}, or {"unseen": '
-        "what you did, when a page can't show it}. Every id under 4_layout look_for too: "
-        '{"looks": what you see in the pictures}. The person gets to see these.'
+        'First read, then follow: answer every id under 3_decisions and 4_layout, once, before you build. '
+        '{id: {"shows": [words the page shows in one block that do what the rule says]}}, or {"looks": how your '
+        'page does it, for what is seen and not said: all of look_reads and look_for}, or {"unseen": '
+        "what you did, when a page can't show it}, or {\"skip\": why it does not fit this request}. "
+        "The person gets to see these."
     ),
     "ask": (
         'Two to four: [{"ask": what only the client can settle, short, "page_says": words}]. '
@@ -258,6 +275,14 @@ def _told(trial: TrialCatalog, question: dict[str, Any]) -> dict[str, Any]:
     return {**_decision(question), **({"why": _in_short(why)} if why else {})}
 
 
+def _in_line(trial: TrialCatalog, question: dict[str, Any]) -> dict[str, str]:
+    """The rule alone, with its reason unless look_for already gives that one."""
+    given = {_in_short(_paper(trial.rationales[id])) for id in trial.looks}
+    why = _told(trial, question).get("why")
+    row = {"id": question["id"], "question": question["question"], "answer": _say(_lines(question)[0])}
+    return {**row, **({"why": why} if why and why not in given else {})}
+
+
 def _layout(trial: TrialCatalog) -> list[dict[str, Any]]:
     """The layout decisions LLMs miss and that hurt most. They fit every screen."""
     rows = [q for q in trial.questions.values() if q["job"] == LAYOUT and q["id"] in trial.gaps]
@@ -335,7 +360,7 @@ def card(trial: TrialCatalog, started: dict[str, Any]) -> dict[str, list[dict[st
     layout = started["4_layout"]
     return {
         "rules": [rule_of(told) for told in started["3_decisions"]["list"]],
-        "layout": [rule_of(told) for told in layout["rules"]],
+        "layout": [rule_of(told) for told in [*layout["rules"], *layout["look_reads"]["list"]]],
         "look_for": [{"ask": row["ask"], "why": _paper(trial.rationales[row["id"]])} for row in layout["look_for"]],
         "components": [trial.components[row["id"]] for row in started.get("5_components", {}).get("list", [])],
     }
@@ -384,6 +409,14 @@ def start(trial: TrialCatalog, *, parts: list[str], request: str) -> dict[str, A
                 for id in trial.looks
                 for row in [trial.rationales[id]]
             ],
+            "look_reads": {
+                "about": "Design with these too. look reads off the page, at both sizes, whether you used them. Use each, or skip it with your reason.",
+                "list": [
+                    _in_line(trial, trial.questions[id])
+                    for id in MEASURED
+                    if id not in {q["id"] for q in _layout(trial)}
+                ],
+            },
         },
         **({"5_components": {"about": COMPONENTS, "list": components}} if components else {}),
         "6_habits": HABITS,
@@ -420,28 +453,71 @@ async def look(
         return {"ok": False, "note": f"Could not look at it: {err.decode()[:300]}"}
     seen = json.loads(out)
     answers = _answers(tests)
-    if silent := [id for id in given if id not in answers]:
-        seen = {"ok": False, "rules_not_answered": silent, **{k: v for k, v in seen.items() if k != "ok"}}
+    read = seen["advice"]
+    silent = [id for id in given if id not in answers]
+    skipped = {id for id, answer in answers.items() if "skip" in answer}
+    unused = [
+        f"{id}: {read[id]['saw']}" for id in given if id in read and not read[id]["used"] and id not in skipped
+    ]
+    if silent or unused:
+        found = {"rules_not_answered": silent, "advice_not_used": unused}
+        seen = {"ok": False, **{k: v for k, v in found.items() if v}, **{k: v for k, v in seen.items() if k != "ok"}}
     return seen
 
 
-def _results(trial: TrialCatalog, tests: str, seen: dict[str, Any], explained: dict[str, str]) -> dict[str, Any]:
-    """What became of each rule, what was tried and what is still wrong: for the person."""
-    rules = []
-    for id, answer in _answers(tests).items():
-        if question := trial.questions.get(id):
-            first = _lines(question)[0]
-            row = {"question": question["question"], "rule": first["text"], "source": _sources(first)}
-        elif look_for := trial.rationales.get(id):
-            row = {"question": look_for["ask"], "rule": "", "source": _paper(look_for)["source"]}
-        else:
+def _outcome(id: str, seen: dict[str, Any], answer: dict[str, Any]) -> tuple[str, str] | None:
+    """Was it followed? page: the page shows it. said: the agent says so. skip: left out, and why."""
+    read = seen["advice"].get(MEASURED_LOOKS.get(id, id))
+    if read and read["used"]:
+        return "page", read["saw"]
+    if "skip" in answer:
+        return "skip", answer["skip"]
+    if id in seen.get("rules_found", {}):
+        return "page", f"“{seen['rules_found'][id]}”"
+    return next((("said", answer[key]) for key in ("looks", "unseen") if key in answer), None)
+
+
+def _read_as(answer: dict[str, Any] | None) -> dict[str, str]:
+    """The agent's own answer for it: the sign that it read this one."""
+    if not answer:
+        return {}
+    [said] = answer.values()
+    return {"answer": " · ".join(said) if isinstance(said, list) else said}
+
+
+def _area(id: str) -> str:
+    return MEASURED.get(id, "Hierarchy" if id.startswith(LAYOUT) else "Content")
+
+
+def _results(
+    trial: TrialCatalog, tests: str, seen: dict[str, Any], explained: dict[str, str], given: Sequence[str]
+) -> dict[str, Any]:
+    """What the agent read (it answered for it), and followed (with what shows it). For the person."""
+    answers = _answers(tests)
+    citations: list[dict[str, Any]] = []
+    carried: dict[str, list[dict[str, Any]]] = {}  # rationale id -> the citations it came with
+    outcomes = {id: _outcome(id, seen, answers.get(id, {})) for id in dict.fromkeys([*given, *answers])}
+    for id, outcome in outcomes.items():
+        if not outcome or id not in trial.questions:
             continue
-        if "shows" in answer:
-            rules.append({**row, "status": "found", "text": seen["rules_found"][id]})
-        else:
-            [(status, text)] = answer.items()
-            rules.append({**row, "status": status, "text": text})
-    return {"rules": rules, "tried": seen["passed"], "known": list(explained.values())}
+        question = trial.questions[id]
+        first = _lines(question)[0]
+        row = {"area": _area(id), "question": question["question"], "rule": first["text"], "source": _sources(first)}
+        citations.append({**row, **_read_as(answers.get(id)), "status": outcome[0], "text": outcome[1]})
+        if reason := next((trial.reasons[rule] for rule in question["rules"] if rule in trial.reasons), None):
+            carried.setdefault(reason, []).append(citations[-1])
+    rationales = []
+    for id in dict.fromkeys([*(id for id in outcomes if id in trial.rationales), *carried]):
+        status, text = outcomes.get(id) or (None, "")
+        if not status:  # it came with a citation: used when that one was
+            rows = carried.get(id, [])
+            status = next((s for s in ("page", "said", "skip") if any(r["status"] == s for r in rows)), None)
+            text = "With: " + " ".join(r["question"] for r in rows if r["status"] == status)
+        if status:
+            paper = _paper(trial.rationales[id])
+            title = {"question": trial.rationales[id]["title"], "rule": f"“{paper['words']}”", "source": paper["source"]}
+            rationales.append({"area": "Rationale", **title, **_read_as(answers.get(id)), "status": status, "text": text})
+    return {"rules": [*citations, *rationales], "tried": seen["passed"], "known": list(explained.values())}
 
 
 def _open_problems(seen: dict[str, Any], explained: dict[str, str]) -> list[str]:
@@ -475,7 +551,7 @@ async def note(
     seen = await look(page, tests, given=given)
     if "note" in seen:
         return {"ready": False, "fix": seen["note"]}
-    if rules := [*seen.get("rules_not_answered", []), *seen.get("rules_not_shown", [])]:
+    if rules := [*seen.get("rules_not_answered", []), *seen.get("rules_not_shown", []), *seen.get("advice_not_used", [])]:
         return {"ready": False, "fix": "Follow these rules on the page, or say under rules why you skip them.", "open": rules}
     if still := _open_problems(seen, explained):
         return {"ready": False, "fix": "Still failing. Fix it, or say why in explained.", "open": still}
@@ -505,7 +581,7 @@ async def note(
     return {
         "ready": True,
         "note": text,
-        "results": _results(trial, tests, seen, explained),
+        "results": _results(trial, tests, seen, explained, given),
         **({"left_out": left_out} if left_out else {}),
         "before_you_send": {
             "do": "A line with a source may say no more than the source does. If one does, reword it or drop its id, and call note again.",
@@ -541,9 +617,15 @@ def create_trial_mcp(settings: Settings | None = None) -> FastMCP:
     ) -> ToolResult:
         """Before you design: whose worries to answer, how to test for them, and what LLMs get wrong here."""
         pack = start(trial, parts=parts, request=request)
-        layout = pack.get("4_layout", {"rules": [], "look_for": []})
+        layout = pack.get("4_layout", {"rules": [], "look_reads": {"list": []}, "look_for": []})
         given[:] = [
-            row["id"] for row in [*pack.get("3_decisions", {}).get("list", []), *layout["rules"], *layout["look_for"]]
+            row["id"]
+            for row in [
+                *pack.get("3_decisions", {}).get("list", []),
+                *layout["rules"],
+                *layout["look_reads"]["list"],
+                *layout["look_for"],
+            ]
         ]
         shown = card(trial, pack)
         meta = {"open-ux/asked": request.strip(), "open-ux/pack": shown}

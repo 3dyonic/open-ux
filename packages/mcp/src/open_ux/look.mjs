@@ -31,26 +31,6 @@ function readPage(size) {
     const r = el.getBoundingClientRect();
     return r.width > 1 && r.height > 1 && el.checkVisibility({ opacityProperty: true, visibilityProperty: true });
   };
-  const rgba = (c) => {
-    const m = c.match(/[\d.]+/g)?.map(Number);
-    return m && c.startsWith("rgb") ? [m[0], m[1], m[2], m[3] ?? 1] : null;
-  };
-  const lum = (c) => {
-    const [r, g, b] = c.map((v) => ((v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
-    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-  };
-  const behind = (el) => {
-    const stack = [];
-    for (let n = el; n; n = n.parentElement) {
-      const s = getComputedStyle(n);
-      if (s.backgroundImage !== "none") return null; // a picture or gradient: not measurable here
-      const c = rgba(s.backgroundColor);
-      if (!c) return null;
-      if (c[3] > 0) stack.push(c);
-      if (c[3] === 1) break;
-    }
-    return stack.reverse().reduce((u, c) => u.map((v, i) => c[i] * c[3] + v * (1 - c[3])), [255, 255, 255]);
-  };
   const all = [...document.querySelectorAll("body *")].filter(shown);
   const controls = all.filter((el) => el.matches("button,a[href],input:not([type=hidden]),select,textarea,[role=button],[role=tab],[role=switch]"));
 
@@ -60,15 +40,6 @@ function readPage(size) {
     const s = getComputedStyle(el);
     const px = parseFloat(s.fontSize);
     if (px < 12) add("small_text", el, `${px}px`);
-    const fg = rgba(s.color);
-    const bg = behind(el);
-    if (fg && bg) {
-      const mixed = bg.map((v, i) => fg[i] * fg[3] + v * (1 - fg[3]));
-      const [a, b] = [lum(mixed), lum(bg)].sort((x, y) => y - x);
-      const ratio = (a + 0.05) / (b + 0.05);
-      const large = px >= 24 || (px >= 18.66 && Number(s.fontWeight) >= 700);
-      if (ratio < (large ? 3 : 4.5)) add("weak_contrast", el, `${ratio.toFixed(1)} to 1`);
-    }
     if (el.scrollWidth > el.clientWidth + 1 && s.overflowX !== "visible" && s.textOverflow === "ellipsis") add("cut_off_text", el, "ends in …");
   }
   // The same sentence on row after row tells people nothing about the row.
@@ -93,8 +64,113 @@ function readPage(size) {
   return { found, screens: +(document.documentElement.scrollHeight / innerHeight).toFixed(1), fields: controls.filter((e) => e.matches("input,select,textarea")).length, heading: clean(document.querySelector("h1")?.innerText) };
 }
 
+// ---- was the advice used? -----------------------------------------------------------------------
+// Reads off the page whether it does what a sourced rule says. No verdict on the design: one row per
+// rule that applies here, from the spot furthest from the rule (score 1: as the rule says).
+function readAdvice(first) {
+  const clean = (s) => (s || "").replace(/\s+/g, " ").trim();
+  const shown = (el) => {
+    const r = el.getBoundingClientRect();
+    return r.width > 1 && r.height > 1 && el.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+  };
+  const rgba = (c) => {
+    const m = c.match(/[\d.]+/g)?.map(Number);
+    return m && c.startsWith("rgb") ? [m[0], m[1], m[2], m[3] ?? 1] : null;
+  };
+  const over = (top, under) => under.map((v, i) => top[i] * top[3] + v * (1 - top[3]));
+  const lum = (c) => c.map((v) => ((v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+  const contrast = (a, b) => (Math.max(lum(a), lum(b)) + 0.05) / (Math.min(lum(a), lum(b)) + 0.05);
+  const behind = (el) => {
+    const stack = [];
+    for (let n = el; n; n = n.parentElement) {
+      const s = getComputedStyle(n);
+      const c = rgba(s.backgroundColor);
+      if (s.backgroundImage !== "none" || !c) return null; // a picture or gradient: not measurable here
+      if (c[3] > 0) stack.push(c);
+      if (c[3] === 1) break;
+    }
+    return stack.reverse().reduce((under, c) => over(c, under), [255, 255, 255]);
+  };
+  const say = (el) => `“${clean(el.innerText || el.getAttribute("aria-label")).slice(0, 40)}”`;
+  const all = [...document.querySelectorAll("body *")].filter(shown);
+  const texts = all.filter((el) => [...el.childNodes].some((n) => n.nodeType === 3 && clean(n.data)) && !el.closest("script,style,option"));
+  const rows = {};
+  // Keeps the spot furthest from each rule.
+  const row = (id, score, saw) => { if (!rows[id] || score < rows[id].score) rows[id] = { score, saw }; };
+
+  // Layout: what belongs to a heading stands closer to it than what comes before.
+  const headings = all.filter((el) => /^H[1-6]$/.test(el.tagName) && clean(el.innerText));
+  const pieces = [...new Set([...texts, ...all.filter((el) => el.matches("img,svg,input,select,textarea,button"))])];
+  for (const h of headings) {
+    let box = h.parentElement;
+    while (box !== document.body) {
+      const s = getComputedStyle(box);
+      if ((rgba(s.backgroundColor)?.[3] ?? 1) > 0 || parseFloat(s.borderTopWidth) > 0) break;
+      box = box.parentElement;
+    }
+    const at = h.getBoundingClientRect();
+    const near = pieces.filter((el) => box.contains(el) && !h.contains(el)).map((el) => el.getBoundingClientRect()).filter((r) => r.left < at.right && r.right > at.left);
+    const above = Math.min(...near.filter((r) => r.bottom <= at.top + 1).map((r) => at.top - r.bottom));
+    const below = Math.min(...near.filter((r) => r.top >= at.bottom - 1).map((r) => r.top - at.bottom));
+    if (Number.isFinite(above) && Number.isFinite(below)) row("compose_the_layout.much_space_goes_around_heading", (above + 1) / (1.5 * Math.max(below, 0) + 0.01), `${Math.round(above)}px above ${say(h)}, ${Math.round(Math.max(below, 0))}px below`);
+  }
+  for (const el of texts) {
+    if (el.closest("button,a,label,h1,h2,h3,h4,h5,h6")) continue;
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const rects = [...range.getClientRects()].filter((r) => r.width > 1);
+    const lines = new Set(rects.map((r) => Math.round(r.bottom / 4))).size;
+    const s = getComputedStyle(el);
+    const size = parseFloat(s.fontSize);
+    if (lines >= 2) {
+      const wide = Math.max(...rects.map((r) => r.right)) - Math.min(...rects.map((r) => r.left));
+      const chars = Math.round((clean(el.innerText).length / rects.reduce((sum, r) => sum + r.width, 0)) * wide);
+      row("set_type_and_color.wide_block_text", 75.5 / chars, `the widest text has about ${chars} characters a line: ${say(el)}`);
+    }
+    if (lines >= 3) {
+      const gap = s.lineHeight === "normal" ? 1.2 : parseFloat(s.lineHeight) / size;
+      row("set_type_and_color.much_space_goes_between_lines", (gap + 0.005) / 1.5, `${gap.toFixed(2)} times the text size in ${say(el)}`);
+    }
+  }
+
+  // Hierarchy: one title, one look for each level, one main button, and nothing louder than what matters.
+  const titles = headings.filter((h) => h.tagName === "H1");
+  row("compose_the_layout.headings_divide_page", titles.length === 1 ? 1 : 0, titles.length === 1 ? `one main heading, ${say(titles[0])}` : `${titles.length} main headings`);
+  const looks = Map.groupBy(headings, (h) => h.tagName);
+  for (const [level, same] of looks) {
+    const kinds = Map.groupBy(same, (h) => { const s = getComputedStyle(h); return `${s.fontSize} ${s.fontWeight} ${s.fontFamily}`; });
+    if (same.length > 1) row("compose_the_layout.headings_look_same_everywhere", 1 / kinds.size, kinds.size === 1 ? `all ${same.length} ${level} headings look the same` : `${level} headings come in ${kinds.size} looks: ${[...kinds.values()].map((k) => say(k[0])).join(", ")}`);
+  }
+  const filled = all.filter((el) => {
+    if (!el.matches("button,[role=button],input[type=submit],a[href]") || el.matches("[aria-pressed],[aria-selected],[role=tab],:disabled")) return false;
+    const [own, under] = [behind(el), behind(el.parentElement)];
+    return own && under && contrast(own, under) >= 3;
+  });
+  if (filled.length) row("compose_the_layout.page_start_its_main_task", 1 / filled.length, filled.length === 1 ? `one filled button, ${say(filled[0])}` : `${filled.length} filled buttons: ${filled.slice(0, 4).map(say).join(", ")}`);
+  const seen = texts.filter((el) => { const r = el.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; });
+  if (seen.length && scrollY === 0) {
+    const size = (el) => parseFloat(getComputedStyle(el).fontSize);
+    const top = Math.max(...seen.map(size));
+    const biggest = seen.filter((el) => size(el) === top);
+    const matters = (el) => el.closest("h1") || first.some((w) => clean(el.innerText).toLowerCase().includes(w.toLowerCase()) || w.toLowerCase().includes(clean(el.innerText).toLowerCase()));
+    row("visual_hierarchy", biggest.every(matters) ? 1 : 0, `the biggest words are ${say(biggest.find((el) => !matters(el)) ?? biggest[0])}, ${top}px`);
+  }
+
+  // Color: the weakest text against what is behind it.
+  for (const el of texts) {
+    if (el.closest("[disabled],[aria-disabled=true]")) continue;
+    const s = getComputedStyle(el);
+    const [fg, bg] = [rgba(s.color), behind(el)];
+    if (!fg || !bg) continue;
+    const px = parseFloat(s.fontSize);
+    const need = px >= 24 || (px >= 18.66 && Number(s.fontWeight) >= 700) ? 3 : 4.5;
+    const ratio = contrast(over(fg, bg), bg);
+    row("set_type_and_color.strong_contrast_text", ratio / need, `the weakest text has ${ratio.toFixed(1)} to 1, ${say(el)}`);
+  }
+  return rows;
+}
+
 const NEED = {
-  weak_contrast: "4.5 to 1, or 3 to 1 for large text",
   small_text: "12px or more",
   phone_zooms_in: "16px or more in every field: an iPhone zooms the page when you tap smaller text",
   small_target: "24×24px or more",
@@ -110,7 +186,6 @@ const NEED = {
   lost_on_reload: "what they typed is still there after a reload (never card details or passwords)",
   no_focus_mark: "a visible mark when reached with the keyboard",
 };
-const RULE = { weak_contrast: "wcag.text-contrast-4-5-to-1" };
 
 // ---- finding things the way a person names them ------------------------------------------------
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+");
@@ -269,10 +344,10 @@ const STEPS = {
   },
 };
 
-async function walk(browser, url, test, size, shoot, pairs, rules) {
+async function walk(browser, url, test, size, shoot, pairs, rules, first) {
   const page = await open(browser, url, size);
   const cost = { size, seconds: 0, presses: 0, keys: 0, add(s) { this.seconds += s; } };
-  const out = { test: test.say, pictures: [], found: {} };
+  const out = { test: test.say, screen: size, pictures: [], found: {} };
   const find = async () => {
     const open = rules.filter(([id]) => !(id in out.found));
     if (open.length) Object.assign(out.found, Object.fromEntries(await together(page, open).catch(() => [])));
@@ -295,6 +370,7 @@ async function walk(browser, url, test, size, shoot, pairs, rules) {
     await find();
   }
   if (!out.failed && page.errors.length) out.failed = `script error: ${page.errors[0]}`;
+  out.advice = await page.evaluate(readAdvice, first).catch(() => ({}));
   out.apart = await apart(page, pairs).catch(() => []);
   if (shoot && (cost.presses || cost.keys)) await keep("at the end");
   if (cost.presses || cost.keys) out.effort = { seconds: Math.round(cost.seconds), presses: cost.presses, typed: cost.keys };
@@ -526,6 +602,7 @@ async function main(args) {
     const page = await open(browser, url, size);
     const r = await page.evaluate(readPage, size);
     r.errors = page.errors;
+    r.advice = await page.evaluate(readAdvice, plan.first ?? []);
     if (shots) {
       mkdirSync(shots, { recursive: true });
       r.first = (await page.screenshot()).toString("base64");
@@ -536,13 +613,19 @@ async function main(args) {
   };
   const [a, b, pressed, keys, moved, lost, enter, missing, ...tests] = await Promise.all([
     read(main), read(other), pressEverything(browser, url, main), keyboard(browser, url), shift(browser, url, main), reload(browser, url, main), enterKey(browser, url, main), firstView(browser, url, main, plan.first ?? []),
-    ...plan.tests.map((t) => walk(browser, url, t, t.screen ?? main, shots, plan.together ?? [], rules)),
+    ...plan.tests.map((t) => walk(browser, url, t, t.screen ?? main, shots, plan.together ?? [], rules, plan.first ?? [])),
   ]);
   if (shots && tests.length) await sheet(browser, [a, b], tests, main, `${shots}/states.png`);
   const found = Object.assign({}, ...tests.map((t) => t.found));
   const unseen = rules.filter(([id]) => !(id in found)).map(([id, words]) => `${id}: no block on the page shows ${words.map((w) => `"${w}"`).join(" and ")} together`);
   const split = [...new Set(tests.flatMap((t) => t.apart))];
-  tests.forEach((t) => (delete t.pictures, delete t.apart, delete t.found));
+  // Both sizes as the page opens, and where each test ended: the spot furthest from the rule counts.
+  const advice = {};
+  for (const [size, rows] of [[main, a.advice], [other, b.advice], ...tests.map((t) => [t.screen ?? main, t.advice])])
+    for (const [id, { score, saw }] of Object.entries(rows ?? {}))
+      if (!advice[id] || score < advice[id].score) advice[id] = { used: score >= 1, score, saw: `${saw} (${size})` };
+  for (const row of Object.values(advice)) delete row.score;
+  tests.forEach((t) => (delete t.pictures, delete t.apart, delete t.found, delete t.advice, delete t.screen));
   await browser.close();
   server.close();
   const problems = [];
@@ -551,12 +634,12 @@ async function main(args) {
   for (const [size, found] of all)
     for (const [probe, rows] of Object.entries(found)) {
       const fresh = rows.filter((r) => !done.has(`${probe}|${r.on}`) && done.add(`${probe}|${r.on}`));
-      if (fresh.length) problems.push({ problem: probe, need: NEED[probe], ...(RULE[probe] && { rule: RULE[probe] }), at: size, count: fresh.length, where: fresh.slice(0, MAX_PER_PROBE) });
+      if (fresh.length) problems.push({ problem: probe, need: NEED[probe], at: size, count: fresh.length, where: fresh.slice(0, MAX_PER_PROBE) });
     }
   const failed = tests.filter((t) => t.failed);
   const gaps = uncovered(plan);
   const ok = !failed.length && !problems.length && !gaps.length && !missing.length && !split.length && !unseen.length;
-  console.log(JSON.stringify({ ok, ...(gaps.length && { nobody_asks: gaps }), ...(missing.length && { not_in_first_view: missing }), ...(split.length && { torn_apart: split.slice(0, 8) }), ...(unseen.length && { rules_not_shown: unseen }), ...(rules.length && { rules_found: found }), failed_tests: failed, problems, passed: tests.filter((t) => !t.failed).map((t) => (t.effort ? `${t.test} (${t.effort.presses} presses, ${t.effort.typed} characters, about ${t.effort.seconds} s)` : t.test)), size: { [main]: { screens_long: a.screens, fields: a.fields }, [other]: { screens_long: b.screens } }, pressed: `${pressed.pressed} of ${pressed.of} buttons` }, null, 1));
+  console.log(JSON.stringify({ ok, ...(gaps.length && { nobody_asks: gaps }), ...(missing.length && { not_in_first_view: missing }), ...(split.length && { torn_apart: split.slice(0, 8) }), ...(unseen.length && { rules_not_shown: unseen }), ...(rules.length && { rules_found: found }), advice, failed_tests: failed, problems, passed: tests.filter((t) => !t.failed).map((t) => (t.effort ? `${t.test} (${t.effort.presses} presses, ${t.effort.typed} characters, about ${t.effort.seconds} s)` : t.test)), size: { [main]: { screens_long: a.screens, fields: a.fields }, [other]: { screens_long: b.screens } }, pressed: `${pressed.pressed} of ${pressed.of} buttons` }, null, 1));
   process.exit(ok ? 0 : 1);
 }
 main(process.argv.slice(2)).catch((e) => (console.error(String(e.message ?? e)), process.exit(2)));
