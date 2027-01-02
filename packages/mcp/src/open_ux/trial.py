@@ -36,8 +36,9 @@ WORRIES = (
     "they start, (2) while they do it, (3) when it goes wrong or they change their mind, "
     "(4) after they are done. Keep the six to eight that would hurt most if the screen stayed "
     "silent, from at least two people and all four moments. Answer each one at the spot where it "
-    "comes up, in the fewest words. If only the client knows the answer, show the one that serves "
-    "people best and ask the client about it in the note. Silence is the worst answer."
+    "comes up, in the fewest words. If only the client knows the answer, the page "
+    "still answers: show the one that serves people best, and list it under ask. Silence is the "
+    "worst answer."
 )
 TESTS = {
     "do": "Write this to a file before you build the page. Words are matched as they show.",
@@ -52,11 +53,16 @@ TESTS = {
         "without its reason)? Wherever 'when' shows, drafts of messages too, 'also' has to be in "
         "the same block."
     ),
+    "ask": (
+        'Two to four: [{"ask": what only the client can settle, short, "page_says": words}]. '
+        "What people would worry about and the facts don't say. page_says is the answer the page "
+        "gives for now; one of the tests has to see those words. The note lists these by itself."
+    ),
     "tests": (
         '[{"who": person, "when": "before" | "during" | "wrong" | "after", "say": the worry in '
         'their words, "steps": [...]}]. One does the whole task, then waits or reloads, and sees '
         "that the problem is gone for good. One enters something wrong and recovers. One reads on "
-        "the last screen what happens next."
+        "the last screen what happens next. Twelve steps at most in each."
     ),
     "steps": (
         '{"see": words, "near": words}, {"not_see": words}, {"press": words on it}, {"type": text, '
@@ -73,11 +79,10 @@ HABITS = [
 ]
 BUILD = (
     "Build it, then call look with the page, the tests and a folder for pictures. Fix and look "
-    "again until ok is true. Then open two pictures as the client with ten seconds: the first "
-    "view (what would they send back?) and states.png, the screens the tests reached (does a "
-    "heading, count or button still say the old thing? did errors break the layout? is it clear "
-    "what comes next?). Fix what "
-    "you find, look once more, and call note."
+    "again until ok is true. Then open one picture, states.png: the first view and the screens "
+    "the tests reached. As the client with ten seconds: what would they send back? Does a "
+    "heading, count or button still say the old thing? Did errors break the layout? Fix what you "
+    "find, look once more, and call note."
 )
 INSTRUCTIONS = (
     "Open UX (local trial). Three calls, in this order: start (worries to answer, and the sourced "
@@ -228,13 +233,17 @@ def _open_problems(seen: dict[str, Any], explained: dict[str, str]) -> list[str]
     return [name for name in names if not explained.get(name, "").strip()]
 
 
+def _asks(tests: str) -> list[str]:
+    rows = json.loads(Path(tests).read_text(encoding="utf-8")).get("ask", [])
+    return [f"- {row['ask'].strip()} *For now the page says: “{row['page_says'].strip()}”*" for row in rows]
+
+
 async def note(
     trial: TrialCatalog,
     *,
     page: str,
     tests: str,
     decided: list[dict[str, str]],
-    yours: list[str],
     explained: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     """The note for the person. Sources come from the catalog by id, never from the caller."""
@@ -256,7 +265,7 @@ async def note(
             source = f" *({_sources(_lines(question)[0])})*"
             compare[row["what"]] = [line["text"] for line in _lines(question)]
         lines.append(f"- {row['what'].strip()}{source}")
-    lines += ["", "**Yours to decide**", *(f"- {row.strip()}" for row in yours or ["Nothing open."])]
+    lines += ["", "**Yours to decide**", *_asks(tests)]
     lines += [f"- Known problem: {why.strip()}" for why in explained.values()]
     lines += ["", f"I opened the page and tried {len(seen['passed'])} things people will do or ask. They work."]
     text = "\n".join(lines)
@@ -313,9 +322,6 @@ def create_trial_mcp(settings: Settings | None = None) -> FastMCP:
             list[dict[str, str]],
             Field(description="Three to five: {what: plain words, id: decision id if sourced}."),
         ],
-        yours: Annotated[
-            list[str], Field(description="Up to three questions only the client can answer.")
-        ],
         explained: Annotated[
             dict[str, str] | None,
             Field(description="A test or problem you leave failing, to why."),
@@ -323,7 +329,7 @@ def create_trial_mcp(settings: Settings | None = None) -> FastMCP:
     ) -> dict[str, Any]:
         """The short note you hand over with the page. Looks once more, and adds the sources itself."""
         return await note(
-            trial, page=page, tests=tests, decided=decided, yours=yours, explained=explained
+            trial, page=page, tests=tests, decided=decided, explained=explained
         )
 
     return mcp

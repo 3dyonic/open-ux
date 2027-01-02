@@ -339,24 +339,36 @@ async function keyboard(browser, url) {
   return found.length ? { no_focus_mark: found } : {};
 }
 
-// A lone field with a button beside it: people press Enter.
+// A field with its own button: people press Enter. One fresh page per field, so
+// nothing an earlier Enter did gets in the way.
 async function enterKey(browser, url, size) {
-  const page = await open(browser, url, size);
   const found = [];
-  const boxes = await page.evaluate(() => [...document.querySelectorAll("input")].filter((e) => !e.form && /^(text|email|tel|number|)$/.test(e.type) && e.checkVisibility() && !e.disabled && !e.readOnly).map((e) => ({ i: [...document.querySelectorAll("*")].indexOf(e), name: (e.labels?.[0]?.innerText || e.ariaLabel || e.placeholder || e.id).trim().slice(0, 40) })));
-  if (boxes.length === 1) {
-    const box = page.locator("*").nth(boxes[0].i);
-    const before = await snapshot(page);
-    await box.focus();
+  const first = await open(browser, url, size);
+  const boxes = await first.evaluate(() => {
+    const kind = (e) => e.matches("input") && /^(text|email|tel|number|)$/.test(e.type);
+    const all = [...document.querySelectorAll("*")];
+    return all.flatMap((e, i) => {
+      if (!kind(e) || e.form || !e.checkVisibility() || e.disabled || e.readOnly) return [];
+      let box = e.parentElement;
+      while (box && !box.querySelector("button")) box = box.parentElement;
+      if (!box || [...box.querySelectorAll("input,select,textarea")].filter((x) => x.checkVisibility()).length > 1) return [];
+      return [{ i, name: (e.labels?.[0]?.innerText || e.ariaLabel || e.placeholder || e.id).trim().slice(0, 40) }];
+    });
+  });
+  await first.close();
+  const words = async (page) => (await snapshot(page)).split("|")[0];
+  await Promise.all(boxes.slice(0, 4).map(async ({ i, name }) => {
+    const page = await open(browser, url, size);
+    const before = await words(page);
+    await page.locator("*").nth(i).focus();
     await page.keyboard.type("Sam");
     await page.waitForTimeout(WAIT);
-    const typed = await snapshot(page);
-    const live = typed.split("|")[0] !== before.split("|")[0];
+    const live = (await words(page)) !== before;
     await page.keyboard.press("Enter");
     await page.waitForTimeout(WAIT);
-    if (!live && (await snapshot(page)) === typed) found.push({ on: boxes[0].name, saw: "typed, pressed Enter, and nothing happened" });
-  }
-  await page.close();
+    if (!live && (await words(page)) === before) found.push({ on: name, saw: "typed, pressed Enter, and the page says the same as before (did the same key press undo it?)" });
+    await page.close();
+  }));
   return found.length ? { enter_does_nothing: found } : {};
 }
 
@@ -428,9 +440,9 @@ function browserTools() {
 }
 
 // The last screen of every test side by side, so contradictions show.
-async function sheet(browser, tests, size, path) {
+async function sheet(browser, first, tests, size, path) {
   const seen = new Set();
-  const pictures = tests.flatMap((t) => t.pictures).filter((p) => !seen.has(p.png) && seen.add(p.png));
+  const pictures = [{ say: "First view", png: first }, ...tests.flatMap((t) => t.pictures)].filter((p) => !seen.has(p.png) && seen.add(p.png));
   const w = size === "phone" ? 300 : 620;
   const page = await browser.newPage({ viewport: { width: size === "phone" ? 1260 : 1290, height: 400 } });
   const safe = (s) => s.replace(/[&<>]/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -441,12 +453,19 @@ async function sheet(browser, tests, size, path) {
 }
 
 // Which people and moments no test speaks for.
-function uncovered({ first, together, tests }) {
+function uncovered({ first, together, ask, tests }) {
   const gaps = MOMENTS.filter((m) => !tests.some((t) => t.when === m)).map((m) => `no test for the moment "${m}"`);
   const people = new Set(tests.map((t) => (t.who ?? "").trim().toLowerCase()).filter(Boolean));
   if (people.size < 2) gaps.push("only one person speaks: who else receives this, answers for it or gets told?");
   if (tests.length < MIN_TESTS) gaps.push(`${tests.length} tests, at least ${MIN_TESTS}`);
   if (!first?.length) gaps.push("first is empty: what must they see without scrolling?");
+  const plain = (s) => String(s ?? "").replace(/\s+/g, " ").trim().toLowerCase();
+  const seen = tests.flatMap((t) => t.steps.map((s) => plain(s.see))).filter(Boolean);
+  if (!(ask?.length >= 2)) gaps.push("ask has fewer than two: what would people worry about that the facts don't say?");
+  for (const { ask: what, page_says } of ask ?? []) {
+    const says = plain(page_says);
+    if (!says || !seen.some((s) => says.includes(s) || s.includes(says))) gaps.push(`no test sees what the page says for now about: ${what}`);
+  }
   if (!together) gaps.push("together is missing: which facts mislead when they stand alone? [] if none do");
   return gaps;
 }
@@ -484,7 +503,7 @@ async function main(args) {
     read(main), read(other), pressEverything(browser, url, main), keyboard(browser, url), shift(browser, url, main), reload(browser, url, main), enterKey(browser, url, main), firstView(browser, url, main, plan.first ?? []),
     ...plan.tests.map((t) => walk(browser, url, t, t.screen ?? main, shots, plan.together ?? [])),
   ]);
-  if (shots && tests.length) await sheet(browser, tests, main, `${shots}/states.png`);
+  if (shots && tests.length) await sheet(browser, readFileSync(`${shots}/${main}-first.png`).toString("base64"), tests, main, `${shots}/states.png`);
   const split = [...new Set(tests.flatMap((t) => t.apart))];
   tests.forEach((t) => (delete t.pictures, delete t.apart));
   await browser.close();

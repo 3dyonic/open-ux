@@ -40,6 +40,10 @@ TESTS = {
     "screen": "phone",
     "first": ["€39.90"],
     "together": [{"when": "€39.90", "also": "Total"}],
+    "ask": [
+        {"ask": "Is that the whole price?", "page_says": "€39.90"},
+        {"ask": "Is it free?", "page_says": "Total €39.90"},
+    ],
     "tests": [
         {"who": who, "when": when, "say": f"{who} {when}", "steps": steps}
         for who, when, steps in (
@@ -122,7 +126,7 @@ def test_look_passes_a_page_that_works_and_fails_one_that_does_not(tmp_path: Pat
     seen = asyncio.run(look(*_files(tmp_path, tests=far)))
     assert seen["not_in_first_view"] == ['"Free" is not on the screen']
     assert seen["failed_tests"][0]["test"] == "Cheap?"
-    assert len(seen["nobody_asks"]) == 5
+    assert len(seen["nobody_asks"]) == 6
     assert "delivery" in seen["torn_apart"][0]
 
 
@@ -131,18 +135,18 @@ def test_note_takes_sources_from_the_catalog_only(trial: TrialCatalog, tmp_path:
     page, tests = _files(tmp_path)
     qid = "pay_for_an_order.gift_message_asks"
     decided = [{"what": "The message is optional.", "id": qid}, {"what": "One page."}]
-    done = asyncio.run(note(trial, page=page, tests=tests, decided=decided, yours=["Gift wrap?"]))
+    done = asyncio.run(note(trial, page=page, tests=tests, decided=decided))
     assert done["ready"], done
     assert _sources(_lines(trial.questions[qid])[0]) in done["note"]
-    assert "- One page.\n" in done["note"] and "- Gift wrap?" in done["note"]
+    assert "- One page.\n" in done["note"] and "- Is it free? *For now" in done["note"]
     made_up = [{"what": "x", "id": "made.up"}]
-    assert not asyncio.run(note(trial, page=page, tests=tests, decided=made_up, yours=[]))["ready"]
+    assert not asyncio.run(note(trial, page=page, tests=tests, decided=made_up))["ready"]
 
 
 @needs_browser
 def test_note_waits_for_a_page_that_works(trial: TrialCatalog, tmp_path: Path) -> None:
     page, tests = _files(tmp_path, DEAD)
-    ask = {"page": page, "tests": tests, "decided": [{"what": "One page."}], "yours": []}
+    ask = {"page": page, "tests": tests, "decided": [{"what": "One page."}]}
     assert asyncio.run(note(trial, **ask))["open"] == ["nothing_happens"]
     why = {"nothing_happens": "Help needs your phone number."}
     done = asyncio.run(note(trial, **ask, explained=why))
