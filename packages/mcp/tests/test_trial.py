@@ -39,6 +39,7 @@ ORDER = [{"type": "Sam", "in": "Name"}, {"press": "Pay"}, {"see": "Thanks Sam"}]
 TESTS = {
     "screen": "phone",
     "first": ["€39.90"],
+    "together": [{"when": "€39.90", "also": "Total"}],
     "tests": [
         {"who": who, "when": when, "say": f"{who} {when}", "steps": steps}
         for who, when, steps in (
@@ -112,11 +113,17 @@ def test_look_passes_a_page_that_works_and_fails_one_that_does_not(tmp_path: Pat
     bad = asyncio.run(look(*_files(tmp_path, DEAD)))
     assert [row["problem"] for row in bad["problems"]] == ["nothing_happens"]
     lonely = [{"who": "buyer", "when": "before", "say": "Cheap?", "steps": [{"see": "€1"}]}]
-    far = {**TESTS, "tests": lonely, "first": ["Free"]}
+    far = {
+        "screen": "phone",
+        "tests": lonely,
+        "first": ["Free"],
+        "together": [{"when": "€39.90", "also": "delivery"}],
+    }
     seen = asyncio.run(look(*_files(tmp_path, tests=far)))
     assert seen["not_in_first_view"] == ['"Free" is not on the screen']
     assert seen["failed_tests"][0]["test"] == "Cheap?"
     assert len(seen["nobody_asks"]) == 5
+    assert "delivery" in seen["torn_apart"][0]
 
 
 @needs_browser

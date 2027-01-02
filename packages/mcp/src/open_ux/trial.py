@@ -39,17 +39,30 @@ WORRIES = (
     "comes up, in the fewest words. If only the client knows the answer, show the one that serves "
     "people best and ask the client about it in the note. Silence is the worst answer."
 )
-TESTS = (
-    "Write the tests before the page, to a file: {\"screen\": \"phone\" or \"desktop\", \"first\": "
-    "[...], \"tests\": [{\"who\": person, \"when\": \"before\", \"during\", \"wrong\" or \"after\", "
-    "\"say\": the worry in their words, \"steps\": [...]}]}. first: the two to five words or "
-    "numbers they must see without scrolling to know where they stand and everything that waits "
-    "for them, the nearest deadline included, and the buttons they act with. Steps, in the order a person goes: {\"see\": words, "
-    "\"near\": words}, {\"not_see\": words}, {\"press\": words on it}, {\"type\": text, \"in\": its "
-    "label}, {\"key\": \"Escape\"}, {\"reload\": true}, {\"wait\": ms}. At least one test does the "
-    "whole task to the end, one enters something wrong and recovers, and one reads on the last "
-    "screen what happens next."
-)
+TESTS = {
+    "do": "Write this to a file before you build the page. Words are matched as they show.",
+    "screen": "phone or desktop: what people mostly use",
+    "first": (
+        "Two to six words, numbers or buttons they must see without scrolling: where they stand, "
+        "everything that waits for them (nearest deadline first), and what they act with."
+    ),
+    "together": (
+        '[{"when": words, "also": [words, or other wording]}]. Go through the facts one by one: '
+        "which mislead on their own (a number that may change, a price without its fee, a failure "
+        "without its reason)? Wherever 'when' shows, drafts of messages too, 'also' has to be in "
+        "the same block."
+    ),
+    "tests": (
+        '[{"who": person, "when": "before" | "during" | "wrong" | "after", "say": the worry in '
+        'their words, "steps": [...]}]. One does the whole task, then waits or reloads, and sees '
+        "that the problem is gone for good. One enters something wrong and recovers. One reads on "
+        "the last screen what happens next."
+    ),
+    "steps": (
+        '{"see": words, "near": words}, {"not_see": words}, {"press": words on it}, {"type": text, '
+        '"in": its label}, {"key": "Escape"}, {"reload": true}, {"wait": ms}'
+    ),
+}
 HABITS = [
     "Every field costs people. Leave it out, or say next to it why you need it.",
     "After an action, say what happened, who was told and what comes next. Asked is not done.",
@@ -207,8 +220,11 @@ async def look(page: str, tests: str, pictures: str | None = None) -> dict[str, 
 
 
 def _open_problems(seen: dict[str, Any], explained: dict[str, str]) -> list[str]:
-    names = [*seen.get("nobody_asks", []), *seen.get("not_in_first_view", []), *(row["test"] for row in seen.get("failed_tests", []))]
-    names += [row["problem"] for row in seen.get("problems", [])]
+    names = [
+        *(row for key in ("nobody_asks", "not_in_first_view", "torn_apart") for row in seen.get(key, [])),
+        *(row["test"] for row in seen.get("failed_tests", [])),
+        *(row["problem"] for row in seen.get("problems", [])),
+    ]
     return [name for name in names if not explained.get(name, "").strip()]
 
 

@@ -159,6 +159,25 @@ const seek = (page, text, near) =>
     [text, near ?? null],
   );
 
+// Facts that belong together: wherever one shows, is the other in the same block?
+const apart = (page, pairs) =>
+  page.evaluate((pairs) => {
+    const norm = (s) => (s || "").replace(/[\s\u00a0]+/g, " ").replace(/[’‘]/g, "'").trim().toLowerCase();
+    const shown = (e) => e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && e.getClientRects().length;
+    const text = (e) => norm(e.matches?.("input,textarea") ? e.value : e.innerText);
+    const all = [...document.querySelectorAll("body *")].filter((e) => shown(e) && !e.matches("script,style,option"));
+    return pairs.flatMap(({ when, also }) => {
+      const hits = all.filter((e) => text(e).includes(norm(when)));
+      return hits.filter((e) => !hits.some((o) => o !== e && e.contains(o))).flatMap((e) => {
+        let box = e;
+        while (box.parentElement && box.parentElement !== document.body && box.parentElement.getBoundingClientRect().height <= 260) box = box.parentElement;
+        const near = text(box) + [...box.querySelectorAll("input,textarea")].map((x) => norm(x.value)).join(" ");
+        const words = [also].flat().map(norm);
+        return words.some((w) => near.includes(w)) ? [] : [`"${when}" shows without "${[also].flat()[0]}" in: ${text(box).slice(0, 90)}`];
+      });
+    });
+  }, pairs);
+
 async function open(browser, url, size) {
   const page = await browser.newPage({ viewport: SIZES[size], hasTouch: size === "phone", reducedMotion: "reduce" });
   page.errors = [];
@@ -226,7 +245,7 @@ const STEPS = {
   },
 };
 
-async function walk(browser, url, test, size, shoot) {
+async function walk(browser, url, test, size, shoot, pairs) {
   const page = await open(browser, url, size);
   const cost = { size, seconds: 0, presses: 0, keys: 0, add(s) { this.seconds += s; } };
   const out = { test: test.say, pictures: [] };
@@ -246,6 +265,7 @@ async function walk(browser, url, test, size, shoot) {
     }
   }
   if (!out.failed && page.errors.length) out.failed = `script error: ${page.errors[0]}`;
+  out.apart = await apart(page, pairs).catch(() => []);
   if (shoot && (cost.presses || cost.keys)) await keep("at the end");
   if (cost.presses || cost.keys) out.effort = { seconds: Math.round(cost.seconds), presses: cost.presses, typed: cost.keys };
   await page.close();
@@ -421,12 +441,13 @@ async function sheet(browser, tests, size, path) {
 }
 
 // Which people and moments no test speaks for.
-function uncovered({ first, tests }) {
+function uncovered({ first, together, tests }) {
   const gaps = MOMENTS.filter((m) => !tests.some((t) => t.when === m)).map((m) => `no test for the moment "${m}"`);
   const people = new Set(tests.map((t) => (t.who ?? "").trim().toLowerCase()).filter(Boolean));
   if (people.size < 2) gaps.push("only one person speaks: who else receives this, answers for it or gets told?");
   if (tests.length < MIN_TESTS) gaps.push(`${tests.length} tests, at least ${MIN_TESTS}`);
   if (!first?.length) gaps.push("first is empty: what must they see without scrolling?");
+  if (!together) gaps.push("together is missing: which facts mislead when they stand alone? [] if none do");
   return gaps;
 }
 
@@ -461,10 +482,11 @@ async function main(args) {
   };
   const [a, b, pressed, keys, moved, lost, enter, missing, ...tests] = await Promise.all([
     read(main), read(other), pressEverything(browser, url, main), keyboard(browser, url), shift(browser, url, main), reload(browser, url, main), enterKey(browser, url, main), firstView(browser, url, main, plan.first ?? []),
-    ...plan.tests.map((t) => walk(browser, url, t, t.screen ?? main, shots)),
+    ...plan.tests.map((t) => walk(browser, url, t, t.screen ?? main, shots, plan.together ?? [])),
   ]);
   if (shots && tests.length) await sheet(browser, tests, main, `${shots}/states.png`);
-  tests.forEach((t) => delete t.pictures);
+  const split = [...new Set(tests.flatMap((t) => t.apart))];
+  tests.forEach((t) => (delete t.pictures, delete t.apart));
   await browser.close();
   server.close();
   const problems = [];
@@ -477,8 +499,8 @@ async function main(args) {
     }
   const failed = tests.filter((t) => t.failed);
   const gaps = uncovered(plan);
-  const ok = !failed.length && !problems.length && !gaps.length && !missing.length;
-  console.log(JSON.stringify({ ok, ...(gaps.length && { nobody_asks: gaps }), ...(missing.length && { not_in_first_view: missing }), failed_tests: failed, problems, passed: tests.filter((t) => !t.failed).map((t) => (t.effort ? `${t.test} (${t.effort.presses} presses, ${t.effort.typed} characters, about ${t.effort.seconds} s)` : t.test)), size: { [main]: { screens_long: a.screens, fields: a.fields }, [other]: { screens_long: b.screens } }, pressed: `${pressed.pressed} of ${pressed.of} buttons` }, null, 1));
+  const ok = !failed.length && !problems.length && !gaps.length && !missing.length && !split.length;
+  console.log(JSON.stringify({ ok, ...(gaps.length && { nobody_asks: gaps }), ...(missing.length && { not_in_first_view: missing }), ...(split.length && { torn_apart: split.slice(0, 8) }), failed_tests: failed, problems, passed: tests.filter((t) => !t.failed).map((t) => (t.effort ? `${t.test} (${t.effort.presses} presses, ${t.effort.typed} characters, about ${t.effort.seconds} s)` : t.test)), size: { [main]: { screens_long: a.screens, fields: a.fields }, [other]: { screens_long: b.screens } }, pressed: `${pressed.pressed} of ${pressed.of} buttons` }, null, 1));
   process.exit(ok ? 0 : 1);
 }
 main(process.argv.slice(2)).catch((e) => (console.error(String(e.message ?? e)), process.exit(2)));
