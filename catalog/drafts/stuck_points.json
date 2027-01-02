@@ -1,0 +1,1447 @@
+{
+ "stuck_points": [
+  {
+   "id": "find_a_product.cant_compare_products_list",
+   "job": "find_a_product",
+   "text": "They can't compare products in the list",
+   "questions": [
+    "find_a_product.product_card_list_say"
+   ]
+  },
+  {
+   "id": "find_a_product.list_never_seems_end",
+   "job": "find_a_product",
+   "text": "The list never seems to end",
+   "questions": [
+    "find_a_product.long_product_list_go"
+   ]
+  },
+  {
+   "id": "find_a_product.cant_narrow_list_down",
+   "job": "find_a_product",
+   "text": "They can't narrow the list down",
+   "questions": [
+    "find_a_product.reach_every_product",
+    "find_a_product.filtered_list_show",
+    "find_a_product.order_results_come_say_why"
+   ]
+  },
+  {
+   "id": "find_a_product.search_doesnt_help_them",
+   "job": "find_a_product",
+   "text": "Search doesn't help them",
+   "questions": [
+    "find_a_product.helps_while_someone_types_search",
+    "find_a_product.someone_see_nothing_matches",
+    "find_a_product.there_shopping_chat_answer"
+   ]
+  },
+  {
+   "id": "find_a_product.something_slows_them_down_covers_page",
+   "job": "find_a_product",
+   "text": "Something slows them down or covers the page",
+   "questions": [
+    "find_a_product.show_picks_made_one_person",
+    "find_a_product.cover_shop_page_arrive",
+    "find_a_product.fast_shop_page_show_its"
+   ]
+  },
+  {
+   "id": "find_a_product.home_doesnt_say_matters",
+   "job": "find_a_product",
+   "text": "Home doesn't say what matters",
+   "questions": [
+    "find_a_product.gets_top_spot_home"
+   ]
+  },
+  {
+   "id": "judge_a_product.want_sold_out",
+   "job": "judge_a_product",
+   "text": "What they want is sold out",
+   "questions": [
+    "judge_a_product.someone_see_whole_product_sold",
+    "judge_a_product.happens_one_option_out_such",
+    "judge_a_product.changes_someone_picks_another_version"
+   ]
+  },
+  {
+   "id": "judge_a_product.know_when_arrives",
+   "job": "judge_a_product",
+   "text": "They don't know when or how it arrives",
+   "questions": [
+    "judge_a_product.learn_delivery_costs_long_takes",
+    "judge_a_product.say_about_shipping_order_taken",
+    "judge_a_product.store_pickup_show_up"
+   ]
+  },
+  {
+   "id": "judge_a_product.cant_tell_if_its_right_them",
+   "job": "judge_a_product",
+   "text": "They can't tell if it's right for them",
+   "questions": [
+    "judge_a_product.product_page_say_before_anything",
+    "judge_a_product.extra_products_get_offered",
+    "judge_a_product.compare_products",
+    "judge_a_product.keep_product_later",
+    "judge_a_product.product_gallery_show"
+   ]
+  },
+  {
+   "id": "judge_a_product.know_which_size_fits",
+   "job": "judge_a_product",
+   "text": "They don't know which size fits",
+   "questions": [
+    "judge_a_product.someone_know_size"
+   ]
+  },
+  {
+   "id": "judge_a_product.trust_reviews",
+   "job": "judge_a_product",
+   "text": "They don't trust the reviews",
+   "questions": [
+    "judge_a_product.reviews_see"
+   ]
+  },
+  {
+   "id": "trust_the_price.cost_higher_than_expected",
+   "job": "trust_the_price",
+   "text": "The cost is higher than they expected",
+   "questions": [
+    "trust_the_price.total_cart_show",
+    "trust_the_price.charges_belong_price_see",
+    "trust_the_price.say_theres_minimum_order_free"
+   ]
+  },
+  {
+   "id": "trust_the_price.feel_pushed_tricked",
+   "job": "trust_the_price",
+   "text": "They feel pushed or tricked",
+   "questions": [
+    "trust_the_price.paid_extras_off_start",
+    "trust_the_price.use_wallet_details_marketing",
+    "trust_the_price.product_page_show_countdown_others",
+    "trust_the_price.see_buying"
+   ]
+  },
+  {
+   "id": "trust_the_price.cant_work_out_price_discount",
+   "job": "trust_the_price",
+   "text": "They can't work out a price or a discount",
+   "questions": [
+    "trust_the_price.discount_code_go",
+    "trust_the_price.show_old_price_next_sale",
+    "trust_the_price.price_shows_total_depends_amount",
+    "trust_the_price.shop_handle_currencies_its_other",
+    "trust_the_price.discount_show_cart"
+   ]
+  },
+  {
+   "id": "pay_for_an_order.have_make_an_account_buy",
+   "job": "pay_for_an_order",
+   "text": "They have to make an account to buy",
+   "questions": [
+    "pay_for_an_order.need_account_buy"
+   ]
+  },
+  {
+   "id": "pay_for_an_order.cart_hard_keep_change",
+   "job": "pay_for_an_order",
+   "text": "The cart is hard to keep or change",
+   "questions": [
+    "pay_for_an_order.happens_after_add_cart",
+    "pay_for_an_order.long_cart_stay_filled",
+    "pay_for_an_order.still_change_payment_page",
+    "pay_for_an_order.gifts_work",
+    "pay_for_an_order.item_cart_sells_out_changes"
+   ]
+  },
+  {
+   "id": "pay_for_an_order.know_happens_when_press_pay",
+   "job": "pay_for_an_order",
+   "text": "They don't know what happens when they press Pay",
+   "questions": [
+    "pay_for_an_order.check_before_pay",
+    "pay_for_an_order.button_charges_them_say"
+   ]
+  },
+  {
+   "id": "pay_for_an_order.paying_hard_feels_unsafe",
+   "job": "pay_for_an_order",
+   "text": "Paying is hard or feels unsafe",
+   "questions": [
+    "pay_for_an_order.ways_pay_offer",
+    "pay_for_an_order.wallet_button_go",
+    "pay_for_an_order.say_payment_fails",
+    "pay_for_an_order.show_paying_safe"
+   ]
+  },
+  {
+   "id": "pay_for_an_order.see_will_pay_every_month",
+   "job": "pay_for_an_order",
+   "text": "They don't see they will pay every month",
+   "questions": [
+    "pay_for_an_order.show_price_paid_every_month"
+   ]
+  },
+  {
+   "id": "follow_or_return_an_order.after_paying_hear_nothing",
+   "job": "follow_or_return_an_order",
+   "text": "After paying, they hear nothing",
+   "questions": [
+    "follow_or_return_an_order.someone_see_right_after_paying",
+    "follow_or_return_an_order.help",
+    "follow_or_return_an_order.see_while_order_its_way",
+    "follow_or_return_an_order.tells_buyer_order_late"
+   ]
+  },
+  {
+   "id": "follow_or_return_an_order.cant_cancel_send_back",
+   "job": "follow_or_return_an_order",
+   "text": "They can't cancel or send it back",
+   "questions": [
+    "follow_or_return_an_order.learn_cancel_return",
+    "follow_or_return_an_order.cancel",
+    "follow_or_return_an_order.someone_ask_send_something_back",
+    "follow_or_return_an_order.shows_while_return_being_handled"
+   ]
+  },
+  {
+   "id": "set_up_a_workspace.its_empty_know_start",
+   "job": "set_up_a_workspace",
+   "text": "It's empty and they don't know how to start",
+   "questions": [
+    "set_up_a_workspace.ask_before_use_product",
+    "set_up_a_workspace.shows_nothing_been_created_yet",
+    "set_up_a_workspace.tip_about_feature_show"
+   ]
+  },
+  {
+   "id": "set_up_a_workspace.bringing_people_data_hard",
+   "job": "set_up_a_workspace",
+   "text": "Bringing in people and data is hard",
+   "questions": [
+    "set_up_a_workspace.happens_bring_file",
+    "set_up_a_workspace.invite_need",
+    "set_up_a_workspace.try_new_subscription_price"
+   ]
+  },
+  {
+   "id": "find_my_work.get_too_many_messages",
+   "job": "find_my_work",
+   "text": "They get too many messages",
+   "questions": [
+    "find_my_work.work_waits_someone_go",
+    "find_my_work.notify_about"
+   ]
+  },
+  {
+   "id": "find_my_work.cant_find_one_need",
+   "job": "find_my_work",
+   "text": "They can't find the one they need",
+   "questions": [
+    "find_my_work.much_filtering_list_need",
+    "find_my_work.find_one_item_name",
+    "find_my_work.columns_show_table"
+   ]
+  },
+  {
+   "id": "find_my_work.set_up_same_filters_every_time",
+   "job": "find_my_work",
+   "text": "They set up the same filters every time",
+   "questions": [
+    "find_my_work.keep_filtered_list"
+   ]
+  },
+  {
+   "id": "find_my_work.daily_work_takes_too_many_steps",
+   "job": "find_my_work",
+   "text": "Daily work takes too many steps",
+   "questions": [
+    "find_my_work.offer_keyboard_shortcuts"
+   ]
+  },
+  {
+   "id": "find_my_work.home_doesnt_show_needs_them",
+   "job": "find_my_work",
+   "text": "Home doesn't show what needs them",
+   "questions": [
+    "find_my_work.home_lead"
+   ]
+  },
+  {
+   "id": "work_on_a_record.editing_record_hard",
+   "job": "work_on_a_record",
+   "text": "Editing a record is hard",
+   "questions": [
+    "work_on_a_record.edit_record",
+    "work_on_a_record.change_one_small_value"
+   ]
+  },
+  {
+   "id": "work_on_a_record.know_if_their_change_went_through",
+   "job": "work_on_a_record",
+   "text": "They don't know if their change went through",
+   "questions": [
+    "work_on_a_record.form_record_save_itself_button",
+    "work_on_a_record.changed_shared_record",
+    "work_on_a_record.shows_one_part_page_cant",
+    "work_on_a_record.shows_while_something_long_runs"
+   ]
+  },
+  {
+   "id": "work_on_a_record.theyre_afraid_mistake_cant_take_back",
+   "job": "work_on_a_record",
+   "text": "They're afraid of a mistake they can't take back",
+   "questions": [
+    "work_on_a_record.leave_record_unsaved_changes",
+    "work_on_a_record.ask_before_changing_record_offer"
+   ]
+  },
+  {
+   "id": "work_on_a_record.have_decide_without_facts",
+   "job": "work_on_a_record",
+   "text": "They have to decide without the facts",
+   "questions": [
+    "work_on_a_record.request_approval_show",
+    "work_on_a_record.item_queue"
+   ]
+  },
+  {
+   "id": "work_on_a_record.change_many_things_at_once",
+   "job": "work_on_a_record",
+   "text": "They change many things at once",
+   "questions": [
+    "work_on_a_record.select_many_items",
+    "work_on_a_record.happens_before_many_records_change"
+   ]
+  },
+  {
+   "id": "see_how_things_stand.numbers_help_them_decide",
+   "job": "see_how_things_stand",
+   "text": "The numbers don't help them decide",
+   "questions": [
+    "see_how_things_stand.goes_top_dashboard",
+    "see_how_things_stand.number_dashboard_lead",
+    "see_how_things_stand.pages_dates_filters_change",
+    "see_how_things_stand.know_data_comes_old"
+   ]
+  },
+  {
+   "id": "see_how_things_stand.need_numbers_somewhere_else",
+   "job": "see_how_things_stand",
+   "text": "They need the numbers somewhere else",
+   "questions": [
+    "see_how_things_stand.export_include",
+    "see_how_things_stand.reports_reach_email"
+   ]
+  },
+  {
+   "id": "run_the_account.know_who_may_do",
+   "job": "run_the_account",
+   "text": "They don't know who may do what",
+   "questions": [
+    "run_the_account.someone_see_cant_change_setting",
+    "run_the_account.role_new_person_get",
+    "run_the_account.many_owners_team_account_have",
+    "run_the_account.happens_someones_work_removed"
+   ]
+  },
+  {
+   "id": "run_the_account.cant_find_setting_happened",
+   "job": "run_the_account",
+   "text": "They can't find a setting or what happened",
+   "questions": [
+    "run_the_account.personal_settings_go",
+    "run_the_account.ask_someone_makes_key",
+    "run_the_account.did_account",
+    "run_the_account.sign_out_lost_device"
+   ]
+  },
+  {
+   "id": "run_the_account.plan_bill_surprises_them",
+   "job": "run_the_account",
+   "text": "The plan or the bill surprises them",
+   "questions": [
+    "run_the_account.see_before_move_smaller_plan",
+    "run_the_account.warn_use_near_its_limit",
+    "run_the_account.take_data_out"
+   ]
+  },
+  {
+   "id": "compose_a_data_display.know_if_should_be_chart",
+   "job": "compose_a_data_display",
+   "text": "They don't know if it should be a chart",
+   "questions": [
+    "compose_a_data_display.need_chart_all",
+    "compose_a_data_display.chart_title_time_unit_sentence",
+    "compose_a_data_display.many_lines_slices_segments_fit"
+   ]
+  },
+  {
+   "id": "compose_a_data_display.cant_tell_parts_chart_apart",
+   "job": "compose_a_data_display",
+   "text": "They can't tell the parts of a chart apart",
+   "questions": [
+    "compose_a_data_display.tell_parts_chart_apart",
+    "compose_a_data_display.colors_chart_use",
+    "compose_a_data_display.tells_lines_areas_apart_besides",
+    "compose_a_data_display.category_names_long"
+   ]
+  },
+  {
+   "id": "compose_a_data_display.cant_read_real_values",
+   "job": "compose_a_data_display",
+   "text": "They can't read the real values",
+   "questions": [
+    "compose_a_data_display.bar_axis_start",
+    "compose_a_data_display.read_exact_values",
+    "compose_a_data_display.stacked_bars_add_up_100"
+   ]
+  },
+  {
+   "id": "compose_a_data_display.map_doesnt_help_them",
+   "job": "compose_a_data_display",
+   "text": "The map doesn't help them",
+   "questions": [
+    "compose_a_data_display.map_enough_itself",
+    "compose_a_data_display.happens_someone_picks_place_map"
+   ]
+  },
+  {
+   "id": "compose_a_data_display.data_private",
+   "job": "compose_a_data_display",
+   "text": "The data is private",
+   "questions": [
+    "compose_a_data_display.deal_privacy_security_data_product"
+   ]
+  },
+  {
+   "id": "allow_access_and_alerts.app_asks_too_much",
+   "job": "allow_access_and_alerts",
+   "text": "The app asks for too much",
+   "questions": [
+    "allow_access_and_alerts.ask_access_camera_contacts_location",
+    "allow_access_and_alerts.exact_location_ask",
+    "allow_access_and_alerts.give_photo",
+    "allow_access_and_alerts.happens_someone_says_no_access",
+    "allow_access_and_alerts.protect_payments_private_information"
+   ]
+  },
+  {
+   "id": "allow_access_and_alerts.phone_wont_stop_buzzing",
+   "job": "allow_access_and_alerts",
+   "text": "The phone won't stop buzzing",
+   "questions": [
+    "allow_access_and_alerts.ask_send_notifications",
+    "allow_access_and_alerts.notification_about",
+    "allow_access_and_alerts.control_notifications"
+   ]
+  },
+  {
+   "id": "fit_the_phone.app_ignores_set_up_their_phone",
+   "job": "fit_the_phone",
+   "text": "The app ignores how they set up their phone",
+   "questions": [
+    "fit_the_phone.light_dark",
+    "fit_the_phone.happens_someone_uses_larger_text",
+    "fit_the_phone.screen_reader_say",
+    "fit_the_phone.run_download_background",
+    "fit_the_phone.phone_buzz"
+   ]
+  },
+  {
+   "id": "fit_the_phone.doesnt_fit_their_screen",
+   "job": "fit_the_phone",
+   "text": "It doesn't fit their screen",
+   "questions": [
+    "fit_the_phone.search_box_go_phone",
+    "fit_the_phone.changes_wide_folding_screen"
+   ]
+  },
+  {
+   "id": "get_around_on_a_phone.get_lost_app",
+   "job": "get_around_on_a_phone",
+   "text": "They get lost in the app",
+   "questions": [
+    "get_around_on_a_phone.main_places_go_phone",
+    "get_around_on_a_phone.back",
+    "get_around_on_a_phone.link_into_app_open",
+    "get_around_on_a_phone.share_open"
+   ]
+  },
+  {
+   "id": "get_around_on_a_phone.small_screen_hides_need",
+   "job": "get_around_on_a_phone",
+   "text": "The small screen hides what they need",
+   "questions": [
+    "get_around_on_a_phone.shows_someone_taps_search_box",
+    "get_around_on_a_phone.leave_out_phone",
+    "get_around_on_a_phone.work_upright_sideways"
+   ]
+  },
+  {
+   "id": "pay_in_the_app.understand_theyre_offered",
+   "job": "pay_in_the_app",
+   "text": "They don't understand what they're offered",
+   "questions": [
+    "pay_in_the_app.see_before_subscribe",
+    "pay_in_the_app.often_show_offer",
+    "pay_in_the_app.way_pay_comes_first_app",
+    "pay_in_the_app.ad_show"
+   ]
+  },
+  {
+   "id": "pay_in_the_app.cant_stop_paying_get_back_bought",
+   "job": "pay_in_the_app",
+   "text": "They can't stop paying or get back what they bought",
+   "questions": [
+    "pay_in_the_app.stop_subscription",
+    "pay_in_the_app.happens_price_goes_up",
+    "pay_in_the_app.get_back_already_bought"
+   ]
+  },
+  {
+   "id": "see_it_without_opening.check_often_hidden_old",
+   "job": "see_it_without_opening",
+   "text": "What they check often is hidden or old",
+   "questions": [
+    "see_it_without_opening.widget",
+    "see_it_without_opening.widget_stay_true",
+    "see_it_without_opening.many_shortcuts_sit_app_icon"
+   ]
+  },
+  {
+   "id": "see_it_without_opening.others_can_see_should_be_private",
+   "job": "see_it_without_opening",
+   "text": "Others can see what should be private",
+   "questions": [
+    "see_it_without_opening.shows_locked_phone_private_message",
+    "see_it_without_opening.use_live_update_lock_screen"
+   ]
+  },
+  {
+   "id": "start_using_an_app.opening_app_signing_slow",
+   "job": "start_using_an_app",
+   "text": "Opening the app or signing in is slow",
+   "questions": [
+    "start_using_an_app.first_thing_see",
+    "start_using_an_app.sign_phone"
+   ]
+  },
+  {
+   "id": "start_using_an_app.first_visit_asks_too_much",
+   "job": "start_using_an_app",
+   "text": "The first visit asks too much",
+   "questions": [
+    "start_using_an_app.first_screen_ask",
+    "start_using_an_app.ask_account",
+    "start_using_an_app.ask_sign_up_app",
+    "start_using_an_app.show_intro",
+    "start_using_an_app.ask_set_app_up_someone",
+    "start_using_an_app.setup_takes_several_screens"
+   ]
+  },
+  {
+   "id": "stop_and_come_back.get_interrupted_lose_their_place",
+   "job": "stop_and_come_back",
+   "text": "They get interrupted and lose their place",
+   "questions": [
+    "stop_and_come_back.find_come_back_call_another",
+    "stop_and_come_back.carries_over_new_phone"
+   ]
+  },
+  {
+   "id": "stop_and_come_back.connection_drops_something_fails",
+   "job": "stop_and_come_back",
+   "text": "The connection drops or something fails",
+   "questions": [
+    "stop_and_come_back.works_connection_drops",
+    "stop_and_come_back.loading_show_app",
+    "stop_and_come_back.error_say_app"
+   ]
+  },
+  {
+   "id": "stop_and_come_back.delete_something_by_mistake_app",
+   "job": "stop_and_come_back",
+   "text": "They delete something by mistake in the app",
+   "questions": [
+    "stop_and_come_back.happens_after_someone_deletes_something"
+   ]
+  },
+  {
+   "id": "stop_and_come_back.app_interrupts_them_itself",
+   "job": "stop_and_come_back",
+   "text": "The app interrupts them for itself",
+   "questions": [
+    "stop_and_come_back.make_update",
+    "stop_and_come_back.ask_rating_install"
+   ]
+  },
+  {
+   "id": "stop_and_come_back.cant_leave",
+   "job": "stop_and_come_back",
+   "text": "They can't leave",
+   "questions": [
+    "stop_and_come_back.delete_account"
+   ]
+  },
+  {
+   "id": "tap_and_type.small_things_are_hard_press",
+   "job": "tap_and_type",
+   "text": "Small things are hard to press",
+   "questions": [
+    "tap_and_type.big_thing_tap",
+    "tap_and_type.else_works_besides_swipe_pinch"
+   ]
+  },
+  {
+   "id": "tap_and_type.typing_phone_slow",
+   "job": "tap_and_type",
+   "text": "Typing on a phone is slow",
+   "questions": [
+    "tap_and_type.keyboard_opens",
+    "tap_and_type.enter_code_text_message",
+    "tap_and_type.save_typing_phone"
+   ]
+  },
+  {
+   "id": "keep_only_what_helps.page_says_too_much",
+   "job": "keep_only_what_helps",
+   "text": "The page says too much",
+   "questions": [
+    "keep_only_what_helps.stays_page_goes",
+    "keep_only_what_helps.say_twice"
+   ]
+  },
+  {
+   "id": "keep_only_what_helps.we_have_no_proof_we_say",
+   "job": "keep_only_what_helps",
+   "text": "We have no proof for what we say",
+   "questions": [
+    "keep_only_what_helps.have_no_proof_claim_review"
+   ]
+  },
+  {
+   "id": "ask_for_something.know_ask_ai",
+   "job": "ask_for_something",
+   "text": "They don't know what to ask the AI",
+   "questions": [
+    "ask_for_something.someone_see_before_first_question",
+    "ask_for_something.happens_ai_cant_handle_request",
+    "ask_for_something.suggested_answers_look",
+    "ask_for_something.first_things_try_ai"
+   ]
+  },
+  {
+   "id": "ask_for_something.ai_doesnt_understand_want",
+   "job": "ask_for_something",
+   "text": "The AI doesn't understand what they want",
+   "questions": [
+    "ask_for_something.happens_request_vague"
+   ]
+  },
+  {
+   "id": "ask_for_something.typing_an_ai_slower_than_pressing_button",
+   "job": "ask_for_something",
+   "text": "Typing to an AI is slower than pressing a button",
+   "questions": [
+    "ask_for_something.chat"
+   ]
+  },
+  {
+   "id": "trust_the_answer.cant_check_if_ai_right",
+   "job": "trust_the_answer",
+   "text": "They can't check if the AI is right",
+   "questions": [
+    "trust_the_answer.check_ai_answer",
+    "trust_the_answer.show_ai_wrong",
+    "trust_the_answer.learn_why_ai_gave_result",
+    "trust_the_answer.change_made_ai_count"
+   ]
+  },
+  {
+   "id": "trust_the_answer.know_its_ai",
+   "job": "trust_the_answer",
+   "text": "They don't know it's AI",
+   "questions": [
+    "trust_the_answer.know_talking_ai",
+    "trust_the_answer.mark_content_came_ai",
+    "trust_the_answer.whose_name_change_made_ai"
+   ]
+  },
+  {
+   "id": "trust_the_answer.save_cancel_move_around_an_ai_tool",
+   "job": "trust_the_answer",
+   "text": "Save and Cancel move around in an AI tool",
+   "questions": [
+    "trust_the_answer.shared_actions_such_as_save"
+   ]
+  },
+  {
+   "id": "put_ai_where_it_helps.nobody_needs_ai_here",
+   "job": "put_ai_where_it_helps",
+   "text": "Nobody needs AI here",
+   "questions": [
+    "put_ai_where_it_helps.need_ai"
+   ]
+  },
+  {
+   "id": "put_ai_where_it_helps.ai_gets_way",
+   "job": "put_ai_where_it_helps",
+   "text": "The AI gets in the way",
+   "questions": [
+    "put_ai_where_it_helps.suggestion_show_while_someone_types",
+    "put_ai_where_it_helps.switch_off_ai_help_shows",
+    "put_ai_where_it_helps.tip_about_ai_feature_show"
+   ]
+  },
+  {
+   "id": "let_it_work.ai_works_know_its_doing",
+   "job": "let_it_work",
+   "text": "The AI works and they don't know what it's doing",
+   "questions": [
+    "let_it_work.shows_while_ai_works_answer",
+    "let_it_work.type_while_ai_works_offers",
+    "let_it_work.follow_longer_work_ai_agent",
+    "let_it_work.happens_ai_work_fails",
+    "let_it_work.screen_reader_hear_ai"
+   ]
+  },
+  {
+   "id": "let_it_work.cant_stop_correct_ai",
+   "job": "let_it_work",
+   "text": "They can't stop or correct the AI",
+   "questions": [
+    "let_it_work.stop_ai",
+    "let_it_work.correct_ai_without_stopping",
+    "let_it_work.cancel_steps_already_under_way"
+   ]
+  },
+  {
+   "id": "leave_it_running.ai_works_while_nobody_watches",
+   "job": "leave_it_running",
+   "text": "The AI works while nobody watches",
+   "questions": [
+    "leave_it_running.see_ai_tasks_run_themselves",
+    "leave_it_running.stays_behind_after_ai_run",
+    "leave_it_running.updates_running_work_reach"
+   ]
+  },
+  {
+   "id": "decide_what_it_may_do.ai_does_things_without_asking",
+   "job": "decide_what_it_may_do",
+   "text": "The AI does things without asking",
+   "questions": [
+    "decide_what_it_may_do.ai_have_ask_first",
+    "decide_what_it_may_do.ais_request_yes_show",
+    "decide_what_it_may_do.far_one_yes_go",
+    "decide_what_it_may_do.nobody_answers_ais_request"
+   ]
+  },
+  {
+   "id": "decide_what_it_may_do.ai_can_reach_too_much",
+   "job": "decide_what_it_may_do",
+   "text": "The AI can reach too much",
+   "questions": [
+    "decide_what_it_may_do.ai_reach",
+    "decide_what_it_may_do.see_remove_apps_reach_data",
+    "decide_what_it_may_do.make_ai_change_something"
+   ]
+  },
+  {
+   "id": "fix_what_it_did.ais_answer_nearly_right",
+   "job": "fix_what_it_did",
+   "text": "The AI's answer is nearly right",
+   "questions": [
+    "fix_what_it_did.fix_ai_result_nearly_right",
+    "fix_what_it_did.happens_someone_changes_value_ai",
+    "fix_what_it_did.say_ai_answer_was_good",
+    "fix_what_it_did.try_again_first_answer"
+   ]
+  },
+  {
+   "id": "fix_what_it_did.want_undo_ai_did",
+   "job": "fix_what_it_did",
+   "text": "They want to undo what the AI did",
+   "questions": [
+    "fix_what_it_did.undo_ai_did"
+   ]
+  },
+  {
+   "id": "fix_what_it_did.ai_cant_help_need_person",
+   "job": "fix_what_it_did",
+   "text": "The AI can't help and they need a person",
+   "questions": [
+    "fix_what_it_did.reach_human_bot"
+   ]
+  },
+  {
+   "id": "control_what_it_keeps.ai_knows_keeps_too_much_about_them",
+   "job": "control_what_it_keeps",
+   "text": "The AI knows or keeps too much about them",
+   "questions": [
+    "control_what_it_keeps.say_before_ai_collects_peoples",
+    "control_what_it_keeps.know_ai_used_something_before",
+    "control_what_it_keeps.much_choose_ai_see",
+    "control_what_it_keeps.happens_start_long_chat",
+    "control_what_it_keeps.say_delete_something"
+   ]
+  },
+  {
+   "id": "control_what_it_keeps.hit_limit_without_warning",
+   "job": "control_what_it_keeps",
+   "text": "They hit a limit without warning",
+   "questions": [
+    "control_what_it_keeps.warn_ai_plan_running_out"
+   ]
+  },
+  {
+   "id": "arrive_on_the_page.page_isnt_were_promised",
+   "job": "arrive_on_the_page",
+   "text": "The page isn't what they were promised",
+   "questions": [
+    "arrive_on_the_page.someone_came_ad_see_first",
+    "arrive_on_the_page.page_called_browser_search"
+   ]
+  },
+  {
+   "id": "arrive_on_the_page.something_slows_them_down_stands_way",
+   "job": "arrive_on_the_page",
+   "text": "Something slows them down or stands in the way",
+   "questions": [
+    "arrive_on_the_page.marketing_page_show_offers_newsletter",
+    "arrive_on_the_page.language_visitor_site_get",
+    "arrive_on_the_page.fast_top_marketing_page_show"
+   ]
+  },
+  {
+   "id": "understand_the_offer.get_who_its",
+   "job": "understand_the_offer",
+   "text": "They don't get what it is or who it's for",
+   "questions": [
+    "understand_the_offer.top_page_say",
+    "understand_the_offer.text_about",
+    "understand_the_offer.photos_use"
+   ]
+  },
+  {
+   "id": "believe_the_claims.believe_we_say",
+   "job": "believe_the_claims",
+   "text": "They don't believe what we say",
+   "questions": [
+    "believe_the_claims.make_claim",
+    "believe_the_claims.makes_customer_quote_believable",
+    "believe_the_claims.person_praises_was_paid_works",
+    "believe_the_claims.show_customer_partner_logos",
+    "believe_the_claims.compare_ourselves_someone_else"
+   ]
+  },
+  {
+   "id": "believe_the_claims.know_who_behind",
+   "job": "believe_the_claims",
+   "text": "They don't know who is behind it",
+   "questions": [
+    "believe_the_claims.know_behind_site",
+    "believe_the_claims.marketing_page_end"
+   ]
+  },
+  {
+   "id": "compare_plans_and_prices.cant_tell_plans_apart",
+   "job": "compare_plans_and_prices",
+   "text": "They can't tell the plans apart",
+   "questions": [
+    "compare_plans_and_prices.many_plans_sit_side_side"
+   ]
+  },
+  {
+   "id": "compare_plans_and_prices.real_price_hidden",
+   "job": "compare_plans_and_prices",
+   "text": "The real price is hidden",
+   "questions": [
+    "compare_plans_and_prices.price_plan_say",
+    "compare_plans_and_prices.price_depends_customer",
+    "compare_plans_and_prices.put_deadline_plan_price"
+   ]
+  },
+  {
+   "id": "take_the_next_step.know_do_next",
+   "job": "take_the_next_step",
+   "text": "They don't know what to do next",
+   "questions": [
+    "take_the_next_step.many_main_calls_action_page",
+    "take_the_next_step.main_button_say",
+    "take_the_next_step.take_out_checkout"
+   ]
+  },
+  {
+   "id": "take_the_next_step.form_puts_them_off",
+   "job": "take_the_next_step",
+   "text": "The form puts them off",
+   "questions": [
+    "take_the_next_step.ask_contact_demo_newsletter_form",
+    "take_the_next_step.reach",
+    "take_the_next_step.shows_after_someone_sends_form"
+   ]
+  },
+  {
+   "id": "recognise_the_brand.looks_like_everyone_else",
+   "job": "recognise_the_brand",
+   "text": "It looks like everyone else",
+   "questions": [
+    "recognise_the_brand.keep_pictures_drawings_consistent",
+    "recognise_the_brand.makes_unmistakably_one_brand"
+   ]
+  },
+  {
+   "id": "recognise_the_brand.sounds_different_every_page",
+   "job": "recognise_the_brand",
+   "text": "It sounds different on every page",
+   "questions": [
+    "recognise_the_brand.words_use",
+    "recognise_the_brand.voice_change_page_page"
+   ]
+  },
+  {
+   "id": "remember_the_experience.effects_hide_message",
+   "job": "remember_the_experience",
+   "text": "The effects hide the message",
+   "questions": [
+    "remember_the_experience.something_page_move",
+    "remember_the_experience.stop_things_move",
+    "remember_the_experience.read_text_top_picture",
+    "remember_the_experience.product_video_show_first"
+   ]
+  },
+  {
+   "id": "remember_the_experience.leave_remember_nothing",
+   "job": "remember_the_experience",
+   "text": "They leave and remember nothing",
+   "questions": [
+    "remember_the_experience.promise_ask_act"
+   ]
+  },
+  {
+   "id": "say_yes_or_no.saying_no_harder_than_saying_yes",
+   "job": "say_yes_or_no",
+   "text": "Saying no is harder than saying yes",
+   "questions": [
+    "say_yes_or_no.cookie_message_offer",
+    "say_yes_or_no.cookie_message_sit",
+    "say_yes_or_no.stop_marketing_emails",
+    "say_yes_or_no.know_email_phone_number_right"
+   ]
+  },
+  {
+   "id": "design_a_form.cant_tell_goes_which_field",
+   "job": "design_a_form",
+   "text": "They can't tell what goes in which field",
+   "questions": [
+    "design_a_form.label_go",
+    "design_a_form.label_written",
+    "design_a_form.works_press_label",
+    "design_a_form.sit_inside_label",
+    "design_a_form.text_inside_empty_field_enough",
+    "design_a_form.label_its_field_read_awkwardly"
+   ]
+  },
+  {
+   "id": "design_a_form.know_answer_may_skip",
+   "job": "design_a_form",
+   "text": "They don't know how to answer or what they may skip",
+   "questions": [
+    "design_a_form.help_field_go",
+    "design_a_form.mark_required_fields",
+    "design_a_form.about_question_hard_answer_open",
+    "design_a_form.save_off_while_form_not"
+   ]
+  },
+  {
+   "id": "design_a_form.form_long_hard_follow",
+   "job": "design_a_form",
+   "text": "The form is long or hard to follow",
+   "questions": [
+    "design_a_form.one_column_two",
+    "design_a_form.split_form_into_groups",
+    "design_a_form.one_question_time_all_together",
+    "design_a_form.extra_fields_one_option_show",
+    "design_a_form.long_list_points"
+   ]
+  },
+  {
+   "id": "design_a_form.see_choose_one_thing_switch",
+   "job": "design_a_form",
+   "text": "They don't see how to choose one thing or switch it on",
+   "questions": [
+    "design_a_form.checkbox_switch",
+    "design_a_form.radio_buttons_dropdown",
+    "design_a_form.something_already_chosen_arrive",
+    "design_a_form.one_option_unlike_others",
+    "design_a_form.settings_save_once_button"
+   ]
+  },
+  {
+   "id": "design_a_form.see_choose_several_add_more",
+   "job": "design_a_form",
+   "text": "They don't see how to choose several or add more",
+   "questions": [
+    "design_a_form.know_pick_one_several",
+    "design_a_form.pick_several_things",
+    "design_a_form.add_several_items_same_kind"
+   ]
+  },
+  {
+   "id": "design_a_form.have_type_we_could_fill_suggest",
+   "job": "design_a_form",
+   "text": "They have to type what we could fill in or suggest",
+   "questions": [
+    "design_a_form.type_pick",
+    "design_a_form.fill",
+    "design_a_form.browser_fill_details",
+    "design_a_form.limit_much_type",
+    "design_a_form.happens_tab_into_filled_field"
+   ]
+  },
+  {
+   "id": "design_a_form.have_enter_date",
+   "job": "design_a_form",
+   "text": "They have to enter a date",
+   "questions": [
+    "design_a_form.enter_date",
+    "design_a_form.example_date_look_like",
+    "design_a_form.cursor_jump_day_month_year",
+    "design_a_form.date_time_sit_together"
+   ]
+  },
+  {
+   "id": "design_a_form.have_enter_number",
+   "job": "design_a_form",
+   "text": "They have to enter a number",
+   "questions": [
+    "design_a_form.one_box_several_long_number",
+    "design_a_form.slider_number",
+    "design_a_form.ask_number"
+   ]
+  },
+  {
+   "id": "design_a_form.have_upload_file",
+   "job": "design_a_form",
+   "text": "They have to upload a file",
+   "questions": [
+    "design_a_form.see_upload_file"
+   ]
+  },
+  {
+   "id": "design_a_form.cant_tell_can_change",
+   "job": "design_a_form",
+   "text": "They can't tell what they can change",
+   "questions": [
+    "design_a_form.field_off_only_reading",
+    "design_a_form.shows_several_selected_items_have",
+    "design_a_form.field_go_without_background",
+    "design_a_form.button_link"
+   ]
+  },
+  {
+   "id": "design_a_form.field_menu_wrong_size",
+   "job": "design_a_form",
+   "text": "A field or menu is the wrong size",
+   "questions": [
+    "design_a_form.wide_field_picker",
+    "design_a_form.long_picker_menu_open"
+   ]
+  },
+  {
+   "id": "design_a_form.its_quiz_want_know_if_were_right",
+   "job": "design_a_form",
+   "text": "It's a quiz, and they want to know if they were right",
+   "questions": [
+    "design_a_form.show_answer_right_not_wrong"
+   ]
+  },
+  {
+   "id": "compose_sign_in.typing_password_hard",
+   "job": "compose_sign_in",
+   "text": "Typing a password is hard",
+   "questions": [
+    "compose_sign_in.paste_password",
+    "compose_sign_in.type_new_password_twice",
+    "compose_sign_in.password_hidden"
+   ]
+  },
+  {
+   "id": "handle_form_errors.know_fix_an_error",
+   "job": "handle_form_errors",
+   "text": "They don't know how to fix an error",
+   "questions": [
+    "handle_form_errors.field_show_error",
+    "handle_form_errors.error_message_written",
+    "handle_form_errors.long_error_stay",
+    "handle_form_errors.error_go_field_help_text",
+    "handle_form_errors.leave_errors_browser",
+    "handle_form_errors.helps_make_good_new_password",
+    "handle_form_errors.fields_side_side_stay_aligned"
+   ]
+  },
+  {
+   "id": "handle_form_errors.cant_find_went_wrong",
+   "job": "handle_form_errors",
+   "text": "They can't find what went wrong",
+   "questions": [
+    "handle_form_errors.errors_show_after_sending",
+    "handle_form_errors.focus_go_after_failed_send",
+    "handle_form_errors.icon_shows_field_both_valid"
+   ]
+  },
+  {
+   "id": "design_actions_and_ctas.know_which_button_press",
+   "job": "design_actions_and_ctas",
+   "text": "They don't know which button to press",
+   "questions": [
+    "design_actions_and_ctas.action_stands_out",
+    "design_actions_and_ctas.many_calls_action_fit_apps",
+    "design_actions_and_ctas.filled_outlined_buttons_differ",
+    "design_actions_and_ctas.button_finishes_go",
+    "design_actions_and_ctas.back_cancel_go",
+    "design_actions_and_ctas.buttons_group_set_apart"
+   ]
+  },
+  {
+   "id": "design_actions_and_ctas.know_button_does",
+   "job": "design_actions_and_ctas",
+   "text": "They don't know what a button does",
+   "questions": [
+    "design_actions_and_ctas.button_say",
+    "design_actions_and_ctas.button_ends_task_say",
+    "design_actions_and_ctas.icon_words_both",
+    "design_actions_and_ctas.button_deletes_look",
+    "design_actions_and_ctas.button_making_something_new_called",
+    "design_actions_and_ctas.button_small_menu_beside_say"
+   ]
+  },
+  {
+   "id": "design_actions_and_ctas.there_are_too_many_actions",
+   "job": "design_actions_and_ctas",
+   "text": "There are too many actions",
+   "questions": [
+    "design_actions_and_ctas.there_many_actions"
+   ]
+  },
+  {
+   "id": "design_actions_and_ctas.press_nothing_happens",
+   "job": "design_actions_and_ctas",
+   "text": "They press and nothing happens",
+   "questions": [
+    "design_actions_and_ctas.button_turned_off",
+    "design_actions_and_ctas.happens_press_submit",
+    "design_actions_and_ctas.button_built_code",
+    "design_actions_and_ctas.wide_button"
+   ]
+  },
+  {
+   "id": "design_actions_and_ctas.arent_warned_before_commit",
+   "job": "design_actions_and_ctas",
+   "text": "They aren't warned before they commit",
+   "questions": [
+    "design_actions_and_ctas.see_before_commit_something",
+    "design_actions_and_ctas.order_screen_ask_something_warn"
+   ]
+  },
+  {
+   "id": "design_actions_and_ctas.know_if_their_work_saved",
+   "job": "design_actions_and_ctas",
+   "text": "They don't know if their work is saved",
+   "questions": [
+    "design_actions_and_ctas.work_outside_form_such_as"
+   ]
+  },
+  {
+   "id": "design_actions_and_ctas.repeat_same_steps_forget_did",
+   "job": "design_actions_and_ctas",
+   "text": "They repeat the same steps or forget what they did",
+   "questions": [
+    "design_actions_and_ctas.menu_say_about_will_act",
+    "design_actions_and_ctas.see_already_did",
+    "design_actions_and_ctas.save_series_steps_repeat"
+   ]
+  },
+  {
+   "id": "design_actions_and_ctas.things_are_hard_press",
+   "job": "design_actions_and_ctas",
+   "text": "Things are hard to press",
+   "questions": [
+    "design_actions_and_ctas.whole_card_become_something_press",
+    "design_actions_and_ctas.press_checkbox_radio_button",
+    "design_actions_and_ctas.side_radio_button_go"
+   ]
+  },
+  {
+   "id": "protect_destructive_and_leave.delete_something_by_mistake",
+   "job": "protect_destructive_and_leave",
+   "text": "They delete something by mistake",
+   "questions": [
+    "protect_destructive_and_leave.happens_press_delete",
+    "protect_destructive_and_leave.button_stands_out_ask_about",
+    "protect_destructive_and_leave.title_question_say",
+    "protect_destructive_and_leave.far_back_undo_go"
+   ]
+  },
+  {
+   "id": "protect_destructive_and_leave.leave_lose_their_work",
+   "job": "protect_destructive_and_leave",
+   "text": "They leave and lose their work",
+   "questions": [
+    "protect_destructive_and_leave.stop_something_takes_long",
+    "protect_destructive_and_leave.leave_any_page_window_unsaved",
+    "protect_destructive_and_leave.cancel_window_changes"
+   ]
+  },
+  {
+   "id": "compose_feedback.know_if_worked",
+   "job": "compose_feedback",
+   "text": "They don't know if it worked",
+   "questions": [
+    "compose_feedback.tell_something_did_product_worked",
+    "compose_feedback.see_far_long_application",
+    "compose_feedback.screen_reader_hear_wait_over"
+   ]
+  },
+  {
+   "id": "compose_feedback.something_failed_know_do",
+   "job": "compose_feedback",
+   "text": "Something failed and they don't know what to do",
+   "questions": [
+    "compose_feedback.tell_something_important_failed",
+    "compose_feedback.error_message_say"
+   ]
+  },
+  {
+   "id": "compose_feedback.messages_come_go_too_fast_too_many_at_once",
+   "job": "compose_feedback",
+   "text": "Messages come and go too fast, or too many at once",
+   "questions": [
+    "compose_feedback.long_passing_message_stay",
+    "compose_feedback.many_messages_show_once",
+    "compose_feedback.passing_message_show",
+    "compose_feedback.goes_passing_message",
+    "compose_feedback.turn_messages_off"
+   ]
+  },
+  {
+   "id": "compose_feedback.cant_tell_serious_message",
+   "job": "compose_feedback",
+   "text": "They can't tell how serious a message is",
+   "questions": [
+    "compose_feedback.alert_question_before_something_destructive",
+    "compose_feedback.know_kind_message",
+    "compose_feedback.window_asks_something_need",
+    "compose_feedback.tell_everyone_something_about_whole",
+    "compose_feedback.message_page_one_pops",
+    "compose_feedback.alert_pages_code_before_its"
+   ]
+  },
+  {
+   "id": "compose_feedback.tone_doesnt_fit_feel",
+   "job": "compose_feedback",
+   "text": "The tone doesn't fit how they feel",
+   "questions": [
+    "compose_feedback.write_new",
+    "compose_feedback.much_steer_peoples_choice",
+    "compose_feedback.tone_change"
+   ]
+  },
+  {
+   "id": "compose_feedback.words_are_hard_them",
+   "job": "compose_feedback",
+   "text": "The words are hard for them",
+   "questions": [
+    "compose_feedback.need",
+    "compose_feedback.write_shortened_words",
+    "compose_feedback.every_service_look_same"
+   ]
+  },
+  {
+   "id": "choose_an_overlay.something_opens_top_blocks_them",
+   "job": "choose_an_overlay",
+   "text": "Something opens on top and blocks them",
+   "questions": [
+    "choose_an_overlay.window_passing_message_page",
+    "choose_an_overlay.window_have_block_page",
+    "choose_an_overlay.bottom_window",
+    "choose_an_overlay.happens_press_outside_small_box",
+    "choose_an_overlay.form_window_need_code"
+   ]
+  },
+  {
+   "id": "choose_an_overlay.need_hidden_until_look",
+   "job": "choose_an_overlay",
+   "text": "What they need is hidden until they look for it",
+   "questions": [
+    "choose_an_overlay.details_show_as_point_something",
+    "choose_an_overlay.tools_one_object_go",
+    "choose_an_overlay.fold_away",
+    "choose_an_overlay.follow_up_question_show"
+   ]
+  },
+  {
+   "id": "build_a_multi_step_flow.know_far_are_go_back",
+   "job": "build_a_multi_step_flow",
+   "text": "They don't know how far they are or how to go back",
+   "questions": [
+    "build_a_multi_step_flow.know_far",
+    "build_a_multi_step_flow.buttons_between_steps_say"
+   ]
+  },
+  {
+   "id": "build_a_multi_step_flow.answering_question_takes_effort",
+   "job": "build_a_multi_step_flow",
+   "text": "Answering a question takes effort",
+   "questions": [
+    "build_a_multi_step_flow.question_answered_slider"
+   ]
+  },
+  {
+   "id": "compose_search.cant_find_use_search_box",
+   "job": "compose_search",
+   "text": "They can't find or use the search box",
+   "questions": [
+    "compose_search.search_box_go",
+    "compose_search.simple_search_advanced",
+    "compose_search.search_box_need_label",
+    "compose_search.clear_search"
+   ]
+  },
+  {
+   "id": "compose_search.search_itself_gets_way",
+   "job": "compose_search",
+   "text": "The search itself gets in the way",
+   "questions": [
+    "compose_search.browser_remember_change_search_box",
+    "compose_search.happens_search_nothing"
+   ]
+  },
+  {
+   "id": "orient_in_the_place.know_where_are",
+   "job": "orient_in_the_place",
+   "text": "They don't know where they are",
+   "questions": [
+    "orient_in_the_place.show_path_page_top",
+    "orient_in_the_place.move_through_long_list_pages",
+    "orient_in_the_place.page_links_topics_look",
+    "orient_in_the_place.repeat_pages_name_menu"
+   ]
+  },
+  {
+   "id": "orient_in_the_place.know_if_this_page_them",
+   "job": "orient_in_the_place",
+   "text": "They don't know if this page is for them",
+   "questions": [
+    "orient_in_the_place.decides_something_belongs_page",
+    "orient_in_the_place.publish_link_knows",
+    "orient_in_the_place.link_leads_somewhere_not_everyone"
+   ]
+  },
+  {
+   "id": "orient_in_the_place.know_if_site_real",
+   "job": "orient_in_the_place",
+   "text": "They don't know if the site is real",
+   "questions": [
+    "orient_in_the_place.know_government_site_real",
+    "orient_in_the_place.sits_very_bottom_government_site"
+   ]
+  },
+  {
+   "id": "orient_in_the_place.phone_gets_different_site",
+   "job": "orient_in_the_place",
+   "text": "The phone gets a different site",
+   "questions": [
+    "orient_in_the_place.make_separate_site_phones"
+   ]
+  },
+  {
+   "id": "compose_the_layout.know_where_look_first",
+   "job": "compose_the_layout",
+   "text": "They don't know where to look first",
+   "questions": [
+    "compose_the_layout.comes_first_page",
+    "compose_the_layout.page_start_its_main_task",
+    "compose_the_layout.action_rarely_need_look"
+   ]
+  },
+  {
+   "id": "compose_the_layout.cant_find_their_place_long_page",
+   "job": "compose_the_layout",
+   "text": "They can't find their place on a long page",
+   "questions": [
+    "compose_the_layout.headings_divide_page",
+    "compose_the_layout.makes_good_page_title",
+    "compose_the_layout.headings_look_same_everywhere",
+    "compose_the_layout.much_space_goes_around_heading"
+   ]
+  },
+  {
+   "id": "set_type_and_color.text_tiring_read",
+   "job": "set_type_and_color",
+   "text": "The text is tiring to read",
+   "questions": [
+    "set_type_and_color.wide_block_text",
+    "set_type_and_color.much_space_goes_between_lines",
+    "set_type_and_color.stress_something_text",
+    "set_type_and_color.use_capitals_only",
+    "set_type_and_color.happens_make_text_twice_as"
+   ]
+  },
+  {
+   "id": "set_type_and_color.text_icons_are_too_faint",
+   "job": "set_type_and_color",
+   "text": "Text or icons are too faint",
+   "questions": [
+    "set_type_and_color.strong_contrast_text",
+    "set_type_and_color.strong_contrast_icons_field_borders"
+   ]
+  },
+  {
+   "id": "set_type_and_color.cant_see_color",
+   "job": "set_type_and_color",
+   "text": "They can't see the color",
+   "questions": [
+    "set_type_and_color.color_alone_say"
+   ]
+  },
+  {
+   "id": "write_the_interface.know_where_link_goes",
+   "job": "write_the_interface",
+   "text": "They don't know where a link goes",
+   "questions": [
+    "write_the_interface.link_say",
+    "write_the_interface.link_file_say",
+    "write_the_interface.underlined",
+    "write_the_interface.link_form_takes_away",
+    "write_the_interface.link_terms_go"
+   ]
+  },
+  {
+   "id": "write_the_interface.know_happens_after_apply",
+   "job": "write_the_interface",
+   "text": "They don't know what happens after they apply",
+   "questions": [
+    "write_the_interface.read_after_apply_something"
+   ]
+  },
+  {
+   "id": "write_the_interface.isnt_their_language",
+   "job": "write_the_interface",
+   "text": "It isn't in their language",
+   "questions": [
+    "write_the_interface.second_language_get"
+   ]
+  },
+  {
+   "id": "write_the_interface.text_talks_about_us_not_them",
+   "job": "write_the_interface",
+   "text": "The text talks about us, not to them",
+   "questions": [
+    "write_the_interface.speak"
+   ]
+  }
+ ]
+}
