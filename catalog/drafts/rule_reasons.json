@@ -1,0 +1,2189 @@
+{
+  "rules": {
+    "actions.button_groups": [
+      {
+        "rationale": "gestalt_grouping",
+        "why": "Buttons close together read as related."
+      }
+    ],
+    "actions.cancelability": [
+      {
+        "rationale": "gulf_of_execution",
+        "why": "People who want to stop can."
+      }
+    ],
+    "actions.command_history": [
+      {
+        "rationale": "working_memory_capacity",
+        "why": "Nobody has to remember what they already did."
+      }
+    ],
+    "actions.hover_or_popup_tools": [
+      {
+        "rationale": "ordered_space",
+        "why": "Tools that wait keep the page easy to search."
+      }
+    ],
+    "actions.multilevel_undo": [
+      {
+        "rationale": "loss",
+        "why": "Losing work hurts more than redoing it pleases."
+      }
+    ],
+    "actions.preview": [
+      {
+        "rationale": "gulf_of_evaluation",
+        "why": "People see what will happen before it does."
+      }
+    ],
+    "actions.prominent_done_or_assumed_next": [
+      {
+        "rationale": "visual_hierarchy",
+        "why": "A larger button at the end is noticed."
+      }
+    ],
+    "actions.smart_menu_items": [
+      {
+        "rationale": "gulf_of_evaluation",
+        "why": "The label matches what the command will do now."
+      }
+    ],
+    "adobe.cart-is-still-there-later": [
+      {
+        "rationale": "interruption",
+        "why": "People pick up where they stopped."
+      }
+    ],
+    "alibaba.say-how-the-price-is-made": [
+      {
+        "rationale": "cognitive_load",
+        "why": "People don't have to guess at the sum."
+      }
+    ],
+    "amazon.personal-picks-say-why": [
+      {
+        "rationale": "trust_calibration",
+        "why": "People can judge a pick when they see what it is based on."
+      }
+    ],
+    "amazon.refund-shows-amount-and-date": [
+      {
+        "rationale": "gulf_of_evaluation",
+        "why": "People see where their money is."
+      }
+    ],
+    "amazon.return-terms-before-buying": [
+      {
+        "rationale": "loss",
+        "why": "Knowing it can go back, people have less to lose."
+      }
+    ],
+    "android.a-new-phone-feels-like-the-old-one": [
+      {
+        "rationale": "interruption",
+        "why": "People pick up where they stopped."
+      }
+    ],
+    "android.a-no-still-leaves-a-working-app": [
+      {
+        "rationale": "gulf_of_execution",
+        "why": "After a no, there must still be a way forward."
+      }
+    ],
+    "android.a-slip-can-be-undone": [
+      {
+        "rationale": "loss",
+        "why": "Nothing is lost for good."
+      }
+    ],
+    "android.a-widget-does-one-useful-thing": [
+      {
+        "rationale": "visual_hierarchy",
+        "why": "At a glance, the largest thing is noticed first."
+      }
+    ],
+    "android.a-widget-is-never-stale": [
+      {
+        "rationale": "gulf_of_evaluation",
+        "why": "Old data gives people the wrong picture."
+      }
+    ],
+    "android.an-intro-can-be-skipped": [
+      {
+        "rationale": "gulf_of_execution",
+        "why": "People who want to start can."
+      }
+    ],
+    "android.back-does-what-people-expect": [
+      {
+        "rationale": "loss",
+        "why": "One wrong tap shouldn’t cost them their work."
+      }
+    ],
+    "android.buzz-and-beep-rarely": [
+      {
+        "rationale": "interruption",
+        "why": "A buzz interrupts, so it must be worth it."
+      }
+    ],
+    "android.coming-back-finds-things-as-they-were": [
+      {
+        "rationale": "interruption",
+        "why": "People find their place again."
+      },
+      {
+        "rationale": "working_memory_capacity",
+        "why": "After a break, people have forgotten where they were."
+      }
+    ],
+    "android.it-works-with-big-text": [
+      {
+        "rationale": "text_legibility",
+        "why": "Larger text takes less effort to read."
+      }
+    ],
+    "android.links-open-the-right-screen": [
+      {
+        "rationale": "gulf_of_execution",
+        "why": "People land on what they wanted."
+      }
+    ],
+    "android.live-updates-are-for-things-under-way": [
+      {
+        "rationale": "gulf_of_evaluation",
+        "why": "People see where things stand right now."
+      }
+    ],
+    "android.long-setup-shows-steps-and-saves": [
+      {
+        "rationale": "interruption",
+        "why": "People can stop and find their place again."
+      }
+    ],
+    "android.main-places-sit-at-the-bottom": [
+      {
+        "rationale": "fitts",
+        "why": "The thumb is already there."
+      }
+    ],
+    "android.notifications-are-never-ads": [
+      {
+        "rationale": "interruption",
+        "why": "A notification interrupts, so it must be worth it."
+      }
+    ],
+    "android.show-the-app-not-slides": [
+      {
+        "rationale": "working_memory_capacity",
+        "why": "Slides have to be remembered; the real app is right there."
+      }
+    ],
+    "android.sign-in-takes-one-tap": [
+      {
+        "rationale": "working_memory_capacity",
+        "why": "Nobody has to remember how they signed in last time."
+      }
+    ],
+    "android.sign-up-asks-for-the-least": [
+      {
+        "rationale": "gulf_of_execution",
+        "why": "Every field stands between people and the app."
+      }
+    ],
+    "android.the-keyboard-fits-the-field": [
+      {
+        "rationale": "gulf_of_execution",
+        "why": "The wrong keyboard makes typing harder."
+      }
+    ],
+    "android.try-it-before-an-account": [
+      {
+        "rationale": "gulf_of_execution",
+        "why": "An account wall stands between people and the app."
+      }
+    ],
+    "android.updates-rarely-stop-people": [
+      {
+        "rationale": "interruption",
+        "why": "An update breaks off what people are doing."
+      }
+    ],
+    "ant.checkbox-vs-switch": [
+      {
+        "rationale": "gulf_of_evaluation",
+        "why": "People need to know if the change already counted."
+      }
+    ],
+    "ant.danger-cancel-primary-when-not-recommended": [
+      {
+        "rationale": "loss",
+        "why": "The safe choice leads when something would be lost."
+      }
+    ],
+    "ant.dialog-feedback-only-important-actionable": [
+      {
+        "rationale": "interruption",
+        "why": "A dialog stops people, so it must be worth it."
+      }
+    ],
+    "ant.footer-buttons-when-body-cannot-carry": [
+      {
+        "rationale": "gulf_of_execution",
+        "why": "People can act when the action would be out of view."
+      }
+    ],
+    "ant.group-spacing-overflow-dropdown": [
+      {
+        "rationale": "gestalt_grouping",
+        "why": "Space shows which actions go together."
+      }
+    ],
+    "ant.inline-input-feedback-does-not-auto-dismiss": [
+      {
+        "rationale": "working_memory_capacity",
+        "why": "The problem stays in view while people fix it."
+      }
+    ],
+    "ant.input-overlay-click-outside-preserves": [
+      {
+        "rationale": "loss",
+        "why": "A click outside doesn't throw work away."
+      }
+    ],
+    "ant.message-not-for-important-failures": [
+      {
+        "rationale": "gulf_of_evaluation",
+        "why": "A failure that fades away may never be seen."
+      }
+    ],
+    "ant.named-button-type-map": [
+      {
+        "rationale": "color_standout",
+        "why": "Only the main button gets the strong color."
+      }
+    ],
+    "ant.no-multi-column-form-in-one-area": [
+      {
+        "rationale": "good_continuation",
+        "why": "One column gives the eye one line to follow."
+      }
+    ],
+    "ant.one-cta-per-screen": [
+      {
+        "rationale": "color_standout",
+        "why": "Nothing else pulls the eye from the one action."
+      },
+      {
+        "rationale": "hick",
+        "why": "One choice is quicker than several."
+      }
+    ],
+    "ant.prefer-undo-or-popconfirm-over-modal": [
+      {
+        "rationale": "loss",
+        "why": "Nothing is lost for good, so nobody has to worry first."
+      }
+    ],
+    "ant.radio-count-2-to-5": [
+      {
+        "rationale": "working_memory_capacity",
+        "why": "All options in view can be compared without remembering them."
+      }
+    ],
+    "ant.settings-mode-and-grouping-thresholds": [
+      {
+        "rationale": "gestalt_grouping",
+        "why": "Settings that belong together are seen together."
+      }
+    ],
+    "atlassian.a-bulk-change-is-reviewed-first": [
+      {
+        "rationale": "loss",
+        "why": "Many records are at stake at once."
+      }
+    ],
+    "atlassian.import-maps-and-checks-before-it-runs": [
+      {
+        "rationale": "gulf_of_evaluation",
+        "why": "People see what went in and what didn't."
+      }
+    ],
+    "canada.everything-earns-its-place": [
+      {
+        "rationale": "cognitive_load",
+        "why": "Every extra section takes effort away from the task."
+      }
+    ],
+    "canada.find-understand-use-nonpriority-must-not-block": [
+      {
+        "rationale": "ordered_space",
+        "why": "Extras make the main thing slower to find."
+      }
+    ],
+    "canada.interactive-questions-max-7-same-place": [
+      {
+        "rationale": "cognitive_load",
+        "why": "One question at a time is less to take in."
+      }
+    ],
+    "canada.lists-max-7-or-split": [
+      {
+        "rationale": "gestalt_grouping",
+        "why": "Items of one kind are seen as one group."
+      }
+    ],
+    "canada.supertask-once-never-promo": [
+      {
+        "rationale": "color_standout",
+        "why": "The strong button stays special."
+      }
+    ],
+    "canada.underline-links-only-no-italics-emphasis": [
+      {
+        "rationale": "affordance",
+        "why": "Underline is the cue for a link, so only links get it."
+      }
+    ],
+    "cap.quotes-are-real-and-named": [
+      {
+        "rationale": "trust_others",
+        "why": "People can't spot a fake quote themselves."
+      }
+    ],
+    "cap.say-the-commitment-by-the-price": [
+      {
+        "rationale": "gestalt_grouping",
+        "why": "What sits by the price is read as part of it."
+      }
+    ],
+    "carbon.applied-filters-show-and-clear": [
+      {
+        "rationale": "working_memory_capacity",
+        "why": "Nobody should have to remember which filters are on."
+      }
+    ],
+    "carbon.empty-results-give-a-way-on": [
+      {
+        "rationale": "gulf_of_execution",
+        "why": "People still want something, and the page gives them nothing to do."
+      }
+    ],
+    "carbon.switch-between-your-value-and-ai": [
+      {
+        "rationale": "loss",
+        "why": "The AI's value isn't lost when people try their own."
+      }
+    ],
+    "cfpb.reach-a-person": [
+      {
+        "rationale": "gulf_of_execution",
+        "why": "People can get help the bot can't give."
+      }
+    ],
+    "claude-code.let-people-change-the-plan": [
+      {
+        "rationale": "trust_calibration",
+        "why": "People check before they go along with it."
+      }
+    ],
+    "claude-code.show-the-plan-first": [
+      {
+        "rationale": "loss",
+        "why": "People see what they could lose before it happens."
+      }
+    ],
+    "claude-code.undo-what-it-did": [
+      {
+        "rationale": "loss",
+        "why": "People need to know they can get it back."
+      }
+    ],
+    "claude.say-when-a-long-chat-is-shortened": [
+      {
+        "rationale": "working_memory_capacity",
+        "why": "The early part can be read again."
+      }
+    ],
+    "cloudscape.a-number-opens-what-is-behind-it": [
+      {
+        "rationale": "cognitive_load",
+        "why": "The overview first, the details when wanted."
+      }
+    ],
+    "cloudscape.a-record-shows-its-state-first": [
+      {
+        "rationale": "gestalt_grouping",
+        "why": "Actions sit beside what they change."
+      },
+      {
+        "rationale": "gulf_of_evaluation",
+        "why": "People need the state before they can act."
+      }
+    ],
+    "cloudscape.ask-in-step-with-the-risk": [
+      {
+        "rationale": "loss",
+        "why": "Ask more where more can be lost."
+      }
+    ],
+    "cloudscape.columns-can-be-chosen": [
+      {
+        "rationale": "ordered_space",
+        "why": "Fewer columns make a full table easier to search."
+      }
+    ],
+    "cloudscape.deleting-is-as-hard-as-it-is-serious": [
+      {
+        "rationale": "loss",
+        "why": "The bigger the loss, the more care."
+      }
+    ],
+    "cloudscape.do-not-move-the-page": [
+      {
+        "rationale": "gulf_of_execution",
+        "why": "People can always say what they want."
+      }
+    ],
+    "cloudscape.empty-screen-gives-the-first-step": [
+      {
+        "rationale": "gulf_of_execution",
+        "why": "An empty screen offers nothing to do."
+      }
+    ],
+    "cloudscape.filters-fit-the-data": [
+      {
+        "rationale": "cognitive_load",
+        "why": "A big filter tool is too much for a simple list."
+      }
+    ],
+    "cloudscape.keep-the-details-folded": [
+      {
+        "rationale": "cognitive_load",
+        "why": "A running log is a lot to take in."
+      }
+    ],
+    "cloudscape.leaving-warns-only-when-work-is-lost": [
+      {
+        "rationale": "loss",
+        "why": "People hear about the loss before it happens."
+      }
+    ],
+    "cloudscape.link-claims-to-sources": [
+      {
+        "rationale": "trust_calibration",
+        "why": "People can check before they believe it."
+      }
+    ],
+    "cloudscape.mark-what-ai-made": [
+      {
+        "rationale": "trust_calibration",
+        "why": "The label tells people what to check."
+      }
+    ],
+    "cloudscape.name-the-step-it-is-on": [
+      {
+        "rationale": "gulf_of_evaluation",
+        "why": "A spinner doesn’t say what is happening."
+      }
+    ],
+    "cloudscape.no-access-says-why-and-who-can-help": [
+      {
+        "rationale": "gulf_of_evaluation",
+        "why": "People see why it's locked."
+      },
+      {
+        "rationale": "gulf_of_execution",
+        "why": "A closed door needs to say who has the key."
+      }
+    ],
+    "cloudscape.say-what-a-yes-will-do": [
+      {
+        "rationale": "loss",
+        "why": "People see what they could lose before they say yes."
+      }
+    ],
+    "cloudscape.show-if-a-suggestion-sends-or-fills": [
+      {
+        "rationale": "affordance",
+        "why": "People should see what a tap will do."
+      }
+    ],
+    "cloudscape.small-edits-happen-in-place": [
+      {
+        "rationale": "gestalt_grouping",
+        "why": "The Save button belongs to the value beside it."
+      }
+    ],
+    "cloudscape.stop-at-any-moment": [
+      {
+        "rationale": "gulf_of_execution",
+        "why": "People who want to stop can."
+      }
+    ],
+    "cloudscape.take-no-for-an-answer": [
+      {
+        "rationale": "gulf_of_execution",
+        "why": "People who want to stop can."
+      }
+    ],
+    "cma.cart-total-includes-delivery": [
+      {
+        "rationale": "cognitive_load",
+        "why": "Adding up fees is work the page can do."
+      }
+    ],
+    "ebay.a-problem-can-be-reported-from-the-order": [
+      {
+        "rationale": "gulf_of_execution",
+        "why": "Something is wrong, and they need a way to act."
+      }
+    ],
+    "ebay.cancel-until-it-ships": [
+      {
+        "rationale": "loss",
+        "why": "Knowing they can go back, people have less to lose."
+      }
+    ],
+    "ebay.save-for-later-without-pressure": [
+      {
+        "rationale": "working_memory_capacity",
+        "why": "The list remembers, so people don't have to."
+      }
+    ],
+    "eu.return-starts-from-the-order": [
+      {
+        "rationale": "gulf_of_execution",
+        "why": "People who want out can find the way."
+      }
+    ],
+    "eu.say-what-the-order-is-based-on": [
+      {
+        "rationale": "trust_calibration",
+        "why": "People can judge the order when they know what made it."
+      }
+    ],
+    "fluent.apply-versus-save-prefer-autosave": [
+      {
+        "rationale": "gulf_of_evaluation",
+        "why": "People need to know their change was saved."
+      }
+    ],
+    "fluent.helper-text-below": [
+      {
+        "rationale": "gestalt_grouping",
+        "why": "Help right under a field belongs to that field."
+      }
+    ],
+    "fluent.labels-top-aligned-by-default": [
+      {
+        "rationale": "good_continuation",
+        "why": "Labels and fields share one edge the eye can follow."
+      }
+    ],
+    "forms.errors.focus_first_error": [
+      {
+        "rationale": "gulf_of_execution",
+        "why": "It takes people to the thing they must fix."
+      }
+    ],
+    "forms.inputs.dropdown_chooser": [
+      {
+        "rationale": "working_memory_capacity",
+        "why": "Nobody has to recall the exact value."
+      }
+    ],
+    "forms.inputs.good_defaults_smart_prefills": [
+      {
+        "rationale": "default_effect",
+        "why": "People mostly keep what is filled in, so it must suit them."
+      }
+    ],
+    "forms.inputs.list_builder": [
+      {
+        "rationale": "working_memory_capacity",
+        "why": "What is already picked stays in view."
+      }
+    ],
+    "forms.inputs.password_strength_meter": [
+      {
+        "rationale": "gulf_of_evaluation",
+        "why": "People see if it is good enough while they type."
+      }
+    ],
+    "forms.inputs.shared_hit_target_choice": [
+      {
+        "rationale": "fitts",
+        "why": "Label and box make one bigger target."
+      }
+    ],
+    "forms.labels.clickable": [
+      {
+        "rationale": "fitts",
+        "why": "The label makes the target bigger."
+      }
+    ],
+    "forms.navigation.warn_unsaved": [
+      {
+        "rationale": "loss",
+        "why": "People hear about the loss before it happens."
+      }
+    ],
+    "forms.submit.enabled_until_request": [
+      {
+        "rationale": "gulf_of_evaluation",
+        "why": "The button shows that the request is under way."
+      }
+    ],
+    "ftc.bad-reviews-are-not-hidden": [
+      {
+        "rationale": "trust_others",
+        "why": "People can't spot fake reviews themselves."
+      }
+    ],
+    "ftc.late-delivery-offers-wait-or-cancel": [
+      {
+        "rationale": "gulf_of_evaluation",
+        "why": "People hear what happened to their order."
+      }
+    ],
+    "github.changing-plan-says-what-changes": [
+      {
+        "rationale": "loss",
+        "why": "People feel what they give up more than what they save."
+      }
+    ],
+    "github.limits-warn-before-they-stop-work": [
+      {
+        "rationale": "gulf_of_evaluation",
+        "why": "People see it coming."
+      }
+    ],
+    "github.notifications-say-why-and-can-stop": [
+      {
+        "rationale": "interruption",
+        "why": "People can stop interruptions they don't need."
+      }
+    ],
+    "github.show-changes-before-they-land": [
+      {
+        "rationale": "trust_calibration",
+        "why": "People look before they go along with it."
+      },
+      {
+        "rationale": "working_memory_capacity",
+        "why": "Side by side, nobody has to remember the old version."
+      }
+    ],
+    "github.take-access-back": [
+      {
+        "rationale": "gulf_of_evaluation",
+        "why": "People should see what it can do right now."
+      }
+    ],
+    "gitlab.export-gives-what-is-on-screen": [
+      {
+        "rationale": "gulf_of_evaluation",
+        "why": "The file matches what people saw."
+      }
+    ],
+    "gitlab.one-date-range-for-the-whole-page": [
+      {
+        "rationale": "gulf_of_evaluation",
+        "why": "Every chart shows the same dates."
+      }
+    ],
+    "gitlab.one-picture-style": [
+      {
+        "rationale": "gestalt_grouping",
+        "why": "Things that look alike are seen as one family."
+      }
+    ],
+    "gitlab.settings-say-who-they-affect": [
+      {
+        "rationale": "gestalt_grouping",
+        "why": "Keeping them apart shows whom each one affects."
+      }
+    ],
+    "gitlab.to-dos-wait-until-done": [
+      {
+        "rationale": "working_memory_capacity",
+        "why": "A list remembers, so people don’t have to."
+      }
+    ],
+    "gold.avoid-select-except-long-lists": [
+      {
+        "rationale": "working_memory_capacity",
+        "why": "Options in view don't have to be held in mind."
+      }
+    ],
+    "gold.card-one-inner-link-hit-area": [
+      {
+        "rationale": "fitts",
+        "why": "The whole card becomes the target."
+      }
+    ],
+    "gold.next-primary-save-progress-secondary": [
+      {
+        "rationale": "color_standout",
+        "why": "The strong button is the way forward."
+      }
+    ],
+    "gold.progress-indicator-out-of-order-returnable": [
+      {
+        "rationale": "interruption",
+        "why": "People can leave and see what is left."
+      }
+    ],
+    "gold.search-placement-home-vs-results": [
+      {
+        "rationale": "gestalt_grouping",
+        "why": "Close to the results, the box belongs to them."
+      }
+    ],
+    "gold.visual-loudness-primary-secondary-tertiary": [
+      {
+        "rationale": "color_standout",
+        "why": "The strongest look is kept for what matters most."
+      }
+    ],
+    "google.a-code-fills-itself-in": [
+      {
+        "rationale": "working_memory_capacity",
+        "why": "Nobody has to hold the code in mind."
+      }
+    ],
+    "google.adding-confirms-and-stays": [
+      {
+        "rationale": "gulf_of_evaluation",
+        "why": "Without a sign, people add it again."
+      }
+    ],
+    "google.an-account-can-be-deleted-in-the-app": [
+      {
+        "rationale": "gulf_of_execution",
+        "why": "People who want out can find the way."
+      }
+    ],
+    "google.an-offer-can-be-closed": [
+      {
+        "rationale": "interruption",
+        "why": "Asking again breaks off what people are doing."
+      },
+      {
+        "rationale": "fitts",
+        "why": "A tiny close button is a hard one to hit."
+      }
+    ],
+    "google.ask-for-ratings-and-installs-between-tasks": [
+      {
+        "rationale": "interruption",
+        "why": "Right after a task, there is nothing to interrupt."
+      }
+    ],
+    "google.cancel-from-inside-the-app": [
+      {
+        "rationale": "gulf_of_execution",
+        "why": "People who want out can find the way."
+      }
+    ],
+    "google.codes-apply-in-place": [
+      {
+        "rationale": "gulf_of_execution",
+        "why": "People with a code need a place to use it."
+      }
+    ],
+    "google.confirmation-sums-up-the-order": [
+      {
+        "rationale": "gulf_of_evaluation",
+        "why": "People see that it went through, and what's next."
+      }
+    ],
+    "google.fast-pay-comes-first": [
+      {
+        "rationale": "gulf_of_execution",
+        "why": "The quick way is offered before the slow one."
+      }
+    ],
+    "google.long-lists-load-on-request": [
+      {
+        "rationale": "gulf_of_execution",
+        "why": "A footer that keeps moving away can't be reached."
+      }
+    ],
+    "google.menu-leads-to-every-product": [
+      {
+        "rationale": "gulf_of_execution",
+        "why": "A product nobody can reach can't be bought."
+      }
+    ],
+    "google.nothing-covers-the-page-on-arrival": [
+      {
+        "rationale": "interruption",
+        "why": "A pop-up breaks off what people came to do."
+      },
+      {
+        "rationale": "cognitive_load",
+        "why": "Clearing things away is work nobody came for."
+      }
+    ],
+    "google.nothing-is-added-unasked": [
+      {
+        "rationale": "default_effect",
+        "why": "People keep what is already added, wanted or not."
+      }
+    ],
+    "google.numbers-say-how-fresh-they-are": [
+      {
+        "rationale": "gulf_of_evaluation",
+        "why": "People can tell if the data is still true."
+      }
+    ],
+    "google.offline-says-so-and-keeps-working": [
+      {
+        "rationale": "gulf_of_evaluation",
+        "why": "People see that they're offline, and what was saved."
+      }
+    ],
+    "google.order-shows-step-date-and-tracking": [
+      {
+        "rationale": "gulf_of_evaluation",
+        "why": "People come to find out what state it is in."
+      }
+    ],
+    "google.pay-with-what-is-on-the-phone": [
+      {
+        "rationale": "gulf_of_execution",
+        "why": "Typing card details stands in the way of paying."
+      }
+    ],
+    "google.popups-wait-and-close": [
+      {
+        "rationale": "interruption",
+        "why": "A pop-up breaks off what people came to do."
+      }
+    ],
+    "google.removing-someone-says-what-happens-to-their-work": [
+      {
+        "rationale": "loss",
+        "why": "Someone’s work may go, and not come back."
+      }
+    ],
+    "google.reviews-show-the-spread": [
+      {
+        "rationale": "trust_others",
+        "why": "People want to read the bad ones too."
+      }
+    ],
+    "google.several-ways-to-pay": [
+      {
+        "rationale": "gulf_of_execution",
+        "why": "Typing card details stands in the way of paying."
+      }
+    ],
+    "google.shopping-chat-keeps-products-in-view": [
+      {
+        "rationale": "working_memory_capacity",
+        "why": "Products stay in view while people talk about them."
+      }
+    ],
+    "google.sold-out-option-stays-visible": [
+      {
+        "rationale": "gulf_of_evaluation",
+        "why": "People see that it exists and why it's off."
+      }
+    ],
+    "google.the-button-says-what-you-get": [
+      {
+        "rationale": "affordance",
+        "why": "People should know what a tap does before they tap."
+      }
+    ],
+    "google.the-phone-has-everything-the-desktop-has": [
+      {
+        "rationale": "gulf_of_execution",
+        "why": "People on a phone can do the same things."
+      }
+    ],
+    "google.the-title-says-what-the-page-is": [
+      {
+        "rationale": "interruption",
+        "why": "Back among many tabs, people find the right one."
+      }
+    ],
+    "google.unit-price-beside-price": [
+      {
+        "rationale": "cognitive_load",
+        "why": "People don't have to work out the price."
+      }
+    ],
+    "google.warn-before-the-limit": [
+      {
+        "rationale": "gulf_of_evaluation",
+        "why": "People see it coming."
+      }
+    ],
+    "govuk.allow-copy-paste-in-password-fields": [
+      {
+        "rationale": "gulf_of_execution",
+        "why": "Without paste, a password manager can't do its job."
+      }
+    ],
+    "govuk.avoid-confirm-password-field": [
+      {
+        "rationale": "gulf_of_evaluation",
+        "why": "People can look at what they typed, so once is enough."
+      }
+    ],
+    "govuk.calendar-control-when": [
+      {
+        "rationale": "cognitive_load",
+        "why": "Working out a weekday in your head takes effort."
+      }
+    ],
+    "govuk.character-count-fieldset-legend": [
+      {
+        "rationale": "gestalt_grouping",
+        "why": "Related fields are seen as one group."
+      }
+    ],
+    "govuk.conditionally-reveal-related-question": [
+      {
+        "rationale": "cognitive_load",
+        "why": "People only take in questions that apply to them."
+      }
+    ],
+    "govuk.dont-assume-single-vs-multi-from-visuals": [
+      {
+        "rationale": "affordance",
+        "why": "Round and square marks are cues many people miss."
+      }
+    ],
+    "govuk.dont-use-disabled-buttons": [
+      {
+        "rationale": "gulf_of_execution",
+        "why": "A dead button gives no way on, and no reason."
+      }
+    ],
+    "govuk.error-summary-plus-per-field": [
+      {
+        "rationale": "gulf_of_evaluation",
+        "why": "People see that it failed, and where."
+      }
+    ],
+    "govuk.file-upload-reuse-already-uploaded": [
+      {
+        "rationale": "gulf_of_execution",
+        "why": "People can use what they already gave."
+      }
+    ],
+    "govuk.labels-sentence-case-no-colons-above": [
+      {
+        "rationale": "gestalt_grouping",
+        "why": "A label right above its field belongs to it."
+      }
+    ],
+    "govuk.no-is-as-easy-as-yes": [
+      {
+        "rationale": "default_effect",
+        "why": "The choice must be theirs, not ours made beforehand."
+      },
+      {
+        "rationale": "visual_hierarchy",
+        "why": "A larger yes pulls the eye away from no."
+      }
+    ],
+    "govuk.radio-divider-or": [
+      {
+        "rationale": "gestalt_grouping",
+        "why": "The divider sets the unlike option apart."
+      }
+    ],
+    "govuk.radios-left-of-labels": [
+      {
+        "rationale": "good_continuation",
+        "why": "The marks line up in one column."
+      }
+    ],
+    "govuk.select-preselect-settings-not-questions": [
+      {
+        "rationale": "default_effect",
+        "why": "A chosen answer would steer what people say."
+      }
+    ],
+    "govuk.style-headings-consistently": [
+      {
+        "rationale": "gestalt_grouping",
+        "why": "Headings that look alike read as the same level."
+      }
+    ],
+    "govuk.task-list-statuses": [
+      {
+        "rationale": "interruption",
+        "why": "People see where they stopped and what is left."
+      }
+    ],
+    "govuk.the-cookie-banner-stays-out-of-the-way": [
+      {
+        "rationale": "interruption",
+        "why": "A message over the page breaks off the reading."
+      }
+    ],
+    "hubspot.ask-only-what-you-need": [
+      {
+        "rationale": "gulf_of_execution",
+        "why": "Every field stands between people and the end."
+      }
+    ],
+    "hubspot.fewer-exits-on-a-campaign-page": [
+      {
+        "rationale": "interruption",
+        "why": "Anything else on the page can break off the payment."
+      }
+    ],
+    "hubspot.one-goal-per-campaign-page": [
+      {
+        "rationale": "color_standout",
+        "why": "One strong button only works if it's the only one."
+      }
+    ],
+    "hubspot.say-what-happens-after": [
+      {
+        "rationale": "gulf_of_evaluation",
+        "why": "Without an answer, people send it again."
+      }
+    ],
+    "ibm.logos-are-few-and-allowed": [
+      {
+        "rationale": "size_illusion",
+        "why": "Logos of one size can still look unequal."
+      }
+    ],
+    "linear.a-filtered-list-can-be-saved": [
+      {
+        "rationale": "working_memory_capacity",
+        "why": "Nobody has to remember the filters."
+      }
+    ],
+    "linear.answer-at-once": [
+      {
+        "rationale": "waiting",
+        "why": "People see that something is happening."
+      }
+    ],
+    "linear.say-it-is-an-ai": [
+      {
+        "rationale": "trust_calibration",
+        "why": "People can't judge an AI they take for a person."
+      }
+    ],
+    "mailchimp.the-same-brand-everywhere": [
+      {
+        "rationale": "gestalt_grouping",
+        "why": "Places that look alike read as one brand."
+      }
+    ],
+    "material.setup-questions-change-something": [
+      {
+        "rationale": "cognitive_load",
+        "why": "Fewer questions, less to take in."
+      }
+    ],
+    "material.teach-a-feature-when-it-is-used": [
+      {
+        "rationale": "cognitive_load",
+        "why": "A tour asks people to learn before they need it."
+      }
+    ],
+    "material.the-first-screen-has-something-to-do": [
+      {
+        "rationale": "gulf_of_execution",
+        "why": "They opened it to do something."
+      }
+    ],
+    "microsoft.dashboard-leads-with-the-decision": [
+      {
+        "rationale": "visual_hierarchy",
+        "why": "The number that matters should be the largest."
+      }
+    ],
+    "microsoft.do-not-act-human": [
+      {
+        "rationale": "trust_calibration",
+        "why": "People can't judge a bot they take for a person."
+      }
+    ],
+    "microsoft.keep-earlier-versions": [
+      {
+        "rationale": "loss",
+        "why": "The last answer isn't lost."
+      }
+    ],
+    "microsoft.make-checking-easy": [
+      {
+        "rationale": "trust_calibration",
+        "why": "People check more when checking is easy."
+      },
+      {
+        "rationale": "cognitive_load",
+        "why": "Checking should cost effort on the facts, not on finding them."
+      }
+    ],
+    "microsoft.most-important-first": [
+      {
+        "rationale": "visual_hierarchy",
+        "why": "The main point should also be the largest."
+      }
+    ],
+    "microsoft.offer-starting-prompts": [
+      {
+        "rationale": "gulf_of_execution",
+        "why": "An empty box doesn’t show what’s possible."
+      }
+    ],
+    "microsoft.say-what-was-done-before-the-stop": [
+      {
+        "rationale": "gulf_of_execution",
+        "why": "It says what people can do next."
+      }
+    ],
+    "microsoft.split-a-big-request-into-fields": [
+      {
+        "rationale": "gulf_of_execution",
+        "why": "A form is the quicker way to ask."
+      }
+    ],
+    "microsoft.undo-before-asking-are-you-sure": [
+      {
+        "rationale": "loss",
+        "why": "What people can get back, they don’t have to fear losing."
+      }
+    ],
+    "mui.button-variant-roles": [
+      {
+        "rationale": "color_standout",
+        "why": "The strong button stands out because the others don't."
+      }
+    ],
+    "mui.helper-text-changes-field-height": [
+      {
+        "rationale": "good_continuation",
+        "why": "Fields in a row stay on one line."
+      }
+    ],
+    "mui.non-modal-dialogs-allowed": [
+      {
+        "rationale": "interruption",
+        "why": "People can go on working behind it."
+      }
+    ],
+    "nl.dont-auto-dismiss-status-announce-complete": [
+      {
+        "rationale": "gulf_of_evaluation",
+        "why": "A message that fades may never be seen."
+      }
+    ],
+    "nl.form-draft-links-new-tab-named-in-link": [
+      {
+        "rationale": "loss",
+        "why": "The draft isn't lost."
+      }
+    ],
+    "nl.header-search-placeholder-visible-search-control": [
+      {
+        "rationale": "affordance",
+        "why": "A visible button shows that this is a search."
+      }
+    ],
+    "nl.name-next-organisational-steps": [
+      {
+        "rationale": "gulf_of_evaluation",
+        "why": "People know where their case stands."
+      }
+    ],
+    "nl.native-required-bubbles-not-error-ui": [
+      {
+        "rationale": "gulf_of_evaluation",
+        "why": "The browser's message doesn't say what is wrong."
+      }
+    ],
+    "nl.no-min-max-length-names-places": [
+      {
+        "rationale": "gulf_of_execution",
+        "why": "Some people couldn't enter their own name."
+      }
+    ],
+    "nl.step-n-of-m-in-title-and-above-form": [
+      {
+        "rationale": "interruption",
+        "why": "People can find their place again."
+      }
+    ],
+    "nl.success-confirms-what-not-bounce-home": [
+      {
+        "rationale": "gulf_of_evaluation",
+        "why": "People see what went through."
+      }
+    ],
+    "notion.fix-just-one-part": [
+      {
+        "rationale": "gulf_of_execution",
+        "why": "People can fix the part that's wrong."
+      }
+    ],
+    "notion.history-shows-who-changed-what": [
+      {
+        "rationale": "working_memory_capacity",
+        "why": "Nobody has to remember who changed what."
+      }
+    ],
+    "notion.keep-a-log-people-can-read": [
+      {
+        "rationale": "gulf_of_evaluation",
+        "why": "It worked while nobody was looking."
+      }
+    ],
+    "nsw.chart-anatomy-title-insight-table": [
+      {
+        "rationale": "cognitive_load",
+        "why": "The summary does the working out."
+      }
+    ],
+    "nsw.charts-start-with-story": [
+      {
+        "rationale": "cognitive_load",
+        "why": "One clear point first, then the details."
+      }
+    ],
+    "nsw.direct-labels-over-legends": [
+      {
+        "rationale": "working_memory_capacity",
+        "why": "Nobody has to carry the colors over from a legend."
+      }
+    ],
+    "nsw.established-colour-conventions": [
+      {
+        "rationale": "color_vision_deficiency",
+        "why": "Red and green still need a label."
+      },
+      {
+        "rationale": "color_meaning",
+        "why": "People read a color by the set it sits in."
+      }
+    ],
+    "nsw.lines-dash-fills-patterns": [
+      {
+        "rationale": "color_vision_deficiency",
+        "why": "Patterns still tell lines apart when colors don't."
+      }
+    ],
+    "nsw.map-pan-from-centre-select-jumps-listing": [
+      {
+        "rationale": "gulf_of_evaluation",
+        "why": "The map and the list show the same choice."
+      }
+    ],
+    "nsw.white-canvas-single-colour-when-labelled": [
+      {
+        "rationale": "color_standout",
+        "why": "One highlight stands out only when the rest is plain."
+      }
+    ],
+    "openai.list-what-runs-on-its-own": [
+      {
+        "rationale": "gulf_of_evaluation",
+        "why": "People see what is running without them."
+      }
+    ],
+    "openai.say-what-delete-leaves": [
+      {
+        "rationale": "gulf_of_evaluation",
+        "why": "“Delete” alone would say more than is true."
+      },
+      {
+        "rationale": "loss",
+        "why": "People should know what is gone, and what isn’t."
+      }
+    ],
+    "openai.see-and-delete-what-it-remembers": [
+      {
+        "rationale": "gulf_of_evaluation",
+        "why": "What it knows is invisible until it’s shown."
+      }
+    ],
+    "openai.tell-people-when-it-needs-them": [
+      {
+        "rationale": "interruption",
+        "why": "People decide how they may be interrupted."
+      }
+    ],
+    "pair.ask-for-feedback-people-can-give": [
+      {
+        "rationale": "gulf_of_execution",
+        "why": "People who see a mistake can say so."
+      }
+    ],
+    "pair.explain-this-result": [
+      {
+        "rationale": "trust_calibration",
+        "why": "The reason helps people judge the answer."
+      }
+    ],
+    "pair.leave-a-way-without-ai": [
+      {
+        "rationale": "gulf_of_execution",
+        "why": "The job is still there when the AI fails."
+      }
+    ],
+    "pair.say-what-it-can-and-cannot-do": [
+      {
+        "rationale": "trust_calibration",
+        "why": "People know when not to rely on it."
+      }
+    ],
+    "pair.say-what-it-is-looking-at": [
+      {
+        "rationale": "trust_calibration",
+        "why": "People can judge a result when they see what it is based on."
+      }
+    ],
+    "pair.say-when-it-is-not-sure": [
+      {
+        "rationale": "trust_calibration",
+        "why": "The doubt shows people where to look closer."
+      }
+    ],
+    "pair.start-with-something-safe": [
+      {
+        "rationale": "loss",
+        "why": "A small first try has little to lose."
+      }
+    ],
+    "pair.suggest-at-the-right-moment": [
+      {
+        "rationale": "interruption",
+        "why": "A tip at the wrong moment breaks off the work."
+      }
+    ],
+    "pajamas.pick-the-form-that-fits": [
+      {
+        "rationale": "gulf_of_execution",
+        "why": "A chat is the slow way to do a simple thing."
+      },
+      {
+        "rationale": "cognitive_load",
+        "why": "Writing a request can be more work than pressing a button."
+      }
+    ],
+    "pajamas.show-who-and-for-whom": [
+      {
+        "rationale": "gulf_of_evaluation",
+        "why": "People see who made the change."
+      }
+    ],
+    "patternfly.bulk-actions-say-how-many": [
+      {
+        "rationale": "gulf_of_evaluation",
+        "why": "People see how many they really selected."
+      }
+    ],
+    "polar.default-option-selected-when-possible": [
+      {
+        "rationale": "default_effect",
+        "why": "Most people keep what is already chosen."
+      }
+    ],
+    "polar.dont-duplicate-content": [
+      {
+        "rationale": "ordered_space",
+        "why": "A repeat is one more thing to search through."
+      }
+    ],
+    "polar.dont-use-modals-for-complex-forms": [
+      {
+        "rationale": "working_memory_capacity",
+        "why": "A dialog covers what people may need to look at."
+      }
+    ],
+    "polar.long-form-errors-banner-plus-inline": [
+      {
+        "rationale": "gulf_of_evaluation",
+        "why": "In a long form, an error out of view goes unseen."
+      }
+    ],
+    "polar.select-4plus-choice-list-under-4": [
+      {
+        "rationale": "working_memory_capacity",
+        "why": "A few options in view need no remembering."
+      }
+    ],
+    "polar.validate-after-finished-interacting": [
+      {
+        "rationale": "gulf_of_evaluation",
+        "why": "An error before people finish says the wrong thing."
+      }
+    ],
+    "primer.a-broken-part-does-not-look-empty": [
+      {
+        "rationale": "gulf_of_evaluation",
+        "why": "Empty looks like nothing there; it should say it failed."
+      }
+    ],
+    "primer.feature-tips-can-be-dismissed-for-good": [
+      {
+        "rationale": "interruption",
+        "why": "A tip that comes back breaks off the work again."
+      }
+    ],
+    "primer.long-jobs-run-in-the-background": [
+      {
+        "rationale": "waiting",
+        "why": "People can do other things and stop watching the clock."
+      }
+    ],
+    "primer.saving-works-one-way-per-form": [
+      {
+        "rationale": "gulf_of_evaluation",
+        "why": "Mixed saving leaves people unsure what was saved."
+      }
+    ],
+    "revenuecat.bring-back-what-was-bought": [
+      {
+        "rationale": "gulf_of_execution",
+        "why": "People can get back what they paid for."
+      }
+    ],
+    "samsung.follow-the-phones-light-or-dark": [
+      {
+        "rationale": "text_contrast",
+        "why": "Text must not fade in either setting."
+      }
+    ],
+    "samsung.what-you-tap-sits-low": [
+      {
+        "rationale": "fitts",
+        "why": "Far targets take longer to reach."
+      }
+    ],
+    "shopify.a-fact-is-said-once": [
+      {
+        "rationale": "ordered_space",
+        "why": "A repeat is one more thing to search through."
+      }
+    ],
+    "shopify.about-leads-somewhere": [
+      {
+        "rationale": "gulf_of_execution",
+        "why": "People who are convinced have a next step."
+      }
+    ],
+    "shopify.cart-can-be-changed-in-place": [
+      {
+        "rationale": "gulf_of_execution",
+        "why": "People who spot a mistake can fix it there."
+      }
+    ],
+    "shopify.choosing-an-option-updates-the-page": [
+      {
+        "rationale": "gulf_of_evaluation",
+        "why": "After a choice, people look for proof that it counted."
+      }
+    ],
+    "shopify.discounts-show-where-they-apply": [
+      {
+        "rationale": "gulf_of_evaluation",
+        "why": "People see that the discount counted."
+      }
+    ],
+    "shopify.pay-in-parts-shows-the-terms": [
+      {
+        "rationale": "cognitive_load",
+        "why": "People don't have to multiply."
+      }
+    ],
+    "shopify.setup-is-a-short-checklist": [
+      {
+        "rationale": "cognitive_load",
+        "why": "Everything is new, so show a little at a time."
+      }
+    ],
+    "shopify.the-top-says-what-it-is-and-who-for": [
+      {
+        "rationale": "cognitive_load",
+        "why": "Vague words leave people to work it out."
+      }
+    ],
+    "shopify.video-and-3d-are-marked": [
+      {
+        "rationale": "affordance",
+        "why": "The icon shows what a tap will do."
+      }
+    ],
+    "slack.invites-show-who-has-not-joined": [
+      {
+        "rationale": "gulf_of_evaluation",
+        "why": "The admin sees which invites are still open."
+      }
+    ],
+    "slack.people-choose-what-and-when": [
+      {
+        "rationale": "interruption",
+        "why": "People decide what may interrupt them."
+      }
+    ],
+    "spectrum.bundle-instead-of-spam-toasts": [
+      {
+        "rationale": "interruption",
+        "why": "One message interrupts once, not four times."
+      }
+    ],
+    "spectrum.dont-place-mobile-toasts-over-navigation": [
+      {
+        "rationale": "gulf_of_execution",
+        "why": "A message must not block the way out."
+      }
+    ],
+    "spectrum.error-icon-overrides-validation-icon": [
+      {
+        "rationale": "gulf_of_evaluation",
+        "why": "Two icons would say two different things."
+      }
+    ],
+    "spectrum.mixed-values-en-dash": [
+      {
+        "rationale": "gulf_of_evaluation",
+        "why": "A blank would look as if nothing is set."
+      }
+    ],
+    "spectrum.one-toast-at-a-time": [
+      {
+        "rationale": "interruption",
+        "why": "One message at a time breaks the work less."
+      }
+    ],
+    "spectrum.picker-concise-items-full-value": [
+      {
+        "rationale": "gulf_of_evaluation",
+        "why": "People see what they picked, not half of it."
+      }
+    ],
+    "spectrum.picker-ghost-text-placeholder": [
+      {
+        "rationale": "affordance",
+        "why": "The prompt shows there is something to pick."
+      }
+    ],
+    "spectrum.picker-no-max-menu-height": [
+      {
+        "rationale": "working_memory_capacity",
+        "why": "More options in view means less to remember."
+      }
+    ],
+    "spectrum.quiet-vs-standard-background": [
+      {
+        "rationale": "affordance",
+        "why": "Without a fill, a field may not look like one."
+      }
+    ],
+    "spectrum.readonly-vs-disabled": [
+      {
+        "rationale": "gulf_of_evaluation",
+        "why": "People can tell a locked value from a missing one."
+      }
+    ],
+    "spectrum.toast-auto-dismiss-min-5s": [
+      {
+        "rationale": "gulf_of_evaluation",
+        "why": "A message gone before it is read tells nobody anything."
+      }
+    ],
+    "spectrum.toast-vs-dialog": [
+      {
+        "rationale": "interruption",
+        "why": "Only what can't wait should stop people."
+      }
+    ],
+    "spectrum.users-can-turn-off-alert-types": [
+      {
+        "rationale": "interruption",
+        "why": "People who need to focus can stop the interruptions."
+      }
+    ],
+    "spectrum.validation-icon-when-format-valid": [
+      {
+        "rationale": "gulf_of_evaluation",
+        "why": "People see at once that it counted as right."
+      }
+    ],
+    "stripe.a-secret-key-shows-once": [
+      {
+        "rationale": "working_memory_capacity",
+        "why": "The name says what the key was for."
+      }
+    ],
+    "stripe.failed-payment-says-what-to-do": [
+      {
+        "rationale": "gulf_of_execution",
+        "why": "They still want to pay and need a next step."
+      }
+    ],
+    "stripe.few-plans-side-by-side": [
+      {
+        "rationale": "working_memory_capacity",
+        "why": "People compare what they see, not what they remember."
+      }
+    ],
+    "stripe.home-shows-what-needs-you": [
+      {
+        "rationale": "visual_hierarchy",
+        "why": "What needs them should be the thing they see first."
+      }
+    ],
+    "stripe.try-it-without-real-consequences": [
+      {
+        "rationale": "loss",
+        "why": "A mistake in a test costs nothing."
+      }
+    ],
+    "suomi.button-max-three-words-mobile-full-width": [
+      {
+        "rationale": "fitts",
+        "why": "A wide button is easier to hit on a phone."
+      }
+    ],
+    "suomi.date-hint-ppkkvvvv-calendar-optional-focus-trap": [
+      {
+        "rationale": "working_memory_capacity",
+        "why": "The format stays in view while people type."
+      }
+    ],
+    "suomi.hide-breadcrumbs-on-mobile": [
+      {
+        "rationale": "fitts",
+        "why": "Small links are hard to hit on a phone."
+      }
+    ],
+    "suomi.radio-extras-hidden-then-indented": [
+      {
+        "rationale": "gestalt_grouping",
+        "why": "The indent shows which choice the field belongs to."
+      }
+    ],
+    "suomi.time-field-60px-hint-tmm-always-visible": [
+      {
+        "rationale": "working_memory_capacity",
+        "why": "The format stays in view while people type."
+      }
+    ],
+    "suomi.toast-10s-hover-stick-then-float": [
+      {
+        "rationale": "gulf_of_evaluation",
+        "why": "It stays long enough to be seen."
+      }
+    ],
+    "uslaw.leaving-takes-one-step": [
+      {
+        "rationale": "gulf_of_execution",
+        "why": "People who want out can find the way."
+      }
+    ],
+    "uslaw.say-when-someone-was-paid": [
+      {
+        "rationale": "trust_others",
+        "why": "People can't tell who was paid."
+      }
+    ],
+    "uswds.alert-first-word-is-type": [
+      {
+        "rationale": "color_vision_deficiency",
+        "why": "The word says it too, not only the color."
+      }
+    ],
+    "uswds.alerts-dont-blame-name-next-step": [
+      {
+        "rationale": "gulf_of_execution",
+        "why": "It says what people can do next."
+      }
+    ],
+    "uswds.date-picker-when-weekday-always-type": [
+      {
+        "rationale": "gulf_of_execution",
+        "why": "Typing a known date is easier than paging to it."
+      }
+    ],
+    "uswds.filled-next-outline-this-page": [
+      {
+        "rationale": "color_standout",
+        "why": "The filled button stands out as the next step."
+      }
+    ],
+    "uswds.forms-simple-vertical-stack": [
+      {
+        "rationale": "good_continuation",
+        "why": "A simple stack is one line from top to bottom."
+      }
+    ],
+    "uswds.heading-space-above-1-5x-below": [
+      {
+        "rationale": "gestalt_grouping",
+        "why": "The heading sits closer to the text it belongs to."
+      }
+    ],
+    "uswds.homepage-search-box-not-link": [
+      {
+        "rationale": "affordance",
+        "why": "A box shows that people can type."
+      }
+    ],
+    "uswds.line-height-min-1-5-long-text": [
+      {
+        "rationale": "visual_crowding",
+        "why": "Lines that touch are hard to tell apart."
+      }
+    ],
+    "vscode.a-suggestion-is-easy-to-ignore": [
+      {
+        "rationale": "gestalt_grouping",
+        "why": "It looks different, so it isn't taken for people's own words."
+      }
+    ],
+    "vscode.let-people-quiet-it": [
+      {
+        "rationale": "interruption",
+        "why": "People decide what may interrupt them."
+      }
+    ],
+    "vtex.cart-says-what-changed": [
+      {
+        "rationale": "gulf_of_evaluation",
+        "why": "The cart shows what is true now."
+      }
+    ],
+    "vtex.comparison-lines-up-the-facts": [
+      {
+        "rationale": "working_memory_capacity",
+        "why": "Comparing across tabs means remembering facts."
+      }
+    ],
+    "vtex.sold-out-offers-an-alert": [
+      {
+        "rationale": "gulf_of_execution",
+        "why": "People still want it, so they need a next step."
+      }
+    ],
+    "w3c.every-swipe-has-a-button": [
+      {
+        "rationale": "gulf_of_execution",
+        "why": "People who can't swipe still have a way."
+      },
+      {
+        "rationale": "affordance",
+        "why": "A swipe shows no sign that it exists."
+      }
+    ],
+    "w3c.it-works-however-the-phone-is-held": [
+      {
+        "rationale": "gulf_of_execution",
+        "why": "It works the way people hold the phone."
+      }
+    ],
+    "w3c.order-can-be-checked-and-fixed": [
+      {
+        "rationale": "working_memory_capacity",
+        "why": "Nobody has to remember what they typed."
+      }
+    ],
+    "w3c.touch-targets-fit-a-thumb": [
+      {
+        "rationale": "fitts",
+        "why": "Small targets take longer to hit."
+      }
+    ],
+    "w3c.words-stay-readable-over-pictures": [
+      {
+        "rationale": "text_contrast",
+        "why": "A busy picture can make the words faint."
+      }
+    ],
+    "wcag.color-not-only-signal": [
+      {
+        "rationale": "color_vision_deficiency",
+        "why": "Red and green can look the same."
+      }
+    ],
+    "wcag.non-text-contrast-3-to-1": [
+      {
+        "rationale": "text_contrast",
+        "why": "Faint edges get lost the way faint text does."
+      }
+    ],
+    "wcag.text-contrast-4-5-to-1": [
+      {
+        "rationale": "text_contrast",
+        "why": "Faint text shuts out people with low vision first."
+      }
+    ],
+    "wcag.text-resizes-to-200-percent": [
+      {
+        "rationale": "text_legibility",
+        "why": "Larger text is easier on the eyes."
+      }
+    ],
+    "webdev.guest-checkout-by-default": [
+      {
+        "rationale": "gulf_of_execution",
+        "why": "A forced account stands between people and buying."
+      }
+    ],
+    "wechat.a-problem-comes-with-a-way-out": [
+      {
+        "rationale": "gulf_of_execution",
+        "why": "They need a next step, not only bad news."
+      }
+    ],
+    "wechat.load-the-part-not-the-page": [
+      {
+        "rationale": "waiting",
+        "why": "People see which part is coming and use the rest."
+      }
+    ]
+  },
+  "none": [
+    {
+      "id": "words",
+      "kind": "missing",
+      "because": "Plain words are easier to understand.",
+      "rules": [
+        "ant.ok-cancel-default-vs-explicit-verb",
+        "canada.four-writing-qualities",
+        "canada.must-need-may-might",
+        "canada.no-click-here-same-text-same-destination",
+        "canada.no-eg-ie-spell-out-and",
+        "canada.you-your-never-i-my",
+        "eu.last-button-says-pay",
+        "fluent.create-labels-new-thing",
+        "fluent.end-of-task-labels-named",
+        "fluent.validation-messages-brief-no-end-punctuation",
+        "forms.inputs.fill_in_the_blanks",
+        "govuk.item-hints-one-sentence",
+        "govuk.question-pages-continue-back-no-sliders",
+        "mailchimp.clear-before-clever",
+        "mui.avoid-apologies-alarm-ambiguity-in-dialog-titles",
+        "polar.encourage-action-cta-verb",
+        "polar.labels-1-3-words-sentence-case-i18n",
+        "polar.plain-language-grade-7",
+        "spectrum.asterisk-is-icon-not-label-text"
+      ]
+    },
+    {
+      "id": "facts",
+      "kind": "missing",
+      "because": "People need the facts before they decide.",
+      "rules": [
+        "android.ask-when-the-feature-is-used",
+        "canada.intranet-destinations-labelled",
+        "cap.the-price-is-the-whole-price",
+        "cma.full-price-before-buying",
+        "ebay.clothes-show-real-sizes",
+        "github.approver-sees-what-changes",
+        "google.ask-to-notify-when-it-helps",
+        "google.delivery-date-and-cost-before-buying",
+        "google.minimums-show-in-the-cart",
+        "google.order-ahead-shows-the-date",
+        "google.page-answers-the-buying-questions",
+        "google.photos-show-angles-and-zoom",
+        "google.pickup-shows-store-and-stock",
+        "govuk.more-than-a-form",
+        "hubspot.pictures-show-the-thing",
+        "shopify.delivery-choices-compare-at-a-glance",
+        "vtex.product-card-shows-the-basics"
+      ]
+    },
+    {
+      "id": "familiar",
+      "kind": "missing",
+      "because": "People expect things to work the way they already know.",
+      "rules": [
+        "android.share-uses-the-phones-own-sheet",
+        "ant.slider-intensity-grade",
+        "fluent.ios-chrome-back-done-cancel",
+        "gold.consistent-not-uniform",
+        "google.help-stays-in-one-place",
+        "google.the-page-keeps-the-ads-promise",
+        "govuk.select-last-resort",
+        "hubspot.choose-the-feeling-first",
+        "ibm.recognisable-without-the-logo",
+        "mailchimp.one-voice-many-tones",
+        "pair.answer-in-a-steady-shape",
+        "suomi.errorsummary-link-text-equals-field-error"
+      ]
+    },
+    {
+      "id": "recognize",
+      "kind": "missing",
+      "because": "Recognizing is easier than remembering.",
+      "rules": [
+        "actions.action_panel",
+        "ant.dropdown-when-over-5-no-truncate",
+        "cloudscape.ask-back-when-it-is-unclear",
+        "forms.inputs.autocompletion",
+        "govuk.date-input-only-memorable",
+        "govuk.four-date-types",
+        "shopify.search-suggests-and-forgives-typos",
+        "stripe.search-finds-anything-by-what-you-have",
+        "wechat.scan-or-choose-instead-of-typing",
+        "wechat.search-helps-before-typing"
+      ]
+    },
+    {
+      "id": "slips",
+      "kind": "missing",
+      "because": "People slip, so stop the mistake before it happens.",
+      "rules": [
+        "forms.inputs.structured_format",
+        "google.ads-never-jump-in",
+        "govuk.example-dates-unambiguous-order",
+        "govuk.never-auto-tab-date-fields",
+        "govuk.stop-accidental-double-submit",
+        "mailchimp.say-what-they-sign-up-for",
+        "suomi.file-hint-and-datetime-fieldset"
+      ]
+    },
+    {
+      "id": "control",
+      "kind": "missing",
+      "because": "People want to decide for themselves.",
+      "rules": [
+        "cloudscape.a-stray-key-cannot-approve",
+        "google.a-price-rise-needs-a-yes",
+        "google.people-choose-the-language",
+        "microsoft.reports-can-arrive-on-a-schedule",
+        "polar.guide-dont-prescribe",
+        "shopify.country-and-currency-can-be-changed"
+      ]
+    },
+    {
+      "id": "expert",
+      "kind": "missing",
+      "because": "People who do something often want a faster way.",
+      "rules": [
+        "actions.macros",
+        "github.shortcuts-can-be-looked-up",
+        "linear.a-queue-is-cleared-one-by-one"
+      ]
+    },
+    {
+      "id": "reading",
+      "kind": "missing",
+      "because": "Slanted, capital or italic text is slower to read.",
+      "rules": [
+        "nsw.chart-text-horizontal",
+        "uswds.avoid-long-bold-italic",
+        "uswds.avoid-long-uppercase"
+      ]
+    },
+    {
+      "id": "position",
+      "kind": "missing",
+      "because": "What sits at the top is seen first.",
+      "rules": [
+        "canada.inverted-pyramid-no-welcome-filler",
+        "canada.unique-title-one-h1-heading-every-200-words",
+        "google.video-gets-to-the-point"
+      ]
+    },
+    {
+      "id": "line",
+      "kind": "missing",
+      "because": "Very long lines are harder to read.",
+      "rules": [
+        "canada.line-length-65-characters",
+        "govuk.line-length-max-75-characters",
+        "uswds.line-length-45-90-characters"
+      ]
+    },
+    {
+      "id": "motion",
+      "kind": "missing",
+      "because": "Movement pulls the eye.",
+      "rules": [
+        "canada.home-lead-stays-still",
+        "ibm.motion-has-a-job",
+        "w3c.people-can-stop-the-movement"
+      ]
+    },
+    {
+      "id": "speed",
+      "kind": "missing",
+      "because": "People leave when a page is slow.",
+      "rules": [
+        "android.the-first-screen-comes-fast",
+        "google.shop-pages-load-fast",
+        "google.the-main-thing-shows-fast"
+      ]
+    },
+    {
+      "id": "need",
+      "kind": "missing",
+      "because": "People care about their own goal, not the product.",
+      "rules": [
+        "antdesign.write-about-them-not-us",
+        "pair.start-from-the-problem",
+        "shopify.the-customer-is-the-hero"
+      ]
+    },
+    {
+      "id": "safe",
+      "kind": "missing",
+      "because": "People look for signs that it is safe and who is behind it.",
+      "rules": [
+        "google.checkout-is-safe-and-says-so",
+        "shopify.show-who-is-behind-it"
+      ]
+    },
+    {
+      "id": "reach",
+      "kind": "missing",
+      "because": "Thumb reach: some parts of a phone are easier to get to.",
+      "rules": [
+        "samsung.big-screens-and-folds-get-their-own-layout"
+      ]
+    },
+    {
+      "id": "house",
+      "kind": "not_about_people",
+      "because": "It's one design system's own style or number.",
+      "rules": [
+        "android.shortcuts-are-the-four-most-used",
+        "ant.conversation-vs-navigation-order",
+        "ant.editable-list-pattern-by-field-count",
+        "ant.hover-detail-overlay-timing",
+        "ant.label-left-default-vs-top",
+        "ant.never-two-icons-in-one-button",
+        "canada.doormats-max-9",
+        "canada.no-separate-mobile-site",
+        "fluent.multistep-next-not-continue",
+        "fluent.split-button-dont-repeat-primary",
+        "forms.errors.replace_supporting_text",
+        "govuk.button-types-named",
+        "mui.confirmation-cancel-discards",
+        "mui.most-alerts-dont-need-titles",
+        "polar.match-shopify-admin-voice",
+        "spectrum.min-width-1-5x-field-height",
+        "spectrum.picker-min-width-2x-height",
+        "spectrum.picker-mobile-tray-when-overwhelming",
+        "spectrum.picker-readonly-only-if-selection",
+        "spectrum.tab-into-field-selects-text",
+        "spectrum.toast-at-most-one-action",
+        "spectrum.toast-no-redundant-dismiss",
+        "spectrum.toast-placement-geometry",
+        "spectrum.toast-sentence-case-generic-tone",
+        "spectrum.toast-writing-formulas",
+        "suomi.static-validation-on-submit-default",
+        "uswds.character-count-brevity-or-legal",
+        "uswds.identifier-darker-than-footer",
+        "uswds.identifier-required-links-not-footer-dup",
+        "uswds.site-alert-dont-stack-dont-panic"
+      ]
+    },
+    {
+      "id": "tech",
+      "kind": "not_about_people",
+      "because": "It's about how code, phones or screen readers work.",
+      "rules": [
+        "android.go-easy-on-battery-and-data",
+        "ant.form-in-modal-lifecycle",
+        "fluent.disabled-field-label-stays-perceivable",
+        "forms.inputs.html_autocomplete_and_name",
+        "gold.accordion-find-in-page-misses-collapsed",
+        "gold.no-abbr-expand-on-first-mention",
+        "govuk.dob-autocomplete-tokens",
+        "mui.dont-type-number",
+        "mui.explicit-id-for-label-helper",
+        "nl.labels-contain-only-text",
+        "nl.long-legal-jargon-before-form-not-tooltip",
+        "nl.no-select-multiple",
+        "nl.privacy-terms-link-outside-label",
+        "nsw.maps-never-only-channel",
+        "nsw.no-tooltip-only-values",
+        "samsung.it-can-be-heard",
+        "suomi.notification-first-load-not-post-action",
+        "suomi.pagination-skip-link-to-listing",
+        "suomi.search-hide-label-only-if-name-states-context",
+        "uswds.button-vs-link-for-action",
+        "uswds.dont-hide-then-reveal-alerts",
+        "uswds.dont-split-phone-ssn-card",
+        "uswds.real-button-with-type-space-vs-enter",
+        "w3c.tell-screen-readers-what-is-happening"
+      ]
+    },
+    {
+      "id": "safety",
+      "kind": "not_about_people",
+      "because": "It protects privacy, access or money.",
+      "rules": [
+        "android.ask-for-the-rough-place-first",
+        "android.take-only-what-was-picked",
+        "android.the-lock-screen-keeps-secrets",
+        "android.unlock-with-a-finger-or-a-code",
+        "cloudscape.start-with-the-smallest-yes",
+        "github.more-than-one-owner",
+        "github.roles-say-what-they-can-do",
+        "github.sessions-can-be-seen-and-ended",
+        "github.the-log-says-who-did-what",
+        "gold.search-input-attributes",
+        "google.marketing-is-a-separate-choice",
+        "govuk.hide-password-by-default-show-toggle",
+        "notion.see-only-what-the-person-sees",
+        "nsw.privacy-by-design-pia-security-day-one",
+        "openai.let-people-say-no-to-training",
+        "openai.offer-a-chat-it-forgets"
+      ]
+    },
+    {
+      "id": "honest",
+      "kind": "not_about_people",
+      "because": "It's about telling the truth.",
+      "rules": [
+        "cap.back-up-every-claim",
+        "cap.compare-fairly",
+        "eu.countdowns-and-low-stock-are-true",
+        "eu.urgency-is-true",
+        "ftc.nothing-is-made-up",
+        "google.sale-price-shows-both-prices",
+        "nsw.100pct-stacked-show-absolute-totals",
+        "nsw.honest-baseline-bars-zero-or-truncation"
+      ]
+    },
+    {
+      "id": "law",
+      "kind": "not_about_people",
+      "because": "It rests on law.",
+      "rules": [
+        "canada.equivalent-content-both-official-languages",
+        "google.shop-says-who-runs-it",
+        "google.subscription-terms-beside-the-price",
+        "google.the-offer-says-what-will-be-charged",
+        "uswds.banner-gov-mil-https-every-page"
+      ]
+    },
+    {
+      "id": "feature",
+      "kind": "not_about_people",
+      "because": "It offers something useful, and needs no other reason.",
+      "rules": [
+        "adobe.gifts-can-be-wrapped-and-signed",
+        "amazon.return-offers-an-exchange",
+        "shopify.gift-card-asks-who-and-when",
+        "slack.people-can-take-their-data-out"
+      ]
+    },
+    {
+      "id": "business",
+      "kind": "not_about_people",
+      "because": "It's there to sell more.",
+      "rules": [
+        "google.related-products-before-paying"
+      ]
+    }
+  ]
+}
