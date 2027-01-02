@@ -40,6 +40,8 @@ const done = (rows: Checked[]) => {
   return `${rows.length} given, ${rows.length} read, ${followed(rows)} followed${skipped ? `, ${skipped} skipped with a reason` : ''}`
 }
 const say = (n: number, one: string) => `${n} ${one}${n === 1 ? '' : 's'}`
+// What a title is remembered by: the part before its counts.
+const nameOf = (title: string) => title.split(':')[0]!
 const plain = (id: string) => id.replaceAll('_', ' ')
 
 // What a line opens to is one markdown text: the desktop app leaves deeply nested boxes blank.
@@ -132,12 +134,33 @@ export const register: Register = on => {
     if (!card) return next(e)
     const { value: open = 'rule-0' } = await $.state.get({ plugin: 'open-ux-cards', key: 'open', id })
     const { value: page = 0 } = await $.state.get({ plugin: 'open-ux-cards', key: 'page', id })
+    const { value: shut = [] } = await $.state.get({ plugin: 'open-ux-cards', key: 'shut', id })
     const { Box, Button, Markdown, Text } = $.ui.resolve(e)
 
     const toggle = async (key: string) => {
       await update($, { plugin: 'open-ux-cards', key: 'page', id }, () => 0)
       await update($, { plugin: 'open-ux-cards', key: 'open', id }, (now = 'rule-0') => (now === key ? '' : key))
     }
+
+    // The name of a card or a slate: press it to collapse or expand what is under it.
+    const isOpen = (title: string) => !shut.includes(nameOf(title))
+    const name = (title: string, dot = false) => (
+      <Button
+        key={`fold-${nameOf(title)}`}
+        plain
+        label={`${isOpen(title) ? 'Collapse' : 'Expand'}: ${title}`}
+        onPress={() =>
+          update($, { plugin: 'open-ux-cards', key: 'shut', id }, (now = []) =>
+            now.includes(nameOf(title)) ? now.filter(n => n !== nameOf(title)) : [...now, nameOf(title)],
+          )
+        }
+      >
+        {dot && <Text color={PIP}>● </Text>}
+        <Text {...(dot ? { size: 'heading' as const } : { color: INK })} weight="semibold">
+          {`${isOpen(title) ? '▾' : '▸'} ${title}`}
+        </Text>
+      </Button>
+    )
 
     // One line that opens. Its parts stand right in the slate, one beside the other.
     const fold =
@@ -177,33 +200,24 @@ export const register: Register = on => {
         ? [
             <Box flexDirection="column" alignItems="stretch" gap="sm" borderStyle="round" borderColor={tone.edge}>
               <Box backgroundColor={tone.band} paddingX="md" paddingY="xs">
-                <Text color={INK} weight="semibold">
-                  {title}
-                </Text>
+                {name(title)}
               </Box>
-              {about && (
+              {isOpen(title) && about && (
                 <Text dimColor size="footnote">
                   {about}
                 </Text>
               )}
-              {rows.flatMap((row, i) => [...(i > 0 ? [divider()] : []), ...row(tone)])}
+              {isOpen(title) && rows.flatMap((row, i) => [...(i > 0 ? [divider()] : []), ...row(tone)])}
             </Box>,
           ]
         : []
     // One border around a card's name and its slates. The rows stand right in a slate, so nothing lies deeper.
     const frame = (title: string, parts: JSX.Element[]) => (
       <Box flexDirection="column" alignItems="stretch" gap="md" borderStyle="round" borderColor={LINE}>
-        {head(title)}
-        {parts}
+        {name(title, true)}
+        {isOpen(title) && parts}
       </Box>
     )
-    const head = (title: string) => (
-      <Text size="heading" weight="semibold">
-        <Text color={PIP}>● </Text>
-        {title}
-      </Text>
-    )
-
     const asked = card['open-ux/asked']
     const pack = card['open-ux/pack']
     const results = card['open-ux/results']

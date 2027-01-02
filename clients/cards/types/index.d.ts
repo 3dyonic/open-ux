@@ -47,6 +47,8 @@ declare module 'claude-code' {
       cards: StateFamily<Card | null>
       /** The one line open in a card; empty when all are closed. */
       open: StateFamily<string>
+      /** The names of the cards and slates that are collapsed. */
+      shut: StateFamily<string[]>
       /** The example page shown in the open line. */
       page: StateFamily<number>
     }
