@@ -71,6 +71,10 @@ function readPage(size) {
     }
     if (el.scrollWidth > el.clientWidth + 1 && s.overflowX !== "visible" && s.textOverflow === "ellipsis") add("cut_off_text", el, "ends in …");
   }
+  // The same sentence on row after row tells people nothing about the row.
+  const said = Map.groupBy(all.filter((el) => !el.children.length && !el.closest("button,a,option,label,select")), (el) => clean(el.innerText));
+  for (const [text, els] of said)
+    if (els.length >= 8 && text.split(" ").length >= 4) add("same_on_every_row", els[0], `${els.length} times`);
   for (const el of controls) {
     const label = el.labels?.[0];
     const r = el.getBoundingClientRect();
@@ -91,6 +95,7 @@ const NEED = {
   weak_contrast: "4.5 to 1, or 3 to 1 for large text",
   small_text: "12px or more",
   small_target: "24×24px or more",
+  same_on_every_row: "what is true for this row: its own reason, or nothing",
   cut_off_text: "the whole text, or a way to read it",
   field_without_label: "a label people and screen readers can find",
   wider_than_screen: "no sideways scrolling",

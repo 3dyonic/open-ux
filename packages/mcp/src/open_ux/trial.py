@@ -82,7 +82,7 @@ TESTS = {
 HABITS = [
     "Every field costs people. Leave it out, never ask twice, or say beside it why you need it.",
     "After an action, say what happened, who was told and what comes next. Asked is not done.",
-    "Put the reason beside the verdict, and the doubt beside the number.",
+    "Put this case's own reason beside the verdict, and the doubt beside the number.",
     "What people typed, chose or did survives a reload and a second action. Never card details. Any "
     "change can be undone, not only the last one.",
     "Where something waits for people, give them the means to do it (a message ready to send, who "

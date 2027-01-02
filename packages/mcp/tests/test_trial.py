@@ -116,6 +116,9 @@ def test_look_passes_a_page_that_works_and_fails_one_that_does_not(tmp_path: Pat
     assert good["ok"], good
     bad = asyncio.run(look(*_files(tmp_path, DEAD)))
     assert [row["problem"] for row in bad["problems"]] == ["nothing_happens"]
+    rows = "".join(f"<p>Line {n}<br><small>Sorted from payee name</small></p>" for n in range(8))
+    empty = asyncio.run(look(*_files(tmp_path, rows.replace("<small>", "<small style='font-size:14px'>"))))
+    assert [row["problem"] for row in empty["problems"]] == ["same_on_every_row"], empty
     lonely = [{"who": "buyer", "when": "before", "say": "Cheap?", "steps": [{"see": "€1"}]}]
     far = {
         "screen": "phone",
