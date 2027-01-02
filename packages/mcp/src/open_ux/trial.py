@@ -28,7 +28,9 @@ from open_ux.catalog_error import CatalogError
 from open_ux.settings import Settings
 
 MAX_PARTS = 3
-MAX_DECISIONS = 6
+MAX_DECISIONS = 8
+MAX_ASKED = 40  # questions the agent reads before it gets answers
+MAX_NEARBY = 12  # of those, from jobs that are not tied to the part
 MAX_NOTE_WORDS = 150
 MIN_LINES = 2  # the note is cut from the end of each list, never below this
 LOOK = Path(__file__).with_name("look.mjs")
@@ -38,7 +40,7 @@ OWN = 'id="own">null<'
 CARD_URI = "ui://open-ux/pack.html"
 # How likely an LLM without us gets it wrong, from drafts/llm_gaps.json.
 MISS = {"same": 0.0, "part": 0.5, "miss": 1.0, "against": 1.0}
-ANY = 2.0  # what a decision is worth when the request shares no word with it
+ANY = 2.0  # what a question is worth when the request shares no word with it
 MAX_QUESTIONS = 6
 LAYOUT = "compose_the_layout"  # fits every screen, so no part lists it
 MAX_LAYOUT = 2
@@ -77,6 +79,12 @@ SEND = (
 COMPONENTS = (
     "Our own guide, not a source. Use the ones that fit. Before you build one, call component: it has "
     "its states, keyboard and accessibility."
+)
+COME_UP = (
+    "Questions LLMs often answer wrong. Picture the screens this needs, also the ones for a change of mind, "
+    "a failure and afterwards. Which of these questions does someone really face there? Take those up to eight, "
+    "also when you think you know the answer, and leave out what this work won't have. Then call start again "
+    "with the same parts and request, and their numbers as come_up: you get the sourced answers."
 )
 WORRIES = (
     "Before you draw: who does this screen touch, also those who never see it (who receives it, "
@@ -146,7 +154,7 @@ BUILD = (
     "find, look once more, and call note."
 )
 INSTRUCTIONS = (
-    "Open UX (local trial). Three calls, in this order: start (worries to answer, and the sourced "
+    "Open UX (local trial). In this order: start (first the questions that may come up, then, called again with the ones that do, the worries to answer, and the sourced "
     "decisions an LLM tends to get wrong; when a hint under more fits your case better, get that "
     "page with example; component gives a whole component), look (opens your finished page and tests it), note "
     "(writes what you hand to the person). Never present your own judgment as a source's."
@@ -198,10 +206,10 @@ def _lines(question: dict[str, Any]) -> list[dict[str, Any]]:
 
 def _words(text: str) -> set[str]:
     """Word stems that carry a subject: 'gifts' and 'gift' count as one, 'their' not at all."""
-    return {w.rstrip("s")[:6] for w in re.findall(r"[a-z]{4,}", text.lower()) if w not in EMPTY}
+    return {w.rstrip("s")[:5] for w in re.findall(r"[a-z]{4,}", text.lower()) if w not in EMPTY}
 
 
-def _closeness(trial: TrialCatalog, points: list[dict[str, Any]], request: str) -> dict[str, float]:
+def _closeness(trial: TrialCatalog, request: str) -> dict[str, float]:
     """How much each question is about what was asked. Rare words count more, the question's own twice."""
     seen_in = Counter(
         w for q in trial.questions.values() for w in _words(" ".join([q["question"], *(x["text"] for x in _lines(q))]))
@@ -209,38 +217,41 @@ def _closeness(trial: TrialCatalog, points: list[dict[str, Any]], request: str) 
     rare = {w: math.log(1 + len(trial.questions) / n) for w, n in seen_in.items()}
     asked = _words(re.sub(r"\b(?:no|not|without)\s+\w+", " ", request.lower()))  # "no pickup" is not about pickup
     close = {}
-    for point in points:
-        for qid in point["questions"]:
-            if question := trial.questions.get(qid):
-                title = _words(question["question"]) & asked
-                body = _words(" ".join(x["text"] for x in _lines(question))) & asked
-                close[qid] = sum(rare[w] for w in title) * 2 + sum(rare[w] for w in body - title)
+    for qid, question in trial.questions.items():
+        title = _words(question["question"]) & asked
+        body = _words(" ".join(x["text"] for x in _lines(question))) & asked
+        close[qid] = sum(rare[w] for w in title) * 2 + sum(rare[w] for w in body - title)
     return close
 
 
-def _rank(
-    trial: TrialCatalog, points: list[dict[str, Any]], close: dict[str, float]
+def _might_come_up(
+    trial: TrialCatalog, names: Sequence[str], jobs: set[str], close: dict[str, float]
 ) -> list[dict[str, Any]]:
-    """Greedy pick: likely missed x how much it hurts x how specific to this part x how close to the ask."""
-    shared = Counter(job for row in trial.parts.values() for job in row["jobs"])
-    left = {
-        qid: (
-            MISS[gap["got"]]
-            * gap["weight"]
-            * math.log(len(trial.parts) / shared[p["job"]])
-            * (ANY + close[qid]),
-            p["id"],
-        )
-        for p in points
-        for qid in p["questions"]
-        if qid in close and (gap := trial.gaps.get(qid)) and gap["weight"] > 1 and MISS[gap["got"]]
+    """Questions LLMs tend to get wrong: those of this part's jobs, and near ones from any other job.
+
+    Greedy: likely missed x how much it hurts x how close to the ask, and less for a second on one stuck point.
+    Words can't tell whether a question fits the screen, so the agent says which do.
+    """
+    kinds = {name.split(".")[0] for name in names}
+    at = {qid: p["id"] for p in trial.stuck for qid in p["questions"]}
+    worth = {
+        q["id"]: MISS[gap["got"]] * gap["weight"] * (ANY + close[q["id"]])
+        for q in trial.questions.values()
+        if q["job"] != LAYOUT and (gap := trial.gaps.get(q["id"])) and gap["weight"] > 1 and MISS[gap["got"]]
     }
+    mine = {id for id in worth if trial.questions[id]["job"] in jobs}
+    others = {id for id in worth if id not in mine and close[id]}
+    if "ai_products" not in kinds:
+        others = {id for id in others if not re.search(r"\bAI\b", trial.questions[id]["question"])}
+    near = sorted(others, key=lambda id: (-worth[id], id))[:MAX_NEARBY]
+    left = mine | set(near)
     picked: list[dict[str, Any]] = []
-    used: Counter[str] = Counter()
-    while left and len(picked) < MAX_DECISIONS:
-        qid = max(left, key=lambda q: (left[q][0] * SAME_POINT ** used[left[q][1]], q))
-        used[left.pop(qid)[1]] += 1
-        picked.append(trial.questions[qid])
+    used: Counter[str | None] = Counter()
+    while left and len(picked) < MAX_ASKED:
+        id = max(left, key=lambda q: (worth[q] * SAME_POINT ** used[at.get(q, q)], q))
+        left.remove(id)
+        used[at.get(id, id)] += 1
+        picked.append(trial.questions[id])
     return picked
 
 
@@ -379,19 +390,24 @@ def _part(trial: TrialCatalog, name: str) -> str | None:
     return same[0] if len(same) == 1 else None
 
 
-def start(trial: TrialCatalog, *, parts: list[str], request: str) -> dict[str, Any]:
+def start(
+    trial: TrialCatalog, *, parts: list[str], request: str, come_up: Sequence[int] | None = None
+) -> dict[str, Any]:
     names = [_part(trial, name) for name in parts]
     if not parts or len(parts) > MAX_PARTS or None in names:
         bad = [p for p, full in zip(parts, names, strict=True) if full is None]
         near = [n for n in trial.parts if any(b in n.split(".") for b in bad)]
         return {"note": f"Send one to {MAX_PARTS} of these names.", "parts": near or [*trial.parts]}
     jobs = {job for name in names if name for job in trial.parts[name]["jobs"]}
-    points = [p for p in trial.stuck if p["job"] in jobs]
-    close = _closeness(trial, points, request)
-    decisions = _rank(trial, points, close)
+    close = _closeness(trial, request)
+    might = _might_come_up(trial, [name for name in names if name], jobs, close)
+    if come_up is None:
+        return {"0_read_first": {"do": COME_UP, "questions": {n: q["question"] for n, q in enumerate(might, 1)}}}
+    decisions = [q for n, q in enumerate(might, 1) if n in come_up][:MAX_DECISIONS]
     components = _components(trial, names)
     told = {q["id"] for q in decisions}
-    asked = [q for q in sorted(close, key=lambda q: -close[q]) if close[q] and q not in told]
+    of_jobs = [id for id, q in trial.questions.items() if q["job"] in jobs]
+    asked = [id for id in sorted(of_jobs, key=lambda id: -close[id]) if close[id] and id not in told]
     return {
         "1_worries": {
             "do": WORRIES,
@@ -399,7 +415,7 @@ def start(trial: TrialCatalog, *, parts: list[str], request: str) -> dict[str, A
         },
         "2_tests": TESTS,
         "3_decisions": {
-            "about": "LLMs often get these wrong. Follow each one that fits this request. Answer for all of them under rules.",
+            "about": "You said these come up, and LLMs often get them wrong. Follow each one. If an answer turns out to be about something else, such as a law for other goods, skip it and say so. Answer for all of them under rules.",
             "list": [_told(trial, q) for q in decisions],
         },
         "4_layout": {
@@ -614,9 +630,15 @@ def create_trial_mcp(settings: Settings | None = None) -> FastMCP:
             Field(description=f"One to {MAX_PARTS}, as container.part, closest first. {names}"),
         ],
         request: Annotated[str, Field(description="What was asked, with the facts, in short.")],
+        come_up: Annotated[
+            list[int] | None,
+            Field(description="Leave out the first time. Then: the numbers of the questions that come up in this work."),
+        ] = None,
     ) -> ToolResult:
         """Before you design: whose worries to answer, how to test for them, and what LLMs get wrong here."""
-        pack = start(trial, parts=parts, request=request)
+        pack = start(trial, parts=parts, request=request, come_up=come_up)
+        if "3_decisions" not in pack:
+            return ToolResult(structured_content=pack)
         layout = pack.get("4_layout", {"rules": [], "look_reads": {"list": []}, "look_for": []})
         given[:] = [
             row["id"]

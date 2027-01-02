@@ -16,6 +16,7 @@ from fastmcp import Client
 from open_ux.catalog_error import CatalogError
 from open_ux.server import create_mcp
 from open_ux.trial import (
+    MAX_ASKED,
     MAX_DECISIONS,
     TrialCatalog,
     _lines,
@@ -29,6 +30,7 @@ from open_ux.trial import (
     start,
 )
 
+ALL = list(range(1, MAX_ASKED + 1))
 GIFT = "Checkout for a plant shop. Gifts with a message, and delivery is added too late."
 PAGE = """<!doctype html><html lang=en><meta name=viewport content="width=device-width"><title>t</title>
 <body style="font:16px sans-serif"><h1>Order</h1><p>Total €39.90</p>
@@ -83,7 +85,7 @@ def _files(folder: Path, extra: str = "", tests: dict[str, Any] = TESTS) -> tupl
 
 
 def test_start_sends_only_what_an_llm_gets_wrong(trial: TrialCatalog) -> None:
-    rows = start(trial, parts=["checkout"], request=GIFT)["3_decisions"]["list"]
+    rows = start(trial, parts=["checkout"], request=GIFT, come_up=ALL)["3_decisions"]["list"]
     assert 0 < len(rows) <= MAX_DECISIONS
     for row in rows:
         gap = trial.gaps[row["id"]]
@@ -93,7 +95,9 @@ def test_start_sends_only_what_an_llm_gets_wrong(trial: TrialCatalog) -> None:
 
 def test_start_works_for_every_part_and_hands_out_no_links(trial: TrialCatalog) -> None:
     for part in trial.parts:
-        pack = start(trial, parts=[part], request="Make it clear")
+        read = start(trial, parts=[part], request="Make it clear")
+        assert [*read] == ["0_read_first"] and len(json.dumps(read)) < 4000, part
+        pack = start(trial, parts=[part], request="Make it clear", come_up=ALL)
         assert not re.search(r"https?://|www\.", json.dumps(pack)), part
         # Examples have their own room: one short page per rule, the rest only as hints.
         for row in pack["3_decisions"]["list"] + pack["4_layout"]["rules"]:
@@ -101,7 +105,7 @@ def test_start_works_for_every_part_and_hands_out_no_links(trial: TrialCatalog) 
             assert len(json.dumps(page)) < 1000, row["id"]
         assert len(json.dumps(pack.pop("4_layout"))) < 3800, part
         assert len(json.dumps(pack.pop("5_components", []))) < 2500, part
-        assert len(json.dumps(pack)) < 7200, part
+        assert len(json.dumps(pack)) < 9000, part
 
 
 def test_start_names_the_parts_when_one_is_unknown(trial: TrialCatalog) -> None:
@@ -186,6 +190,7 @@ PRICE = "trust_the_price.charges_belong_price_see"
 DELIVERY = {
     "parts": ["e_commerce.product_page"],
     "request": "A plant costs 34 euro and delivery is 5.90 on every order. Delivery shows up too late.",
+    "come_up": ALL,
 }
 
 
@@ -297,10 +302,25 @@ def test_the_pack_covers_layout_components_and_why(trial: TrialCatalog) -> None:
         assert set(part.get("components", [])) <= set(trial.components), part["id"]
 
 
-def test_what_they_say_no_to_is_not_asked_about(trial: TrialCatalog) -> None:
-    def pickup(request: str) -> bool:
-        rows = start(trial, parts=["e_commerce.product_page", "e_commerce.checkout"], request=request)["3_decisions"]["list"]
-        return any("pickup" in row["question"].lower() for row in rows)
+def test_what_they_say_no_to_comes_later(trial: TrialCatalog) -> None:
+    def place(request: str) -> int:
+        read = start(trial, parts=["e_commerce.product_page", "e_commerce.checkout"], request=request)["0_read_first"]
+        return next((n for n, text in read["questions"].items() if "pickup" in text.lower()), MAX_ASKED + 1)
 
-    assert pickup("Plants, pickup at our places.")
-    assert not pickup("Plants, no pickup.")
+    assert place("Plants, pickup at our places.") < place("Plants, no pickup.")
+
+
+def test_the_agent_reads_the_questions_and_gets_answers_for_those_that_come_up(trial: TrialCatalog) -> None:
+    ask = {
+        "parts": ["booking_and_services.manage_a_booking"],
+        "request": "Move or cancel a dentist appointment. Free to change until 24 hours before, then it costs €25.",
+    }
+    questions = start(trial, **ask)["0_read_first"]["questions"]
+    number = {trial_id: n for n, text in questions.items() for trial_id, q in trial.questions.items() if q["question"] == text}
+    # Also from jobs that are not tied to the part; none about AI, which this work does not have.
+    assert "follow_or_return_an_order.cancel" in number
+    assert not any(re.search(r"\bAI\b", text) for text in questions.values())
+    come_up = [PRICE, "work_on_a_record.ask_before_changing_record_offer"]
+    pack = start(trial, **ask, come_up=[number[id] for id in come_up])
+    assert {row["id"] for row in pack["3_decisions"]["list"]} == set(come_up)  # nothing added to fill up
+    assert start(trial, **ask, come_up=[])["3_decisions"]["list"] == []

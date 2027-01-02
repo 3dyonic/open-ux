@@ -441,7 +441,8 @@
      "jobs": [
       "design_a_form",
       "compose_search",
-      "compose_a_data_display"
+      "compose_a_data_display",
+      "trust_the_price"
      ]
     },
     {
@@ -450,7 +451,10 @@
      "jobs": [
       "design_a_form",
       "handle_form_errors",
-      "build_a_multi_step_flow"
+      "build_a_multi_step_flow",
+      "trust_the_price",
+      "design_actions_and_ctas",
+      "compose_feedback"
      ]
     },
     {
@@ -458,7 +462,11 @@
      "title": "Manage a booking",
      "jobs": [
       "design_a_form",
-      "protect_destructive_and_leave"
+      "protect_destructive_and_leave",
+      "trust_the_price",
+      "design_actions_and_ctas",
+      "compose_feedback",
+      "work_on_a_record"
      ]
     },
     {
@@ -466,7 +474,8 @@
      "title": "Collect or attend",
      "jobs": [
       "orient_in_the_place",
-      "compose_a_data_display"
+      "compose_a_data_display",
+      "trust_the_price"
      ]
     }
    ]
