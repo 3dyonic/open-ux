@@ -3,7 +3,9 @@
   "design_actions_and_ctas",
   "compose_feedback",
   "compose_the_layout",
-  "write_the_interface"
+  "write_the_interface",
+  "set_type_and_color",
+  "keep_only_what_helps"
  ],
  "any_product": [
   "compose_sign_in"
@@ -17,6 +19,7 @@
      "id": "home",
      "title": "Home",
      "jobs": [
+      "find_a_product",
       "orient_in_the_place",
       "compose_search"
      ]
@@ -25,6 +28,7 @@
      "id": "category_and_results",
      "title": "Category and results",
      "jobs": [
+      "find_a_product",
       "orient_in_the_place",
       "compose_search",
       "choose_an_overlay"
@@ -34,6 +38,8 @@
      "id": "product_page",
      "title": "Product page",
      "jobs": [
+      "judge_a_product",
+      "trust_the_price",
       "design_a_form",
       "choose_an_overlay"
      ]
@@ -42,6 +48,8 @@
      "id": "cart",
      "title": "Cart",
      "jobs": [
+      "pay_for_an_order",
+      "trust_the_price",
       "design_a_form",
       "protect_destructive_and_leave"
      ]
@@ -50,6 +58,8 @@
      "id": "checkout",
      "title": "Checkout",
      "jobs": [
+      "pay_for_an_order",
+      "trust_the_price",
       "design_a_form",
       "handle_form_errors",
       "build_a_multi_step_flow"
@@ -59,6 +69,7 @@
      "id": "orders_and_delivery",
      "title": "Orders and delivery",
      "jobs": [
+      "follow_or_return_an_order",
       "orient_in_the_place",
       "compose_a_data_display"
      ]
@@ -67,6 +78,7 @@
      "id": "returns",
      "title": "Returns",
      "jobs": [
+      "follow_or_return_an_order",
       "design_a_form",
       "handle_form_errors",
       "build_a_multi_step_flow"
@@ -82,6 +94,8 @@
      "id": "home",
      "title": "Home",
      "jobs": [
+      "find_my_work",
+      "set_up_a_workspace",
       "orient_in_the_place",
       "compose_search",
       "compose_a_data_display"
@@ -91,6 +105,8 @@
      "id": "list_of_records",
      "title": "List of records",
      "jobs": [
+      "find_my_work",
+      "work_on_a_record",
       "compose_search",
       "compose_a_data_display",
       "protect_destructive_and_leave",
@@ -101,6 +117,7 @@
      "id": "one_record",
      "title": "One record",
      "jobs": [
+      "work_on_a_record",
       "design_a_form",
       "handle_form_errors",
       "protect_destructive_and_leave",
@@ -111,6 +128,8 @@
      "id": "approvals_and_queues",
      "title": "Approvals and queues",
      "jobs": [
+      "work_on_a_record",
+      "find_my_work",
       "compose_a_data_display",
       "protect_destructive_and_leave"
      ]
@@ -119,6 +138,8 @@
      "id": "team_and_roles",
      "title": "Team and roles",
      "jobs": [
+      "run_the_account",
+      "set_up_a_workspace",
       "design_a_form",
       "handle_form_errors",
       "protect_destructive_and_leave",
@@ -129,6 +150,7 @@
      "id": "reports",
      "title": "Reports",
      "jobs": [
+      "see_how_things_stand",
       "compose_a_data_display"
      ]
     },
@@ -136,6 +158,7 @@
      "id": "settings",
      "title": "Settings",
      "jobs": [
+      "run_the_account",
       "design_a_form",
       "handle_form_errors",
       "protect_destructive_and_leave"
@@ -151,6 +174,7 @@
      "id": "first_open",
      "title": "First open",
      "jobs": [
+      "start_using_an_app",
       "build_a_multi_step_flow"
      ]
     },
@@ -158,6 +182,7 @@
      "id": "permissions",
      "title": "Permissions",
      "jobs": [
+      "allow_access_and_alerts",
       "choose_an_overlay"
      ]
     },
@@ -165,6 +190,7 @@
      "id": "notifications",
      "title": "Notifications",
      "jobs": [
+      "allow_access_and_alerts",
       "orient_in_the_place"
      ]
     },
@@ -172,6 +198,7 @@
      "id": "moving_around",
      "title": "Moving around",
      "jobs": [
+      "get_around_on_a_phone",
       "orient_in_the_place",
       "compose_search",
       "choose_an_overlay"
@@ -181,6 +208,7 @@
      "id": "input_and_touch",
      "title": "Input and touch",
      "jobs": [
+      "tap_and_type",
       "design_a_form",
       "handle_form_errors"
      ]
@@ -189,6 +217,7 @@
      "id": "look_and_comfort",
      "title": "Look and comfort",
      "jobs": [
+      "fit_the_phone",
       "compose_the_layout"
      ]
     },
@@ -196,6 +225,7 @@
      "id": "paying",
      "title": "Paying",
      "jobs": [
+      "pay_in_the_app",
       "design_actions_and_ctas"
      ]
     },
@@ -203,6 +233,7 @@
      "id": "home_and_lock_screen",
      "title": "Home and lock screen",
      "jobs": [
+      "see_it_without_opening",
       "compose_feedback"
      ]
     },
@@ -210,6 +241,7 @@
      "id": "offline_and_coming_back",
      "title": "Offline and coming back",
      "jobs": [
+      "stop_and_come_back",
       "protect_destructive_and_leave"
      ]
     }
@@ -223,6 +255,7 @@
      "id": "overview",
      "title": "Overview",
      "jobs": [
+      "see_how_things_stand",
       "compose_a_data_display"
      ]
     },
@@ -230,6 +263,7 @@
      "id": "drill_down",
      "title": "Drill-down",
      "jobs": [
+      "see_how_things_stand",
       "orient_in_the_place",
       "compose_a_data_display"
      ]
@@ -253,6 +287,7 @@
      "id": "sharing_a_finding",
      "title": "Sharing a finding",
      "jobs": [
+      "see_how_things_stand",
       "design_a_form",
       "choose_an_overlay"
      ]
@@ -267,6 +302,7 @@
      "id": "arriving",
      "title": "Arriving",
      "jobs": [
+      "arrive_on_the_page",
       "orient_in_the_place"
      ]
     },
@@ -274,6 +310,8 @@
      "id": "landing_page",
      "title": "Landing page",
      "jobs": [
+      "understand_the_offer",
+      "take_the_next_step",
       "orient_in_the_place"
      ]
     },
@@ -281,6 +319,7 @@
      "id": "branding",
      "title": "Branding",
      "jobs": [
+      "recognise_the_brand",
       "compose_the_layout"
      ]
     },
@@ -288,6 +327,7 @@
      "id": "experience",
      "title": "Experience",
      "jobs": [
+      "remember_the_experience",
       "compose_the_layout"
      ]
     },
@@ -295,6 +335,7 @@
      "id": "proof",
      "title": "Proof",
      "jobs": [
+      "believe_the_claims",
       "compose_a_data_display"
      ]
     },
@@ -302,6 +343,7 @@
      "id": "about",
      "title": "About",
      "jobs": [
+      "believe_the_claims",
       "orient_in_the_place"
      ]
     },
@@ -309,6 +351,7 @@
      "id": "offer_and_pricing",
      "title": "Offer and pricing",
      "jobs": [
+      "compare_plans_and_prices",
       "compose_a_data_display"
      ]
     },
@@ -316,6 +359,7 @@
      "id": "next_step",
      "title": "Next step",
      "jobs": [
+      "take_the_next_step",
       "design_a_form",
       "compose_the_layout"
      ]
@@ -324,6 +368,7 @@
      "id": "contact",
      "title": "Contact",
      "jobs": [
+      "take_the_next_step",
       "design_a_form",
       "handle_form_errors"
      ]
@@ -332,6 +377,7 @@
      "id": "cookies_and_email",
      "title": "Cookies and email",
      "jobs": [
+      "say_yes_or_no",
       "choose_an_overlay",
       "design_a_form"
      ]
@@ -755,6 +801,7 @@
      "id": "where_it_fits",
      "title": "Where it fits",
      "jobs": [
+      "put_ai_where_it_helps",
       "compose_the_layout"
      ]
     },
@@ -762,6 +809,7 @@
      "id": "suggestions",
      "title": "Suggestions",
      "jobs": [
+      "put_ai_where_it_helps",
       "orient_in_the_place"
      ]
     },
@@ -769,6 +817,7 @@
      "id": "ask",
      "title": "Ask",
      "jobs": [
+      "ask_for_something",
       "design_a_form"
      ]
     },
@@ -776,6 +825,7 @@
      "id": "plan",
      "title": "Plan",
      "jobs": [
+      "let_it_work",
       "build_a_multi_step_flow"
      ]
     },
@@ -783,6 +833,7 @@
      "id": "work_in_progress",
      "title": "Work in progress",
      "jobs": [
+      "let_it_work",
       "protect_destructive_and_leave",
       "build_a_multi_step_flow"
      ]
@@ -791,6 +842,7 @@
      "id": "trust",
      "title": "Trust",
      "jobs": [
+      "trust_the_answer",
       "compose_a_data_display"
      ]
     },
@@ -798,6 +850,7 @@
      "id": "review",
      "title": "Review",
      "jobs": [
+      "trust_the_answer",
       "compose_a_data_display",
       "choose_an_overlay"
      ]
@@ -806,6 +859,7 @@
      "id": "correction",
      "title": "Correction",
      "jobs": [
+      "fix_what_it_did",
       "design_a_form",
       "protect_destructive_and_leave"
      ]
@@ -814,6 +868,8 @@
      "id": "limits_and_help",
      "title": "Limits and help",
      "jobs": [
+      "fix_what_it_did",
+      "control_what_it_keeps",
       "protect_destructive_and_leave"
      ]
     },
@@ -821,6 +877,7 @@
      "id": "permissions",
      "title": "Permissions",
      "jobs": [
+      "decide_what_it_may_do",
       "design_a_form",
       "protect_destructive_and_leave"
      ]
@@ -829,6 +886,7 @@
      "id": "running_on_its_own",
      "title": "Running on its own",
      "jobs": [
+      "leave_it_running",
       "orient_in_the_place"
      ]
     },
@@ -836,6 +894,7 @@
      "id": "memory_and_data",
      "title": "Memory and data",
      "jobs": [
+      "control_what_it_keeps",
       "design_a_form",
       "protect_destructive_and_leave"
      ]

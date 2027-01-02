@@ -1,4 +1,4 @@
-"""Draft place tags cover every live rule once and point at places and jobs that exist."""
+"""Draft place tags cover every live rule once, and every job, live or draft, has a place."""
 
 from __future__ import annotations
 
@@ -34,8 +34,9 @@ def test_a_rule_is_shared_or_tied_with_a_reason(places: dict) -> None:
             assert row["why"].strip(), row["id"]
 
 
-def test_every_job_has_a_place(places: dict) -> None:
+def test_every_job_has_a_place(live_catalog: Path, places: dict) -> None:
     assert len(places["containers"]) == 16
     jobs = {job for c in places["containers"] for part in c["parts"] for job in part["jobs"]}
     jobs |= {*places["any_part"], *places["any_product"]}
-    assert jobs == set(CARD_IDS)
+    drafts = json.loads((live_catalog / "drafts" / "jobs.json").read_text(encoding="utf-8"))
+    assert jobs == set(CARD_IDS) | {card["id"] for card in drafts["cards"]}
