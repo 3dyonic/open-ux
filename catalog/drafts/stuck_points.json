@@ -133,7 +133,8 @@
     "trust_the_price.price_shows_total_depends_amount",
     "trust_the_price.shop_handle_currencies_its_other",
     "trust_the_price.discount_show_cart"
-   ]
+   ],
+   "needs_on_screen": "discount or unit price"
   },
   {
    "id": "pay_for_an_order.have_make_an_account_buy",
@@ -181,7 +182,8 @@
    "text": "They don't see they will pay every month",
    "questions": [
     "pay_for_an_order.show_price_paid_every_month"
-   ]
+   ],
+   "needs_on_screen": "subscription"
   },
   {
    "id": "follow_or_return_an_order.after_paying_hear_nothing",
@@ -313,7 +315,8 @@
    "questions": [
     "work_on_a_record.select_many_items",
     "work_on_a_record.happens_before_many_records_change"
-   ]
+   ],
+   "needs_on_screen": "bulk actions"
   },
   {
    "id": "see_how_things_stand.numbers_help_them_decide",
@@ -375,7 +378,8 @@
     "compose_a_data_display.need_chart_all",
     "compose_a_data_display.chart_title_time_unit_sentence",
     "compose_a_data_display.many_lines_slices_segments_fit"
-   ]
+   ],
+   "needs_on_screen": "chart"
   },
   {
    "id": "compose_a_data_display.cant_tell_parts_chart_apart",
@@ -386,7 +390,8 @@
     "compose_a_data_display.colors_chart_use",
     "compose_a_data_display.tells_lines_areas_apart_besides",
     "compose_a_data_display.category_names_long"
-   ]
+   ],
+   "needs_on_screen": "chart"
   },
   {
    "id": "compose_a_data_display.cant_read_real_values",
@@ -396,7 +401,8 @@
     "compose_a_data_display.bar_axis_start",
     "compose_a_data_display.read_exact_values",
     "compose_a_data_display.stacked_bars_add_up_100"
-   ]
+   ],
+   "needs_on_screen": "chart"
   },
   {
    "id": "compose_a_data_display.map_doesnt_help_them",
@@ -405,7 +411,8 @@
    "questions": [
     "compose_a_data_display.map_enough_itself",
     "compose_a_data_display.happens_someone_picks_place_map"
-   ]
+   ],
+   "needs_on_screen": "map"
   },
   {
    "id": "compose_a_data_display.data_private",
@@ -942,7 +949,8 @@
     "design_a_form.sit_inside_label",
     "design_a_form.text_inside_empty_field_enough",
     "design_a_form.label_its_field_read_awkwardly"
-   ]
+   ],
+   "needs_on_screen": "form"
   },
   {
    "id": "design_a_form.know_answer_may_skip",
@@ -953,7 +961,8 @@
     "design_a_form.mark_required_fields",
     "design_a_form.about_question_hard_answer_open",
     "design_a_form.save_off_while_form_not"
-   ]
+   ],
+   "needs_on_screen": "form"
   },
   {
    "id": "design_a_form.form_long_hard_follow",
@@ -965,7 +974,8 @@
     "design_a_form.one_question_time_all_together",
     "design_a_form.extra_fields_one_option_show",
     "design_a_form.long_list_points"
-   ]
+   ],
+   "needs_on_screen": "form"
   },
   {
    "id": "design_a_form.see_choose_one_thing_switch",
@@ -977,7 +987,8 @@
     "design_a_form.something_already_chosen_arrive",
     "design_a_form.one_option_unlike_others",
     "design_a_form.settings_save_once_button"
-   ]
+   ],
+   "needs_on_screen": "form"
   },
   {
    "id": "design_a_form.see_choose_several_add_more",
@@ -987,7 +998,8 @@
     "design_a_form.know_pick_one_several",
     "design_a_form.pick_several_things",
     "design_a_form.add_several_items_same_kind"
-   ]
+   ],
+   "needs_on_screen": "several choices"
   },
   {
    "id": "design_a_form.have_type_we_could_fill_suggest",
@@ -999,7 +1011,8 @@
     "design_a_form.browser_fill_details",
     "design_a_form.limit_much_type",
     "design_a_form.happens_tab_into_filled_field"
-   ]
+   ],
+   "needs_on_screen": "form"
   },
   {
    "id": "design_a_form.have_enter_date",
@@ -1010,7 +1023,8 @@
     "design_a_form.example_date_look_like",
     "design_a_form.cursor_jump_day_month_year",
     "design_a_form.date_time_sit_together"
-   ]
+   ],
+   "needs_on_screen": "date field"
   },
   {
    "id": "design_a_form.have_enter_number",
@@ -1020,7 +1034,8 @@
     "design_a_form.one_box_several_long_number",
     "design_a_form.slider_number",
     "design_a_form.ask_number"
-   ]
+   ],
+   "needs_on_screen": "number field"
   },
   {
    "id": "design_a_form.have_upload_file",
@@ -1028,7 +1043,8 @@
    "text": "They have to upload a file",
    "questions": [
     "design_a_form.see_upload_file"
-   ]
+   ],
+   "needs_on_screen": "file upload"
   },
   {
    "id": "design_a_form.cant_tell_can_change",
@@ -1039,7 +1055,8 @@
     "design_a_form.shows_several_selected_items_have",
     "design_a_form.field_go_without_background",
     "design_a_form.button_link"
-   ]
+   ],
+   "needs_on_screen": "form"
   },
   {
    "id": "design_a_form.field_menu_wrong_size",
@@ -1048,7 +1065,8 @@
    "questions": [
     "design_a_form.wide_field_picker",
     "design_a_form.long_picker_menu_open"
-   ]
+   ],
+   "needs_on_screen": "form"
   },
   {
    "id": "design_a_form.its_quiz_want_know_if_were_right",
@@ -1056,7 +1074,8 @@
    "text": "It's a quiz, and they want to know if they were right",
    "questions": [
     "design_a_form.show_answer_right_not_wrong"
-   ]
+   ],
+   "needs_on_screen": "quiz"
   },
   {
    "id": "compose_sign_in.typing_password_hard",
@@ -1066,7 +1085,8 @@
     "compose_sign_in.paste_password",
     "compose_sign_in.type_new_password_twice",
     "compose_sign_in.password_hidden"
-   ]
+   ],
+   "needs_on_screen": "password"
   },
   {
    "id": "handle_form_errors.know_fix_an_error",
@@ -1080,7 +1100,8 @@
     "handle_form_errors.leave_errors_browser",
     "handle_form_errors.helps_make_good_new_password",
     "handle_form_errors.fields_side_side_stay_aligned"
-   ]
+   ],
+   "needs_on_screen": "form"
   },
   {
    "id": "handle_form_errors.cant_find_went_wrong",
@@ -1090,7 +1111,8 @@
     "handle_form_errors.errors_show_after_sending",
     "handle_form_errors.focus_go_after_failed_send",
     "handle_form_errors.icon_shows_field_both_valid"
-   ]
+   ],
+   "needs_on_screen": "form"
   },
   {
    "id": "design_actions_and_ctas.know_which_button_press",
@@ -1269,7 +1291,8 @@
     "choose_an_overlay.bottom_window",
     "choose_an_overlay.happens_press_outside_small_box",
     "choose_an_overlay.form_window_need_code"
-   ]
+   ],
+   "needs_on_screen": "pop-up"
   },
   {
    "id": "choose_an_overlay.need_hidden_until_look",
@@ -1280,7 +1303,8 @@
     "choose_an_overlay.tools_one_object_go",
     "choose_an_overlay.fold_away",
     "choose_an_overlay.follow_up_question_show"
-   ]
+   ],
+   "needs_on_screen": "pop-up"
   },
   {
    "id": "build_a_multi_step_flow.know_far_are_go_back",
@@ -1289,7 +1313,8 @@
    "questions": [
     "build_a_multi_step_flow.know_far",
     "build_a_multi_step_flow.buttons_between_steps_say"
-   ]
+   ],
+   "needs_on_screen": "several steps"
   },
   {
    "id": "build_a_multi_step_flow.answering_question_takes_effort",
@@ -1297,7 +1322,8 @@
    "text": "Answering a question takes effort",
    "questions": [
     "build_a_multi_step_flow.question_answered_slider"
-   ]
+   ],
+   "needs_on_screen": "several steps"
   },
   {
    "id": "compose_search.cant_find_use_search_box",
@@ -1308,7 +1334,8 @@
     "compose_search.simple_search_advanced",
     "compose_search.search_box_need_label",
     "compose_search.clear_search"
-   ]
+   ],
+   "needs_on_screen": "search"
   },
   {
    "id": "compose_search.search_itself_gets_way",
@@ -1317,7 +1344,8 @@
    "questions": [
     "compose_search.browser_remember_change_search_box",
     "compose_search.happens_search_nothing"
-   ]
+   ],
+   "needs_on_screen": "search"
   },
   {
    "id": "orient_in_the_place.know_where_are",
@@ -1347,7 +1375,8 @@
    "questions": [
     "orient_in_the_place.know_government_site_real",
     "orient_in_the_place.sits_very_bottom_government_site"
-   ]
+   ],
+   "needs_on_screen": "US government site"
   },
   {
    "id": "orient_in_the_place.phone_gets_different_site",
@@ -1433,7 +1462,8 @@
    "text": "It isn't in their language",
    "questions": [
     "write_the_interface.second_language_get"
-   ]
+   ],
+   "needs_on_screen": "more than one language"
   },
   {
    "id": "write_the_interface.text_talks_about_us_not_them",

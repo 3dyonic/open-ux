@@ -14,7 +14,7 @@ from open_ux.jobs import ALL_PACK_JOBS, CARD_IDS, CONTAINER_IDS, DEFAULT_LIMIT, 
 
 BANNED_PACK_FLAGS = ("--file", "--content", "--target", "--verdict", "--upload")
 KNOWN_NEEDS = ALL_PACK_JOBS
-SERVER_MODES = ("stdio", "http", "validate-catalog", "approve-invite")
+SERVER_MODES = ("stdio", "trial", "http", "validate-catalog", "approve-invite")
 
 EPILOG = """\
 examples:
@@ -225,6 +225,7 @@ def _build_parser() -> argparse.ArgumentParser:
     helpers_sub.add_parser("list", help="List agent_helpers and contributor_wire CLIs")
 
     sub.add_parser("stdio", help="Run the local MCP server on stdio.")
+    sub.add_parser("trial", help="Run the local trial server (plan, check) on stdio.")
     sub.add_parser("http", help="Run the HTTP server.")
     validate = sub.add_parser("validate-catalog", help="Load and check the catalog.")
     validate.add_argument(
@@ -297,6 +298,12 @@ def _run_server(command: str, args: argparse.Namespace) -> int:
         from open_ux.server import create_mcp
 
         create_mcp(hosted=False).run(transport="stdio")
+        return 0
+
+    if command == "trial":
+        from open_ux.trial import create_trial_mcp
+
+        create_trial_mcp().run(transport="stdio")
         return 0
 
     from open_ux.http_app import serve_http
