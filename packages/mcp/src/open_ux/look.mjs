@@ -81,6 +81,8 @@ function readPage(size) {
     const l = label?.getBoundingClientRect();
     const inText = el.matches("a") && getComputedStyle(el).display === "inline";
     if (!inText && Math.min(Math.max(r.width, l?.width ?? 0), Math.max(r.height, l?.height ?? 0)) < 24) add("small_target", el, `${Math.round(r.width)}×${Math.round(r.height)}px`);
+    const typed = el.matches("textarea,select,input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=submit],[type=button],[type=color])");
+    if (size === "phone" && typed && parseFloat(getComputedStyle(el).fontSize) < 16) add("phone_zooms_in", el, getComputedStyle(el).fontSize);
     if (el.matches("input,select,textarea") && !label && !el.getAttribute("aria-label") && !el.getAttribute("aria-labelledby") && !el.title) add("field_without_label", el, el.type || el.tagName);
   }
   const wide = document.documentElement.scrollWidth - innerWidth;
@@ -94,6 +96,7 @@ function readPage(size) {
 const NEED = {
   weak_contrast: "4.5 to 1, or 3 to 1 for large text",
   small_text: "12px or more",
+  phone_zooms_in: "16px or more in every field: an iPhone zooms the page when you tap smaller text",
   small_target: "24×24px or more",
   same_on_every_row: "what is true for this row: its own reason, or nothing",
   cut_off_text: "the whole text, or a way to read it",

@@ -30,7 +30,7 @@ from open_ux.trial import (
 GIFT = "Checkout for a plant shop. Gifts with a message, and delivery is added too late."
 PAGE = """<!doctype html><html lang=en><meta name=viewport content="width=device-width"><title>t</title>
 <body style="font:16px sans-serif"><h1>Order</h1><p>Total €39.90</p>
-<form onsubmit="return false"><label>Name <input id=n style="height:30px"></label></form>
+<form onsubmit="return false"><label>Name <input id=n style="height:30px;font-size:16px"></label></form>
 <button style="height:40px" onclick="o.textContent='Thanks '+n.value">Pay</button> EXTRA
 <p id=o></p></body></html>"""
 DEAD = '<button style="height:40px">Help</button>'
