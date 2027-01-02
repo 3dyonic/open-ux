@@ -66,7 +66,7 @@ TESTS = {
     "ask": (
         'Two to four: [{"ask": what only the client can settle, short, "page_says": words}]. '
         "What people would worry about and the facts don't say. page_says is the answer the page "
-        "gives for now; one of the tests has to see those words. The note lists these by itself."
+        "gives for now: one that helps them go on, never 'not confirmed yet'. A test has to see it. The note lists these by itself."
     ),
     "tests": (
         '[{"who": person, "when": "before" | "during" | "wrong" | "after", "say": the worry in '
