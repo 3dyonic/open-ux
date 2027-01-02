@@ -3,29 +3,29 @@
   "category": "Mobile apps",
   "segment": "Mobile apps",
   "title": "follow the phones light or dark",
-  "name": "The app follows the phone's light or dark setting — Google, Samsung One UI",
-  "rule": "Follow the phone's setting by default, and let people choose otherwise. Check every screen in both: text, pictures, logos and charts.",
+  "name": "The app follows the phone's light or dark setting — Google, Android",
+  "rule": "Follow the phone's light or dark setting by default. Check both: text must be readable, and pictures and icons must be clear.",
   "citation": [
-    {
-      "source": "Google, Android — Dark theme",
-      "url": "https://developer.android.com/develop/ui/views/theming/darktheme"
-    },
-    {
-      "source": "Samsung One UI — Light and dark mode",
-      "url": "https://developer.samsung.com/one-ui/color/theme.html"
-    },
     {
       "source": "Google, Android — Settings",
       "url": "https://developer.android.com/design/ui/mobile/guides/patterns/settings"
+    },
+    {
+      "source": "Google, Android — Core app quality",
+      "url": "https://developer.android.com/docs/quality-guidelines/core-app-quality"
+    },
+    {
+      "source": "Google, Android — Dark theme",
+      "url": "https://developer.android.com/develop/ui/views/theming/darktheme"
     }
   ],
   "check": "deterministic",
   "pass_when": [
-    "No white flash when the phone is dark.",
-    "Text passes contrast in both."
+    "The phone's setting is the default.",
+    "Text and icons are clear in both."
   ],
   "fail_when": [
-    "A black logo on a dark page."
+    "A black icon on a dark page."
   ],
   "severity": "major",
   "container": "layout_and_data_display",
@@ -36,6 +36,6 @@
   "apply_when": "Every app.",
   "not_when": "Camera, video and reading screens with a reason of their own.",
   "agent_hint": "Switch the phone to dark and open every screen.",
-  "description": "Android recommends the phone's setting as the default choice. Samsung warns that pictures can look harsh in the dark and asks to test both.",
+  "description": "Android recommends the phone's setting as the default, and says not to override it without good reason. It warns against icons made only for light. Its quality tests check text and pictures in both.",
   "do_not_claim": "None says dark is better for reading. It depends on the light and the person."
 }

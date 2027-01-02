@@ -3,7 +3,7 @@
   "category": "SaaS",
   "segment": "SaaS",
   "title": "undo before asking are you sure",
-  "name": "If it can be undone, offer undo instead of asking first — Microsoft, Google, Notion",
+  "name": "If it can be undone, offer undo instead of asking first — Microsoft, Ant Design",
   "rule": "Do it at once and offer “Undo” for anything that can be taken back. Ask first only when it can't be undone and matters.",
   "citation": [
     {
@@ -11,18 +11,14 @@
       "url": "https://learn.microsoft.com/en-us/windows/apps/design/basics/commanding-basics"
     },
     {
-      "source": "Google — Gmail: undo send",
-      "url": "https://support.google.com/mail/answer/2819488"
-    },
-    {
-      "source": "Notion — Delete and restore",
-      "url": "https://www.notion.com/help/duplicate-delete-and-restore-content"
+      "source": "Ant Design — Stay on the Page",
+      "url": "https://ant.design/docs/spec/stay"
     }
   ],
   "check": "deterministic",
   "pass_when": [
-    "Archive, move and remove have “Undo”.",
-    "Deleted items stay in a bin for a stated time."
+    "Actions that can be taken back have “Undo”.",
+    "Only serious actions that can't be undone ask first."
   ],
   "fail_when": [
     "“Are you sure?” on every click."
@@ -35,7 +31,7 @@
   "overview": "Undo for most, confirm for the few.",
   "apply_when": "Archive, move, remove, send.",
   "not_when": "Permanent deletes: confirm them.",
-  "agent_hint": "Show “Archived 3 tickets. Undo” and keep a bin.",
-  "description": "Microsoft says a simple undo is usually enough for what can be undone, and a dialog fits what can't. Gmail's undo lasts 5 to 30 seconds. Notion keeps deleted pages 30 days.",
+  "agent_hint": "Show “Archived 3 tickets. Undo” instead of a dialog.",
+  "description": "Microsoft says a simple undo is usually enough for what can be undone, and a dialog fits what can't. Ant Design prefers undo over a second confirmation, and shows it for up to a minute after a delete.",
   "do_not_claim": "How long undo should last."
 }

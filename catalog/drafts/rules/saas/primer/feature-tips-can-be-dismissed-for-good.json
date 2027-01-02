@@ -3,26 +3,26 @@
   "category": "SaaS",
   "segment": "SaaS",
   "title": "feature tips can be dismissed for good",
-  "name": "A tip about a new feature goes away for good — GitHub Primer, AWS Cloudscape",
-  "rule": "A tip sits beside the feature, appears when it's useful, and never comes back once closed.",
+  "name": "A tip about a new feature stays away once closed — GitHub Primer, Google, Material Design",
+  "rule": "Show a tip beside the feature, at a moment when it helps. Once someone closes it, don’t show it again on other pages or soon after.",
   "citation": [
     {
       "source": "GitHub Primer — Feature onboarding",
       "url": "https://primer.style/product/ui-patterns/feature-onboarding/"
     },
     {
-      "source": "AWS Cloudscape — Onboarding",
-      "url": "https://cloudscape.design/patterns/general/onboarding/"
+      "source": "Google, Material Design — Feature discovery (version 1, no longer updated)",
+      "url": "https://m1.material.io/growth-communications/feature-discovery.html"
     }
   ],
   "check": "deterministic",
   "pass_when": [
-    "One click closes it, everywhere.",
-    "No more than two notices show at once."
+    "Closing it once closes it everywhere.",
+    "The tip sits beside the feature it is about."
   ],
   "fail_when": [
     "The same tip returns on the next page.",
-    "A tip covers what the person is doing."
+    "A tip shows at a moment when it can’t help."
   ],
   "severity": "minor",
   "container": "multi_step_flows",
@@ -33,6 +33,6 @@
   "apply_when": "Announcing a change inside the product.",
   "not_when": "Changes people must act on: use a lasting notice.",
   "agent_hint": "Store the dismissal on the account, not the browser.",
-  "description": "Primer asks for tips close to the feature, a limit on how often they show, and respect for dismissal. Cloudscape warns against guidance nobody asked for.",
+  "description": "Primer asks for tips close to the feature, a limit on how often they show, and respect for dismissal. Material’s older guide says to show them when they help, and not to repeat one soon after it’s closed.",
   "do_not_claim": "That tips raise use of a feature."
 }

@@ -3,44 +3,35 @@
   "category": "AI products",
   "segment": "AI products",
   "title": "link claims to sources",
-  "name": "Each claim links to where it came from — AWS Cloudscape, Microsoft, Google",
-  "rule": "Facts carry a link beside the sentence they support, to the exact place. If there is no source, say so.",
+  "name": "AI answers cite their sources and ask people to check — Microsoft, GitLab Pajamas",
+  "rule": "Cite the sources behind an AI answer, and tell people to check it before they use it.",
   "citation": [
     {
-      "source": "AWS Cloudscape — Generative AI chat",
-      "url": "https://cloudscape.design/patterns/genai/generative-AI-chat/"
+      "source": "Microsoft — Windows: responsible AI",
+      "url": "https://learn.microsoft.com/en-us/windows/ai/rai"
     },
     {
-      "source": "Microsoft — UX guidance for copilots",
-      "url": "https://learn.microsoft.com/en-us/microsoft-cloud/dev/copilot/isv/ux-guidance"
-    },
-    {
-      "source": "Google — Gemini: view related sources",
-      "url": "https://support.google.com/gemini/answer/14143489"
-    },
-    {
-      "source": "Microsoft — Teams: AI-generated messages",
-      "url": "https://learn.microsoft.com/en-us/microsoftteams/platform/bots/how-to/bot-messages-ai-generated-content"
+      "source": "GitLab Pajamas — AI-human interaction",
+      "url": "https://design.gitlab.com/patterns/ai-human-interaction"
     }
   ],
   "check": "deterministic",
   "pass_when": [
-    "The link opens at the passage, not the home page.",
-    "An answer without sources says it has none."
+    "The answer names its sources.",
+    "A short note near the answer says to check it before use."
   ],
   "fail_when": [
-    "A list of links at the end that match nothing.",
-    "A source that doesn't say what the answer says."
+    "Facts with no way to see where they came from."
   ],
   "severity": "blocker",
   "container": "layout_and_data_display",
   "card": "trust_the_answer",
   "facet": "it_sounds_right_but_is_not",
   "leaf": "show_sources",
-  "overview": "The link sits by the claim.",
+  "overview": "Show sources, and ask people to check.",
   "apply_when": "Answers with facts, figures or quotes.",
   "not_when": "Drafts, ideas and rewriting.",
-  "agent_hint": "Link each fact, and check that the link says it.",
-  "description": "Cloudscape, Microsoft and Google all show sources. Microsoft adds direct quotes and a link to the exact spot.",
-  "do_not_claim": "A link isn't proof that the claim is right. Checking that the source supports it is our addition."
+  "agent_hint": "List the sources with the answer, and add “Verify before use”.",
+  "description": "Microsoft lists citing references and sources among the ways to be open about an AI feature. GitLab says to show a message that AI content should be verified before use.",
+  "do_not_claim": "A link isn't proof that the claim is right."
 }

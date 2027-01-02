@@ -3,35 +3,36 @@
   "category": "Marketing sites",
   "segment": "Marketing sites",
   "title": "choose the feeling first",
-  "name": "The feeling is chosen on purpose — HubSpot, Shopify",
-  "rule": "Name one feeling and one thing to remember before designing. Every big choice, from color to motion to the closing line, serves those two.",
+  "name": "One voice and one look, with a tone that fits the moment — Microsoft, GitLab Pajamas",
+  "rule": "Keep the brand's voice the same everywhere, and change the tone to fit the situation and how people feel. Keep pictures consistent with each other, so the brand is easy to recognize.",
   "citation": [
     {
-      "source": "HubSpot — Brand experience",
-      "url": "https://blog.hubspot.com/marketing/brand-experience"
+      "source": "Microsoft — Style guide: brand voice",
+      "url": "https://learn.microsoft.com/en-us/style-guide/brand-voice-above-all-simple-human"
     },
     {
-      "source": "Shopify — Brand storytelling",
-      "url": "https://www.shopify.com/blog/brand-storytelling"
+      "source": "GitLab Pajamas — Brand photography",
+      "url": "https://design.gitlab.com/brand-design/photography"
     }
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "The team can say both in one sentence.",
-    "Visitors use similar words afterwards."
+    "The voice is the same on every page, and the tone suits the moment.",
+    "The pictures look like they belong together."
   ],
   "fail_when": [
-    "“Modern, clean and innovative.”"
+    "A cheerful joke in a message about a problem.",
+    "Each page has a different style of picture."
   ],
   "severity": "major",
   "container": "layout_and_data_display",
   "card": "remember_the_experience",
   "facet": "nothing_stays_with_people",
   "leaf": "choose_the_feeling",
-  "overview": "One feeling, one memory.",
-  "apply_when": "Homepages, launches and campaigns.",
+  "overview": "Same voice, fitting tone, matching pictures.",
+  "apply_when": "New brands, rebrands, homepages and launches.",
   "not_when": "Pages people use to get something done quickly.",
-  "agent_hint": "Ask five people what they remember an hour later.",
-  "description": "HubSpot describes brand experience as the lasting impression, feelings included. Shopify says people connect when they feel something.",
+  "agent_hint": "Write down three words for the voice and a few dos and don'ts for pictures before you design.",
+  "description": "Microsoft keeps one voice and adapts its tone to the context and the customer's state of mind. GitLab keeps its images consistent to strengthen its brand identity.",
   "do_not_claim": "Both are marketing advice, not research. People react differently, and HubSpot says so."
 }

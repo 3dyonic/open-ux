@@ -3,35 +3,40 @@
   "category": "AI products",
   "segment": "AI products",
   "title": "say what it is looking at",
-  "name": "People can see which of their data it is using — Google, Notion",
-  "rule": "The files, pages and apps used for this request are shown. People can take any out, or pick the only ones it may use.",
+  "name": "People can see what data the AI used, and choose what it can reach — Google Cloud, GitLab Pajamas, Google, Android",
+  "rule": "When a result uses people’s own data, say so, such as “recommended based on previous searches”. Let people choose what the AI can access, item by item where you can.",
   "citation": [
     {
-      "source": "Google, People + AI Research — Explainability and trust",
-      "url": "https://pair.withgoogle.com/chapter/explainability-trust/"
+      "source": "Google Cloud — Conversational search: user experience guide",
+      "url": "https://docs.cloud.google.com/retail/conversational_search_backup/conversational-commerce-ux-guide"
     },
     {
-      "source": "Notion — Notion Agent",
-      "url": "https://www.notion.com/help/notion-agent"
+      "source": "GitLab Pajamas — AI-human interaction",
+      "url": "https://design.gitlab.com/patterns/ai-human-interaction"
+    },
+    {
+      "source": "Google, Android — Photo picker",
+      "url": "https://developer.android.com/training/data-storage/shared/photopicker"
     }
   ],
   "check": "deterministic",
   "pass_when": [
-    "What's in use is listed by the box.",
-    "One tap removes an item."
+    "A result based on personal data says what it is based on.",
+    "People can choose what the AI can access."
   ],
   "fail_when": [
-    "It brings up a calendar entry nobody knew it could see."
+    "It uses someone’s data and never says so.",
+    "Access is all or nothing when picking a few items would do."
   ],
   "severity": "major",
   "container": "feedback_and_status",
   "card": "control_what_it_keeps",
   "facet": "it_remembers_too_much",
   "leaf": "show_what_it_is_using",
-  "overview": "Show what's in view.",
+  "overview": "Say what it used, and let people choose.",
   "apply_when": "AI that reads files, pages or connected apps.",
   "not_when": "AI that only sees what is typed.",
-  "agent_hint": "Show items as chips above the box.",
-  "description": "Google warns that people lose trust when their own data turns up unexpectedly. Notion starts with the open page and lets people pick sources.",
-  "do_not_claim": "Removing an item with one tap is our addition."
+  "agent_hint": "Add a short “based on…” line to the result, and a picker in place of full access.",
+  "description": "Google Cloud asks for clear cues, such as “recommended based on previous searches”. GitLab lets people decide what information agents can access. Android’s photo picker shares only the chosen photos, not the whole library.",
+  "do_not_claim": "Anything the copied text does not say."
 }

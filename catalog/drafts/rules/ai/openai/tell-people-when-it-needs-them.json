@@ -3,32 +3,35 @@
   "category": "AI products",
   "segment": "AI products",
   "title": "tell people when it needs them",
-  "name": "It gets in touch when it's done or stuck, and not otherwise — OpenAI",
-  "rule": "It sends a message when work is finished, has failed, or is waiting for an answer. People choose how, and can turn it off.",
+  "name": "People choose how they hear, and see what waits for them — GitHub, GitLab",
+  "rule": "Let people choose where updates reach them: in the product, on the phone, by email or a mix. Put everything that waits for their input in one list.",
   "citation": [
     {
-      "source": "OpenAI — ChatGPT: scheduled tasks",
-      "url": "https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt"
+      "source": "GitHub — About notifications",
+      "url": "https://docs.github.com/en/subscriptions-and-notifications/concepts/about-notifications"
+    },
+    {
+      "source": "GitLab — To-Do List",
+      "url": "https://docs.gitlab.com/user/todos/"
     }
   ],
   "check": "deterministic",
   "pass_when": [
-    "“Waiting for you” always reaches someone.",
-    "Each kind of message can be turned off."
+    "People can pick the app, the phone, email or a mix.",
+    "One list shows everything that waits for their input."
   ],
   "fail_when": [
-    "It waited three days for a yes.",
-    "A message for every step."
+    "Work waits for a yes, and no list shows it."
   ],
   "severity": "major",
   "container": "feedback_and_status",
   "card": "leave_it_running",
   "facet": "it_runs_while_nobody_watches",
   "leaf": "tell_people_when_needed",
-  "overview": "Done, stuck, or waiting for you.",
+  "overview": "Pick how to hear. See what's waiting.",
   "apply_when": "Work that outlasts a visit.",
   "not_when": "Work that ends while people watch.",
-  "agent_hint": "Send three kinds of message and no more.",
-  "description": "OpenAI lets people pick push, email or both, and notes that a task can sit paused on an approval.",
-  "do_not_claim": "One company. The three reasons to write are ours."
+  "agent_hint": "Put the channels in the settings, and add an item to the list whenever work needs the person.",
+  "description": "GitHub lets people get notifications in an inbox, in the mobile app, by email or in a mix. GitLab's To-Do List collects the items that wait for a person's input.",
+  "do_not_claim": "One company."
 }

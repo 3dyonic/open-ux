@@ -3,22 +3,18 @@
   "category": "Mobile apps",
   "segment": "Mobile apps",
   "title": "a widget does one useful thing",
-  "name": "A widget answers one question at a glance — Google, Samsung One UI",
-  "rule": "A widget shows one thing people check often, or does one thing in one tap. It has its own name and a real preview.",
+  "name": "A widget is useful at a glance or in one tap — Google, Android",
+  "rule": "A widget gives a quick view of something important, or lets people do a key task in one tap. It has its own clear name and an accurate preview.",
   "citation": [
     {
       "source": "Google, Android — Widget quality",
       "url": "https://developer.android.com/docs/quality-guidelines/widget-quality"
-    },
-    {
-      "source": "Samsung One UI — Basic structure",
-      "url": "https://developer.samsung.com/one-ui/structure/basic.html"
     }
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "The answer is clear without opening the app.",
-    "A tap goes to that same thing."
+    "The information is clear without opening the app, or the task takes one tap.",
+    "The preview matches the real widget, and its name is its own."
   ],
   "fail_when": [
     "A widget that is only a logo and “Open app”."
@@ -28,10 +24,10 @@
   "card": "see_it_without_opening",
   "facet": "it_shows_too_little_or_too_late",
   "leaf": "make_a_useful_widget",
-  "overview": "One thing, at a glance, one tap.",
+  "overview": "A quick view or one tap, with a true preview.",
   "apply_when": "Weather, next meeting, steps, playing now, balance if people allow it.",
   "not_when": "Apps people open once a month.",
   "agent_hint": "Ask what people open the app for, just to look.",
-  "description": "Android says widgets let people finish something with one tap or get a quick summary. Samsung says the same: information without entering the app.",
+  "description": "Android says widgets let people finish a key task with one tap or get a quick summary, and asks for a clear, unique name and an accurate preview.",
   "do_not_claim": "Neither says how many people use widgets."
 }

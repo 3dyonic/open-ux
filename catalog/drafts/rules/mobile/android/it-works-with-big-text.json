@@ -3,16 +3,12 @@
   "category": "Mobile apps",
   "segment": "Mobile apps",
   "title": "it works with big text",
-  "name": "Everything works with text twice as big — Google, Samsung One UI, W3C",
-  "rule": "The app uses the phone's text size, up to 200%. Text wraps, buttons grow, and nothing is cut off or hidden.",
+  "name": "Everything works with text twice as big — Google, Android, W3C",
+  "rule": "The app follows the phone's text size, up to 200%. At that size, nothing is lost and everything still works.",
   "citation": [
     {
       "source": "Google, Android — Android 14: larger text",
       "url": "https://developer.android.com/about/versions/14/features"
-    },
-    {
-      "source": "Samsung One UI — Accessible text and layout",
-      "url": "https://developer.samsung.com/one-ui/accessibility/layout-and-typo.html"
     },
     {
       "source": "W3C — WCAG 2.2: Resize text",
@@ -22,11 +18,11 @@
   "check": "deterministic",
   "pass_when": [
     "Every task can be finished at 200%.",
-    "Rows grow in height."
+    "No text is lost at 200%."
   ],
   "fail_when": [
     "“Add to ca…”",
-    "The Pay button drops below the screen."
+    "A button can't be reached at the largest text size."
   ],
   "severity": "blocker",
   "container": "layout_and_data_display",
@@ -37,6 +33,6 @@
   "apply_when": "Every screen.",
   "not_when": "Words inside a picture.",
   "agent_hint": "Set the phone to its largest text and buy something.",
-  "description": "Android grows text to 200%, and asks to test at that size. Samsung and the W3C set the same number.",
+  "description": "Android grows text to 200%, and asks to test at that size. W3C asks that text can grow to 200% with nothing lost.",
   "do_not_claim": "The W3C's rule is for web pages. It is used for apps too."
 }

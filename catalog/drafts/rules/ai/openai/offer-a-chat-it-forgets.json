@@ -3,35 +3,35 @@
   "category": "AI products",
   "segment": "AI products",
   "title": "offer a chat it forgets",
-  "name": "There's a way to ask without being remembered — OpenAI, Anthropic",
-  "rule": "People can start a chat that isn't saved to memory or history. It is marked the whole time, and says what is still kept.",
+  "name": "People know how their data is used, and can reset it — GitLab Pajamas, Google Cloud",
+  "rule": "Ask before collecting people's data, and say on the screen whether what they type goes to another company. Show when a result comes from their past activity, and let them change or reset that.",
   "citation": [
     {
-      "source": "OpenAI — ChatGPT: temporary chat",
-      "url": "https://help.openai.com/en/articles/8914046-temporary-chat-faq"
+      "source": "GitLab Pajamas — AI-human interaction",
+      "url": "https://design.gitlab.com/patterns/ai-human-interaction"
     },
     {
-      "source": "Anthropic — Claude: chat search and memory",
-      "url": "https://support.claude.com/en/articles/11817273"
+      "source": "Google Cloud — Conversational search: user experience guide",
+      "url": "https://docs.cloud.google.com/retail/conversational_search_backup/conversational-commerce-ux-guide"
     }
   ],
   "check": "deterministic",
   "pass_when": [
-    "The private state is visible in every message view.",
-    "Its limits are stated."
+    "The screen says whether personal data goes to another company.",
+    "People can change or reset what shapes their results."
   ],
   "fail_when": [
-    "People can't tell if this chat is private."
+    "Results use past activity, and nothing says so."
   ],
   "severity": "major",
   "container": "feedback_and_status",
   "card": "control_what_it_keeps",
   "facet": "it_remembers_too_much",
   "leaf": "offer_a_private_chat",
-  "overview": "A marked chat that isn't remembered.",
-  "apply_when": "Assistants with history or memory.",
-  "not_when": "Work tools that must keep records: say so.",
-  "agent_hint": "Show the state at the top throughout.",
-  "description": "OpenAI and Anthropic both offer one, and both say what is still kept. At Anthropic, work accounts still include these chats in exports.",
+  "overview": "Say how data is used, and let people reset it.",
+  "apply_when": "Assistants that use personal data or past activity.",
+  "not_when": "Tools that keep and use no personal data.",
+  "agent_hint": "Add one line near the text box on where the words go, and a reset in settings.",
+  "description": "GitLab says to ask permission before collecting data and to state privacy concerns in the interface. Google Cloud says to show why something is recommended and to let people change or reset it.",
   "do_not_claim": "“Private” doesn't mean nobody can ever see it."
 }

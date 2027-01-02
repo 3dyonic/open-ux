@@ -3,35 +3,39 @@
   "category": "AI products",
   "segment": "AI products",
   "title": "show changes before they land",
-  "name": "Changes wait for a yes, and show before and after — GitHub, Google",
-  "rule": "When AI changes something that exists, show what will be different and let people accept all, some or none before it counts.",
+  "name": "AI changes wait for a person's review — GitHub, Microsoft, GitLab Pajamas",
+  "rule": "When AI changes something that exists, a person reviews it before it counts. Let people edit the change first, and make it easy to undo.",
   "citation": [
     {
       "source": "GitHub — Cloud agent: risks and mitigations",
       "url": "https://docs.github.com/en/copilot/concepts/agents/cloud-agent/risks-and-mitigations"
     },
     {
-      "source": "Google, People + AI Research — User needs",
-      "url": "https://pair.withgoogle.com/chapter/user-needs/"
+      "source": "Microsoft — Windows: responsible AI",
+      "url": "https://learn.microsoft.com/en-us/windows/ai/rai"
+    },
+    {
+      "source": "GitLab Pajamas — AI-human interaction",
+      "url": "https://design.gitlab.com/patterns/ai-human-interaction"
     }
   ],
   "check": "deterministic",
   "pass_when": [
-    "Added and removed parts are marked.",
-    "Each change can be taken or left."
+    "Nothing the AI changed counts until a person approves it.",
+    "The change can be edited and undone."
   ],
   "fail_when": [
-    "The document is different, and nobody can say where."
+    "The AI approves its own work."
   ],
   "severity": "blocker",
   "container": "layout_and_data_display",
   "card": "trust_the_answer",
   "facet": "it_sounds_right_but_is_not",
   "leaf": "show_changes_before_they_land",
-  "overview": "Show the difference, then ask.",
+  "overview": "A person checks the change before it counts.",
   "apply_when": "Edits to documents, records, code and settings.",
   "not_when": "Small edits people asked for and can undo at once.",
-  "agent_hint": "Show what changed, not only the new version.",
-  "description": "GitHub's agent can't merge its own work: a person has to review it. Google asks for ways to preview, test, edit or undo.",
-  "do_not_claim": "Accepting some changes and not others is our addition."
+  "agent_hint": "Keep the change as a draft until someone approves it.",
+  "description": "GitHub's agent can't approve or merge its own work: a person has to review it. Microsoft says to encourage people to edit AI output before they accept it. GitLab asks for an easy way to undo what the system did.",
+  "do_not_claim": "Anything the copied text does not say."
 }

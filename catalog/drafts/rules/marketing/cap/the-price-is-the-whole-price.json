@@ -3,22 +3,26 @@
   "category": "Marketing sites",
   "segment": "Marketing sites",
   "title": "the price is the whole price",
-  "name": "The price shown is the price paid — ASA and CAP, European Union",
-  "rule": "Show the full price with every tax and fee people can't avoid. If part of it can't be known yet, say so beside the price and how it's worked out.",
+  "name": "The price shown is the whole price — ASA and CAP, UK, UK CMA, European Union",
+  "rule": "Show the full price with every tax and fee people can't avoid. If part of it can't be known yet, say beside the price how to work it out, just as prominently.",
   "citation": [
     {
       "source": "ASA and CAP, UK — Prices",
       "url": "https://www.asa.org.uk/advice-online/prices-general.html"
     },
     {
-      "source": "European Union — Unfair commercial practices",
-      "url": "https://europa.eu/youreurope/citizens/consumers/unfair-treatment/unfair-commercial-practices/index_en.htm"
+      "source": "UK CMA — Price transparency guidance (CMA209)",
+      "url": "https://www.gov.uk/government/publications/price-transparency-cma209/providing-clear-and-accurate-information-about-prices-summary"
+    },
+    {
+      "source": "European Union — Pricing and payments",
+      "url": "https://europa.eu/youreurope/citizens/consumers/shopping/pricing-payments/index_en.htm"
     }
   ],
   "check": "deterministic",
   "pass_when": [
-    "The first price equals the last one.",
-    "Monthly prices say if they're billed yearly."
+    "The first price includes every tax and fee people can't avoid.",
+    "A part that can't be known yet is explained next to the price."
   ],
   "fail_when": [
     "“$9” that turns into $14 at checkout."
@@ -32,6 +36,6 @@
   "apply_when": "Every price on the site, and in ads.",
   "not_when": "Prices to businesses that exclude tax, when marked.",
   "agent_hint": "Follow one price from the ad to the payment.",
-  "description": "UK rules ask for all unavoidable charges. EU rules want real prices. Google Ads expects the page to honour the ad.",
-  "do_not_claim": "Price law differs by country. The line on yearly billing is ours."
+  "description": "UK ad rules say prices must include taxes and charges that buyers can't avoid. The UK CMA says what people need to work out the total must be as prominent as the price. EU rules ask for a total price with all taxes and charges.",
+  "do_not_claim": "Price law differs by country."
 }

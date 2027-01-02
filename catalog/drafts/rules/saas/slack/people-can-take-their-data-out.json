@@ -3,31 +3,31 @@
   "category": "SaaS",
   "segment": "SaaS",
   "title": "people can take their data out",
-  "name": "A team can take its data out — Slack",
-  "rule": "An admin can export the workspace's data without asking support. Say what is included, what isn't, and how long it takes.",
+  "name": "People can take their data out, and know what's in the file — GitLab",
+  "rule": "Let people export their records to a plain file that other tools can open, and email it to them. Say in the help page what the file includes and what it leaves out.",
   "citation": [
     {
-      "source": "Slack — Export your data",
-      "url": "https://slack.com/help/articles/201658943"
+      "source": "GitLab — Export issues to CSV",
+      "url": "https://docs.gitlab.com/user/project/issues/csv_export/"
     }
   ],
   "check": "deterministic",
   "pass_when": [
-    "Export is in settings.",
-    "What is left out is listed."
+    "Records can be exported to a file that other tools can open.",
+    "The help page says what the file leaves out, such as attachments."
   ],
   "fail_when": [
-    "Export is offered only after canceling, or by email to support."
+    "The file has no attachments, and the help page doesn't say so."
   ],
   "severity": "major",
   "container": "navigation_and_wayfinding",
   "card": "run_the_account",
   "facet": "plan_and_bill_surprise",
   "leaf": "let_data_leave",
-  "overview": "Export, what's in it, what isn't.",
+  "overview": "Export it, and know what's in it.",
   "apply_when": "Products that hold a team's work.",
   "not_when": "Tools that store nothing.",
-  "agent_hint": "Link to it from the cancel page.",
-  "description": "Slack lets workspaces export their data, with options by plan.",
-  "do_not_claim": "What data law requires. Linking from cancel is our addition."
+  "agent_hint": "List what is and isn't exported beside the button, and email the file.",
+  "description": "GitLab exports issues to a CSV file and emails it. Its guide says every matching issue is included and attachments are not, and that the file can be moved to other systems.",
+  "do_not_claim": "What data law requires."
 }

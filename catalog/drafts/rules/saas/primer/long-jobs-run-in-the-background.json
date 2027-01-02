@@ -4,7 +4,7 @@
   "segment": "SaaS",
   "title": "long jobs run in the background",
   "name": "Long jobs run in the background and say when done — GitHub Primer, GitLab",
-  "rule": "Show progress when it takes more than three seconds. If it takes longer than people will wait, let them leave, and tell them when it's done or failed.",
+  "rule": "When something takes more than ten seconds, show how far along it is and let people do other things. Tell them when it's done or has failed.",
   "citation": [
     {
       "source": "GitHub Primer — Loading",
@@ -17,8 +17,8 @@
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "People can move on while it runs.",
-    "The result reaches them where they are."
+    "People can do other things while it runs.",
+    "They are told when it's done or has failed."
   ],
   "fail_when": [
     "“Please don't close this window.”"
@@ -32,6 +32,6 @@
   "apply_when": "Imports, exports, reports and builds.",
   "not_when": "Anything under a second: show nothing.",
   "agent_hint": "Keep a list of running jobs, with results.",
-  "description": "Primer shows nothing under a second and progress from about three. GitLab runs imports in the background and emails the result.",
-  "do_not_claim": "How long people will wait. The list of jobs is our addition."
+  "description": "GitHub Primer shows progress and frees people to do other things once a wait passes ten seconds. GitLab runs imports in the background and emails the result.",
+  "do_not_claim": "How long people will wait."
 }

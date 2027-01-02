@@ -3,16 +3,12 @@
   "category": "Shopping",
   "segment": "Shopping",
   "title": "delivery date and cost before buying",
-  "name": "The product page says when it arrives and what delivery costs — Google, VTEX FastStore, GOV.UK",
-  "rule": "The product page shows a delivery date or range and its cost. If they depend on the address, ask for a postal code right there.",
+  "name": "Delivery cost shows with the price, and the time before ordering — UK CMA, GOV.UK",
+  "rule": "Include delivery people must pay for in the product’s total price. If you can’t know it yet, such as when it depends on where people live, say just as clearly how to work it out. Before they order, say how long delivery takes.",
   "citation": [
     {
-      "source": "Google — Mobile Principles of Retail Apps and Sites (2016)",
-      "url": "https://www.thinkwithgoogle.com/_qs/documents/98/mobile-retail-apps-and-sites-designing-better-experience-for-shoppers.pdf"
-    },
-    {
-      "source": "VTEX FastStore — Shipping simulation",
-      "url": "https://developers.vtex.com/docs/guides/faststore/organisms-shipping-simulation"
+      "source": "UK CMA — Price transparency guidance (CMA209)",
+      "url": "https://www.gov.uk/government/publications/price-transparency-cma209/providing-clear-and-accurate-information-about-prices-summary"
     },
     {
       "source": "GOV.UK — Online and distance selling for businesses",
@@ -21,8 +17,8 @@
   ],
   "check": "deterministic",
   "pass_when": [
-    "A date or range, and a cost, are on the product page.",
-    "If needed, a postal code box updates them in place."
+    "The total price includes delivery people must pay for, or how to work it out is shown just as clearly.",
+    "The delivery time shows before people order."
   ],
   "fail_when": [
     "“Delivery calculated at checkout” is all there is."
@@ -32,10 +28,10 @@
   "card": "judge_a_product",
   "facet": "delivery_is_a_guess",
   "leaf": "say_when_it_arrives",
-  "overview": "Date and cost on the page, by postal code if needed.",
+  "overview": "Cost with the price, time before the order.",
   "apply_when": "Designing a product page for goods that ship.",
   "not_when": "Downloads and services.",
-  "agent_hint": "Write “Arrives Tue–Thu, $4.90” under the price, with a postal code to change it.",
-  "description": "Google's study of shop sites says people weigh delivery cost against speed and want both early. FastStore has a postal code box on the product page for this. UK rules require delivery arrangements, cost and time before the sale.",
+  "agent_hint": "Write the delivery cost under the price. If it varies, list what it depends on and the amounts.",
+  "description": "The UK regulator says delivery charges people must pay belong with the price, or as much as is needed to work them out. GOV.UK says sellers must give delivery costs and times before an order.",
   "do_not_claim": "That showing it raises sales. That this is legal advice, or that it applies outside the regions named in the sources."
 }

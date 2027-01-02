@@ -3,8 +3,8 @@
   "category": "Shopping",
   "segment": "Shopping",
   "title": "marketing is a separate choice",
-  "name": "Marketing is a separate choice, never part of paying — Google",
-  "rule": "Buying never signs someone up for emails or texts. Ask on its own, with the box empty, and let the order go through either way.",
+  "name": "Details from Google Pay are only for the order — Google",
+  "rule": "Use the details Google Pay gives you only for that order. For anything else, such as marketing, ask for separate, clear consent outside the purchase steps.",
   "citation": [
     {
       "source": "Google — Google Pay: UX best practices",
@@ -13,22 +13,21 @@
   ],
   "check": "deterministic",
   "pass_when": [
-    "The marketing box starts empty.",
-    "The order works the same if it stays empty."
+    "Details from Google Pay are used only for the order and messages about it.",
+    "Consent for any other use of them is asked for separately, outside the purchase steps."
   ],
   "fail_when": [
-    "Placing the order signs people up.",
-    "The box is ticked, or its wording is turned around."
+    "Paying with Google Pay also signs people up for marketing emails."
   ],
   "severity": "major",
   "container": "layout_and_data_display",
   "card": "trust_the_price",
   "facet": "pressure_is_not_honest",
   "leaf": "ask_before_marketing",
-  "overview": "Ask separately, start empty.",
-  "apply_when": "Checkout, accounts and order emails.",
+  "overview": "Google Pay details are only for the order.",
+  "apply_when": "Checkouts that take Google Pay.",
   "not_when": "Messages about the order itself, such as tracking.",
-  "agent_hint": "Ask after paying: “Want news from us?” with an empty box.",
-  "description": "Google Pay lets shops use its data only for the current order, and asks for separate, clear consent outside checkout for anything else.",
+  "agent_hint": "Keep the request out of the purchase steps, and say plainly what people are agreeing to.",
+  "description": "Google Pay lets shops use its data only for the transaction, and requires separate, express consent outside the purchase flow for any other purpose.",
   "do_not_claim": "What consent law requires in each country. Google's rule covers data from its own button. That this is legal advice, or that it applies outside the regions named in the sources."
 }

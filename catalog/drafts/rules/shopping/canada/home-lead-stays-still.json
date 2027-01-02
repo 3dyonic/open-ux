@@ -3,16 +3,12 @@
   "category": "Shopping",
   "segment": "Shopping",
   "title": "home lead stays still",
-  "name": "The main thing on Home sits near the top and stays still — web.dev, Government of Canada, W3C",
-  "rule": "The most important thing on Home sits near the top and stays still. It is not one slide in a banner that moves by itself.",
+  "name": "The main thing on Home stays still — web.dev, W3C",
+  "rule": "Don't put the most important thing on Home in a banner that moves by itself. Show it standing still, and let people stop anything that moves for more than five seconds.",
   "citation": [
     {
       "source": "web.dev — Best practices for carousels",
       "url": "https://web.dev/articles/carousel-best-practices"
-    },
-    {
-      "source": "Government of Canada — Avoid promotional carousels",
-      "url": "https://blog.canada.ca/2021/10/08/promotional-carousels.html"
     },
     {
       "source": "W3C — Understanding WCAG 2.2, 2.2.2 Pause, Stop, Hide",
@@ -21,8 +17,8 @@
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "The main message or link is visible on arrival, without waiting or swiping.",
-    "Anything that moves by itself for more than five seconds can be paused."
+    "The main message or link shows without waiting for a slide.",
+    "Anything that moves by itself for more than five seconds can be paused, stopped or hidden."
   ],
   "fail_when": [
     "The main offer is only on a later slide.",
@@ -36,7 +32,7 @@
   "overview": "Lead Home with one thing that doesn't move.",
   "apply_when": "Designing the top of a shop's Home.",
   "not_when": "An image gallery people chose to open.",
-  "agent_hint": "Choose one lead, show it as a still block with a plain link, and put the rest in rows below it.",
-  "description": "In a Canadian government study, 89% of participants failed to find a checklist shown in a banner carousel; with a plain text link instead, all of them found it. web.dev says autoplay is rarely a good choice, and WCAG asks for a way to pause such movement.",
+  "agent_hint": "Show the main thing as a still block or a plain text link in the page.",
+  "description": "web.dev says important content gets seen most without autoplay, and that people may take moving banners for ads and ignore them. W3C asks for a way to pause, stop or hide movement that lasts more than five seconds.",
   "do_not_claim": "Whether offers, categories or personal picks should lead; no fair test was found. That these sources tested shops."
 }

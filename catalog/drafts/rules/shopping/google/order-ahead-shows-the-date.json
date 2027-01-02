@@ -3,13 +3,9 @@
   "category": "Shopping",
   "segment": "Shopping",
   "title": "order ahead shows the date",
-  "name": "Items to order ahead show when they ship — Google, US FTC",
-  "rule": "A product that can be ordered but isn't in stock says so, and shows the date it is expected to ship, before the buy button.",
+  "name": "Items to order ahead show when they ship — US FTC",
+  "rule": "When you take an order ahead, clearly state when it will ship, and only a time you have good reason to expect you can meet. If you state no time, be ready to ship within 30 days. If you can't ship in time, offer a choice: agree to wait longer, or cancel and get a prompt refund.",
   "citation": [
-    {
-      "source": "Google — Merchant Center: landing page requirements",
-      "url": "https://support.google.com/merchants/answer/4752265"
-    },
     {
       "source": "US FTC — Mail, Internet, or Telephone Order Merchandise Rule, 16 CFR 435.2(b)",
       "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-435"
@@ -17,21 +13,24 @@
   ],
   "check": "deterministic",
   "pass_when": [
-    "The page says preorder or backorder in words.",
-    "An expected date or month is shown."
+    "Any shipping time stated is clear and one the shop has good reason to expect it can meet.",
+    "If no time is stated, the shop has good reason to expect to ship within 30 days.",
+    "If it slips, people can choose to wait or to cancel with a refund."
   ],
   "fail_when": [
-    "The delay shows up only in an email after paying."
+    "The page gives no shipping time, and the shop can't expect to ship within 30 days.",
+    "The date shown is one the shop has no reason to expect it can meet.",
+    "The order is late, and nobody offered a choice to wait or cancel."
   ],
   "severity": "major",
   "container": "layout_and_data_display",
   "card": "judge_a_product",
   "facet": "delivery_is_a_guess",
   "leaf": "date_what_is_not_here_yet",
-  "overview": "Say it's not here yet, and when it will be.",
+  "overview": "A date you can meet, and a choice if it slips.",
   "apply_when": "Selling anything before it is in stock.",
   "not_when": "Sold-out goods nobody can order: see the sold-out rule.",
-  "agent_hint": "Change the button to “Preorder” and write “Ships May 6” above it.",
-  "description": "Google requires the expected shipping date on the page for preorders and backorders, or an estimate when the date isn't exact. US rules let a shop take an order only if it reasonably expects to ship in the time it states, or 30 days.",
+  "agent_hint": "Put “Ships by…” next to the order button. Write the delay message now, with “Wait” and “Cancel and refund”.",
+  "description": "US rules let a shop take an order only if it reasonably expects to ship in the time it states, or in 30 days if it states none. If it can't, it must offer a choice to wait or to cancel with a refund.",
   "do_not_claim": "What to do when the date slips: the late delivery rule covers that. That this is legal advice, or that it applies outside the regions named in the sources."
 }

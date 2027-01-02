@@ -3,8 +3,8 @@
   "category": "Mobile apps",
   "segment": "Mobile apps",
   "title": "coming back finds things as they were",
-  "name": "Coming back finds things as they were — Google",
-  "rule": "After a call or another app, the same screen is there with the same text and scroll. After a long time, start from Home but keep the unfinished work.",
+  "name": "Coming back finds things as they were — Google, Android",
+  "rule": "After a call or another app, people find the same screen with what they typed still there. After a long time, bring back as much as you can, or start from Home.",
   "citation": [
     {
       "source": "Google, Android — Core app quality",
@@ -17,8 +17,8 @@
   ],
   "check": "deterministic",
   "pass_when": [
-    "Typed text survives an hour away.",
-    "The cart and draft survive a restart."
+    "Typed text is still there after a phone call.",
+    "After a long break, the app restores what it can."
   ],
   "fail_when": [
     "A form is empty after answering a message."
@@ -30,8 +30,8 @@
   "leaf": "keep_the_place",
   "overview": "Same place, same text.",
   "apply_when": "Every app.",
-  "not_when": "Banking: lock after a while, but keep the work.",
+  "not_when": "Apps that must lock after a while, such as banking.",
   "agent_hint": "Save what people type as they type, on the phone.",
-  "description": "Android asks apps to keep state on leaving, restore it closely after minutes, and as closely as possible later.",
+  "description": "Android's quality list asks apps to return people to the exact state they left, and after a longer time to restore what they can or start from Home. Its guide on saving state says people expect a search and its results to still be there after a call.",
   "do_not_claim": "How long is long."
 }

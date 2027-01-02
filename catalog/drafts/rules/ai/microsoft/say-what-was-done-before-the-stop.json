@@ -3,35 +3,35 @@
   "category": "AI products",
   "segment": "AI products",
   "title": "say what was done before the stop",
-  "name": "After a stop, it says what already happened — Microsoft, AWS Cloudscape",
-  "rule": "When work is stopped or fails midway, say what was done, what wasn't, and how to put back what was done.",
+  "name": "When work fails, it explains why and offers a way on — GitLab Pajamas, Microsoft",
+  "rule": "When work fails, explain why, and let people retry, step in or finish it by hand. Decide how to handle steps already under way when work is cancelled, because cancelling may not undo what is finished.",
   "citation": [
+    {
+      "source": "GitLab Pajamas — AI-human interaction",
+      "url": "https://design.gitlab.com/patterns/ai-human-interaction"
+    },
     {
       "source": "Microsoft — Windows: responsible AI",
       "url": "https://learn.microsoft.com/en-us/windows/ai/rai"
-    },
-    {
-      "source": "AWS Cloudscape — Progressive steps",
-      "url": "https://cloudscape.design/patterns/genai/progressive-steps/"
     }
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "Finished and unfinished steps are listed apart.",
-    "Changes that stay are named."
+    "A failure comes with a reason and a way to retry or do it by hand.",
+    "It's settled what happens to steps already under way when work is cancelled."
   ],
   "fail_when": [
-    "“Stopped.” with three emails already sent."
+    "“Something went wrong”, with no reason and no way on."
   ],
   "severity": "blocker",
   "container": "feedback_and_status",
   "card": "let_it_work",
   "facet": "it_works_in_silence",
   "leaf": "say_what_happened_before_the_stop",
-  "overview": "Stopping doesn't undo.",
-  "apply_when": "Work that changes things step by step.",
-  "not_when": "Answers in text, where nothing was changed.",
-  "agent_hint": "List done, not done, and how to reverse it.",
-  "description": "Microsoft warns that cancelling doesn't necessarily reverse what was done. Cloudscape marks failed steps and the ones that never ran.",
-  "do_not_claim": "Offering the way back is our addition."
+  "overview": "Say why it failed, and offer a way on.",
+  "apply_when": "Work that runs in several steps.",
+  "not_when": "Answers that come in one go.",
+  "agent_hint": "Put the reason, “Try again” and a manual option in the same message. Cancel halfway and see what is left behind.",
+  "description": "GitLab asks for a clear explanation and a choice to retry, step in or do it by hand. Microsoft says to plan for work in progress, since cancelling doesn't always reverse what's finished.",
+  "do_not_claim": "Anything the copied text does not say."
 }

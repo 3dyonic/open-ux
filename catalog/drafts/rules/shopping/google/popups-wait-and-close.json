@@ -3,40 +3,36 @@
   "category": "Shopping",
   "segment": "Shopping",
   "title": "popups wait and close",
-  "name": "Pop-ups don't cover the page, and always close — Google",
-  "rule": "A sign-up, app or offer message never covers the main content on arrival, and can always be closed. Use a small banner instead of a full screen.",
+  "name": "Pop-ups don't cover the page, and always close — Google, Google, web.dev",
+  "rule": "A sign-up, app or offer message doesn't cover the page when people arrive. Use a small banner instead of a full screen, and let people close it.",
   "citation": [
-    {
-      "source": "Google — Merchant Center: landing page requirements",
-      "url": "https://support.google.com/merchants/answer/4752265"
-    },
     {
       "source": "Google — Search Central: interstitials and dialogs",
       "url": "https://developers.google.com/search/docs/appearance/avoid-intrusive-interstitials"
     },
     {
-      "source": "Google — Mobile Principles of Retail Apps and Sites (2016)",
-      "url": "https://www.thinkwithgoogle.com/_qs/documents/98/mobile-retail-apps-and-sites-designing-better-experience-for-shoppers.pdf"
+      "source": "Google, web.dev — Promoting installation",
+      "url": "https://web.dev/articles/promote-install"
     }
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "The product or main content can be seen and used on arrival.",
+    "The main content can be seen on arrival.",
     "Any message has a visible way to close it."
   ],
   "fail_when": [
     "A full-screen offer shows before the page can be read.",
-    "A banner covers the price or the buy button."
+    "A message can't be closed."
   ],
   "severity": "major",
   "container": "navigation_and_wayfinding",
   "card": "find_a_product",
   "facet": "something_is_in_the_way",
   "leaf": "keep_popups_out_of_the_way",
-  "overview": "Messages stay small, closable and out of the way.",
+  "overview": "Small, easy to close, out of the way.",
   "apply_when": "Adding a newsletter, app or offer message to a shop.",
   "not_when": "Screens the law requires first, such as an age check.",
-  "agent_hint": "Use a closable banner that leaves price and buy button in view.",
-  "description": "Google asks shops in its listings to make pop-ups closable and keep them off product details. Google Search says full overlays frustrate people and wear away trust. Google's study of shop sites advises small banners that close easily over full screens.",
+  "agent_hint": "Use a small banner with a close button, and remember when people close it.",
+  "description": "Google Search says to use small banners instead of full-page messages, which frustrate people and wear away trust. Google's web guide says people must be able to dismiss a promotion.",
   "do_not_claim": "That pop-ups never pay off; tests show both good and bad results."
 }

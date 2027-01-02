@@ -3,29 +3,29 @@
   "category": "Typography",
   "segment": "Page text",
   "title": "line length 65 characters",
-  "name": "Line length 65 characters — Canada.ca",
-  "rule": "Constrain text line length to 65 characters.",
+  "name": "Line length about 66 characters for long texts — USWDS",
+  "rule": "For long texts, aim for lines of about 66 characters.",
   "citation": [
     {
-      "source": "Canada.ca — Typography",
-      "url": "https://design.canada.ca/styles/typography.html"
+      "source": "USWDS — Typography",
+      "url": "https://designsystem.digital.gov/components/typography/"
     }
   ],
   "check": "deterministic",
   "pass_when": [
-    "Lines of text hold at most 65 characters."
+    "Lines in long texts hold about 66 characters."
   ],
   "fail_when": [
-    "Lines of text run past 65 characters."
+    "Lines in long texts are far from 66 characters, such as more than 90."
   ],
   "severity": "minor",
   "container": "layout_and_data_display",
   "card": "set_type_and_color",
   "facet": "text_is_tiring_to_read",
   "leaf": "set_readable_text",
-  "overview": "Lines of text stop at 65 characters.",
-  "apply_when": "Setting the width of body text or a reading column.",
-  "not_when": "The page layout itself, which may be wider.",
-  "agent_hint": "Cap the text at 65 characters and let the layout around it be wider.",
-  "description": "Canada.ca limits lines of text to 65 characters. The limit applies to the text only, so the page can be wider. USWDS and GOV.UK allow longer lines."
+  "overview": "Long texts run at about 66 characters a line.",
+  "apply_when": "Setting the width of long body text or a reading column.",
+  "not_when": "Short passages such as footnotes or alerts.",
+  "agent_hint": "Cap the reading column near 66 characters, and let the layout around it be wider.",
+  "description": "USWDS says most lines should hold 45 to 90 characters, and that 66 is a good target for long texts."
 }

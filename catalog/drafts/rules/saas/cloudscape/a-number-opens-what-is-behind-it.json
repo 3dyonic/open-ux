@@ -3,16 +3,12 @@
   "category": "SaaS",
   "segment": "SaaS",
   "title": "a number opens what is behind it",
-  "name": "A number opens the records behind it — AWS Cloudscape, IBM Carbon",
-  "rule": "Click a total or a bar to get the list it counts, with the same dates and filters already on. The two counts match.",
+  "name": "A dashboard number leads to the details behind it — GitLab Pajamas, IBM Carbon",
+  "rule": "Start a dashboard with the overview, and let people go from a number or chart to the details behind it.",
   "citation": [
     {
-      "source": "AWS Cloudscape — Service dashboard",
-      "url": "https://cloudscape.design/patterns/general/service-dashboard/"
-    },
-    {
-      "source": "AWS Cloudscape — Dashboard items",
-      "url": "https://cloudscape.design/patterns/general/service-dashboard/dashboard-items/"
+      "source": "GitLab Pajamas — Dashboards",
+      "url": "https://design.gitlab.com/patterns/dashboards"
     },
     {
       "source": "IBM Carbon — Dashboards",
@@ -21,8 +17,8 @@
   ],
   "check": "deterministic",
   "pass_when": [
-    "The list keeps the filters.",
-    "The number and the list agree."
+    "The overview comes first.",
+    "Each item that sums up records opens the details."
   ],
   "fail_when": [
     "“37 overdue” that leads nowhere."
@@ -32,10 +28,10 @@
   "card": "see_how_things_stand",
   "facet": "numbers_do_not_help_decide",
   "leaf": "open_what_is_behind_a_number",
-  "overview": "From a number to its records.",
-  "apply_when": "Totals and charts built from records.",
+  "overview": "From an overview to what is behind it.",
+  "apply_when": "Dashboards built from records.",
   "not_when": "Numbers from outside data.",
-  "agent_hint": "Make the number a link to the filtered list.",
-  "description": "Cloudscape describes drilling down to the cause and links each item to its full list. Carbon names drill down for dashboards people explore.",
-  "do_not_claim": "Matching counts is our addition."
+  "agent_hint": "Make each total or chart a link to the records it counts.",
+  "description": "GitLab says to start with a high-level view that lets people drill down. IBM Carbon names drill down as something people do on dashboards made for exploring.",
+  "do_not_claim": "Anything the copied text does not say."
 }

@@ -3,7 +3,7 @@
   "category": "Hierarchy",
   "segment": "Hierarchy",
   "title": "style headings consistently",
-  "name": "Style headings consistently — GOV.UK",
+  "name": "Style headings consistently — GOV.UK Design System",
   "rule": "Style headings consistently to create a clear content structure throughout your service.",
   "citation": [
     {
@@ -13,10 +13,10 @@
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "Each heading level uses one style across the product."
+    "Headings of the same level look the same on pages of the same kind."
   ],
   "fail_when": [
-    "Headings of the same level look different, or sizes skip the order of levels."
+    "Headings of the same level look different on similar pages for no reason."
   ],
   "severity": "major",
   "container": "layout_and_data_display",

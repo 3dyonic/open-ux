@@ -4,7 +4,7 @@
   "segment": "Shopping",
   "title": "gifts can be wrapped and signed",
   "name": "An order can be sent as a gift — Adobe Commerce",
-  "rule": "Let people add a message and wrapping, for one item or the whole order, and ask for a receipt without prices.",
+  "rule": "Let people add a message and wrapping, for one item or the whole order, and ask for a gift receipt.",
   "citation": [
     {
       "source": "Adobe Commerce — Gift options in the cart",
@@ -13,11 +13,11 @@
   ],
   "check": "deterministic",
   "pass_when": [
-    "Gift options are in the cart or checkout, switched off.",
-    "Any cost shows before it is added."
+    "A message and wrapping can be added to one item or the whole order.",
+    "A gift receipt can be asked for."
   ],
   "fail_when": [
-    "The prices arrive in the box with the gift."
+    "Gift options only work for the whole order."
   ],
   "severity": "minor",
   "container": "multi_step_flows",
@@ -27,7 +27,7 @@
   "overview": "Message, wrapping and a gift receipt, by item or order.",
   "apply_when": "Shops where people buy for others.",
   "not_when": "Downloads, and goods nobody gives.",
-  "agent_hint": "Put “This is a gift” on the line and on the order. Open the options only when ticked.",
+  "agent_hint": "Put item options on the product's line in the cart, and the gift receipt with the order's options.",
   "description": "Adobe Commerce lets shoppers add wrapping and a message to one item or the whole order, and a gift receipt to the order.",
   "do_not_claim": "That a gift receipt always hides prices: that depends on the shop's setup."
 }

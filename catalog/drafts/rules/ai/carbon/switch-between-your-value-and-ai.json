@@ -4,7 +4,7 @@
   "segment": "AI products",
   "title": "switch between your value and ai",
   "name": "After changing an AI value, people can get it back — IBM Carbon",
-  "rule": "When someone changes a value AI filled in, the AI mark goes away and a small button brings the suggestion back.",
+  "rule": "When someone changes a value AI filled in, the AI mark goes away and a button brings the suggestion back.",
   "citation": [
     {
       "source": "IBM Carbon — Carbon for AI",

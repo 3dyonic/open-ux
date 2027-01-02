@@ -4,7 +4,7 @@
   "segment": "Shopping",
   "title": "shopping chat keeps products in view",
   "name": "A shopping chat keeps the products in view — Google Cloud",
-  "rule": "A chat or assistant shows real products as cards or updates the list beside it. It asks when a request is vague, and people can fold it away.",
+  "rule": "A shopping chat shows products as cards, or updates the list beside it. It asks a question when a request is vague, says so when it can't help and offers something else, and can be folded away.",
   "citation": [
     {
       "source": "Google Cloud — Conversational search: user experience guide",
@@ -13,12 +13,13 @@
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "Products stay visible and usable while the chat is open.",
+    "Products show as cards in the chat, or in the list beside it.",
     "A vague request gets a question, not a random list.",
-    "When it can't help, it says so and offers another way."
+    "When it can't help, it says so and offers another way.",
+    "The chat can be folded away."
   ],
   "fail_when": [
-    "The chat covers the whole shop.",
+    "The chat can't be folded away.",
     "It answers in text with no products to open."
   ],
   "severity": "major",

@@ -23,9 +23,9 @@
   "card": "compose_the_layout",
   "facet": "page_has_no_scan_path",
   "leaf": "keep_the_page_scannable",
-  "overview": "A heading sits closer to its own text than to the text before it.",
+  "overview": "A heading sits closer to its own text.",
   "apply_when": "Setting space around headings.",
   "not_when": "A heading at the top of a page or card, with nothing above it.",
   "agent_hint": "Make the space above at least 1.5 times the space below.",
-  "description": "USWDS asks for at least 1.5 times more space above a heading than below it. That ties the heading to the text it introduces and not to the section before."
+  "description": "USWDS asks for at least 1.5 times as much space above a heading as below it, so the heading is tied to the text it introduces and not to the section before."
 }

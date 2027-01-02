@@ -3,40 +3,34 @@
   "category": "Shopping",
   "segment": "Shopping",
   "title": "choosing an option updates the page",
-  "name": "Choosing an option updates the picture, price and stock — Shopify, Google",
-  "rule": "Picking a color or size updates the picture, price and stock for that exact option, and screen readers are told. A link to an option opens with it picked.",
+  "name": "The picture, details and price match the same option — ASA and CAP, UK, UK CMA",
+  "rule": "The picture, the details and the price all belong to the same version of the product. Don't show a better version next to a cheaper one's price.",
   "citation": [
     {
-      "source": "Shopify — Product variants",
-      "url": "https://shopify.dev/docs/storefronts/themes/product-merchandising/variants"
+      "source": "ASA and CAP, UK — Prices",
+      "url": "https://www.asa.org.uk/advice-online/prices-general.html"
     },
     {
-      "source": "Shopify — Accessibility best practices",
-      "url": "https://shopify.dev/docs/storefronts/themes/best-practices/accessibility"
-    },
-    {
-      "source": "Google — Merchant Center: landing page requirements",
-      "url": "https://support.google.com/merchants/answer/4752265"
+      "source": "UK CMA — Unfair commercial practices guidance (CMA207), invitations to purchase",
+      "url": "https://www.gov.uk/government/publications/unfair-commercial-practices-cma207/unfair-commercial-practices"
     }
   ],
   "check": "deterministic",
   "pass_when": [
-    "Price, picture and stock match the picked option.",
-    "A screen reader hears the new price or stock."
+    "Picture, details and price match the option that is shown."
   ],
   "fail_when": [
-    "The picture stays on another color after picking.",
-    "The price changes only in the cart."
+    "The picture shows the large bottle and the price is for the small one."
   ],
   "severity": "major",
   "container": "layout_and_data_display",
   "card": "judge_a_product",
   "facet": "choice_is_gone_without_a_word",
   "leaf": "update_when_an_option_changes",
-  "overview": "The page always shows the option that is picked.",
+  "overview": "Picture, details and price for one option.",
   "apply_when": "Designing pickers for color, size, material or pack size.",
   "not_when": "Products with one option.",
-  "agent_hint": "Update picture, price, stock and link together, and announce the change.",
-  "description": "Shopify says selecting an option should update the page, and that changes to price and stock must reach screen readers too. Google asks that the page lead with the option people came for.",
+  "agent_hint": "When an option is picked, change the picture, details and price together.",
+  "description": "UK ad advice says not to picture a top model beside a lower model's price. UK consumer guidance says the details given should match the price shown.",
   "do_not_claim": "How fast the update must be."
 }

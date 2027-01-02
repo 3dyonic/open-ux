@@ -3,35 +3,31 @@
   "category": "Mobile apps",
   "segment": "Mobile apps",
   "title": "search helps before typing",
-  "name": "Search helps before anyone types — WeChat, Samsung One UI",
-  "rule": "Tapping search shows recent searches and a few likely ones. Results start after a few letters, and small spelling mistakes still find things.",
+  "name": "Search helps people type less — Google Cloud",
+  "rule": "Show a list under the search box with suggestions, popular searches and recent ones. Suggest a fix in the same list when a word is misspelled.",
   "citation": [
     {
-      "source": "WeChat, Tencent — Mini Program design guide",
-      "url": "https://developers.weixin.qq.com/miniprogram/en/design/"
-    },
-    {
-      "source": "Samsung One UI — Search",
-      "url": "https://developer.samsung.com/one-ui/comp/search.html"
+      "source": "Google Cloud — Conversational search: user experience guide",
+      "url": "https://docs.cloud.google.com/retail/conversational_search_backup/conversational-commerce-ux-guide"
     }
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "A past search takes one tap.",
-    "Recent searches can be cleared."
+    "Recent and suggested searches show under the box.",
+    "A misspelled word brings up a suggested fix."
   ],
   "fail_when": [
-    "An empty page and a keyboard."
+    "People have to type every search in full."
   ],
   "severity": "minor",
   "container": "navigation_and_wayfinding",
   "card": "get_around_on_a_phone",
   "facet": "the_small_screen_hides_things",
   "leaf": "help_before_typing",
-  "overview": "Recent first, then guesses.",
+  "overview": "Suggestions, recent searches and spelling fixes.",
   "apply_when": "Apps with more than a screenful of things.",
   "not_when": "Private searches: don't keep them.",
-  "agent_hint": "Search for the same thing twice and count the taps.",
-  "description": "WeChat and Samsung both show past searches to save typing.",
-  "do_not_claim": "Clearing the list is our addition."
+  "agent_hint": "Search for the same thing twice, then misspell it, and look at the list.",
+  "description": "Google Cloud's guide puts suggested, popular and recent searches in a list under the search bar, with fixes for misspelled words.",
+  "do_not_claim": "Anything the copied text does not say."
 }

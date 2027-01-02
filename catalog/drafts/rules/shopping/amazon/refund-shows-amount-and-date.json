@@ -3,13 +3,9 @@
   "category": "Shopping",
   "segment": "Shopping",
   "title": "refund shows amount and date",
-  "name": "A refund shows how much, where to and by when — Amazon, Adobe Commerce, GOV.UK",
-  "rule": "Once a return starts, the order shows its state, the refund amount, where the money goes and when to expect it.",
+  "name": "A return shows its state, and the refund has a deadline — Adobe Commerce, GOV.UK",
+  "rule": "Give every return a status that shows its progress, such as pending, received or approved. Pay the refund on time: when someone cancels an online order in the UK, within 14 days of getting the item back.",
   "citation": [
-    {
-      "source": "Amazon — Refund timelines",
-      "url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=GKQNFKFK5CF3C54B"
-    },
     {
       "source": "Adobe Commerce — Returns",
       "url": "https://experienceleague.adobe.com/en/docs/commerce-admin/stores-sales/order-management/returns/returns"
@@ -21,21 +17,22 @@
   ],
   "check": "deterministic",
   "pass_when": [
-    "The return has a visible state: on its way, received, refunded.",
-    "Amount, method and a date are shown."
+    "Each return has a status that shows its progress.",
+    "The refund is paid within the legal time."
   ],
   "fail_when": [
-    "After sending it back, nothing is said until money arrives."
+    "A return has no status between the request and the refund.",
+    "A UK shop refunds a cancelled online order more than 14 days after getting the item back."
   ],
   "severity": "major",
   "container": "feedback_and_status",
   "card": "follow_or_return_an_order",
   "facet": "way_back_is_hidden",
   "leaf": "follow_the_refund",
-  "overview": "State, amount, method, date.",
+  "overview": "A visible state, and a refund on time.",
   "apply_when": "Designing return pages and emails.",
-  "not_when": "Exchanges: show the new item's date instead.",
-  "agent_hint": "Show “$48 to your Visa, by Jan 12” and update it when the parcel is received.",
-  "description": "Amazon has a page for refund status and lists times for each way of paying. Adobe Commerce gives every return a status. UK shops must refund within 14 days of getting the item back.",
+  "not_when": "Exchanges, where no money goes back.",
+  "agent_hint": "Show the state on the returns page, with the latest date the refund will be paid.",
+  "description": "Adobe Commerce gives every return a status that shows its progress. The UK government says to refund online buyers within 14 days of getting the item back.",
   "do_not_claim": "That the bank will take the same time everywhere. That this is legal advice, or that it applies outside the regions named in the sources."
 }

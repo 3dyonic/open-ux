@@ -16,8 +16,7 @@
     "Any product can be reached by links alone, without search."
   ],
   "fail_when": [
-    "Some products only show up in search.",
-    "A menu item leads to an empty category."
+    "Some products only show up in search."
   ],
   "severity": "major",
   "container": "navigation_and_wayfinding",
@@ -28,6 +27,6 @@
   "apply_when": "Planning a shop's menu and categories.",
   "not_when": "Products hidden on purpose, such as wholesale-only items.",
   "agent_hint": "Draw the path: menu, category, subcategory, product. Fix any product with no path.",
-  "description": "Google describes this path for shops and suggests linking best sellers from Home. Its reason is how Google finds and ranks pages; people who browse use the same links.",
+  "description": "Google describes this path for shops and suggests linking best sellers from Home. Its reason is how Google finds and ranks pages.",
   "do_not_claim": "How many categories to have, or what to call them. Google's page is about search engines, not a study of shoppers."
 }

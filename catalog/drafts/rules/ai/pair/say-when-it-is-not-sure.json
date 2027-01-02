@@ -3,40 +3,35 @@
   "category": "AI products",
   "segment": "AI products",
   "title": "say when it is not sure",
-  "name": "It says when it isn't sure, and why — Google, GitLab Pajamas, Microsoft",
-  "rule": "When it is unsure, or is missing something, it says so next to that part, in words, with what would settle it.",
+  "name": "It says when it isn't sure — GitLab Pajamas, Microsoft",
+  "rule": "Say how sure the AI is, and point out what may be wrong, so people know how closely to check it.",
   "citation": [
-    {
-      "source": "Google, People + AI Research — Explainability and trust",
-      "url": "https://pair.withgoogle.com/chapter/explainability-trust/"
-    },
     {
       "source": "GitLab Pajamas — AI-human interaction",
       "url": "https://design.gitlab.com/patterns/ai-human-interaction"
     },
     {
-      "source": "Microsoft — Overreliance on AI",
-      "url": "https://learn.microsoft.com/en-us/ai/playbook/technology-guidance/overreliance-on-ai/overreliance-on-ai"
+      "source": "Microsoft — Windows: responsible AI",
+      "url": "https://learn.microsoft.com/en-us/windows/ai/rai"
     }
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "The doubt is beside the claim it belongs to.",
-    "It says what's missing."
+    "An unsure answer says it is unsure.",
+    "Parts that may be wrong are pointed out."
   ],
   "fail_when": [
-    "The same confident tone for a fact and a guess.",
-    "“AI can make mistakes” on everything and nothing more."
+    "The same confident tone for a fact and a guess."
   ],
   "severity": "blocker",
   "container": "layout_and_data_display",
   "card": "trust_the_answer",
   "facet": "it_sounds_right_but_is_not",
   "leaf": "say_how_sure_it_is",
-  "overview": "Doubt goes where it belongs.",
+  "overview": "Say it when it isn't sure.",
   "apply_when": "Answers people act on.",
   "not_when": "Creative work with no right answer.",
-  "agent_hint": "Say what you don't know and how to find out.",
-  "description": "Google says to admit when missing data could affect quality. GitLab says showing confidence tells people how hard to check. Microsoft lists words of doubt as one way to curb blind trust.",
+  "agent_hint": "Write the doubt in plain words, so people know to check.",
+  "description": "GitLab says showing confidence tells people how hard to check, and that AI should admit when it's unsure. Microsoft says to point out what may be wrong in AI output.",
   "do_not_claim": "Microsoft warns that such measures can backfire. Test yours. AI can also be wrong about how sure it is."
 }

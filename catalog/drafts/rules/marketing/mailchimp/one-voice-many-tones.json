@@ -3,29 +3,26 @@
   "category": "Marketing sites",
   "segment": "Marketing sites",
   "title": "one voice many tones",
-  "name": "One voice, and a tone that fits the moment — Mailchimp, Shopify, Microsoft",
-  "rule": "Write down the voice in three or four traits with examples. Keep it the same everywhere, and change only the tone: lighter on a launch, plain on a price or a problem.",
+  "name": "One voice, and a tone that fits the moment — Microsoft, Google, Android",
+  "rule": "Keep one voice everywhere, and change only the tone to fit the moment and how the reader feels. When something goes wrong, be clear and helpful, and never mock or frustrate the reader.",
   "citation": [
-    {
-      "source": "Mailchimp — Style guide: voice and tone",
-      "url": "https://styleguide.mailchimp.com/voice-and-tone/"
-    },
-    {
-      "source": "Shopify — Brand voice",
-      "url": "https://www.shopify.com/blog/brand-voice"
-    },
     {
       "source": "Microsoft — Style guide: brand voice",
       "url": "https://learn.microsoft.com/en-us/style-guide/brand-voice-above-all-simple-human"
+    },
+    {
+      "source": "Google, Android — Authentication and onboarding",
+      "url": "https://developer.android.com/design/ui/mobile/guides/patterns/onboarding"
     }
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "Each trait has a “like this, not like that”.",
-    "No jokes next to money or bad news."
+    "The pages sound like one writer.",
+    "The tone fits how the reader is likely to feel on that page."
   ],
   "fail_when": [
-    "Every page sounds like a different writer."
+    "Every page sounds like a different writer.",
+    "An error message that mocks the reader."
   ],
   "severity": "major",
   "container": "layout_and_data_display",
@@ -36,6 +33,6 @@
   "apply_when": "All words on the site.",
   "not_when": "Legal text that must be exact.",
   "agent_hint": "Read the homepage, pricing and error page aloud, one after another.",
-  "description": "Mailchimp, Shopify and Microsoft make the same split between voice and tone.",
-  "do_not_claim": "Three or four traits is our number."
+  "description": "Microsoft keeps its voice constant and adapts the tone to the context and the customer’s state of mind. Android says error messages should not mock or frustrate, and should focus on the solution.",
+  "do_not_claim": "Anything the copied text does not say."
 }

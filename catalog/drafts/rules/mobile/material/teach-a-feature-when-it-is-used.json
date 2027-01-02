@@ -3,8 +3,8 @@
   "category": "Mobile apps",
   "segment": "Mobile apps",
   "title": "teach a feature when it is used",
-  "name": "Teach a feature when someone needs it, one at a time — Google, Microsoft Fluent",
-  "rule": "Explain a feature at the moment it helps, beside the thing it's about. One tip at a time, and it stays away once closed.",
+  "name": "Teach a feature in place, one tip at a time — Google, Material Design, Google, Android, GitHub Primer",
+  "rule": "Explain a feature with a small tip beside it, not a tour up front. Show no more than one tip per visit, and if someone closes it, wait a good while before showing it again.",
   "citation": [
     {
       "source": "Google, Material Design — Feature discovery (version 1, no longer updated)",
@@ -15,13 +15,13 @@
       "url": "https://developer.android.com/design/ui/mobile/guides/patterns/onboarding"
     },
     {
-      "source": "Microsoft Fluent — Onboarding",
-      "url": "https://fluent2.microsoft.design/onboarding"
+      "source": "GitHub Primer — Feature onboarding",
+      "url": "https://primer.style/product/ui-patterns/feature-onboarding/"
     }
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "The tip relates to what the person is doing.",
+    "The tip is beside the feature it explains.",
     "No more than one per visit."
   ],
   "fail_when": [
@@ -32,10 +32,10 @@
   "card": "start_using_an_app",
   "facet": "the_first_visit_asks_too_much",
   "leaf": "teach_at_the_right_moment",
-  "overview": "At the moment of need, one at a time.",
+  "overview": "A small tip in place, one at a time.",
   "apply_when": "Features that aren't obvious.",
   "not_when": "Features people already use.",
   "agent_hint": "Offer “Crop” after a photo is added, not before.",
-  "description": "Material's older guide says to wait for the relevant moment and suggests one tip per session. Android prefers small tips in context over a full walkthrough. Fluent says people learn better when it relates to their task.",
+  "description": "Material's older guide suggests one tip per session, and a longer wait after someone closes one. Android prefers small tips in context to a full walkthrough. GitHub says to keep tips close to where the feature lives.",
   "do_not_claim": "That tips raise use of a feature."
 }

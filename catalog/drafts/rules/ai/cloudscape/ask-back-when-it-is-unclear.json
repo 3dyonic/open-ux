@@ -3,32 +3,32 @@
   "category": "AI products",
   "segment": "AI products",
   "title": "ask back when it is unclear",
-  "name": "It asks back when a wrong guess would cost a lot — AWS Cloudscape",
-  "rule": "If a wrong guess is costly, it asks first, one short question at a time, with choices and a way to type or skip. If a guess is cheap, it answers and then offers to narrow down.",
+  "name": "A vague request gets a short question back — Google Cloud",
+  "rule": "When a request is vague, ask a targeted question that narrows it down. Offer answers to tap, and keep the text box open so people can type something else.",
   "citation": [
     {
-      "source": "AWS Cloudscape — Follow-up questions",
-      "url": "https://cloudscape.design/patterns/genai/follow-up-questions/"
+      "source": "Google Cloud — Conversational search: user experience guide",
+      "url": "https://docs.cloud.google.com/retail/conversational_search_backup/conversational-commerce-ux-guide"
     }
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "Questions have choices, a skip and free text.",
-    "It doesn't ask what it already knows."
+    "A vague request gets a question that narrows it down.",
+    "Suggested answers show, and the text box still works."
   ],
   "fail_when": [
-    "Six questions before any help.",
-    "It guesses on something it can't take back."
+    "A vague request gets an answer with no question to narrow it down.",
+    "People must pick one of the suggested answers to go on."
   ],
   "severity": "major",
   "container": "forms_and_input",
   "card": "ask_for_something",
   "facet": "the_request_is_unclear",
   "leaf": "ask_before_guessing",
-  "overview": "Costly guess: ask. Cheap guess: answer, then narrow.",
+  "overview": "Vague ask: one targeted question, with answers to tap.",
   "apply_when": "Requests that could mean several things.",
   "not_when": "Requests that are clear enough to act on.",
-  "agent_hint": "Ask only what changes the result.",
-  "description": "Cloudscape says to collect details first when impact is high or confidence low, and otherwise to start with an answer. People can always skip.",
+  "agent_hint": "Ask only what narrows the result, and never lock the text box.",
+  "description": "Google Cloud says its shopping agent should ask targeted questions to reduce ambiguity. It keeps the text box active, so people can tap a suggested answer or type a new request.",
   "do_not_claim": "One design system. It doesn't say how many questions are too many."
 }

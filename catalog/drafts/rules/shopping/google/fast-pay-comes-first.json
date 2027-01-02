@@ -3,25 +3,26 @@
   "category": "Shopping",
   "segment": "Shopping",
   "title": "fast pay comes first",
-  "name": "Fast payment buttons come before the form — Google, Shopify",
-  "rule": "Put wallet buttons above the address and card form, and near the cart's checkout button, so people can skip typing.",
+  "name": "Fast payment buttons come before the form — Google, Google Pay",
+  "rule": "Put wallet buttons above the address and card form, so people can skip typing. If pressing one charges people straight away, show the final total first.",
   "citation": [
     {
       "source": "Google — Google Pay: UX best practices",
       "url": "https://developers.google.com/pay/api/web/guides/ux-best-practices"
     },
     {
-      "source": "Shopify — Accelerated checkout",
-      "url": "https://shopify.dev/docs/storefronts/themes/pricing-payments/accelerated-checkout"
+      "source": "Google Pay — UX best practices",
+      "url": "https://developers.google.com/pay/api/android/guides/ux-best-practices"
     }
   ],
   "check": "deterministic",
   "pass_when": [
     "Wallet buttons come before any address or card field.",
-    "The full total shows before the button is pressed."
+    "If the wallet charges straight away, the full total shows before the button is pressed."
   ],
   "fail_when": [
-    "Wallets show up only after the form is filled in."
+    "Wallets show up only after the form is filled in.",
+    "A wallet charges straight away, and the final total was not shown first."
   ],
   "severity": "minor",
   "container": "multi_step_flows",
@@ -32,6 +33,6 @@
   "apply_when": "Placing Google Pay, Apple Pay, PayPal and similar buttons.",
   "not_when": "Shops that need details a wallet can't give.",
   "agent_hint": "Group the wallet buttons at the top, then “or pay by card”.",
-  "description": "Google Pay's guide puts its button at the top of the payment options and above the form, with the final total shown first. Shopify puts fast checkout buttons near the cart's checkout button.",
+  "description": "Google Pay's guides put its button above any field people fill in by hand, and say to show the final total first.",
   "do_not_claim": "That it raises sales: Google and Shopify sell these buttons."
 }

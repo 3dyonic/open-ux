@@ -3,29 +3,24 @@
   "category": "Shopping",
   "segment": "Shopping",
   "title": "return terms before buying",
-  "name": "Return terms show before buying — Amazon, Google, European Union",
-  "rule": "The product page says how many days people have to return it, who pays for the return, and if this item can't be returned.",
+  "name": "Return terms show before buying — European Union, GOV.UK",
+  "rule": "Before people buy, say how many days they have to cancel and send the item back, who pays for the return, and when they can't.",
   "citation": [
-    {
-      "source": "Amazon — Return policy",
-      "url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=GKM69DUUYKQWKWX7"
-    },
-    {
-      "source": "Google — Merchant Center: return policies",
-      "url": "https://support.google.com/merchants/answer/10220642"
-    },
     {
       "source": "European Union — E-commerce and distance selling",
       "url": "https://europa.eu/youreurope/business/selling-in-eu/selling-goods-services/ecommerce-distance-selling/index_en.htm"
+    },
+    {
+      "source": "GOV.UK — Online and distance selling for businesses",
+      "url": "https://www.gov.uk/online-and-distance-selling-for-businesses"
     }
   ],
   "check": "deterministic",
   "pass_when": [
-    "Days and cost are on the product page, not only in a policy.",
-    "An item that can't be returned says so before the cart."
+    "Days and who pays can be read before buying.",
+    "An item that can't be sent back says so before buying."
   ],
   "fail_when": [
-    "Terms are only in a policy page.",
     "“No returns” shows up after buying."
   ],
   "severity": "major",
@@ -33,10 +28,10 @@
   "card": "follow_or_return_an_order",
   "facet": "way_back_is_hidden",
   "leaf": "show_return_terms_early",
-  "overview": "Days, cost and exceptions, on the page.",
+  "overview": "Days, cost and exceptions, before buying.",
   "apply_when": "Designing product pages and carts.",
   "not_when": "Nothing: every shop has terms to show.",
-  "agent_hint": "Write “Free returns within 30 days” by the delivery line, linked to the full terms.",
-  "description": "Amazon sends people to the product page for whether an item can be returned. Google says the return policy is a key factor in deciding. EU shops must say beforehand if the customer pays for the return, or pay it themselves.",
+  "agent_hint": "Put the number of days, the return fee and any exception near the buy button or linked from it.",
+  "description": "EU shops must say beforehand if the customer pays for the return, or pay for it themselves. UK shops must tell customers about the 14 days to cancel, and when they lose that right, before the order.",
   "do_not_claim": "How many days to offer. That this is legal advice, or that it applies outside the regions named in the sources."
 }

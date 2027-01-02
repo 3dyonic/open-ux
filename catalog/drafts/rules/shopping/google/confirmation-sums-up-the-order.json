@@ -3,13 +3,9 @@
   "category": "Shopping",
   "segment": "Shopping",
   "title": "confirmation sums up the order",
-  "name": "The confirmation repeats the whole order — Google, GOV.UK Design System, European Union",
-  "rule": "After paying, show the order number, items, total, address, delivery date and how to fix a mistake. Send the same by email.",
+  "name": "The confirmation has a number, what's next and a copy to keep — GOV.UK Design System, European Union",
+  "rule": "After paying, show the order number, what happens next and when, and who to contact. Also give people a confirmation they can keep, such as an email.",
   "citation": [
-    {
-      "source": "Google — Mobile Principles of Retail Apps and Sites (2016)",
-      "url": "https://www.thinkwithgoogle.com/_qs/documents/98/mobile-retail-apps-and-sites-designing-better-experience-for-shoppers.pdf"
-    },
     {
       "source": "GOV.UK Design System — Confirmation pages",
       "url": "https://design-system.service.gov.uk/patterns/confirmation-pages/"
@@ -21,8 +17,8 @@
   ],
   "check": "deterministic",
   "pass_when": [
-    "The page and the email carry all of these.",
-    "It says what happens next and how to get help."
+    "The page has the order number, what happens next and when, and contact details.",
+    "People get a copy they can keep."
   ],
   "fail_when": [
     "Only “Thank you for your order”."
@@ -32,10 +28,10 @@
   "card": "follow_or_return_an_order",
   "facet": "order_goes_quiet",
   "leaf": "confirm_the_order",
-  "overview": "Everything about the order, twice: page and email.",
+  "overview": "Order number, what's next, and a copy to keep.",
   "apply_when": "Designing the page and email after paying.",
   "not_when": "Orders still waiting for payment: say so first.",
-  "agent_hint": "Put the order number and delivery date first, then the items and total.",
-  "description": "Google's study of shop sites says to give a detailed summary so people can check it, and say how to fix errors. GOV.UK lists a reference number, what happens next and contact details. In the EU the confirmation must come in a form people can keep.",
+  "agent_hint": "Put the order number first, then what happens next and how to get in touch. Email a copy.",
+  "description": "GOV.UK says a confirmation page must include a reference number, what happens next and when, contact details and a way to save a record. EU guidance says the confirmation must come in a form people can store, such as an email.",
   "do_not_claim": "That the page should also sell more products. That this is legal advice, or that it applies outside the regions named in the sources."
 }

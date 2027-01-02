@@ -3,35 +3,30 @@
   "category": "SaaS",
   "segment": "SaaS",
   "title": "numbers say how fresh they are",
-  "name": "Numbers say when they were last updated — Google, AWS Cloudscape",
-  "rule": "Every report shows when its data was last updated. If recent days can still change, mark them.",
+  "name": "Charts say when the data was last updated — NSW",
+  "rule": "With each chart, show where the data comes from and the date it was last updated. Explain any terms people need to read it.",
   "citation": [
     {
-      "source": "Google — Analytics: data freshness",
-      "url": "https://support.google.com/analytics/answer/11198161"
-    },
-    {
-      "source": "AWS Cloudscape — Loading and refreshing",
-      "url": "https://cloudscape.design/patterns/general/loading-and-refreshing/"
+      "source": "NSW — Charts and graphs",
+      "url": "https://designsystem.nsw.gov.au/docs/content/methods/charts-and-graphs.html"
     }
   ],
   "check": "deterministic",
   "pass_when": [
-    "A time is visible beside the data.",
-    "Unfinished periods look different."
+    "The source and last updated date are shown with the chart."
   ],
   "fail_when": [
-    "Today's half day looks like a crash."
+    "A chart gives no date, so people can't tell how old the data is."
   ],
   "severity": "major",
   "container": "layout_and_data_display",
   "card": "see_how_things_stand",
   "facet": "numbers_do_not_help_decide",
   "leaf": "say_how_fresh_data_is",
-  "overview": "Last updated, and what may still change.",
-  "apply_when": "Reports and dashboards.",
+  "overview": "Source and last updated date, with the chart.",
+  "apply_when": "Charts, reports and dashboards.",
   "not_when": "Values that are always live.",
-  "agent_hint": "Write “Updated 10 min ago”, and dot the line for today.",
-  "description": "Google Analytics explains freshness and warns that figures may change for 24 to 48 hours. Cloudscape asks for a time after each refresh.",
-  "do_not_claim": "How fresh is fresh enough. Marking unfinished periods is our addition."
+  "agent_hint": "Write “Source: Service NSW. Last updated: June 2025.” under the chart, with your own source and date.",
+  "description": "NSW Design System says to include the source, the last updated date and any definitions needed to read a chart.",
+  "do_not_claim": "How fresh is fresh enough."
 }

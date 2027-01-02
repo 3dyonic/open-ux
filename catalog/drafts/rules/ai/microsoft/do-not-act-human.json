@@ -3,34 +3,39 @@
   "category": "AI products",
   "segment": "AI products",
   "title": "do not act human",
-  "name": "It doesn't pretend to feel or to be a friend — Microsoft, Google",
-  "rule": "It can say “I”, and it stays friendly, but it doesn't claim feelings, a life or a human name with a backstory.",
+  "name": "It is plainly a bot, not a person — UK government, US Consumer Financial Protection Bureau, GitLab Pajamas",
+  "rule": "Say clearly that people are talking to an automated service. Don't give it a made-up person's name or a picture of a person.",
   "citation": [
     {
-      "source": "Microsoft — UX guidance for copilots",
-      "url": "https://learn.microsoft.com/en-us/microsoft-cloud/dev/copilot/isv/ux-guidance"
+      "source": "UK government — Using chatbots and webchat",
+      "url": "https://www.gov.uk/guidance/using-chatbots-and-webchat-tools"
     },
     {
-      "source": "Google, People + AI Research — Mental models",
-      "url": "https://pair.withgoogle.com/chapter/mental-models/"
+      "source": "US Consumer Financial Protection Bureau — Chatbots in consumer finance",
+      "url": "https://www.consumerfinance.gov/data-research/research-reports/chatbots-in-consumer-finance/chatbots-in-consumer-finance/"
+    },
+    {
+      "source": "GitLab Pajamas — AI-human interaction",
+      "url": "https://design.gitlab.com/patterns/ai-human-interaction"
     }
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "No “I feel” or “I understand how hard this is”."
+    "The chat says that it is automated.",
+    "It has no fictional human name and no picture of a person."
   ],
   "fail_when": [
-    "A photo of a person who doesn't exist."
+    "“Hi, I'm Emma”, with a photo of a smiling woman."
   ],
   "severity": "major",
   "container": "layout_and_data_display",
   "card": "trust_the_answer",
   "facet": "nobody_knows_it_is_ai",
   "leaf": "do_not_act_human",
-  "overview": "Friendly, and plainly a tool.",
+  "overview": "Say it's a bot. No human name or face.",
   "apply_when": "Assistants with a name or a voice.",
   "not_when": "Games and stories, where people chose a character.",
-  "agent_hint": "Cut words that claim feelings.",
-  "description": "Microsoft advises light personality and avoiding words such as “feel”. Google warns that people who take AI for human share too much and rely on it too much.",
-  "do_not_claim": "Microsoft also rules out “think” and “understand”. We don't go that far."
+  "agent_hint": "Open with a line such as “This is an automated assistant”. Use the product's name and a symbol.",
+  "description": "The UK government says to state that the service is automated and to avoid a fictional name or a picture of a person. The US consumer finance agency warns that human-like bots can lead people to overrate them and share too much. GitLab says people should always know when they are dealing with AI.",
+  "do_not_claim": "Microsoft also rules out “think” and “understand”."
 }

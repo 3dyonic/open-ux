@@ -3,13 +3,9 @@
   "category": "SaaS",
   "segment": "SaaS",
   "title": "dashboard leads with the decision",
-  "name": "A dashboard leads with the numbers people decide on — Microsoft, IBM Carbon, GitLab Pajamas",
-  "rule": "Put the few numbers people act on at the top, largest. Show the change over time beside each. Leave out what nobody acts on.",
+  "name": "A dashboard leads with its most important numbers — IBM Carbon, GitLab Pajamas",
+  "rule": "Put the few most important numbers at the top, largest. Show the change over time, not only today's number. Leave out what people don't need right away.",
   "citation": [
-    {
-      "source": "Microsoft — Power BI: dashboard design tips",
-      "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/service-dashboards-design-tips"
-    },
     {
       "source": "IBM Carbon — Dashboards",
       "url": "https://carbondesignsystem.com/data-visualization/dashboards/"
@@ -21,8 +17,8 @@
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "The main number is the biggest thing.",
-    "Each number has a comparison."
+    "The main number is the biggest thing, at the top.",
+    "Numbers show a trend or a comparison over time."
   ],
   "fail_when": [
     "Twelve charts of the same size."
@@ -36,6 +32,6 @@
   "apply_when": "Overview pages and reports.",
   "not_when": "Tools for exploring data.",
   "agent_hint": "Ask for each tile: what would you do if it changed?",
-  "description": "Power BI's tips ask what helps people decide and suggest one screen. Carbon gives the most important data the most space. Pajamas asks for trends.",
+  "description": "Carbon gives the most important data the most space, at the top, and strips away what distracts. GitLab puts high-level information at the top and asks for trends, not only a snapshot.",
   "do_not_claim": "Which numbers matter, or how many is too many."
 }

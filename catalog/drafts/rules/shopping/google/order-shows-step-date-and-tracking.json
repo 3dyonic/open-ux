@@ -3,16 +3,12 @@
   "category": "Shopping",
   "segment": "Shopping",
   "title": "order shows step date and tracking",
-  "name": "An order shows its step, expected date and tracking — Google, Shopify, UK Ministry of Justice",
-  "rule": "An order shows which step it is at, when it should arrive, who is delivering it and a link to track it.",
+  "name": "A shipped order shows its status, expected date and tracking — Google, UK Ministry of Justice",
+  "rule": "Once an order ships, show where it is in the process, the latest date it should arrive, who is delivering it and a link to track it.",
   "citation": [
     {
       "source": "Google — Parcel delivery markup",
       "url": "https://developers.google.com/workspace/gmail/markup/reference/parcel-delivery"
-    },
-    {
-      "source": "Shopify — Order status page",
-      "url": "https://help.shopify.com/en/manual/fulfillment/setup/order-status-page"
     },
     {
       "source": "UK Ministry of Justice — Progress tracker",
@@ -21,22 +17,20 @@
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "The current step and the expected date are visible on the order.",
-    "Once shipped, the carrier and a tracking link are shown."
+    "A shipped order shows its status, expected date, carrier and a tracking link."
   ],
   "fail_when": [
-    "The order says only \"Processing\" or \"Shipped\", with no date.",
-    "The tracking number appears without the carrier or a link."
+    "People have to contact the shop to learn where their order is."
   ],
   "severity": "major",
   "container": "feedback_and_status",
   "card": "follow_or_return_an_order",
   "facet": "order_goes_quiet",
   "leaf": "keep_people_posted",
-  "overview": "Step, date, carrier and link, in one place.",
+  "overview": "Status, date, carrier and tracking link.",
   "apply_when": "Designing order details, order history or shipping emails.",
   "not_when": "Digital goods delivered at once.",
-  "agent_hint": "Show a fixed row of steps with the current one marked, then the date, the carrier and the tracking link.",
-  "description": "Google's markup for parcel emails requires the latest expected date and the carrier, and recommends a tracking link. The Ministry of Justice tracker uses a fixed set of steps for processes outside a person's control. Shopify gives every order a status page where buyers follow shipping updates, without needing an account.",
+  "agent_hint": "Show the steps in a fixed order with the current one marked, then the date, the carrier and the tracking link.",
+  "description": "Google's markup for parcel emails requires the latest expected date and the carrier, and recommends a tracking link. The Ministry of Justice tracker shows the status of a process as steps in a fixed order.",
   "do_not_claim": "That the step tracker was tested on parcels; it comes from public services and is marked experimental."
 }

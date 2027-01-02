@@ -3,21 +3,21 @@
   "category": "Mobile apps",
   "segment": "Mobile apps",
   "title": "notifications are never ads",
-  "name": "Notifications carry news for me, in types I can turn off — Google",
-  "rule": "Send only what is timely and about this person. Sort notifications into types people can turn off one by one. A tap opens the thing itself.",
+  "name": "Notifications are useful, in types I can turn off — Google, Android",
+  "rule": "Don't use notifications to advertise other products or to call people back with nothing to offer. Sort them into types people can turn off one by one. A tap opens the thing itself.",
   "citation": [
     {
       "source": "Google, Android — Notifications design",
       "url": "https://developer.android.com/design/ui/mobile/guides/home-screen/notifications"
     },
     {
-      "source": "Google, Android — Core app quality",
-      "url": "https://developer.android.com/docs/quality-guidelines/core-app-quality"
+      "source": "Google, Android — Notification channels",
+      "url": "https://developer.android.com/develop/ui/views/notifications/channels"
     }
   ],
   "check": "deterministic",
   "pass_when": [
-    "Orders and offers are separate types.",
+    "Each kind of notification is its own type, such as orders and offers.",
     "The tap leads to the right screen."
   ],
   "fail_when": [
@@ -29,10 +29,10 @@
   "card": "allow_access_and_alerts",
   "facet": "the_phone_will_not_stop_buzzing",
   "leaf": "send_only_useful_notifications",
-  "overview": "About me, sorted, and it opens the thing.",
+  "overview": "Useful, sorted, and it opens the thing.",
   "apply_when": "Any app that notifies.",
   "not_when": "Alerts the law requires.",
   "agent_hint": "Name types in plain words: “Order updates”, “Replies”, “Offers”.",
-  "description": "Android bans ads for other products in notifications, warns against “come back” messages with no value, and asks for types.",
+  "description": "Android bans ads for other products in notifications and warns against “come back” messages with no value. It asks for a separate type for each kind, which people control, and for a tap to open what the notification is about.",
   "do_not_claim": "How many a week is fine."
 }

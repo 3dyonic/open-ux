@@ -3,12 +3,12 @@
   "category": "Shopping",
   "segment": "Shopping",
   "title": "failed payment says what to do",
-  "name": "A failed payment says what to do next — Stripe, web.dev",
-  "rule": "When a payment fails, say that nothing was charged if that is true, what to try next, and keep the cart and the form filled in.",
+  "name": "A failed payment says what to do next — GitHub Primer, web.dev",
+  "rule": "When a payment doesn't go through, say what went wrong and what people can do next. Add a retry button if trying again can work, and don't tell people off.",
   "citation": [
     {
-      "source": "Stripe — Card decline codes",
-      "url": "https://docs.stripe.com/declines/codes"
+      "source": "GitHub Primer — Loading",
+      "url": "https://primer.style/product/ui-patterns/loading/"
     },
     {
       "source": "web.dev — Payment and address form best practices",
@@ -17,23 +17,22 @@
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "The message gives a next step: check a detail, use another card or call the bank.",
-    "Nothing has to be typed again except the card."
+    "The message says what went wrong and what to do next.",
+    "There is a retry button when trying again can work."
   ],
   "fail_when": [
-    "“Something went wrong.”",
-    "The cart or address is lost.",
-    "The message tells a stranger the card was reported stolen."
+    "“Error. Payment failed.” and nothing else.",
+    "The message blames the buyer."
   ],
   "severity": "blocker",
   "container": "multi_step_flows",
   "card": "pay_for_an_order",
   "facet": "paying_is_hard",
   "leaf": "recover_from_a_failed_payment",
-  "overview": "What happened, what to try, nothing lost.",
+  "overview": "What went wrong, and what to do next.",
   "apply_when": "Designing payment errors.",
   "not_when": "Payments still being processed: say that, and don't ask to pay again.",
-  "agent_hint": "Map the decline code to a next step. Keep suspected fraud as a plain “card declined”.",
-  "description": "Stripe lists what to do for each kind of decline, from fixing a number to calling the bank, and says to show suspected fraud as a plain decline. web.dev says to explain what went wrong and how to fix it.",
+  "agent_hint": "Write each message in two parts: what happened, then the next step.",
+  "description": "GitHub Primer says a failed process needs a message with what went wrong and the next step, and a button if people can retry. Google says to help buyers fix problems as they happen, not to tell them off.",
   "do_not_claim": "That the bank will give a reason every time: many declines come without one."
 }

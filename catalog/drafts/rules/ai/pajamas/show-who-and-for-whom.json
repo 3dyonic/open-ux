@@ -3,7 +3,7 @@
   "category": "AI products",
   "segment": "AI products",
   "title": "show who and for whom",
-  "name": "The record shows the AI did it, and who asked — GitLab Pajamas, GitHub, Linear",
+  "name": "The record shows the AI did it, and who asked — GitLab Pajamas, GitHub",
   "rule": "Anything the AI creates or changes shows the AI's name, the person it acted for, and a link to how it was done.",
   "citation": [
     {
@@ -13,10 +13,6 @@
     {
       "source": "GitHub — Managing agent sessions",
       "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/manage-and-track-agents"
-    },
-    {
-      "source": "Linear — Agent interaction guidelines",
-      "url": "https://linear.app/developers/aig"
     }
   ],
   "check": "deterministic",
@@ -36,6 +32,6 @@
   "apply_when": "Shared places where AI makes changes.",
   "not_when": "Text someone took from the AI and made their own.",
   "agent_hint": "Show both names and the link.",
-  "description": "GitLab writes “on behalf of” and links to the session. GitHub names the AI as author and the person as co-author. Linear says the responsibility stays with a person.",
+  "description": "GitLab shows the agent, who set it off and a link to the session. GitHub names the AI as author and the person as co-author, with a link to the logs.",
   "do_not_claim": "These are work tools. Consumer products may need less."
 }

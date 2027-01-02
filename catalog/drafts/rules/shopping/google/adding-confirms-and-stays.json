@@ -3,40 +3,36 @@
   "category": "Shopping",
   "segment": "Shopping",
   "title": "adding confirms and stays",
-  "name": "Adding to the cart is confirmed, and people stay where they are — Google, W3C, VTEX FastStore",
-  "rule": "After “Add to cart”, say what was added, update the cart count and stay on the page. Screen readers hear it too.",
+  "name": "Adding to the cart shows at once — W3C, UK CMA",
+  "rule": "After “Add to cart”, update the number of items by the cart icon and make sure screen readers say it. If the cart opens, show a running total with any delivery charge people must pay.",
   "citation": [
-    {
-      "source": "Google — Mobile Principles of Retail Apps and Sites (2016)",
-      "url": "https://www.thinkwithgoogle.com/_qs/documents/98/mobile-retail-apps-and-sites-designing-better-experience-for-shoppers.pdf"
-    },
     {
       "source": "W3C — WCAG 2.2: Status messages",
       "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html"
     },
     {
-      "source": "VTEX FastStore — Cart sidebar",
-      "url": "https://developers.vtex.com/docs/guides/faststore/organisms-cart-sidebar"
+      "source": "UK CMA — Price transparency guidance (CMA209)",
+      "url": "https://www.gov.uk/government/publications/price-transparency-cma209/providing-clear-and-accurate-information-about-prices-summary"
     }
   ],
   "check": "deterministic",
   "pass_when": [
-    "A message names the product, and the count goes up.",
-    "People can keep shopping without going back."
+    "The item count goes up, and a screen reader says it.",
+    "A cart that opens shows the total so far, with required charges."
   ],
   "fail_when": [
-    "Adding jumps straight to the cart or checkout.",
-    "Nothing visible changes."
+    "Nothing visible changes.",
+    "The count changes, but screen readers say nothing."
   ],
   "severity": "major",
   "container": "multi_step_flows",
   "card": "pay_for_an_order",
   "facet": "cart_fights_back",
   "leaf": "confirm_what_was_added",
-  "overview": "Confirm, count, and stay.",
+  "overview": "New count, said aloud, with a running total.",
   "apply_when": "Designing the add to cart button and mini cart.",
   "not_when": "“Buy now” buttons, which go to checkout on purpose.",
-  "agent_hint": "Show “Added: blue shirt, M” with links to the cart and to keep shopping.",
-  "description": "Google's study of shop sites says to confirm the item was added and let people keep shopping. W3C uses a cart count as its example of a message screen readers must announce. FastStore opens a side panel over the page.",
+  "agent_hint": "Mark the cart count as a status message, and word it in full, such as “Shopping cart, 5 items”.",
+  "description": "W3C uses a cart count as its example of a message screen readers must announce. UK guidance shows a basket that opens on “add to basket”, with a running total that includes delivery.",
   "do_not_claim": "That staying on the page sells more than going to the cart."
 }

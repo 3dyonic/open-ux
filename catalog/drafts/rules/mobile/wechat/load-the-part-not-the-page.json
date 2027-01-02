@@ -3,22 +3,22 @@
   "category": "Mobile apps",
   "segment": "Mobile apps",
   "title": "load the part not the page",
-  "name": "Waiting shows where, and the rest still works — WeChat, IBM Carbon",
-  "rule": "Show loading in the place that is loading and leave the rest usable. If it takes long, show how far it is and let people cancel.",
+  "name": "Waiting shows where, not over the whole page — IBM Carbon, GitHub Primer",
+  "rule": "Show loading next to the part that is loading, not over the whole page. If it takes more than a moment or two, show how far it is.",
   "citation": [
-    {
-      "source": "WeChat, Tencent — Mini Program design guide",
-      "url": "https://developers.weixin.qq.com/miniprogram/en/design/"
-    },
     {
       "source": "IBM Carbon — Loading",
       "url": "https://carbondesignsystem.com/patterns/loading-pattern/"
+    },
+    {
+      "source": "GitHub Primer — Loading",
+      "url": "https://primer.style/product/ui-patterns/loading/"
     }
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "Only the part that changes is waiting.",
-    "A long wait has progress and Cancel."
+    "Only the part that changes shows loading.",
+    "A long wait shows progress."
   ],
   "fail_when": [
     "A spinner covers the whole app for one picture."
@@ -28,10 +28,10 @@
   "card": "stop_and_come_back",
   "facet": "people_get_interrupted",
   "leaf": "show_waiting_in_place",
-  "overview": "In place, moving, and cancellable if long.",
+  "overview": "In place, with progress if it's long.",
   "apply_when": "Lists, pictures, uploads and payments.",
-  "not_when": "Steps that must not be interrupted, such as the payment itself.",
+  "not_when": "Steps where the whole app has to wait.",
   "agent_hint": "Slow the phone's network down and use the app.",
-  "description": "WeChat recommends loading in place, warns that covering the page makes people anxious, and adds Cancel for long waits. IBM asks for progress after a moment or two.",
+  "description": "Carbon uses an inline sign when one part is working, and progress when it takes more than a moment or two. GitHub Primer puts the sign nearest to the content it stands in for.",
   "do_not_claim": "None."
 }

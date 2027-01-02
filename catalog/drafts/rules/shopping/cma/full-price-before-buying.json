@@ -3,20 +3,16 @@
   "category": "Shopping",
   "segment": "Shopping",
   "title": "full price before buying",
-  "name": "The first price shown includes every charge people can't avoid — Google Merchant Center, Google, UK CMA",
+  "name": "The first price shown includes every charge people can't avoid — UK CMA, European Union, Your Europe",
   "rule": "The price shown before buying includes taxes, fees and delivery that the buyer cannot avoid. If a charge cannot be worked out yet, say so next to the price and explain how it is calculated.",
   "citation": [
     {
-      "source": "Google Merchant Center — Misrepresentation policy",
-      "url": "https://support.google.com/merchants/answer/6150127"
-    },
-    {
-      "source": "Google — Mobile Principles of Retail Apps and Sites (2016)",
-      "url": "https://www.thinkwithgoogle.com/_qs/documents/98/mobile-retail-apps-and-sites-designing-better-experience-for-shoppers.pdf"
-    },
-    {
       "source": "UK CMA — Price transparency guidance (CMA209)",
       "url": "https://www.gov.uk/government/publications/price-transparency-cma209/providing-clear-and-accurate-information-about-prices-summary"
+    },
+    {
+      "source": "European Union, Your Europe — Shipping and delivery",
+      "url": "https://europa.eu/youreurope/citizens/consumers/shopping/shipping-delivery/index_en.htm"
     }
   ],
   "check": "llm_judgment",
@@ -35,6 +31,6 @@
   "apply_when": "Showing a price on a product page, card or ad.",
   "not_when": "Extras the buyer can turn down, such as next-day delivery or gift wrap.",
   "agent_hint": "Put the full price first. If delivery depends on the address, write how it is worked out beside the price.",
-  "description": "Google doesn't allow shops in its listings to hide the total price, including taxes, fees and surcharges. Its study of shop apps and sites found that people expect delivery cost and timing on the product page. UK guidance puts unavoidable delivery charges in the total price when they can be worked out, and asks for the calculation when they cannot.",
+  "description": "UK guidance puts unavoidable charges, including delivery, in the total price when they can be worked out, and asks for what's needed to work them out when they can't. The EU says people must be clearly told the total price, with delivery.",
   "do_not_claim": "That showing the full price raises sales; a large test on a ticket site found the opposite. That this is legal advice, or that it applies outside the regions named in the sources."
 }

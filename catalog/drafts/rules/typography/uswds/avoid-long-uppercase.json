@@ -3,12 +3,16 @@
   "category": "Typography",
   "segment": "Page text",
   "title": "avoid long uppercase",
-  "name": "Avoid long uppercase text — USWDS",
+  "name": "Avoid long uppercase text — USWDS, GOV.UK Design System",
   "rule": "Avoid long sections of uppercase text.",
   "citation": [
     {
       "source": "USWDS — Typography",
       "url": "https://designsystem.digital.gov/components/typography/"
+    },
+    {
+      "source": "GOV.UK Design System — Task list; GOV.UK Design System — Complete multiple tasks",
+      "url": "https://design-system.service.gov.uk/components/task-list/"
     }
   ],
   "check": "deterministic",
@@ -27,5 +31,5 @@
   "apply_when": "Styling labels, headings or notices in capitals.",
   "not_when": "Short labels or acronyms of a few words.",
   "agent_hint": "Use sentence case; keep capitals to a few words.",
-  "description": "USWDS says uppercase text has a serious negative effect on readability. Unless the law requires it, anything longer than a few words should use another treatment."
+  "description": "USWDS says uppercase text has a serious negative effect on readability, and to use another treatment for anything longer than a few words unless the law requires it. GOV.UK found that even short statuses in uppercase were harder to read."
 }

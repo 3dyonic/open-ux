@@ -3,8 +3,8 @@
   "category": "Marketing sites",
   "segment": "Marketing sites",
   "title": "say when someone was paid",
-  "name": "It says when someone was paid or is connected — US law, ASA and CAP",
-  "rule": "If a person who praises the product was paid, got it free, works there or invested, say so right beside their words.",
+  "name": "It says when someone was paid or is connected — US law, ASA and CAP, UK",
+  "rule": "If a person who praises the product was paid, got it free, works there or invested, and readers would not expect it, say so clearly, where it is easy to see.",
   "citation": [
     {
       "source": "US law — Disclosing connections in endorsements",
@@ -17,8 +17,8 @@
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "The note is next to the quote, in normal size.",
-    "Partners and investors are marked too."
+    "The note is easy to see and easy to understand.",
+    "Staff and investors are marked too."
   ],
   "fail_when": [
     "An investor shown as a happy customer."
@@ -32,6 +32,6 @@
   "apply_when": "Influencers, partners, staff, investors and gifted products.",
   "not_when": "Famous people in an obvious advert.",
   "agent_hint": "Ask of each quote: what did they get?",
-  "description": "US rules require it when people wouldn't expect the connection. A UK ruling went against ads that hid an investor.",
+  "description": "US rules require a clear disclosure when people wouldn’t expect the connection. The UK regulator ruled against ads that hid that the person quoted was an investor or director.",
   "do_not_claim": "This is not legal advice."
 }

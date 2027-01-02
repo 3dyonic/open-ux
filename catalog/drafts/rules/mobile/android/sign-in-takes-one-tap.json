@@ -3,8 +3,8 @@
   "category": "Mobile apps",
   "segment": "Mobile apps",
   "title": "sign in takes one tap",
-  "name": "Signing in takes one tap where the phone can help — Google",
-  "rule": "Use the sign-in the phone already keeps: a passkey, saved password or linked account, in one list. Typing a password is the last choice.",
+  "name": "Saved sign-ins come together in one list — Google, Android",
+  "rule": "Offer passkeys, saved passwords and linked accounts together in one sign-in list. Support autofill, so people type less.",
   "citation": [
     {
       "source": "Google, Android — Credential Manager",
@@ -17,8 +17,8 @@
   ],
   "check": "deterministic",
   "pass_when": [
-    "Saved sign-ins are offered first.",
-    "Password fields accept paste and autofill."
+    "Passkeys, saved passwords and linked accounts are in one list.",
+    "The phone can fill in the sign-in fields."
   ],
   "fail_when": [
     "An email, a password and a code, typed on every visit."
@@ -31,7 +31,7 @@
   "overview": "Let the phone remember.",
   "apply_when": "Apps with accounts.",
   "not_when": "Apps that work without an account: don't ask.",
-  "agent_hint": "Keep people signed in, and ask for a fingerprint for risky steps only.",
-  "description": "Android's Credential Manager shows passkeys, passwords and linked accounts in one place.",
-  "do_not_claim": "That every phone supports passkeys. Staying signed in is our addition."
+  "agent_hint": "Try signing in with a passkey, a saved password and a linked account.",
+  "description": "Android’s Credential Manager shows passkeys, passwords and linked accounts in one place, without leaving the app. Autofill saves people from typing the same details again.",
+  "do_not_claim": "That every phone supports passkeys."
 }

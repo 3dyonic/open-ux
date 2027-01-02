@@ -3,22 +3,21 @@
   "category": "Marketing sites",
   "segment": "Marketing sites",
   "title": "ask only what you need",
-  "name": "The form asks only what's needed to reply — HubSpot, Wix",
-  "rule": "Ask only for what you need for the next step. Say why for anything personal, such as a phone number. The rest can wait for the conversation.",
+  "name": "The form asks only what’s really needed — web.dev, GOV.UK Design System",
+  "rule": "Ask only for what you really need, and know why you ask each question. Remove every other field.",
   "citation": [
     {
-      "source": "HubSpot — Landing page best practices",
-      "url": "https://blog.hubspot.com/marketing/landing-page-best-practices"
+      "source": "web.dev — Payment and address form best practices",
+      "url": "https://web.dev/articles/payment-and-address-form-best-practices"
     },
     {
-      "source": "Wix — Landing page best practices",
-      "url": "https://www.wix.com/blog/landing-page-best-practices"
+      "source": "GOV.UK Design System — Question pages",
+      "url": "https://design-system.service.gov.uk/patterns/question-pages/"
     }
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "Every field has a use this week.",
-    "Optional fields are marked or gone."
+    "Every field has a reason you can name."
   ],
   "fail_when": [
     "Company size, budget and job title for a PDF."
@@ -28,10 +27,10 @@
   "card": "take_the_next_step",
   "facet": "the_form_scares_people_off",
   "leaf": "ask_for_little",
-  "overview": "Enough to follow up, no more.",
+  "overview": "Only the fields you need.",
   "apply_when": "Sign-up, demo and download forms.",
   "not_when": "Quotes that truly need details.",
-  "agent_hint": "For each field ask: what will we do with it tomorrow?",
-  "description": "HubSpot, whose business is forms, says the best ones ask for just enough to follow up. Wix says keep them light on phones.",
+  "agent_hint": "For each field, write down why it is needed. No reason, no field.",
+  "description": "Google’s web guide says removing unneeded fields is the simplest way to make a form easier, and is good for privacy. GOV.UK says to know why you ask every question and ask only for what you really need.",
   "do_not_claim": "No source gives a right number of fields."
 }

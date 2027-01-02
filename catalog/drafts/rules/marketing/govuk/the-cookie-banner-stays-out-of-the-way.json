@@ -4,7 +4,7 @@
   "segment": "Marketing sites",
   "title": "the cookie banner stays out of the way",
   "name": "The cookie message stays out of the way — GOV.UK Design System",
-  "rule": "Put it at the top of the page, short and in plain words. It doesn't cover the content or follow people as they scroll, and it goes away once they choose.",
+  "rule": "Put the cookie message at the top of the page. It doesn't follow people as they scroll or cover the content. Once they choose, it goes away and doesn't come back on their next visit.",
   "citation": [
     {
       "source": "GOV.UK Design System — Cookie banner",
@@ -13,21 +13,22 @@
   ],
   "check": "deterministic",
   "pass_when": [
-    "The headline is readable with it open.",
+    "The page content isn't covered while it's open.",
     "It doesn't come back after an answer."
   ],
   "fail_when": [
-    "A full-screen wall with six tabs."
+    "A bar that stays on screen and covers content while people scroll.",
+    "The message returns after people have answered."
   ],
   "severity": "major",
   "container": "forms_and_input",
   "card": "say_yes_or_no",
   "facet": "yes_is_easier_than_no",
   "leaf": "keep_the_banner_small",
-  "overview": "Top, short, gone after an answer.",
+  "overview": "At the top, and gone after an answer.",
   "apply_when": "Cookie and privacy messages.",
   "not_when": "Places where the law asks for more.",
   "agent_hint": "Open the page on a phone and see what's left.",
-  "description": "GOV.UK says not to stick it to the screen, so it never hides what people are on.",
-  "do_not_claim": "Google's web guide prefers a layer that doesn't push the page around. They differ, and we follow GOV.UK. One source for now."
+  "description": "GOV.UK puts it first on the page, says not to make it sticky so it doesn't cover content, and keeps people's choice for a year so it doesn't show again.",
+  "do_not_claim": "Google's web guide prefers a layer that doesn't push the page around. One source for now."
 }

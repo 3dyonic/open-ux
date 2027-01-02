@@ -3,25 +3,21 @@
   "category": "Mobile apps",
   "segment": "Mobile apps",
   "title": "the first screen comes fast",
-  "name": "The first screen comes fast and can be used at once — Google, WeChat",
+  "name": "The first screen comes fast and can be used at once — Google, Android",
   "rule": "Opening the app leads quickly to a screen people can use. If content is still loading, the frame shows first.",
   "citation": [
     {
       "source": "Google, Android — App startup time",
       "url": "https://developer.android.com/topic/performance/vitals/launch-time"
-    },
-    {
-      "source": "WeChat, Tencent — Mini Program design guide",
-      "url": "https://developers.weixin.qq.com/miniprogram/en/design/"
     }
   ],
   "check": "deterministic",
   "pass_when": [
-    "Something useful shows before any notice or offer.",
-    "It is tested from a cold start."
+    "The screen shows while its pictures are still loading.",
+    "People can use the first screen quickly."
   ],
   "fail_when": [
-    "A logo animation that plays while nothing loads."
+    "A blank screen until everything has loaded."
   ],
   "severity": "major",
   "container": "multi_step_flows",
@@ -31,7 +27,7 @@
   "overview": "Useful first, and quickly.",
   "apply_when": "Any app.",
   "not_when": "Games that must load a level first.",
-  "agent_hint": "Measure two moments: the first thing shown, and the first time it can be used.",
-  "description": "Android counts both the first frame and the moment the app is usable, and advises tuning for a cold start.",
-  "do_not_claim": "A number of seconds: this page gives none we can quote for all apps."
+  "agent_hint": "Start the app from scratch and measure two moments: the first thing shown, and the first time it can be used.",
+  "description": "Android counts both the first thing shown and the moment the app is usable, and warns that people leave if either takes too long. It suggests showing the screen with placeholders first.",
+  "do_not_claim": "Anything the copied text does not say."
 }

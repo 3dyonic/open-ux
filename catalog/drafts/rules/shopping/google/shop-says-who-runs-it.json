@@ -3,13 +3,9 @@
   "category": "Shopping",
   "segment": "Shopping",
   "title": "shop says who runs it",
-  "name": "The shop says who runs it and where — Google Merchant Center, GOV.UK, European Union",
-  "rule": "Every page links to the business name, address and contact details, and they match the real company.",
+  "name": "The shop says who runs it and where — GOV.UK, European Union",
+  "rule": "Show the business name, address and contact details, including an email address, clearly before people order.",
   "citation": [
-    {
-      "source": "Google Merchant Center — Misrepresentation policy",
-      "url": "https://support.google.com/merchants/answer/6150127"
-    },
     {
       "source": "GOV.UK — Online and distance selling for businesses",
       "url": "https://www.gov.uk/online-and-distance-selling-for-businesses"
@@ -21,21 +17,20 @@
   ],
   "check": "deterministic",
   "pass_when": [
-    "Name, address and email are one click away.",
-    "The same name shows on the card statement or receipt."
+    "Name, address and email can be found before ordering."
   ],
   "fail_when": [
-    "A contact form is the only trace of the company."
+    "The name, address or contact details only show up after the order."
   ],
   "severity": "major",
   "container": "layout_and_data_display",
   "card": "trust_the_price",
   "facet": "pressure_is_not_honest",
   "leaf": "say_who_runs_the_shop",
-  "overview": "Real name, address and contacts, one click away.",
-  "apply_when": "Designing footers, about and contact pages.",
-  "not_when": "Marketplaces must also name the seller of each product.",
-  "agent_hint": "Put business name and “Contact” in the footer, and the seller's name on product pages.",
-  "description": "Google doesn't allow shops to give a false identity or contact information. UK and EU rules ask for name, address and contact details before the sale.",
-  "do_not_claim": "That a badge or an about page proves a shop is honest. The card statement check is our addition. That this is legal advice, or that it applies outside the regions named in the sources."
+  "overview": "Name, address and contacts before the order.",
+  "apply_when": "Designing footers, contact pages and checkout.",
+  "not_when": "Pages that don't sell anything.",
+  "agent_hint": "Put the business name, address and contact details where people see them before they order.",
+  "description": "UK rules ask for the business name, contact details and address before an order. EU rules ask for the seller's identity, address and email, and a phone number if there is one.",
+  "do_not_claim": "That a badge or an about page proves a shop is honest. That this is legal advice, or that it applies outside the regions named in the sources."
 }

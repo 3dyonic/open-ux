@@ -3,16 +3,16 @@
   "category": "Marketing sites",
   "segment": "Marketing sites",
   "title": "the button says what you get",
-  "name": "The button says what happens next — Google Ads, HubSpot, GitHub Primer Brand",
-  "rule": "Name the result or the action: “Get the guide”, “Book a demo”. The same words are used in the ad, at the top and at the bottom.",
+  "name": "The button says what it does — GOV.UK Design System, USWDS, GitHub Primer Brand",
+  "rule": "Start the button with a verb and name the action, such as “Book a demo”. Use the same main actions at the top and bottom of the page.",
   "citation": [
     {
-      "source": "Google Ads — Optimize your ads and landing pages",
-      "url": "https://support.google.com/google-ads/answer/6238826"
+      "source": "GOV.UK Design System — Button, disabled buttons",
+      "url": "https://design-system.service.gov.uk/components/button/"
     },
     {
-      "source": "HubSpot — Landing page best practices",
-      "url": "https://blog.hubspot.com/marketing/landing-page-best-practices"
+      "source": "USWDS — Button",
+      "url": "https://designsystem.digital.gov/components/button/"
     },
     {
       "source": "GitHub Primer Brand — CTA banner",
@@ -21,11 +21,12 @@
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "Reading only the button tells you what comes next.",
-    "“Free” or “no card” is there if it's true."
+    "Reading only the button tells you what it does.",
+    "The main button is the same at the top and bottom."
   ],
   "fail_when": [
-    "“Submit”, “Learn more” or “Click here”."
+    "“Demo booking” instead of “Book a demo”.",
+    "The button names no action."
   ],
   "severity": "major",
   "container": "actions_and_decisions",
@@ -36,6 +37,6 @@
   "apply_when": "Main buttons on marketing pages.",
   "not_when": "Standard ones such as “Close”.",
   "agent_hint": "Read it as “I want to…”",
-  "description": "Google and HubSpot both want a specific button. GitHub's marketing pages repeat the same button at the end.",
+  "description": "GOV.UK says button text should describe the action. USWDS says to start with a verb. GitHub's marketing pages repeat the same actions at the top and bottom.",
   "do_not_claim": "HubSpot's claim that it works better is one writer's experience."
 }

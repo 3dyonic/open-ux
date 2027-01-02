@@ -3,13 +3,9 @@
   "category": "SaaS",
   "segment": "SaaS",
   "title": "deleting is as hard as it is serious",
-  "name": "Deleting gets harder as the damage grows — AWS Cloudscape, GitLab Pajamas, GitHub",
-  "rule": "Easy-to-replace things go in one click. Things that take work get a confirmation that says what will be lost. Things others depend on need the name typed.",
+  "name": "Deleting gets harder as the damage grows — GitLab Pajamas, GitHub",
+  "rule": "If a delete is easy to undo and no data is lost, just do it. If it's hard to undo or the data is gone for good, ask people to confirm. If it takes other things with it, have them type the name.",
   "citation": [
-    {
-      "source": "AWS Cloudscape — Delete patterns",
-      "url": "https://cloudscape.design/patterns/resource-management/delete/"
-    },
     {
       "source": "GitLab Pajamas — Destructive actions",
       "url": "https://design.gitlab.com/patterns/destructive-actions"
@@ -21,8 +17,9 @@
   ],
   "check": "deterministic",
   "pass_when": [
-    "The dialog names what else goes with it.",
-    "Typing is asked only for the serious few."
+    "A delete that's easy to undo and loses no data takes no extra step.",
+    "A delete that's hard to undo or loses data for good asks people to confirm.",
+    "A delete that takes other things with it asks for the name."
   ],
   "fail_when": [
     "The same dialog for a draft and for the whole account."
@@ -32,10 +29,10 @@
   "card": "work_on_a_record",
   "facet": "mistakes_are_hard_to_take_back",
   "leaf": "match_friction_to_damage",
-  "overview": "One click, confirm, or type the name.",
+  "overview": "Just do it, confirm, or type the name.",
   "apply_when": "Any delete.",
   "not_when": "Removing from a list without destroying: offer undo.",
-  "agent_hint": "Ask: what breaks, what does it cost to rebuild, who else uses it?",
-  "description": "Cloudscape sets three levels by severity. Pajamas asks for the name when more goes with it. GitHub has people type a repository's name.",
+  "agent_hint": "Ask: can it be undone, is data lost, and what else goes with it?",
+  "description": "GitLab adds no extra step when a delete is easy to undo, a confirmation when it isn't, and the name when more goes with it. GitHub has people read the effects and type the repository's name.",
   "do_not_claim": "Exactly where each level starts."
 }

@@ -3,44 +3,40 @@
   "category": "Marketing sites",
   "segment": "Marketing sites",
   "title": "quotes are real and named",
-  "name": "Customer quotes are real, named and allowed — ASA and CAP, Shopify, US law, GitHub Primer Brand",
-  "rule": "Use real words from a real customer who agreed. Show the name and role or company, with their own photo or logo. Keep it short, and about one result.",
+  "name": "Customer quotes are real, named and allowed — ASA and CAP, UK, GitHub Primer Brand, US Federal Trade Commission",
+  "rule": "Use real words from a real customer who agreed, and keep the proof. Show the name and role, with their own photo or company logo if you have one. Keep it to three or four lines about one feature or benefit.",
   "citation": [
     {
       "source": "ASA and CAP, UK — Testimonials and endorsements",
       "url": "https://www.asa.org.uk/advice-online/testimonials-and-endorsements.html"
     },
     {
-      "source": "Shopify — Customer testimonials",
-      "url": "https://www.shopify.com/blog/customer-testimonials"
-    },
-    {
-      "source": "US law — Fake reviews and testimonials",
-      "url": "https://www.law.cornell.edu/cfr/text/16/465.2"
-    },
-    {
       "source": "GitHub Primer Brand — Testimonial",
       "url": "https://primer.style/brand/components/Testimonial"
+    },
+    {
+      "source": "US Federal Trade Commission — Consumer reviews rule, 16 CFR 465.2",
+      "url": "https://www.law.cornell.edu/cfr/text/16/465.2"
     }
   ],
   "check": "llm_judgment",
   "pass_when": [
     "Someone can prove who said it.",
-    "The quote names something that changed."
+    "The quote is about one feature or benefit."
   ],
   "fail_when": [
     "“Great product!” — J.S.",
-    "A stock photo beside a quote."
+    "A quote nobody can trace to a customer."
   ],
   "severity": "blocker",
   "container": "layout_and_data_display",
   "card": "believe_the_claims",
   "facet": "claims_with_nothing_behind_them",
   "leaf": "use_real_quotes",
-  "overview": "Real person, real words, real result.",
+  "overview": "Real person, real words, one point.",
   "apply_when": "Testimonials, case studies and review quotes.",
   "not_when": "Examples clearly marked as made up.",
   "agent_hint": "Keep the original message and the yes on file.",
-  "description": "UK rules ask for proof and permission. US law bans fake testimonials. Shopify says good ones are specific and carry a name and picture.",
+  "description": "UK rules ask for proof that a quote is genuine, and permission to use it. US law bans testimonials from people who don't exist. GitHub asks for quotes of three or four lines with a name and position, and a real photo or logo if there is one.",
   "do_not_claim": "The UK rule has narrow exceptions for quotes already published."
 }

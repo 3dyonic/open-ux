@@ -3,40 +3,35 @@
   "category": "AI products",
   "segment": "AI products",
   "title": "undo what it did",
-  "name": "What the AI did can be undone in one step — GitLab Pajamas, Anthropic, Notion",
-  "rule": "One Undo puts back everything the AI changed in that task, and says what it can't put back.",
+  "name": "What the AI did is easy to undo — GitLab Pajamas, IBM Carbon",
+  "rule": "Give people an easy way to undo what the AI did. If they edit its content, let them go back to the AI’s version too.",
   "citation": [
     {
       "source": "GitLab Pajamas — AI-human interaction",
       "url": "https://design.gitlab.com/patterns/ai-human-interaction"
     },
     {
-      "source": "Anthropic — Claude Code: checkpointing",
-      "url": "https://code.claude.com/docs/en/checkpointing"
-    },
-    {
-      "source": "Notion — Custom agents",
-      "url": "https://www.notion.com/help/custom-agents"
+      "source": "IBM Carbon — Carbon for AI",
+      "url": "https://carbondesignsystem.com/guidelines/carbon-for-ai/"
     }
   ],
   "check": "deterministic",
   "pass_when": [
-    "Undo covers the whole task, not one keystroke.",
-    "Anything left changed is named."
+    "Each AI change has an undo that is easy to find.",
+    "After an edit, people can return to the AI’s version."
   ],
   "fail_when": [
-    "Forty changes, and forty undos.",
-    "Undo leaves half of it."
+    "An AI change can only be put right by hand."
   ],
   "severity": "blocker",
   "container": "actions_and_decisions",
   "card": "fix_what_it_did",
   "facet": "one_part_is_wrong",
   "leaf": "undo_what_it_did",
-  "overview": "One task, one Undo.",
+  "overview": "Undo the AI, or go back to its version.",
   "apply_when": "AI that changes content, records or files.",
   "not_when": "Messages sent and money paid, which can't be undone: ask first.",
-  "agent_hint": "Save a restore point before it starts.",
-  "description": "GitLab asks for an easy way to undo. Anthropic's coding tool saves restore points, and its page says which changes they don't cover. Google lists undo among the basics.",
-  "do_not_claim": "Undo for the whole task in one step is our wording."
+  "agent_hint": "Save the state before the AI acts, and keep its first version after edits.",
+  "description": "GitLab says there should be an easy way to undo what the system did. IBM Carbon lets people who edit AI content switch back to the AI’s version with a button.",
+  "do_not_claim": "Anything the copied text does not say."
 }

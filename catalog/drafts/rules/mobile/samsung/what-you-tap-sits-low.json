@@ -3,39 +3,35 @@
   "category": "Mobile apps",
   "segment": "Mobile apps",
   "title": "what you tap sits low",
-  "name": "What people tap sits low, what they read sits high — Samsung One UI",
-  "rule": "Titles and pictures go at the top. Buttons, choices and the keyboard go in the lower part, where a thumb reaches. Questions open from the bottom.",
+  "name": "What people tap often sits low on a phone — Google Cloud, Google, Android",
+  "rule": "On phones, put the search box at the bottom of the screen, because most people use their thumbs. Show the main sections in a navigation bar, not only in a menu opened from the top bar, which is a reach.",
   "citation": [
     {
-      "source": "Samsung One UI — Design principles",
-      "url": "https://developer.samsung.com/one-ui/index.html"
+      "source": "Google Cloud — Conversational search: user experience guide",
+      "url": "https://docs.cloud.google.com/retail/conversational_search_backup/conversational-commerce-ux-guide"
     },
     {
-      "source": "Samsung One UI — Dialogs",
-      "url": "https://developer.samsung.com/one-ui/comp/dialog.html"
-    },
-    {
-      "source": "Samsung One UI — Basic layout",
-      "url": "https://developer.samsung.com/one-ui/layout/basic.html"
+      "source": "Google, Android — Layout and navigation patterns",
+      "url": "https://developer.android.com/design/ui/mobile/guides/layout-and-content/layout-and-nav-patterns"
     }
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "The main button can be reached without shifting the phone.",
-    "Nothing important is only in a top corner."
+    "The search box sits at the bottom of the phone screen.",
+    "The main sections are in a navigation bar."
   ],
   "fail_when": [
-    "Save is in the top right corner of a tall phone."
+    "The only way to the main sections is a menu in the top bar."
   ],
   "severity": "major",
   "container": "layout_and_data_display",
   "card": "fit_the_phone",
   "facet": "it_only_fits_one_phone",
   "leaf": "keep_actions_in_reach",
-  "overview": "Read at the top, tap at the bottom.",
+  "overview": "Most used at the bottom, near the thumb.",
   "apply_when": "Phones, most of all big ones.",
-  "not_when": "Tablets, where hands hold the sides.",
+  "not_when": "Large screens, where a side rail fits better.",
   "agent_hint": "Do the main task with one thumb.",
-  "description": "Samsung splits the screen into a part to look at and a part to touch, and opens choices at the bottom.",
+  "description": "Google Cloud says to put the search box at the bottom on phones, because most people use their thumbs. Android prefers a navigation bar to a drawer, because people must reach for the top bar to open a drawer.",
   "do_not_claim": "One company's system. Google still puts some actions at the top."
 }

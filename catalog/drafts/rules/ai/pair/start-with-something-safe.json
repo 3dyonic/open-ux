@@ -3,21 +3,22 @@
   "category": "AI products",
   "segment": "AI products",
   "title": "start with something safe",
-  "name": "The first thing to try is safe and easy to undo — Google, GitLab Pajamas",
-  "rule": "The first task offered is low risk, quick, and can be undone. It doesn't send, delete or pay.",
+  "name": "The first thing to try is small and safe — GitLab Pajamas, IBM Carbon",
+  "rule": "Start with small, helpful actions that people can try and back out of. Offer bigger ones as they gain confidence.",
   "citation": [
-    {
-      "source": "Google, People + AI Research — Mental models",
-      "url": "https://pair.withgoogle.com/chapter/mental-models/"
-    },
     {
       "source": "GitLab Pajamas — AI-human interaction",
       "url": "https://design.gitlab.com/patterns/ai-human-interaction"
+    },
+    {
+      "source": "IBM Carbon — Empty states",
+      "url": "https://carbondesignsystem.com/patterns/empty-states-pattern/"
     }
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "The first example changes nothing outside the page."
+    "The first action offered is small.",
+    "People can back out of it."
   ],
   "fail_when": [
     "The first example emails the whole team."
@@ -27,10 +28,10 @@
   "card": "ask_for_something",
   "facet": "people_do_not_know_what_to_ask",
   "leaf": "start_with_something_safe",
-  "overview": "Let people test it where nothing breaks.",
+  "overview": "Start small, where nothing breaks.",
   "apply_when": "First use of an AI that can act.",
   "not_when": "AI that only answers questions.",
-  "agent_hint": "Offer a summary or a draft before an action.",
-  "description": "Google says to suggest a low-risk or reversible action, and GitLab says to start small and grow as confidence does.",
+  "agent_hint": "Offer one small task that is easy to undo.",
+  "description": "GitLab says to build trust with small helpful actions and to expand as people gain confidence. Carbon says people learn more when they can try something, back out and try again.",
   "do_not_claim": "Nothing here measures how fast trust grows."
 }

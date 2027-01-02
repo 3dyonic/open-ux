@@ -3,39 +3,36 @@
   "category": "Mobile apps",
   "segment": "Mobile apps",
   "title": "cancel from inside the app",
-  "name": "People can cancel from inside the app — Google Play, US law",
-  "rule": "Settings has a “Manage subscription” line that leads straight to cancelling. It says until when people keep what they paid for, and that deleting the app doesn't cancel.",
+  "name": "Leaving is as easy as signing up — US Congress, Directive (EU) 2023/2673",
+  "rule": "Give people a simple way to stop a subscription's charges. Where buyers have a legal period to back out, as in the EU, make backing out easy to find and as easy as signing up was.",
   "citation": [
     {
-      "source": "Google Play — Subscriptions",
-      "url": "https://support.google.com/googleplay/android-developer/answer/9900533"
-    },
-    {
-      "source": "US law — Online subscriptions (15 USC 8403)",
+      "source": "US Congress — Online subscriptions law, 15 U.S.C. 8403",
       "url": "https://www.law.cornell.edu/uscode/text/15/8403"
     },
     {
-      "source": "Google Play — Cancel, pause or change a subscription",
-      "url": "https://support.google.com/googleplay/answer/7018481"
+      "source": "Directive (EU) 2023/2673 — Article 11a, withdrawal function",
+      "url": "https://eur-lex.europa.eu/eli/dir/2023/2673/oj"
     }
   ],
   "check": "deterministic",
   "pass_when": [
-    "Two taps from settings to the cancel page.",
-    "The last day is shown."
+    "People can stop the charges in a simple way.",
+    "During the legal period to back out, the way to do it is easy to find and as easy as signing up."
   ],
   "fail_when": [
-    "“Email us to cancel.”"
+    "There is no simple way to stop the charges.",
+    "During the legal period to back out, people have to hunt for the way to do it."
   ],
   "severity": "blocker",
   "container": "actions_and_decisions",
   "card": "pay_in_the_app",
   "facet": "money_is_hard_to_control",
   "leaf": "cancel_in_the_app",
-  "overview": "In settings, straight there, with the last day.",
-  "apply_when": "Any app that sells a subscription.",
+  "overview": "Easy to find, and as simple as joining.",
+  "apply_when": "Any app or site that sells a subscription.",
   "not_when": "Subscriptions bought elsewhere: say where, and link if the store allows it.",
-  "agent_hint": "Start from the home screen and count the taps to cancel.",
-  "description": "Google Play requires an easy way to cancel in the app's account settings. US law asks for a simple way to stop charges.",
-  "do_not_claim": "“Two taps” is our number. The line about deleting the app is our advice, based on how Google Play works."
+  "agent_hint": "Count the steps to sign up, then the steps to cancel.",
+  "description": "US law asks for a simple way to stop repeat charges. EU law says backing out of an online contract in the withdrawal period must be as easy as making it, with a button that's easy to find.",
+  "do_not_claim": "Anything the copied text does not say."
 }

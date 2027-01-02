@@ -3,21 +3,25 @@
   "category": "Mobile apps",
   "segment": "Mobile apps",
   "title": "a problem comes with a way out",
-  "name": "A problem comes with a way out — WeChat, Samsung One UI",
-  "rule": "Say what happened in plain words, what people can do now, and keep what they typed. There's always a button that leads somewhere.",
+  "name": "A problem comes with a way out — Ant Design, Google, web.dev, USWDS",
+  "rule": "When something goes wrong, say what happened and what people can do next. Never blame them.",
   "citation": [
     {
-      "source": "WeChat, Tencent — Mini Program design guide",
-      "url": "https://developers.weixin.qq.com/miniprogram/en/design/"
+      "source": "Ant Design — Copywriting",
+      "url": "https://ant.design/docs/spec/copywriting"
     },
     {
-      "source": "Samsung One UI — Empowering words",
-      "url": "https://developer.samsung.com/one-ui/writing/empowering.html"
+      "source": "Google, web.dev — Offline UX guidelines",
+      "url": "https://web.dev/articles/offline-ux-design-guidelines"
+    },
+    {
+      "source": "USWDS — Alert",
+      "url": "https://designsystem.digital.gov/components/alert/"
     }
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "“Try again” or another way is on the screen.",
+    "The message says what happened and what people can do now.",
     "The app never blames them."
   ],
   "fail_when": [
@@ -28,10 +32,10 @@
   "card": "stop_and_come_back",
   "facet": "people_get_interrupted",
   "leaf": "offer_a_way_out",
-  "overview": "What happened, what now, nothing lost.",
+  "overview": "What happened, what now, no blame.",
   "apply_when": "Failed payments, uploads, sign-ins and searches.",
   "not_when": "Small slips that fix themselves.",
   "agent_hint": "Turn on flight mode in the middle of each task.",
-  "description": "WeChat says people need this most when things fail, and must never be stuck. Samsung tells people the solution and never blames them.",
-  "do_not_claim": "Keeping what was typed is our addition here."
+  "description": "Ant Design says people need to know what to do next, and not to blame them. Google's offline guide says to tell people the state of the app and what they can still do. USWDS says to be polite and not blame the user.",
+  "do_not_claim": "Anything the copied text does not say."
 }

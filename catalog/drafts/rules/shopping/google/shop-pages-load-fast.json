@@ -3,39 +3,34 @@
   "category": "Shopping",
   "segment": "Shopping",
   "title": "shop pages load fast",
-  "name": "The main content shows within 2.5 seconds — Google, Shopify",
-  "rule": "On a phone, the main content of home, category and product pages shows within 2.5 seconds for at least three out of four visits.",
+  "name": "The main content shows within 2.5 seconds — Google, web.dev",
+  "rule": "The largest picture or text on a shop page shows within 2.5 seconds for at least three out of four visits, on phones and on computers. Measure real visits.",
   "citation": [
+    {
+      "source": "Google, web.dev — Largest Contentful Paint",
+      "url": "https://web.dev/articles/lcp"
+    },
     {
       "source": "Google, web.dev — Web Vitals",
       "url": "https://web.dev/articles/vitals"
-    },
-    {
-      "source": "Google — Mobile Principles of Retail Apps and Sites (2016)",
-      "url": "https://www.thinkwithgoogle.com/_qs/documents/98/mobile-retail-apps-and-sites-designing-better-experience-for-shoppers.pdf"
-    },
-    {
-      "source": "Shopify — Performance best practices",
-      "url": "https://shopify.dev/docs/storefronts/themes/best-practices/performance"
     }
   ],
   "check": "deterministic",
   "pass_when": [
-    "Largest Contentful Paint is 2.5 seconds or less at the 75th percentile of real visits."
+    "Largest Contentful Paint is 2.5 seconds or less at the 75th percentile of real visits, on phones and on computers."
   ],
   "fail_when": [
-    "Speed is checked only on a fast computer.",
-    "The main product photo is loaded last."
+    "Speed is checked only in a test tool, never with real visits."
   ],
   "severity": "major",
   "container": "navigation_and_wayfinding",
   "card": "find_a_product",
   "facet": "something_is_in_the_way",
   "leaf": "load_fast",
-  "overview": "2.5 seconds, for three visits in four, on real phones.",
+  "overview": "2.5 seconds, for three visits in four.",
   "apply_when": "Building or changing any shop page.",
   "not_when": "Private admin pages.",
-  "agent_hint": "Load the main photo first, at the right size. Measure with real visits.",
-  "description": "Google sets 2.5 seconds as the mark for a good experience, measured at the 75th percentile. Its study of shop sites found shoppers have little patience for slow ones. Shopify won't list a theme that scores too low on speed.",
+  "agent_hint": "Measure Largest Contentful Paint with real visits, phones and computers apart.",
+  "description": "Google sets 2.5 seconds as the mark for a good experience, measured at the 75th percentile for phones and computers apart. It says lab tests don't replace measuring real visits.",
   "do_not_claim": "That the same gain will show up in every shop."
 }

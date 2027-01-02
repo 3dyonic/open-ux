@@ -3,22 +3,18 @@
   "category": "SaaS",
   "segment": "SaaS",
   "title": "the log says who did what",
-  "name": "Admins can see who did what, and when — GitHub, Linear",
-  "rule": "Keep a log of changes to access, settings and billing: who, what, when. It can be filtered and exported, and says how far back it goes.",
+  "name": "Admins can see who did what, and when — GitHub",
+  "rule": "Keep a log of what members do that affects the account: who, what and when. Let admins filter and export it, and say how far back it goes.",
   "citation": [
     {
       "source": "GitHub — Audit log",
       "url": "https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/reviewing-the-audit-log-for-your-organization"
-    },
-    {
-      "source": "Linear — Audit log",
-      "url": "https://linear.app/docs/audit-log"
     }
   ],
   "check": "deterministic",
   "pass_when": [
     "Each row has person, action and time.",
-    "The log can't be edited."
+    "The log says how far back it goes."
   ],
   "fail_when": [
     "A role changed and nobody can say who did it."
@@ -32,6 +28,6 @@
   "apply_when": "Team accounts with admins.",
   "not_when": "Personal tools.",
   "agent_hint": "Filter by person and by action first.",
-  "description": "GitHub's log lists who, what and when for 180 days and exports to a file. Linear keeps 90 days and adds the place.",
+  "description": "GitHub's log lists who did what and when for the last 180 days. Owners can filter it and export it to a file.",
   "do_not_claim": "What your industry's rules ask for."
 }

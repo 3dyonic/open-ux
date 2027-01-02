@@ -3,31 +3,30 @@
   "category": "SaaS",
   "segment": "SaaS",
   "title": "try it without real consequences",
-  "name": "People can try it without touching real data — Stripe",
-  "rule": "If an action moves money, messages people or changes live data, offer a test place, and mark on every page that it is a test.",
+  "name": "A test never touches real customers — Google, Android",
+  "rule": "Give people a way to test a change to a subscription price without affecting active subscribers.",
   "citation": [
     {
-      "source": "Stripe — Sandboxes",
-      "url": "https://docs.stripe.com/sandboxes"
+      "source": "Google, Android — Subscription price changes",
+      "url": "https://developer.android.com/google/play/billing/price-changes"
     }
   ],
   "check": "deterministic",
   "pass_when": [
-    "Test and live are never mixed.",
-    "Every test page says so."
+    "A test price change doesn't affect anyone who is paying."
   ],
   "fail_when": [
-    "The only way to learn is on real customers."
+    "The only way to try a new price is on real subscribers."
   ],
   "severity": "minor",
   "container": "multi_step_flows",
   "card": "set_up_a_workspace",
   "facet": "nothing_is_set_up_yet",
   "leaf": "offer_a_safe_place_to_try",
-  "overview": "A test place, clearly marked.",
-  "apply_when": "Payments, messaging, automation and integrations.",
+  "overview": "Test without touching real customers.",
+  "apply_when": "Price and payment changes that reach customers.",
   "not_when": "Tools where everything can be undone.",
-  "agent_hint": "Put a colored bar with “Test” at the top of every test page.",
-  "description": "Stripe gives accounts a sandbox where payments aren't real.",
-  "do_not_claim": "Marking every page is our addition."
+  "agent_hint": "Offer test accounts or a test mode next to the live setting.",
+  "description": "Android says not to change prices for active subscribers as a test, and offers a test app and test accounts that don't affect them.",
+  "do_not_claim": "Anything the copied text does not say."
 }

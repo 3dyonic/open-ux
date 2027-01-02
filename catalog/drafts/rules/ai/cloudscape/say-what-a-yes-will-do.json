@@ -3,22 +3,22 @@
   "category": "AI products",
   "segment": "AI products",
   "title": "say what a yes will do",
-  "name": "The question says exactly what a yes will do — AWS Cloudscape, Microsoft",
-  "rule": "The request names the action, the exact thing it touches, what follows, and if it can be undone. The buttons say the action, not “OK”.",
+  "name": "The question says exactly what a yes will do — Microsoft, GOV.UK Design System",
+  "rule": "Before a serious action, show what the AI wants to do and everything it affects. The button says what will happen. If the action changes, ask again.",
   "citation": [
-    {
-      "source": "AWS Cloudscape — User authorized actions",
-      "url": "https://cloudscape.design/patterns/genai/user-authorized-actions/"
-    },
     {
       "source": "Microsoft — Windows: responsible AI",
       "url": "https://learn.microsoft.com/en-us/windows/ai/rai"
+    },
+    {
+      "source": "GOV.UK Design System — Button, disabled buttons",
+      "url": "https://design-system.service.gov.uk/components/button/"
     }
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "The recipient, file or amount is shown.",
-    "It says if it can be undone."
+    "The action and what it affects, such as the files or the recipient, are shown.",
+    "The button text says what will happen."
   ],
   "fail_when": [
     "“Allow the assistant to continue?”"
@@ -28,10 +28,10 @@
   "card": "decide_what_it_may_do",
   "facet": "it_acts_without_asking",
   "leaf": "say_what_a_yes_does",
-  "overview": "Name the act, the object and the way back.",
-  "apply_when": "Any request for approval.",
+  "overview": "Name the act and what it touches.",
+  "apply_when": "Actions with real effects, such as deleting or sending.",
   "not_when": "Nothing.",
   "agent_hint": "Write the button as the act: “Send to 3 people”.",
-  "description": "Cloudscape asks for what will change, if it can be reversed and what could go wrong, before anyone approves.",
+  "description": "Microsoft says to show the action and its scope before it runs, and to ask again if it changes. GOV.UK says the text around a warning button, and on it, should make clear what will happen.",
   "do_not_claim": "One design system. Microsoft's page is about records, and supports only the idea of a clear decision."
 }

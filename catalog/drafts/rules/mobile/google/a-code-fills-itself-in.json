@@ -3,8 +3,8 @@
   "category": "Mobile apps",
   "segment": "Mobile apps",
   "title": "a code fills itself in",
-  "name": "A one-time code fills itself in — Google, W3C",
-  "rule": "When a code arrives by message, the keyboard offers it in one tap. It is one field, pasting works, and the number keyboard opens.",
+  "name": "A one-time code fills itself in — Google, web.dev, W3C",
+  "rule": "When a code arrives by text message, the keyboard offers it. It is one field, pasting works, and the number keyboard opens.",
   "citation": [
     {
       "source": "Google, web.dev — One-time code forms",
@@ -17,7 +17,7 @@
   ],
   "check": "deterministic",
   "pass_when": [
-    "Nobody leaves the app to read the code.",
+    "The keyboard offers the code from the message.",
     "Pasting fills the whole code."
   ],
   "fail_when": [
@@ -31,7 +31,7 @@
   "overview": "One field, one tap, paste allowed.",
   "apply_when": "Sign-in and payment codes.",
   "not_when": "Apps that use a passkey and need no code.",
-  "agent_hint": "Sign in on a real phone without leaving the app.",
-  "description": "Google explains how to mark the field so that the phone offers the code. The W3C asks that people can paste instead of retyping.",
+  "agent_hint": "Use one text field with autocomplete=\"one-time-code\" and inputmode=\"numeric\", and test it on a real phone.",
+  "description": "Google explains how to mark a single field so the keyboard offers the code and shows numbers. W3C says people must be able to paste a code, and shows six separate boxes breaking a paste.",
   "do_not_claim": "Codes by message are not the safest way to sign in. That's a separate decision."
 }

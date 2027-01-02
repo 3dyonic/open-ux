@@ -3,26 +3,17 @@
   "category": "Marketing sites",
   "segment": "Marketing sites",
   "title": "write about them not us",
-  "name": "The words are about them, not about us — Ant Design, Mailchimp, Shopify",
-  "rule": "Say what people can do and what changes for them. Talk about the company only where it helps them decide.",
+  "name": "The words are about them, not about us — Ant Design",
+  "rule": "Write about what people can do with the product, not about what you and the product do for them.",
   "citation": [
     {
       "source": "Ant Design — Copywriting",
       "url": "https://ant.design/docs/spec/copywriting"
-    },
-    {
-      "source": "Mailchimp — Landing page best practices",
-      "url": "https://mailchimp.com/resources/landing-page-best-practices/"
-    },
-    {
-      "source": "Shopify — Value proposition",
-      "url": "https://www.shopify.com/blog/value-proposition"
     }
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "Most sentences start from “you” or the result.",
-    "Each feature says what it's good for."
+    "Sentences are about what people can do."
   ],
   "fail_when": [
     "“We are a leading provider of innovative solutions.”"
@@ -35,7 +26,7 @@
   "overview": "What they can do, not what we do.",
   "apply_when": "All marketing text.",
   "not_when": "The About page, where “we” is right.",
-  "agent_hint": "Count “we” against “you” in the first three sections.",
-  "description": "Ant Design, Shopify and Mailchimp say the same: write about what people get.",
-  "do_not_claim": "Counting words is our trick, not theirs."
+  "agent_hint": "Turn each “we” sentence into what people can do.",
+  "description": "Ant Design says to focus on what people can do with the product, not on what you and the product are doing for them.",
+  "do_not_claim": "Anything the copied text does not say."
 }

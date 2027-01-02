@@ -3,36 +3,36 @@
   "category": "SaaS",
   "segment": "SaaS",
   "title": "setup is a short checklist",
-  "name": "Setup is a short checklist people can leave and finish later — Shopify, AWS Cloudscape",
-  "rule": "A new account sees up to five setup steps that tick themselves off. People can close the list and come back to it.",
+  "name": "Setup asks only for what is needed first — Google, Android, GitHub Primer",
+  "rule": "Ask up front only for the setup people need before they can use the product, and leave the rest for later. Put the steps in a logical order, and make it clear when setup starts and when it is done.",
   "citation": [
     {
-      "source": "Shopify — App home and onboarding",
-      "url": "https://shopify.dev/docs/apps/design/user-experience/onboarding"
+      "source": "Google, Android — Authentication and onboarding",
+      "url": "https://developer.android.com/design/ui/mobile/guides/patterns/onboarding"
     },
     {
-      "source": "AWS Cloudscape — Onboarding",
-      "url": "https://cloudscape.design/patterns/general/onboarding/"
+      "source": "GitHub Primer — Feature onboarding",
+      "url": "https://primer.style/product/ui-patterns/feature-onboarding/"
     }
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "Five steps or fewer, each marked done on its own.",
-    "The product can be used before the list is finished."
+    "Each step before first use is needed to use the product.",
+    "It is clear when setup starts and when it is finished."
   ],
   "fail_when": [
-    "A forced tour before anything works.",
-    "Steps stay open after they're done."
+    "People must go through steps they don't need yet before they can use the product.",
+    "Nobody can tell when setup is finished."
   ],
   "severity": "major",
   "container": "multi_step_flows",
   "card": "set_up_a_workspace",
   "facet": "nothing_is_set_up_yet",
   "leaf": "show_a_setup_checklist",
-  "overview": "Up to five steps, done in any sitting.",
+  "overview": "Only what's needed first. The rest can wait.",
   "apply_when": "First run of a new account.",
   "not_when": "Joining a workspace that is already set up.",
-  "agent_hint": "Pick the steps that lead to a first result. Put the rest in help.",
-  "description": "Shopify asks for a quick start with steps that complete themselves, no more than five, and a way to finish later. Cloudscape says guidance shouldn't get in the way.",
+  "agent_hint": "Sort the steps into “before use” and “during use”. Show only the first group at the start.",
+  "description": "Android says to separate what must be done before using the app from what can be done in it. GitHub Primer says to order the tasks and make the start and the end clear. Carbon notes that onboarding is optional for people, so empty screens must work without it.",
   "do_not_claim": "That a checklist makes people stay. Five is Shopify's number, for its own apps."
 }

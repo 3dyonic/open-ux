@@ -4,7 +4,7 @@
   "segment": "Page text",
   "title": "line length 45 90 characters",
   "name": "Line length 45 to 90 characters — USWDS",
-  "rule": "Most lines of text should be 45–90 characters.",
+  "rule": "Most lines of text should be 45–90 characters. For long reading, aim for about 66.",
   "citation": [
     {
       "source": "USWDS — Typography",
@@ -13,10 +13,10 @@
   ],
   "check": "deterministic",
   "pass_when": [
-    "Lines of body text hold 45 to 90 characters."
+    "Most lines of body text hold 45 to 90 characters."
   ],
   "fail_when": [
-    "Body text lines run past 90 characters, or long text is squeezed below 45."
+    "Most body text lines run past 90 characters, or most lines of long text are squeezed below 45."
   ],
   "severity": "minor",
   "container": "layout_and_data_display",
@@ -27,5 +27,5 @@
   "apply_when": "Setting the width of body text or a reading column.",
   "not_when": "Captions, helper text or large headings, which can be shorter or longer.",
   "agent_hint": "Limit the text column, not the page; aim near 66 characters for long reading.",
-  "description": "USWDS gives 45 to 90 characters as the range for readable lines, with 66 as a good target for long texts. Short passages can fall outside it. Canada.ca and GOV.UK set tighter limits."
+  "description": "USWDS gives 45 to 90 characters as the range for readable lines, with 66 as a good target for long texts. Short passages can fall outside it. GOV.UK sets a tighter limit of 75."
 }

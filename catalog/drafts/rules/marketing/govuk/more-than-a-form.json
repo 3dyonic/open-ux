@@ -3,25 +3,26 @@
   "category": "Marketing sites",
   "segment": "Marketing sites",
   "title": "more than a form",
-  "name": "There's more than one way to reach a person — GOV.UK Design System, Shopify",
-  "rule": "Offer a form and at least one direct way, such as email or phone, with opening hours, reply times and any cost. Put what works best first.",
+  "name": "Contact options say when they’re open and how long a reply takes — GOV.UK Design System, UK government",
+  "rule": "Offer more than one way to make contact. Say when each is open, how long a reply takes and if it costs money. Put what people need most first, in the same order everywhere.",
   "citation": [
     {
       "source": "GOV.UK Design System — Contact a department",
       "url": "https://design-system.service.gov.uk/patterns/contact-a-department-or-service-team/"
     },
     {
-      "source": "Shopify — Adding a contact page",
-      "url": "https://help.shopify.com/en/manual/online-store/themes/customizing-themes/add-contact-page"
+      "source": "UK government — Using chatbots and webchat",
+      "url": "https://www.gov.uk/guidance/using-chatbots-and-webchat-tools"
     }
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "Each way says how fast it is.",
+    "Each way says when it's open or how fast the reply is.",
     "The order is the same across the site."
   ],
   "fail_when": [
-    "A chatbot is the only contact."
+    "A contact form with no reply time.",
+    "A phone number with no opening hours."
   ],
   "severity": "major",
   "container": "actions_and_decisions",
@@ -30,8 +31,8 @@
   "leaf": "offer_ways_to_talk",
   "overview": "More than one way, with hours and reply time.",
   "apply_when": "Contact pages and footers.",
-  "not_when": "Services that truly run on one channel, if they say so.",
-  "agent_hint": "Try to reach a person in two minutes.",
-  "description": "GOV.UK says what to put beside each way. Shopify lists email, address and phone for a contact page.",
-  "do_not_claim": "The sources don't say a form alone is wrong. That's our addition."
+  "not_when": "Services that run on one channel: still give hours or a reply time.",
+  "agent_hint": "Check each way to make contact for its hours, reply time and cost.",
+  "description": "GOV.UK says to give opening hours and reply times, warn about costs, and order the ways by what people need. UK government guidance says several contact options make a service more accessible.",
+  "do_not_claim": "The sources don't say a form alone is wrong."
 }

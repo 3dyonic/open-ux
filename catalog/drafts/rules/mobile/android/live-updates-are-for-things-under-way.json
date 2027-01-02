@@ -3,8 +3,8 @@
   "category": "Mobile apps",
   "segment": "Mobile apps",
   "title": "live updates are for things under way",
-  "name": "A live update is only for something under way — Google",
-  "rule": "Use it for something people started, that is happening now and that they keep checking: a ride, a route, a food delivery. It ends when the thing ends.",
+  "name": "A live update is only for something under way — Google, Android",
+  "rule": "Use a live update for something that is happening now and has a clear start and end, usually something people started: a ride, a route, a food delivery. Never use one for ads, chat messages or events that aren't about to start.",
   "citation": [
     {
       "source": "Google, Android — Live updates",
@@ -13,22 +13,22 @@
   ],
   "check": "deterministic",
   "pass_when": [
-    "It starts because of something people did.",
-    "It goes away by itself."
+    "The live update shows something happening now, with a clear end.",
+    "It is usually there because of something people did."
   ],
   "fail_when": [
     "A sale that stays on the lock screen.",
-    "A parcel that arrives in three days."
+    "An update for an event next week."
   ],
   "severity": "major",
   "container": "feedback_and_status",
   "card": "see_it_without_opening",
   "facet": "it_shows_too_much",
   "leaf": "use_live_updates_well",
-  "overview": "Started by them, happening now, ends by itself.",
-  "apply_when": "Rides, food delivery, navigation, timers and boarding.",
-  "not_when": "Ads, chat messages, future events and slow parcels.",
-  "agent_hint": "Ask: would they look at this every few minutes?",
-  "description": "Android lists what fits and what doesn't, and rules out ads, chat and parcels people don't need to watch.",
+  "overview": "Started by them, happening now, with an end.",
+  "apply_when": "Rides, food delivery, navigation, calls and workouts.",
+  "not_when": "Ads, chat messages, alerts and future events.",
+  "agent_hint": "Ask: did they start it, and is it happening now?",
+  "description": "Android says a live update must be something in progress with a start and an end, and mostly something the person started. It rules out ads, chat messages and upcoming events.",
   "do_not_claim": "One source so far. The iPhone's version has its own rules."
 }

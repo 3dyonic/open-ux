@@ -3,40 +3,31 @@
   "category": "SaaS",
   "segment": "SaaS",
   "title": "changing plan says what changes",
-  "name": "Changing plan says what you lose, pay and when — GitHub, Stripe",
-  "rule": "Before a plan change, show what will stop working, what is charged today, the next bill and the date. Going down is as easy to find as going up.",
+  "name": "Moving to a smaller plan says what you lose, and when — GitHub",
+  "rule": "Before people move to a smaller plan, show which features they will lose and from what date. Have them confirm that they understand.",
   "citation": [
     {
       "source": "GitHub — Downgrading a plan",
       "url": "https://docs.github.com/en/billing/how-tos/manage-plan-and-licenses/downgrade-plan"
-    },
-    {
-      "source": "Stripe — Change a subscription",
-      "url": "https://docs.stripe.com/billing/subscriptions/upgrade-downgrade"
-    },
-    {
-      "source": "Stripe — Customer portal",
-      "url": "https://docs.stripe.com/customer-management"
     }
   ],
   "check": "deterministic",
   "pass_when": [
-    "Lost features are listed by name.",
-    "Today's charge is an exact amount."
+    "Lost features and the date show before confirming.",
+    "People confirm that they have read it."
   ],
   "fail_when": [
-    "“Contact sales” is the only way down.",
-    "The charge shows up later."
+    "People find out what they lost after the change."
   ],
   "severity": "blocker",
   "container": "navigation_and_wayfinding",
   "card": "run_the_account",
   "facet": "plan_and_bill_surprise",
   "leaf": "change_a_plan",
-  "overview": "What stops, what it costs, from when.",
-  "apply_when": "Upgrade, downgrade, seats and cancel.",
+  "overview": "What stops, from when, then a clear yes.",
+  "apply_when": "Moving down a plan.",
   "not_when": "Free products.",
-  "agent_hint": "Name what this team uses that will stop, with numbers.",
-  "description": "GitHub lists the features that go and the date. Stripe suggests previewing the charge, and offers canceling in the customer's own portal.",
+  "agent_hint": "List the features by name, give the date, and label the button “I understand, continue”.",
+  "description": "GitHub has people read which features they lose on the next billing date, and click that they understand, before they downgrade.",
   "do_not_claim": "What consumer law says on canceling."
 }

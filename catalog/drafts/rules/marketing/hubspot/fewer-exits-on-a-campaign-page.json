@@ -3,39 +3,30 @@
   "category": "Marketing sites",
   "segment": "Marketing sites",
   "title": "fewer exits on a campaign page",
-  "name": "A campaign page has few ways out, but never none — HubSpot, Wix, Google Ads",
-  "rule": "Leave the full menu off a one-goal page. Keep the logo that links home, the privacy link and a way to get in touch.",
+  "name": "A checkout has few ways out — web.dev",
+  "rule": "In checkout, remove what could pull people away, such as product promotions. Consider leaving out the menu and search too.",
   "citation": [
     {
-      "source": "HubSpot — Landing page best practices",
-      "url": "https://blog.hubspot.com/marketing/landing-page-best-practices"
-    },
-    {
-      "source": "Wix — Landing page best practices",
-      "url": "https://www.wix.com/blog/landing-page-best-practices"
-    },
-    {
-      "source": "Google Ads — Destination requirements",
-      "url": "https://support.google.com/adspolicy/answer/6368661"
+      "source": "web.dev — Payment and address form best practices",
+      "url": "https://web.dev/articles/payment-and-address-form-best-practices"
     }
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "Nothing competes with the one goal.",
-    "People can still check who you are."
+    "Nothing in checkout promotes another product or task."
   ],
   "fail_when": [
-    "A page with no name, no link and only a form."
+    "Product promotions beside the payment form."
   ],
   "severity": "minor",
   "container": "actions_and_decisions",
   "card": "take_the_next_step",
   "facet": "too_many_ways_to_go",
   "leaf": "keep_exits_few",
-  "overview": "No big menu. Always a way to check you out.",
-  "apply_when": "Pages made for one ad or email.",
-  "not_when": "Homepages and pages people find by search.",
-  "agent_hint": "List every link and say why it stays.",
-  "description": "HubSpot, Wix and Mailchimp drop the menu. Google asks that pages people reach from ads are easy to move around in.",
-  "do_not_claim": "The sources pull two ways. Keeping three links is our middle road."
+  "overview": "No promotions. Think about dropping the menu.",
+  "apply_when": "Checkout pages.",
+  "not_when": "Pages where people are still browsing.",
+  "agent_hint": "List every link in checkout and say why it stays.",
+  "description": "Google's web.dev says to limit exits in checkout by removing clutter and promotions, and notes that many successful shops remove the menu and search.",
+  "do_not_claim": "The sources pull two ways."
 }

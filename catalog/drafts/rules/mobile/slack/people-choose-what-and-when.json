@@ -3,22 +3,22 @@
   "category": "Mobile apps",
   "segment": "Mobile apps",
   "title": "people choose what and when",
-  "name": "People choose which alerts, and when — Google, Slack",
-  "rule": "Split alerts into clear kinds, such as orders, messages and offers, each with its own switch. Let people set quiet hours. Offers are separate and off unless chosen.",
+  "name": "People choose which alerts they get — Google, Android, IBM Carbon",
+  "rule": "Split alerts into clear kinds, and let people change the settings for each kind. Don't send the same alert again just because someone didn't act on it.",
   "citation": [
     {
       "source": "Google, Android — Notification channels",
       "url": "https://developer.android.com/develop/ui/views/notifications/channels"
     },
     {
-      "source": "Slack — Pause notifications",
-      "url": "https://slack.com/help/articles/214908388-Pause-notifications-with-Do-Not-Disturb"
+      "source": "IBM Carbon — Notification pattern",
+      "url": "https://carbondesignsystem.com/patterns/notification-pattern/"
     }
   ],
   "check": "deterministic",
   "pass_when": [
     "Turning off offers keeps order updates.",
-    "Quiet hours can differ by day."
+    "An ignored alert isn't sent again."
   ],
   "fail_when": [
     "One switch for everything."
@@ -28,10 +28,10 @@
   "card": "allow_access_and_alerts",
   "facet": "the_phone_will_not_stop_buzzing",
   "leaf": "let_people_choose_alerts",
-  "overview": "By kind, with quiet hours.",
+  "overview": "A setting for each kind of alert.",
   "apply_when": "Apps that send more than one kind of alert.",
   "not_when": "Apps with a single kind, such as an alarm.",
   "agent_hint": "List every alert the app can send and sort them.",
-  "description": "Android gives every kind its own setting. Slack lets people set the days and hours they want alerts.",
-  "do_not_claim": "“Offers off unless chosen” is our advice."
+  "description": "Android says to give each kind of alert its own channel, which people can change. Carbon says to let people manage their preferences, and not to repeat an alert they ignore.",
+  "do_not_claim": "Anything the copied text does not say."
 }

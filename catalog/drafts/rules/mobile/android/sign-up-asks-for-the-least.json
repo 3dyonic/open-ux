@@ -3,8 +3,8 @@
   "category": "Mobile apps",
   "segment": "Mobile apps",
   "title": "sign up asks for the least",
-  "name": "Signing up asks for the least it can — Google",
-  "rule": "Ask for an email or phone number and one way to sign in. Password rules show before typing. Name, birthday and the rest wait until they're needed.",
+  "name": "Signing up asks for the least it can — Google, Android, Google, web.dev",
+  "rule": "Ask only for the least you need to start, such as an email and a password. Name, address and the rest wait until they're needed and people can see why it helps them.",
   "citation": [
     {
       "source": "Google, Android — Authentication and onboarding",
@@ -17,11 +17,11 @@
   ],
   "check": "deterministic",
   "pass_when": [
-    "Two fields at most, or one tap.",
-    "Each later question says why."
+    "The first form asks only for what's needed to start.",
+    "Extra details are asked for later, when they have a clear use."
   ],
   "fail_when": [
-    "Birthday, gender and address on the first form."
+    "Name and address on the first form."
   ],
   "severity": "major",
   "container": "multi_step_flows",
@@ -32,6 +32,6 @@
   "apply_when": "Creating an account on a phone.",
   "not_when": "Accounts where the law asks for identity: say so.",
   "agent_hint": "For each field ask: what breaks today without it?",
-  "description": "Android says to collect the minimum and show password rules. Google's web guide says to ask for as little as possible, and for more only when people see the benefit.",
-  "do_not_claim": "Two fields is our limit; the sources say “minimum”."
+  "description": "Android says to collect the minimum, such as email and password. Google's web guide says to ask for as little as possible, and for more only when it's needed and people see the benefit.",
+  "do_not_claim": "Anything the copied text does not say."
 }

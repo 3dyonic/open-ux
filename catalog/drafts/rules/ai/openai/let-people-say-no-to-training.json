@@ -3,39 +3,31 @@
   "category": "AI products",
   "segment": "AI products",
   "title": "let people say no to training",
-  "name": "People know if their words train the AI, and can say no — OpenAI, Google",
-  "rule": "Say plainly if content is used to improve the AI, and if people may read it. One switch turns it off, and everything else keeps working.",
+  "name": "AI asks before it collects data, and says who gets it — GitLab Pajamas",
+  "rule": "Ask permission before the AI collects people's data. Say on the screen if personal data they type goes to another company, and if it is used in ways they wouldn't expect.",
   "citation": [
     {
-      "source": "OpenAI — ChatGPT: data controls",
-      "url": "https://help.openai.com/en/articles/7730893-data-controls-faq"
-    },
-    {
-      "source": "Google — Gemini: privacy",
-      "url": "https://support.google.com/gemini/answer/13594961"
-    },
-    {
-      "source": "Google, People + AI Research — Feedback and control",
-      "url": "https://pair.withgoogle.com/chapter/feedback-controls/"
+      "source": "GitLab Pajamas — AI-human interaction",
+      "url": "https://design.gitlab.com/patterns/ai-human-interaction"
     }
   ],
   "check": "deterministic",
   "pass_when": [
-    "The switch doesn't take away chat history.",
-    "It says when people may read chats."
+    "People are asked before their data is collected.",
+    "The screen says if personal data goes to another company."
   ],
   "fail_when": [
-    "To say no, people lose their history."
+    "What people type goes to another company, and the screen doesn't say so."
   ],
   "severity": "blocker",
   "container": "feedback_and_status",
   "card": "control_what_it_keeps",
   "facet": "it_remembers_too_much",
   "leaf": "let_people_refuse_training",
-  "overview": "Say it, and give one switch.",
-  "apply_when": "Any AI that learns from what people type.",
-  "not_when": "AI that never does: say that, it's good news.",
-  "agent_hint": "Put the switch next to the sentence that explains it.",
-  "description": "OpenAI lets people turn training off and keep their history. Google tells people not to enter what they wouldn't want a reviewer to see. Its design guide asks for an easy way out.",
+  "overview": "Ask first, and say where the data goes.",
+  "apply_when": "Any AI that takes in what people type.",
+  "not_when": "AI that collects nothing and sends nothing on.",
+  "agent_hint": "Put one plain sentence about where the data goes beside the text box.",
+  "description": "GitLab says to ask before collecting user data, and to state in the interface if personal data goes to third parties or is used in unexpected ways.",
   "do_not_claim": "Privacy law may ask for more, such as a yes in advance. This isn't legal advice."
 }

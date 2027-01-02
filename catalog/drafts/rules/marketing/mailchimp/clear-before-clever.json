@@ -3,35 +3,40 @@
   "category": "Marketing sites",
   "segment": "Marketing sites",
   "title": "clear before clever",
-  "name": "Clear wins over clever — Mailchimp, Ant Design",
-  "rule": "Personality never costs meaning. If a joke, a made-up word or a slogan makes people stop and work it out, use the plain words.",
+  "name": "Clear wins over clever — Ant Design, Microsoft, IBM Carbon",
+  "rule": "Use short, direct, everyday words. Leave out jargon and anything people must stop and work out. Don't joke when something has gone wrong.",
   "citation": [
-    {
-      "source": "Mailchimp — Style guide: voice and tone",
-      "url": "https://styleguide.mailchimp.com/voice-and-tone/"
-    },
     {
       "source": "Ant Design — Copywriting",
       "url": "https://ant.design/docs/spec/copywriting"
+    },
+    {
+      "source": "Microsoft — Style guide: brand voice",
+      "url": "https://learn.microsoft.com/en-us/style-guide/brand-voice-above-all-simple-human"
+    },
+    {
+      "source": "IBM Carbon — Empty states",
+      "url": "https://carbondesignsystem.com/patterns/empty-states-pattern/"
     }
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "Buttons, prices and headings are plain.",
-    "The fun sits where nothing depends on it."
+    "People can understand the words without stopping to work them out.",
+    "Messages about problems are plain, with no jokes."
   ],
   "fail_when": [
-    "A menu of invented names."
+    "The text uses jargon or an obscure phrase.",
+    "An error message makes a joke."
   ],
   "severity": "major",
   "container": "layout_and_data_display",
   "card": "recognise_the_brand",
   "facet": "says_it_differently_everywhere",
   "leaf": "be_clear_first",
-  "overview": "Fun where it's safe, plain where it counts.",
-  "apply_when": "Brand copy, menus and buttons.",
+  "overview": "Short, everyday words, and no jokes in errors.",
+  "apply_when": "All copy, including menus, buttons and messages.",
   "not_when": "Campaigns where the puzzle is the point.",
-  "agent_hint": "Ask someone outside the company what each menu item means.",
-  "description": "Mailchimp is known for its humor and still puts clarity first. Ant Design warns against over-refined words.",
+  "agent_hint": "Ask someone outside the company what each phrase means.",
+  "description": "Ant Design warns that indirect, obscure or over-refined words are harder to follow. Microsoft asks for short everyday words and no jargon. Carbon says not to joke when something is wrong.",
   "do_not_claim": "None."
 }

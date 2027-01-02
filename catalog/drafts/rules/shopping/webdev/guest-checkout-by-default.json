@@ -3,7 +3,7 @@
   "category": "Shopping",
   "segment": "Shopping",
   "title": "guest checkout by default",
-  "name": "People can buy without an account — web.dev, Google, Adobe Commerce",
+  "name": "People can buy without an account — web.dev, Adobe Commerce, Google",
   "rule": "Checkout can be completed without creating an account. An account is offered as a choice.",
   "citation": [
     {
@@ -11,12 +11,12 @@
       "url": "https://web.dev/articles/payment-and-address-form-best-practices"
     },
     {
-      "source": "Google — Mobile Principles of Retail Apps and Sites (2016)",
-      "url": "https://www.thinkwithgoogle.com/_qs/documents/98/mobile-retail-apps-and-sites-designing-better-experience-for-shoppers.pdf"
-    },
-    {
       "source": "Adobe Commerce — Guest checkout",
       "url": "https://experienceleague.adobe.com/docs/commerce-admin/stores-sales/point-of-purchase/checkout/checkout-guest.html"
+    },
+    {
+      "source": "Google — Google Pay: UX best practices",
+      "url": "https://developers.google.com/pay/api/web/guides/ux-best-practices"
     }
   ],
   "check": "deterministic",
@@ -35,6 +35,6 @@
   "apply_when": "Designing checkout for a one-time purchase.",
   "not_when": "Subscriptions, or goods that need an account to be used.",
   "agent_hint": "Lead with guest checkout. Offer to save the details as an account after the order is placed.",
-  "description": "web.dev says to make guest checkout the default and not to force an account before a purchase. Google's study of shop apps and sites calls a forced sign-in a barrier to conversion, and says to suggest an account after checkout. Adobe Commerce ships with guest purchases on and offers an account afterwards.",
+  "description": "Google's web guide says to make guest checkout the default and not to force an account before a purchase. Google Pay says to offer the account only after the purchase. Adobe Commerce allows guest purchases by default and offers an account afterwards.",
   "do_not_claim": "A figure for abandoned carts; web.dev's comes from a source this catalog does not cite."
 }

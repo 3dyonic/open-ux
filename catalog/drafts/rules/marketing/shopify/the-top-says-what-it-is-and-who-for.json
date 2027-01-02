@@ -3,30 +3,22 @@
   "category": "Marketing sites",
   "segment": "Marketing sites",
   "title": "the top says what it is and who for",
-  "name": "The top of the page says what it is and why it helps — Shopify, HubSpot, Alibaba.com, IBM Carbon",
-  "rule": "The headline says in plain words what this is and what people get from it. The line under it says who it's for or how it works.",
+  "name": "The top of the page says what it is and what people can do with it — IBM Carbon, Ant Design",
+  "rule": "The top of the page quickly says what the page is about, in a short, clear heading. Talk about what people can do with the product, not about yourself.",
   "citation": [
-    {
-      "source": "Shopify — Value proposition",
-      "url": "https://www.shopify.com/blog/value-proposition"
-    },
-    {
-      "source": "HubSpot — Landing page best practices",
-      "url": "https://blog.hubspot.com/marketing/landing-page-best-practices"
-    },
-    {
-      "source": "Alibaba.com — Customize your Minisite",
-      "url": "https://activity.alibaba.com/ggs/Customized_minisite.html"
-    },
     {
       "source": "IBM Carbon — Lead space",
       "url": "https://www.ibm.com/standards/carbon/components/leadspace/"
+    },
+    {
+      "source": "Ant Design — Copywriting",
+      "url": "https://ant.design/docs/spec/copywriting"
     }
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "A stranger can repeat it after a few seconds.",
-    "It names a result, not a feeling."
+    "A stranger can say what the page is about after a few seconds.",
+    "It says what people can do with the product."
   ],
   "fail_when": [
     "“Reimagine tomorrow.”",
@@ -37,10 +29,10 @@
   "card": "understand_the_offer",
   "facet": "nobody_gets_it",
   "leaf": "say_what_it_is",
-  "overview": "What it is, what you get, who it's for.",
+  "overview": "What it is, and what people can do with it.",
   "apply_when": "Homepages, product pages and campaign pages.",
   "not_when": "A brand so well known that the name is enough.",
   "agent_hint": "Show the top to someone for five seconds and ask what it is.",
-  "description": "Shopify, HubSpot and IBM agree: clear first, clever later.",
+  "description": "Carbon says the top of the page should orient people and quickly tell them what's on it, with a short, descriptive heading. Ant Design says to focus on what people can do with the product.",
   "do_not_claim": "None of them proves that a clear headline always sells more."
 }

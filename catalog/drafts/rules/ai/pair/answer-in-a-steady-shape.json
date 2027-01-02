@@ -3,35 +3,31 @@
   "category": "AI products",
   "segment": "AI products",
   "title": "answer in a steady shape",
-  "name": "The same kind of question gets the same kind of answer — Google",
-  "rule": "Answers to the same kind of request keep the same layout, order, tone and length. Buttons around them never move.",
+  "name": "Common buttons stay in the same place — IBM Carbon",
+  "rule": "Put actions that your products or screens share, such as New, Save and Cancel, in the same place each time. Keep the parts that appear everywhere, such as the main header, sign-in and notifications, the same too.",
   "citation": [
     {
-      "source": "Google, People + AI Research — Explainability and trust",
-      "url": "https://pair.withgoogle.com/chapter/explainability-trust/"
-    },
-    {
-      "source": "Google, People + AI Research — User needs",
-      "url": "https://pair.withgoogle.com/chapter/user-needs/"
+      "source": "IBM Carbon — Global header",
+      "url": "https://carbondesignsystem.com/patterns/global-header/"
     }
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "Two weekly summaries look alike.",
-    "Stop, copy and undo stay in one place."
+    "Save and Cancel sit in the same place wherever they appear.",
+    "The main header is the same everywhere."
   ],
   "fail_when": [
-    "A table on Monday and an essay on Tuesday."
+    "Cancel moves from one screen to the next."
   ],
   "severity": "major",
   "container": "layout_and_data_display",
   "card": "trust_the_answer",
   "facet": "it_sounds_right_but_is_not",
   "leaf": "keep_a_steady_shape",
-  "overview": "Steady shape, even when the words change.",
-  "apply_when": "Requests people repeat.",
-  "not_when": "Creative work where variety is the point.",
-  "agent_hint": "Fix the shape of each common answer.",
-  "description": "Google counts consistency as one of the things trust rests on, and warns not to give up predictability where it's the main value.",
-  "do_not_claim": "Google's words are about the product as a whole. Applying them to the shape of answers is our reading."
+  "overview": "Shared buttons never move.",
+  "apply_when": "Products with several screens that share actions, including ones where AI changes the content.",
+  "not_when": "The content itself, which can change.",
+  "agent_hint": "Give Save and Cancel one fixed place and reuse it on every screen.",
+  "description": "Carbon asks for consistent placement of shared actions such as new file, save and cancel, and says global elements stay consistent from one context to another.",
+  "do_not_claim": "Google's words are about the product as a whole."
 }

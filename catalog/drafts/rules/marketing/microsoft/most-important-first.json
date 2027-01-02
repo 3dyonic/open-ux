@@ -3,22 +3,22 @@
   "category": "Marketing sites",
   "segment": "Marketing sites",
   "title": "most important first",
-  "name": "The most important thing comes first — Microsoft, HubSpot",
-  "rule": "Order the page by what people need to decide: what it is, why it helps, proof, price, next step. Short headings tell the story on their own.",
+  "name": "The most important thing comes first — Microsoft, IBM Carbon",
+  "rule": "Use the top of the page to tell people quickly what it is about, and put the most important information or the main button there. Keep headings short, with the key words at the start.",
   "citation": [
     {
       "source": "Microsoft — Style guide: scannable content",
       "url": "https://learn.microsoft.com/en-us/style-guide/scannable-content/"
     },
     {
-      "source": "HubSpot — Landing page best practices",
-      "url": "https://blog.hubspot.com/marketing/landing-page-best-practices"
+      "source": "IBM Carbon — Lead space",
+      "url": "https://www.ibm.com/standards/carbon/components/leadspace/"
     }
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "Reading only the headings is enough to get the point.",
-    "Each section has one idea."
+    "The first screen says what the page is about.",
+    "Each heading is short and starts with its key words."
   ],
   "fail_when": [
     "Three screens of history before what it is."
@@ -28,10 +28,10 @@
   "card": "understand_the_offer",
   "facet": "nobody_gets_it",
   "leaf": "put_the_important_first",
-  "overview": "The headings alone tell the story.",
+  "overview": "What matters most at the top, in few words.",
   "apply_when": "Long marketing pages.",
   "not_when": "Nothing.",
-  "agent_hint": "Delete everything but the headings and read them.",
-  "description": "Microsoft says the first screen is the most read, so lead with what matters most. HubSpot plans a page as problem, solution, proof, next step.",
+  "agent_hint": "Read only the first screen. Do you know what the page is about and what to do next?",
+  "description": "Microsoft says to lead with what's most important, try the main button there, and write short headings with key words near the start. IBM uses the top of the page to tell people quickly what it holds.",
   "do_not_claim": "The best order changes with what people already know."
 }

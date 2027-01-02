@@ -3,8 +3,8 @@
   "category": "Shopping",
   "segment": "Shopping",
   "title": "order can be checked and fixed",
-  "name": "People can check and fix the order before paying — W3C, GOV.UK Design System, GOV.UK",
-  "rule": "Before paying, show items, address, delivery, payment and total on one page. Each has a way to change it, and changes don't lose the rest.",
+  "name": "People can check and fix the order before paying — W3C, GOV.UK Design System, European Union",
+  "rule": "Before people pay, show the items, how many, the address, the payment method and the total. Put a “Change” link next to each part, and the total near the pay button.",
   "citation": [
     {
       "source": "W3C — WCAG 2.2: Error prevention for orders",
@@ -15,14 +15,14 @@
       "url": "https://design-system.service.gov.uk/patterns/check-answers/"
     },
     {
-      "source": "GOV.UK — Online and distance selling for businesses",
-      "url": "https://www.gov.uk/online-and-distance-selling-for-businesses"
+      "source": "European Union — E-commerce and distance selling",
+      "url": "https://europa.eu/youreurope/business/selling-in-eu/selling-goods-services/ecommerce-distance-selling/index_en.htm"
     }
   ],
   "check": "deterministic",
   "pass_when": [
-    "All five are on the last page.",
-    "Each part can be changed without starting over."
+    "Items, amounts, address, payment and total are all shown before paying.",
+    "Each part has a way to change it."
   ],
   "fail_when": [
     "The order is placed with no chance to look it over."
@@ -36,6 +36,6 @@
   "apply_when": "Designing the last step of checkout.",
   "not_when": "One-tap buys where the wallet shows the same summary.",
   "agent_hint": "Show a summary with a “Change” link per part, above the pay button.",
-  "description": "W3C asks for a way to check, confirm or reverse orders that cost money. GOV.UK's pattern shows every answer with a way to change it. UK rules ask shops to let people correct errors in the order.",
+  "description": "W3C's example shows the whole order so people can confirm or change it. GOV.UK puts a “Change” link next to each section. The EU says to show the total price close to the pay button.",
   "do_not_claim": "That a separate page is needed; the same page can do it. That this is legal advice, or that it applies outside the regions named in the sources."
 }

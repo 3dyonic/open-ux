@@ -3,40 +3,36 @@
   "category": "Shopping",
   "segment": "Shopping",
   "title": "delivery choices compare at a glance",
-  "name": "Each delivery choice shows its price and its date — Google, Shopify, GOV.UK",
-  "rule": "List delivery choices together, each with its price and when it arrives. Name them by date, not by service.",
+  "name": "Delivery cost and time show before people order — GOV.UK, European Union, Your Europe",
+  "rule": "Before people order, show what delivery costs and how long it takes. If there are several options, show each one with its price.",
   "citation": [
-    {
-      "source": "Google — Mobile Principles of Retail Apps and Sites (2016)",
-      "url": "https://www.thinkwithgoogle.com/_qs/documents/98/mobile-retail-apps-and-sites-designing-better-experience-for-shoppers.pdf"
-    },
-    {
-      "source": "Shopify — Shipping rates",
-      "url": "https://help.shopify.com/en/manual/fulfillment/setup/shipping-rates"
-    },
     {
       "source": "GOV.UK — Online and distance selling for businesses",
       "url": "https://www.gov.uk/online-and-distance-selling-for-businesses"
+    },
+    {
+      "source": "European Union, Your Europe — Shipping and delivery",
+      "url": "https://europa.eu/youreurope/citizens/consumers/shopping/shipping-delivery/index_en.htm"
     }
   ],
   "check": "deterministic",
   "pass_when": [
-    "Every choice has a price and a date or range.",
-    "The chosen one is reflected in the total."
+    "Delivery cost and time show before the order is placed.",
+    "Each delivery option has its price."
   ],
   "fail_when": [
-    "“Standard” and “Express” with no dates.",
-    "Dates show only after choosing."
+    "The delivery cost first appears after the order.",
+    "The order can be placed without seeing how long it will take."
   ],
   "severity": "major",
   "container": "layout_and_data_display",
   "card": "judge_a_product",
   "facet": "delivery_is_a_guess",
   "leaf": "compare_delivery_choices",
-  "overview": "Price and date on every choice.",
-  "apply_when": "Designing the delivery step.",
-  "not_when": "Shops with one way to deliver: state it.",
-  "agent_hint": "Write “Wed, Jan 6 · $4.90”, with the carrier as a smaller line.",
-  "description": "Shopify lets shops add delivery details that customers see at checkout. Google's study of shop sites says people weigh cost against speed. UK rules ask shops to show delivery options and costs.",
-  "do_not_claim": "That naming by date beats naming by service: that is our reading. That this is legal advice, or that it applies outside the regions named in the sources."
+  "overview": "Delivery cost and time, before the order.",
+  "apply_when": "Designing product pages and the steps before ordering.",
+  "not_when": "Products that aren't delivered.",
+  "agent_hint": "List each option with its price and how long it takes, where people choose delivery or earlier.",
+  "description": "UK rules ask shops to give delivery costs and how long goods take before an order. The EU says to tell people which cross-border delivery options there are and what they cost before they buy.",
+  "do_not_claim": "That this is legal advice, or that it applies outside the regions named in the sources."
 }

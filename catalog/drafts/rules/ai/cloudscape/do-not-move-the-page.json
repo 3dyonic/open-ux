@@ -3,31 +3,31 @@
   "category": "AI products",
   "segment": "AI products",
   "title": "do not move the page",
-  "name": "New text doesn't pull people away from what they're reading — AWS Cloudscape",
-  "rule": "If someone scrolls up while an answer is being written, the page stays where they put it. The box for typing stays in reach.",
+  "name": "The box for typing is always ready — Google Cloud",
+  "rule": "Keep one box for typing, and keep it active the whole time. People can pick a suggested answer or type something new, even in the middle of a guided flow.",
   "citation": [
     {
-      "source": "AWS Cloudscape — Generative AI chat",
-      "url": "https://cloudscape.design/patterns/genai/generative-AI-chat/"
+      "source": "Google Cloud — Conversational search: user experience guide",
+      "url": "https://docs.cloud.google.com/retail/conversational_search_backup/conversational-commerce-ux-guide"
     }
   ],
   "check": "deterministic",
   "pass_when": [
-    "Scrolling up stops the page from following.",
-    "The text box never scrolls away."
+    "There is one text box, and it works at every step.",
+    "People can type a new question instead of picking a suggested answer."
   ],
   "fail_when": [
-    "Each new line drags the page down."
+    "The text box is switched off while suggested answers show."
   ],
   "severity": "major",
   "container": "feedback_and_status",
   "card": "let_it_work",
   "facet": "it_works_in_silence",
   "leaf": "do_not_move_the_page",
-  "overview": "Follow only when people are at the bottom.",
-  "apply_when": "Answers that appear word by word.",
-  "not_when": "Answers that arrive whole.",
-  "agent_hint": "Stop following as soon as someone scrolls.",
-  "description": "Cloudscape says not to scroll people who are reading older messages.",
+  "overview": "One text box, active at every step.",
+  "apply_when": "Chats and assistants that offer suggested answers.",
+  "not_when": "Forms with fixed questions.",
+  "agent_hint": "While suggested answers show, type something else and check that it works.",
+  "description": "Google Cloud's guide for shopping assistants asks for one free-text bar that stays active at all times, so people can pick a suggestion or change topic.",
   "do_not_claim": "One design system."
 }

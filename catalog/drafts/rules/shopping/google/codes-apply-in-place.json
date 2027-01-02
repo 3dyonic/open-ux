@@ -3,13 +3,9 @@
   "category": "Shopping",
   "segment": "Shopping",
   "title": "codes apply in place",
-  "name": "Discount codes can be found and used in place — Google, Adobe Commerce",
-  "rule": "Show offers that apply, and a place for a code, in the cart or checkout. The new total shows at once. Nobody has to leave to look for a code.",
+  "name": "Discount codes go in right in the cart — Adobe Commerce",
+  "rule": "Give people a place in the cart to enter a discount code.",
   "citation": [
-    {
-      "source": "Google — Mobile Principles of Retail Apps and Sites (2016)",
-      "url": "https://www.thinkwithgoogle.com/_qs/documents/98/mobile-retail-apps-and-sites-designing-better-experience-for-shoppers.pdf"
-    },
     {
       "source": "Adobe Commerce — Coupon codes",
       "url": "https://experienceleague.adobe.com/en/docs/commerce-admin/marketing/promotions/cart-rules/price-rules-cart-coupon"
@@ -17,21 +13,20 @@
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "Offers the buyer can use are shown or applied there.",
-    "Adding a code updates the total on the same page, or says why it didn't work."
+    "There is a place to enter a code in the cart."
   ],
   "fail_when": [
-    "An empty code box is all there is, with no hint of where codes come from."
+    "The shop gives out codes, and the cart has no place for them."
   ],
   "severity": "minor",
   "container": "layout_and_data_display",
   "card": "trust_the_price",
   "facet": "price_is_hard_to_judge",
   "leaf": "accept_codes_in_place",
-  "overview": "Offers and codes, right there.",
+  "overview": "A place for the code, in the cart.",
   "apply_when": "Shops that run discount codes.",
   "not_when": "Shops with no codes: leave the box out.",
-  "agent_hint": "Apply the best offer yourself. Keep the code box behind a link, “Have a code?”.",
-  "description": "Google's study of shop sites found that people who have to hunt for codes may leave and not return. Adobe Commerce lets people enter a code in the cart.",
-  "do_not_claim": "That a code box raises sales. Hiding it behind a link is our advice, not the sources'."
+  "agent_hint": "Put a code field in the cart, near the total.",
+  "description": "Adobe Commerce lets people enter a coupon code in the cart.",
+  "do_not_claim": "That a code box raises sales."
 }

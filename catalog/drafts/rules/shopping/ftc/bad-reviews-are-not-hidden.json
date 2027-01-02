@@ -3,8 +3,8 @@
   "category": "Shopping",
   "segment": "Shopping",
   "title": "bad reviews are not hidden",
-  "name": "Bad reviews aren't hidden, and the shop says how it checks reviews — US Federal Trade Commission, European Union, Amazon",
-  "rule": "Never hide, edit or hold back reviews because they are negative. Say how you check that reviewers are real buyers, and mark reviews that were paid for.",
+  "name": "Bad reviews aren't hidden, and the shop says how it checks reviews — US Federal Trade Commission, European Union, Your Europe",
+  "rule": "Don't hold back bad reviews and let the rest pass for all of them. Never change reviews or ratings, never pay for fake ones, and say how you check that reviewers are real buyers.",
   "citation": [
     {
       "source": "US Federal Trade Commission — Consumer reviews rule, 16 CFR 465.7",
@@ -13,10 +13,6 @@
     {
       "source": "European Union, Your Europe — Unfair commercial practices",
       "url": "https://europa.eu/youreurope/citizens/consumers/unfair-treatment/unfair-commercial-practices/index_en.htm"
-    },
-    {
-      "source": "Amazon — Customer reviews",
-      "url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=G3UA5WC5S5UUKB5G"
     }
   ],
   "check": "llm_judgment",
@@ -25,8 +21,8 @@
     "The page says how reviews are checked."
   ],
   "fail_when": [
-    "Negative reviews are held back or buried.",
-    "The wording of a review was changed by the shop."
+    "Reviews are held back for being negative, and the page looks as if it shows them all.",
+    "The shop changed a review or a rating."
   ],
   "severity": "blocker",
   "container": "layout_and_data_display",
@@ -36,7 +32,7 @@
   "overview": "Publish the bad with the good, and say how you check.",
   "apply_when": "Showing any customer reviews or ratings.",
   "not_when": "Removing reviews for abuse or spam, under one rule for all scores.",
-  "agent_hint": "Add a line by the reviews: “All reviews are from verified buyers. We publish every score.”",
-  "description": "US rules ban giving the impression that reviews shown are all of them when negative ones are held back. The EU requires shops to say how they check that reviewers are real buyers, and bans changing reviews. Amazon asks for favorable and unfavorable opinions.",
+  "agent_hint": "Use one set of rules for all scores, and add a line by the reviews on how you check that they come from real buyers.",
+  "description": "US rules ban giving the impression that the reviews shown are most or all of them when some are held back for being negative. The EU requires shops to say how they check that reviewers are real buyers, and bans changing reviews or paying for fake ones.",
   "do_not_claim": "That honesty costs or earns sales. That this is legal advice, or that it applies outside the regions named in the sources."
 }

@@ -3,26 +3,22 @@
   "category": "AI products",
   "segment": "AI products",
   "title": "leave a way without ai",
-  "name": "When AI fails, the job can still be done — Google, GitLab Pajamas",
-  "rule": "If the AI is down, unsure or refuses, say why in plain words and offer the way to do it by hand.",
+  "name": "When AI fails, the job can still be done — GitLab Pajamas, UK government",
+  "rule": "If the AI is unsure or fails, say why in plain words and offer a way forward without it: retry, do it by hand or reach someone.",
   "citation": [
-    {
-      "source": "Google, People + AI Research — Mental models",
-      "url": "https://pair.withgoogle.com/chapter/mental-models/"
-    },
     {
       "source": "GitLab Pajamas — AI-human interaction",
       "url": "https://design.gitlab.com/patterns/ai-human-interaction"
     },
     {
-      "source": "Google, People + AI Research — Errors and graceful failure",
-      "url": "https://pair.withgoogle.com/chapter/errors-failing/"
+      "source": "UK government — Using chatbots and webchat",
+      "url": "https://www.gov.uk/guidance/using-chatbots-and-webchat-tools"
     }
   ],
   "check": "deterministic",
   "pass_when": [
-    "The manual way is on the same screen.",
-    "The reason is given."
+    "The reason is given.",
+    "There is a way to finish without the AI."
   ],
   "fail_when": [
     "“Something went wrong. Try again.” and nothing else."
@@ -35,7 +31,7 @@
   "overview": "No dead ends.",
   "apply_when": "Every AI feature that stands in for an older way.",
   "not_when": "Extras nobody depends on.",
-  "agent_hint": "Keep the old button.",
-  "description": "Google says a default way that doesn't rely on AI should always exist. GitLab asks for the same, with an explanation.",
+  "agent_hint": "Keep the manual way, and link to it from the error.",
+  "description": "GitLab asks for a path that does not rely on AI, a reason, and a way to retry or do it by hand. UK government guidance says people need other options when a chatbot can’t help.",
   "do_not_claim": "Neither covers products that are only AI."
 }

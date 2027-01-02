@@ -3,31 +3,36 @@
   "category": "SaaS",
   "segment": "SaaS",
   "title": "small edits happen in place",
-  "name": "A single value can be changed where it is — AWS Cloudscape",
-  "rule": "Values people change often can be edited in place, with a visible sign, a way to save and a way to cancel. An edited row stays put until refresh.",
+  "name": "A small edit happens where the value is — GitHub Primer, Ant Design",
+  "rule": "Let people change a small value right where it is, without sending them to another page. Put the save button very close to the field.",
   "citation": [
     {
-      "source": "AWS Cloudscape — Inline edit",
-      "url": "https://cloudscape.design/patterns/resource-management/edit/inline-edit/"
+      "source": "GitHub Primer — Saving",
+      "url": "https://primer.style/product/ui-patterns/saving/"
+    },
+    {
+      "source": "Ant Design — Stay on the Page",
+      "url": "https://ant.design/docs/spec/stay"
     }
   ],
   "check": "deterministic",
   "pass_when": [
-    "The edit sign shows before hover on touch screens.",
-    "The error shows beside the value."
+    "The value can be changed without leaving the page.",
+    "The save button is right next to the field."
   ],
   "fail_when": [
-    "The row jumps away after the edit, because of sorting."
+    "Changing one value opens a new page.",
+    "The save button is far from the field it saves."
   ],
   "severity": "minor",
   "container": "actions_and_decisions",
   "card": "work_on_a_record",
   "facet": "one_record_is_hard_to_read",
   "leaf": "edit_in_place",
-  "overview": "Edit here, save or cancel, stay put.",
+  "overview": "Edit here, with Save next to the field.",
   "apply_when": "Status, owner, date and other small values.",
   "not_when": "Several fields that depend on each other: use a form.",
-  "agent_hint": "Unsort the column after an edit instead of moving the row.",
-  "description": "Cloudscape asks for a sign, save and discard, errors in place, and keeps the edited item in view.",
+  "agent_hint": "Turn the value into a field on the spot, with Save beside it.",
+  "description": "GitHub Primer says some content can be edited inline, with a save button very close to the field. Ant Design says to solve most problems on the same page, because a new page breaks people's flow.",
   "do_not_claim": "That editing in place is faster."
 }

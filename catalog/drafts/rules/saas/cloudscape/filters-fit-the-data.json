@@ -3,13 +3,9 @@
   "category": "SaaS",
   "segment": "SaaS",
   "title": "filters fit the data",
-  "name": "Filters match how complex the data is — AWS Cloudscape, GitLab Pajamas",
-  "rule": "Use one search box for simple lists, a few drop-downs for one or two properties, and a filter builder for many. Filters cover all records, not just this page.",
+  "name": "Filters match how complex the data is — GitLab Pajamas",
+  "rule": "Use a search box for simple lists, and add three to five drop-downs as the data gets more complex. Use a full filter tool only when people filter by many things.",
   "citation": [
-    {
-      "source": "AWS Cloudscape — Filtering patterns",
-      "url": "https://cloudscape.design/patterns/general/filter-patterns/"
-    },
     {
       "source": "GitLab Pajamas — Filtering",
       "url": "https://design.gitlab.com/patterns/filtering"
@@ -17,22 +13,21 @@
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "Filtering covers every page.",
-    "Each filter shows and can be removed."
+    "A simple list, such as names, has just a search box.",
+    "There are no more than five filter drop-downs."
   ],
   "fail_when": [
-    "A filter builder on a list of ten users.",
-    "Search only looks at visible rows."
+    "A filter builder on a list of ten users."
   ],
   "severity": "major",
   "container": "layout_and_data_display",
   "card": "find_my_work",
   "facet": "the_right_record_is_hard_to_find",
   "leaf": "filter_a_long_list",
-  "overview": "Box, drop-downs or builder, by complexity.",
+  "overview": "Search, drop-downs or a full filter tool.",
   "apply_when": "Any list longer than a screen.",
   "not_when": "Short fixed lists.",
   "agent_hint": "Start with text search. Add status and owner. Add a builder only when people combine many.",
-  "description": "Cloudscape gives three filter patterns by complexity and says people expect them to cover the full collection. Pajamas draws the same ladder and suggests three to five drop-downs.",
+  "description": "GitLab's guide goes from search alone for names, to tabs and drop-downs, to a full filter for lists such as issues. It recommends three to five drop-downs.",
   "do_not_claim": "The exact number of filters that is too many."
 }

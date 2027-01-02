@@ -3,35 +3,35 @@
   "category": "Marketing sites",
   "segment": "Marketing sites",
   "title": "the customer is the hero",
-  "name": "The story is about the customer — Shopify, Google Ads",
-  "rule": "Start with a problem people know, show what changes, and end with them in a better place. The company is the helper, and the story is true.",
+  "name": "The customer is the hero — Ant Design, GitLab Pajamas",
+  "rule": "When you ask people to act, write about what they get. In pictures, show real customers as the heroes.",
   "citation": [
     {
-      "source": "Shopify — Brand storytelling",
-      "url": "https://www.shopify.com/blog/brand-storytelling"
+      "source": "Ant Design — Copywriting",
+      "url": "https://ant.design/docs/spec/copywriting"
     },
     {
-      "source": "Google Ads — The ABCDs of effective video ads",
-      "url": "https://support.google.com/google-ads/answer/14783551"
+      "source": "GitLab Pajamas — Brand photography",
+      "url": "https://design.gitlab.com/brand-design/photography"
     }
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "People recognise their own problem in the first lines.",
-    "Nothing in it is made up."
+    "The text beside each action says what the customer gets.",
+    "Customer portraits put the attention on the person."
   ],
   "fail_when": [
-    "A founder's life story above the product."
+    "The text asks people to act and never says what they gain."
   ],
   "severity": "major",
   "container": "layout_and_data_display",
   "card": "remember_the_experience",
   "facet": "nothing_stays_with_people",
   "leaf": "make_them_the_hero",
-  "overview": "They lead. We help.",
+  "overview": "What they get, with them in the lead.",
   "apply_when": "Story sections, launches and brand films.",
   "not_when": "Technical and price pages.",
-  "agent_hint": "Write it as: they wanted, they hit, now they can.",
-  "description": "Shopify says the customer takes the lead, and that invented benefits show. Google says people help tell a product's story.",
+  "agent_hint": "Start with what the customer gets. Shoot portraits at eye level on a plain background.",
+  "description": "Ant Design says to focus on what people can get and how they feel when you want them to act. GitLab calls customers its heroes and photographs them at eye level, with little in the background.",
   "do_not_claim": "Google's advice is about video ads."
 }

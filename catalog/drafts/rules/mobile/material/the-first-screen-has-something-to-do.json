@@ -3,22 +3,21 @@
   "category": "Mobile apps",
   "segment": "Mobile apps",
   "title": "the first screen has something to do",
-  "name": "The first screen has one clear thing to do — Google, Microsoft Fluent",
-  "rule": "The first screen offers one clear action that gives a result right away. It is never blank. If there was an intro, this screen picks up where it ended.",
+  "name": "The first screen has one key thing to do — Google, Material Design, IBM Carbon",
+  "rule": "The first screen nudges people to one key first action. It is never blank. If there was an intro, this screen makes it easy to act on what it showed.",
   "citation": [
     {
       "source": "Google, Material Design — Onboarding (version 1, no longer updated)",
       "url": "https://m1.material.io/growth-communications/onboarding.html"
     },
     {
-      "source": "Microsoft Fluent — Onboarding",
-      "url": "https://fluent2.microsoft.design/onboarding"
+      "source": "IBM Carbon — Empty states",
+      "url": "https://carbondesignsystem.com/patterns/empty-states-pattern/"
     }
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "One action stands out.",
-    "Something useful happens within a few taps."
+    "One key action stands out."
   ],
   "fail_when": [
     "“You have no items yet”, and nothing to tap."
@@ -28,10 +27,10 @@
   "card": "start_using_an_app",
   "facet": "the_first_visit_asks_too_much",
   "leaf": "offer_a_first_action",
-  "overview": "One first action, with a quick result.",
+  "overview": "One first action, never a blank screen.",
   "apply_when": "First run of any app.",
   "not_when": "Apps whose first screen is full of content already.",
-  "agent_hint": "Pick the thing people who stay tend to do first.",
-  "description": "Material's older guide says to start people on the first key action and never leave them with nothing to do. Fluent points to empty screens as the place for a short hint.",
+  "agent_hint": "Pick the action most closely tied to people using the app in their first week.",
+  "description": "Material's older guide says to nudge people to the first key action, never leave them on a blank screen, and make it easy to act on what an intro showed. Carbon says to pick the most important action and keep the focus on it.",
   "do_not_claim": "Which action to choose: look at what your own users do."
 }

@@ -3,16 +3,16 @@
   "category": "AI products",
   "segment": "AI products",
   "title": "stop at any moment",
-  "name": "Stop is always there, and works at once — AWS Cloudscape, Linear, Microsoft",
-  "rule": "While it works, a Stop button is in plain view. It works on the first press, with no “Are you sure?”.",
+  "name": "People can stop it while it works — GitHub, GitLab Pajamas, Microsoft",
+  "rule": "Give people a Stop button while the AI works. It must really end the work, not just ask the model to stop or close the window. What is already finished may stay.",
   "citation": [
     {
-      "source": "AWS Cloudscape — Response regeneration",
-      "url": "https://cloudscape.design/patterns/genai/response-regeneration/"
+      "source": "GitHub — Managing agent sessions",
+      "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/manage-and-track-agents"
     },
     {
-      "source": "Linear — Agent interaction guidelines",
-      "url": "https://linear.app/developers/aig"
+      "source": "GitLab Pajamas — AI-human interaction",
+      "url": "https://design.gitlab.com/patterns/ai-human-interaction"
     },
     {
       "source": "Microsoft — Windows: responsible AI",
@@ -21,22 +21,22 @@
   ],
   "check": "deterministic",
   "pass_when": [
-    "Stop sits where Send was, or beside the running work.",
-    "Nothing new starts after Stop."
+    "There is a Stop button while it works.",
+    "Stop ends the work itself."
   ],
   "fail_when": [
-    "Stop asks for a reason.",
-    "The only way out is closing the page."
+    "The only way out is closing the page.",
+    "The work goes on after Stop."
   ],
   "severity": "blocker",
   "container": "feedback_and_status",
   "card": "let_it_work",
   "facet": "it_works_in_silence",
   "leaf": "let_people_stop_it",
-  "overview": "One press, no questions.",
+  "overview": "A Stop that really ends the work.",
   "apply_when": "Anything that runs for more than a moment.",
   "not_when": "Nothing. If it can't be stopped, say so before it starts.",
-  "agent_hint": "Swap Send for Stop while it runs.",
-  "description": "Cloudscape swaps Send for Stop and warns against added friction. Linear says an agent steps back at once when told to. Microsoft asks for a stop that doesn't rely on the model.",
-  "do_not_claim": "Microsoft's advice is about a control for operators. Applying it to everyone is our reading."
+  "agent_hint": "Stop the running job in code. Then say what was already done.",
+  "description": "GitHub has a Stop session button that ends the run and keeps work already pushed. GitLab lets people view, pause, cancel or change running flows. Microsoft says not to rely on asking the model to stop or on closing the window.",
+  "do_not_claim": "Microsoft's advice is about a control for operators."
 }

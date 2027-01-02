@@ -3,13 +3,9 @@
   "category": "Shopping",
   "segment": "Shopping",
   "title": "return starts from the order",
-  "name": "A labelled way to cancel stays on the site for the whole period — Shopify, Directive (EU) 2023/2673, European Union",
-  "rule": "A clearly labelled way to cancel or return an order is easy to find online for the whole cancellation period, and does not demand a reason.",
+  "name": "A labelled way to cancel stays on the site for the whole period — Directive (EU) 2023/2673, European Union, Your Europe",
+  "rule": "A clearly labelled way to cancel an order is easy to find online for the whole cancellation period, and does not demand a reason.",
   "citation": [
-    {
-      "source": "Shopify — Self-serve returns and cancellations",
-      "url": "https://help.shopify.com/en/manual/orders/self-serve-returns"
-    },
     {
       "source": "Directive (EU) 2023/2673 — Article 11a, withdrawal function",
       "url": "https://eur-lex.europa.eu/eli/dir/2023/2673/oj"
@@ -21,11 +17,11 @@
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "The order page has a plainly named action to cancel or return while the period is open.",
+    "The site has a plainly named action to cancel while the period is open.",
     "It can be sent without giving a reason."
   ],
   "fail_when": [
-    "The buyer has to phone, email or search the help pages to start.",
+    "The way to cancel is hard to find, or goes away before the period ends.",
     "A reason is required to continue."
   ],
   "severity": "major",
@@ -33,10 +29,10 @@
   "card": "follow_or_return_an_order",
   "facet": "way_back_is_hidden",
   "leaf": "make_returns_easy_to_start",
-  "overview": "Starting a return is as easy as buying.",
-  "apply_when": "Designing order details, order history or a returns page.",
+  "overview": "Canceling is labelled, easy to find, and open.",
+  "apply_when": "Designing order details, order history or a cancellation page.",
   "not_when": "Goods the law exempts, such as personalized or perishable items: say so before buying.",
-  "agent_hint": "Put \"Return or cancel\" on the order, with the last date. Make any question about the reason optional.",
-  "description": "Shopify lets customers ask for a return or cancellation from the order status page, without contacting the shop. EU law asks for a withdrawal function that is clearly labelled, prominent and available for the whole period. EU guidance says buyers of online goods can cancel within 14 days without a reason.",
+  "agent_hint": "Use a plain label such as “Cancel this order”, keep it in view for the whole period, and never require a reason.",
+  "description": "EU law asks for a withdrawal function that is clearly labelled, prominent and available for the whole period. EU guidance says people who buy online can cancel within 14 days without giving a reason.",
   "do_not_claim": "That Shopify advises against asking for a reason; its form can collect one. That the sources cover packing, labels or collection. That this is legal advice, or that it applies outside the regions named in the sources."
 }

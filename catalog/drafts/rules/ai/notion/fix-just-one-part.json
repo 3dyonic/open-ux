@@ -3,39 +3,35 @@
   "category": "AI products",
   "segment": "AI products",
   "title": "fix just one part",
-  "name": "People can fix one part without losing the rest — Notion, Microsoft, Google",
-  "rule": "People can edit the result by hand, or select a part and ask for a change to that part only. Everything else stays word for word.",
+  "name": "People can edit the result or ask for a change — Microsoft, GitHub",
+  "rule": "Let people edit an AI result by hand before they accept it, or ask the AI to change it.",
   "citation": [
     {
-      "source": "Notion — Notion Agent",
-      "url": "https://www.notion.com/help/notion-agent"
+      "source": "Microsoft — Windows: responsible AI",
+      "url": "https://learn.microsoft.com/en-us/windows/ai/rai"
     },
     {
-      "source": "Microsoft — UX guidance for copilots",
-      "url": "https://learn.microsoft.com/en-us/microsoft-cloud/dev/copilot/isv/ux-guidance"
-    },
-    {
-      "source": "Google, People + AI Research — Feedback and control",
-      "url": "https://pair.withgoogle.com/chapter/feedback-controls/"
+      "source": "GitHub — Review output from Copilot",
+      "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/review-copilot-output"
     }
   ],
   "check": "deterministic",
   "pass_when": [
-    "Selecting text offers a change to just that text.",
-    "The rest is the same afterwards."
+    "The result can be edited by hand before it's accepted.",
+    "People can ask for a change to the result they have."
   ],
   "fail_when": [
-    "Fixing one line rewrites the page."
+    "The only way to fix a line is to ask for the whole thing again."
   ],
   "severity": "major",
   "container": "actions_and_decisions",
   "card": "fix_what_it_did",
   "facet": "one_part_is_wrong",
   "leaf": "fix_one_part",
-  "overview": "Select, change, keep the rest.",
+  "overview": "Edit it yourself, or ask for a change.",
   "apply_when": "Longer text, images, tables and code.",
   "not_when": "One-line answers.",
-  "agent_hint": "Lock what wasn't selected.",
-  "description": "Notion's agent works on the blocks people selected. Microsoft asks for easy editing and refining. Google says to let people edit the output.",
-  "do_not_claim": "Keeping the rest word for word is our addition."
+  "agent_hint": "Make the result editable, with a way to ask for changes beside it.",
+  "description": "Microsoft says to encourage people to edit output before accepting it. GitHub lets people comment to ask its agent for changes, or change the work directly.",
+  "do_not_claim": "Anything the copied text does not say."
 }

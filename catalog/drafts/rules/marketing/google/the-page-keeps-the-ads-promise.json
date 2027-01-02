@@ -3,39 +3,35 @@
   "category": "Marketing sites",
   "segment": "Marketing sites",
   "title": "the page keeps the ads promise",
-  "name": "The page keeps the promise that brought people — Google Ads, Mailchimp, HubSpot",
-  "rule": "The offer, words and look of the ad, email or post show up again at the top of the page. The same price, the same product, the same next step.",
+  "name": "The page keeps the promise that brought people — Google, web.dev, ASA and CAP, UK",
+  "rule": "On the page people land on, use the words that brought them there and make the value clear before the main button. A price in an ad must belong to the product the ad shows.",
   "citation": [
     {
-      "source": "Google Ads — Optimize your ads and landing pages",
-      "url": "https://support.google.com/google-ads/answer/6238826"
+      "source": "Google, web.dev — Promoting installation",
+      "url": "https://web.dev/articles/promote-install"
     },
     {
-      "source": "Mailchimp — Landing page best practices",
-      "url": "https://mailchimp.com/resources/landing-page-best-practices/"
-    },
-    {
-      "source": "HubSpot — Landing page best practices",
-      "url": "https://blog.hubspot.com/marketing/landing-page-best-practices"
+      "source": "ASA and CAP, UK — Prices",
+      "url": "https://www.asa.org.uk/advice-online/prices-general.html"
     }
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "The first screen repeats the offer.",
-    "The advertised price is there."
+    "The page uses the words from the ad, email or search that brought people.",
+    "The advertised price is the price of the product shown."
   ],
   "fail_when": [
-    "An ad for 20% off leads to the homepage."
+    "An ad shows the large bottle with the price of a small sample."
   ],
   "severity": "major",
   "container": "navigation_and_wayfinding",
   "card": "arrive_on_the_page",
   "facet": "not_what_was_promised",
   "leaf": "keep_the_promise",
-  "overview": "Same promise, same words, first screen.",
+  "overview": "Same words, same product, same price.",
   "apply_when": "Pages people reach from an ad, email or post.",
   "not_when": "People who type the address themselves.",
   "agent_hint": "Put the ad and the page side by side and compare.",
-  "description": "Google and Mailchimp both say people leave when they don't find what they expected.",
+  "description": "Google says to use the keywords that might have brought people to the page, and to make the value clear before the call to action. UK ad rules say a price must relate to the product featured in the ad.",
   "do_not_claim": "Neither says how close the words must be."
 }

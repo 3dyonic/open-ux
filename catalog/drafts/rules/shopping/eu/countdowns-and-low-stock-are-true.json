@@ -3,8 +3,8 @@
   "category": "Shopping",
   "segment": "Shopping",
   "title": "countdowns and low stock are true",
-  "name": "Countdowns and low-stock notes are true — European Union, UK CMA",
-  "rule": "Show a countdown, “only 3 left” or “12 people are looking” only when it is true now, and comes from real data.",
+  "name": "Countdowns and “selling fast” notes don't mislead — European Union, Your Europe, UK CMA",
+  "rule": "Show a countdown only when the offer really ends then. Don't use messages about other buyers to rush people when there is plenty left.",
   "citation": [
     {
       "source": "European Union, Your Europe — Unfair commercial practices",
@@ -18,21 +18,21 @@
   "check": "llm_judgment",
   "pass_when": [
     "The offer really ends when the clock does.",
-    "The stock number comes from live stock."
+    "A note about other buyers doesn't tell people to hurry while stock is high."
   ],
   "fail_when": [
-    "The countdown starts again for the next visitor.",
-    "A low-stock note shows on everything."
+    "The countdown runs out and starts again.",
+    "“We've sold 10 in the last 5 mins” shows while stock is high."
   ],
   "severity": "blocker",
   "container": "layout_and_data_display",
   "card": "trust_the_price",
   "facet": "pressure_is_not_honest",
   "leaf": "keep_urgency_true",
-  "overview": "Urgency only from real data.",
-  "apply_when": "Adding a timer, stock count or activity note.",
+  "overview": "Urgency only when it is true.",
+  "apply_when": "Adding a timer or a note about what others are buying.",
   "not_when": "Plain facts with no pressure, such as order by 3 pm for tomorrow.",
-  "agent_hint": "Tie the note to live stock or a fixed end time. If you can't, leave it out.",
-  "description": "The EU names fake countdown timers as an unfair practice. UK guidance gives the same example: a clock that runs out and starts again.",
+  "agent_hint": "Tie the clock to the real end of the offer, and hide “selling fast” notes while stock is high. If you can't, leave them out.",
+  "description": "The EU says it is unfair to claim an offer is limited in time when it isn't, and names fake countdown timers. UK guidance gives the example of a clock that restarts, and of sales messages that rush people while stock is high.",
   "do_not_claim": "That true urgency is good for shoppers; only that false urgency is banned in these places. That this is legal advice, or that it applies outside the regions named in the sources."
 }

@@ -3,40 +3,36 @@
   "category": "Shopping",
   "segment": "Shopping",
   "title": "help stays in one place",
-  "name": "Help is easy to find, in the same place on every page — Google, W3C, European Union",
-  "rule": "Every page, checkout included, has a visible link to help in the same place. It offers more than one way to reach a person.",
+  "name": "Help is in the same place on each page — W3C, GOV.UK Design System",
+  "rule": "Keep help in the same place on each page that has it. List the ways to get in touch in the same order each time, and say how soon you'll answer.",
   "citation": [
-    {
-      "source": "Google — Mobile Principles of Retail Apps and Sites (2016)",
-      "url": "https://www.thinkwithgoogle.com/_qs/documents/98/mobile-retail-apps-and-sites-designing-better-experience-for-shoppers.pdf"
-    },
     {
       "source": "W3C — WCAG 2.2: Consistent help",
       "url": "https://www.w3.org/WAI/WCAG22/Understanding/consistent-help.html"
     },
     {
-      "source": "European Union — E-commerce and distance selling",
-      "url": "https://europa.eu/youreurope/business/selling-in-eu/selling-goods-services/ecommerce-distance-selling/index_en.htm"
+      "source": "GOV.UK Design System — Contact a department",
+      "url": "https://design-system.service.gov.uk/patterns/contact-a-department-or-service-team/"
     }
   ],
   "check": "deterministic",
   "pass_when": [
-    "The help link is in the same spot on every page.",
-    "Two or more ways to get in touch are listed."
+    "Help is in the same spot on each page that has it.",
+    "Ways to get in touch keep one order and say when to expect an answer."
   ],
   "fail_when": [
-    "Help is only inside the account menu.",
-    "A chatbot with no way to a person."
+    "Help moves around from page to page.",
+    "Nothing says how long an answer takes."
   ],
   "severity": "major",
   "container": "feedback_and_status",
   "card": "follow_or_return_an_order",
   "facet": "order_goes_quiet",
   "leaf": "keep_help_in_reach",
-  "overview": "Same place, every page, more than one way.",
+  "overview": "Same place, same order, and how long it takes.",
   "apply_when": "Designing headers, footers, checkout and order pages.",
   "not_when": "Single-page shops.",
-  "agent_hint": "Keep “Help” in the footer and beside the checkout total, with email, phone or chat.",
-  "description": "Google's study of shop sites found people look at the bottom of the page first, and may leave if they see no way to get in touch. W3C asks for help in the same place on every page. EU shops must give an email address.",
+  "agent_hint": "Keep “Help” in the same spot on every page, such as the header, and put the reply time next to each way to get in touch.",
+  "description": "The W3C says help is easier to find when it stays in the same place, such as the header. GOV.UK keeps contact options in the same order and says how soon people will get a reply.",
   "do_not_claim": "Which channel works best, or how fast to answer. That this is legal advice, or that it applies outside the regions named in the sources."
 }

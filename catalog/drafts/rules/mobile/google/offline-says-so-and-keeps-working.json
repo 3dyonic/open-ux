@@ -3,8 +3,8 @@
   "category": "Mobile apps",
   "segment": "Mobile apps",
   "title": "offline says so and keeps working",
-  "name": "Without a connection it says so, and keeps working — Google",
-  "rule": "Say when the connection drops. Keep showing what was loaded, with its time. Save what people do and send it later. Block only what truly needs the network, and say why.",
+  "name": "Without a connection it says so, and keeps working — Google, web.dev, Google, Android",
+  "rule": "Say when the connection drops and what people can still do. Keep showing what was loaded, with the time it was updated. Save what people do and send it later. Turn off only what truly needs the network.",
   "citation": [
     {
       "source": "Google, web.dev — Offline UX guidelines",
@@ -18,11 +18,11 @@
   "check": "deterministic",
   "pass_when": [
     "Loaded content stays readable.",
-    "Waiting changes are marked until sent."
+    "People are told that what they did will be sent when the connection returns."
   ],
   "fail_when": [
     "A spinner that never ends.",
-    "“Something went wrong” and the text is gone."
+    "The connection drops and nothing says so."
   ],
   "severity": "major",
   "container": "feedback_and_status",
@@ -32,7 +32,7 @@
   "overview": "Say so, show what you have, send later.",
   "apply_when": "Apps used on the move.",
   "not_when": "Live video and payments: say they need a connection.",
-  "agent_hint": "Mark unsent items “Waiting to send”. Say when they're sent.",
-  "description": "Google's offline guide asks to tell people at once and explain what works, using words and not only an icon. Android asks that at least reading works.",
+  "agent_hint": "Write one line that says the connection is down and what still works.",
+  "description": "Google's offline guide asks to tell people what is going on and what they can still do, and gives the example of a shop that can be browsed while the Buy button is off. Android asks to show saved data at once.",
   "do_not_claim": "Which parts can work offline."
 }

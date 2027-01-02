@@ -3,35 +3,36 @@
   "category": "SaaS",
   "segment": "SaaS",
   "title": "search finds anything by what you have",
-  "name": "One search finds any record by whatever you have — Stripe, Linear",
-  "rule": "One search covers every kind of record, takes a name, number, email or date, and groups results by kind.",
+  "name": "Search finds a record by the detail people have — GitLab Pajamas, USWDS",
+  "rule": "When people want one particular item, give them search, and let it match more than one detail, such as a name or a username. Keep their words in the box when the results show.",
   "citation": [
     {
-      "source": "Stripe — Dashboard search",
-      "url": "https://docs.stripe.com/dashboard/search"
+      "source": "GitLab Pajamas — Filtering",
+      "url": "https://design.gitlab.com/patterns/filtering"
     },
     {
-      "source": "Linear — Search",
-      "url": "https://linear.app/docs/search"
+      "source": "USWDS — Search",
+      "url": "https://designsystem.digital.gov/components/search/"
     }
   ],
   "check": "deterministic",
   "pass_when": [
-    "Pasting an ID opens the record.",
-    "Results say what kind each one is."
+    "An item can be found by more than one detail, such as name or username.",
+    "The words people typed are still in the box above the results."
   ],
   "fail_when": [
-    "A separate search for each section."
+    "People must scroll or filter to find one person they can name.",
+    "The box is empty once the results show."
   ],
   "severity": "major",
   "container": "layout_and_data_display",
   "card": "find_my_work",
   "facet": "the_right_record_is_hard_to_find",
   "leaf": "search_everything",
-  "overview": "One box, any clue, grouped results.",
-  "apply_when": "Products with several kinds of records.",
-  "not_when": "Tools with one list.",
-  "agent_hint": "Open it with “/”, and show recent items before typing.",
-  "description": "Stripe searches across its records, accepts many date forms, and goes straight to a record by ID. Linear opens search with “/”.",
+  "overview": "Find it by any detail, and keep the words.",
+  "apply_when": "Lists of people, orders or other records.",
+  "not_when": "Short lists people can see at once.",
+  "agent_hint": "Search for one person by first name, last name and username.",
+  "description": "GitLab says to use search when people look for a specific item, such as a member by name, surname or username. USWDS says to keep the search terms in the bar on the results page.",
   "do_not_claim": "How to rank results."
 }

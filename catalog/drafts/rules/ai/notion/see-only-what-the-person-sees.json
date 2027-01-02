@@ -3,34 +3,39 @@
   "category": "AI products",
   "segment": "AI products",
   "title": "see only what the person sees",
-  "name": "It can't see or do more than the person asking — Notion, Microsoft",
-  "rule": "The AI works with the access of the person who asked. In shared places, it never shows someone what they couldn't open themselves.",
+  "name": "Asking the AI doesn't get around access rules — Microsoft, GitHub, GitLab Pajamas",
+  "rule": "Only people who may make a change can set the AI to make it. Check access in the app's own code, again for each operation, and don't link people to AI work they can't open.",
   "citation": [
     {
-      "source": "Notion — Notion Agent",
-      "url": "https://www.notion.com/help/notion-agent"
+      "source": "Microsoft — Windows: responsible AI",
+      "url": "https://learn.microsoft.com/en-us/windows/ai/rai"
     },
     {
-      "source": "Microsoft — Copilot: data, privacy and security",
-      "url": "https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-privacy"
+      "source": "GitHub — Cloud agent: risks and mitigations",
+      "url": "https://docs.github.com/en/copilot/concepts/agents/cloud-agent/risks-and-mitigations"
+    },
+    {
+      "source": "GitLab Pajamas — Agent presence",
+      "url": "https://design.gitlab.com/patterns/agent-presence"
     }
   ],
   "check": "deterministic",
   "pass_when": [
-    "A private file stays out of a colleague's answer."
+    "Someone without edit rights can't get the AI to make the edit.",
+    "Access is checked in code for every operation, not decided by the model."
   ],
   "fail_when": [
-    "A summary quotes a salary file."
+    "The AI makes a change for someone who isn't allowed to make it."
   ],
   "severity": "blocker",
   "container": "actions_and_decisions",
   "card": "decide_what_it_may_do",
   "facet": "it_acts_without_asking",
   "leaf": "keep_to_the_persons_access",
-  "overview": "Same access as the person, never more.",
+  "overview": "Check access in code, every time.",
   "apply_when": "AI that searches or acts across shared content.",
-  "not_when": "Agents with their own access: show that list to everyone who can use them.",
-  "agent_hint": "Check access per person, at the time of asking.",
-  "description": "Notion and Microsoft both say their AI sees only what the person can see.",
+  "not_when": "AI that reads only public content.",
+  "agent_hint": "Check access at the moment of each operation. Hide links to sessions the reader can't open.",
+  "description": "Microsoft says to enforce access outside the model and to recheck it for each operation. GitHub lets only people with write access set its agent to work. GitLab hides the link to an agent's session from people who can't open it.",
   "do_not_claim": "Both describe their own products. They don't say how well it holds up."
 }

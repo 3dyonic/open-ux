@@ -3,7 +3,7 @@
   "category": "Typography",
   "segment": "Page text",
   "title": "text resizes to 200 percent",
-  "name": "Text resizes to 200% — WCAG",
+  "name": "Text resizes to 200% — WCAG 2.2",
   "rule": "Text can be resized up to 200 percent without loss of content or functionality, except captions and images of text.",
   "citation": [
     {
@@ -27,5 +27,5 @@
   "apply_when": "Setting text sizes or fixed heights around text.",
   "not_when": "Captions and images of text, which are exempt.",
   "agent_hint": "Use relative units and let containers grow with the text.",
-  "description": "WCAG asks that text can grow to 200 percent without assistive technology and without losing content or function. Fixed heights that cut off larger text are the usual failure."
+  "description": "WCAG asks that text can grow to 200 percent without assistive technology and without losing content or function."
 }

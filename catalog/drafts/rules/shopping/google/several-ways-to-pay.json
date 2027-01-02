@@ -3,16 +3,12 @@
   "category": "Shopping",
   "segment": "Shopping",
   "title": "several ways to pay",
-  "name": "More than one way to pay, including one without typing a card — Google, Stripe, GOV.UK",
-  "rule": "Offer cards and at least one wallet or payment service people already use where you sell. Show them before checkout starts.",
+  "name": "One way to pay needs no typing — Google, GOV.UK",
+  "rule": "Besides card fields, offer a wallet such as Google Pay, so people don't have to type in their details. Tell them how they can pay before they place the order.",
   "citation": [
     {
-      "source": "Google — Mobile Principles of Retail Apps and Sites (2016)",
-      "url": "https://www.thinkwithgoogle.com/_qs/documents/98/mobile-retail-apps-and-sites-designing-better-experience-for-shoppers.pdf"
-    },
-    {
-      "source": "Stripe — Express Checkout Element",
-      "url": "https://docs.stripe.com/elements/express-checkout-element"
+      "source": "Google — Google Pay: UX best practices",
+      "url": "https://developers.google.com/pay/api/web/guides/ux-best-practices"
     },
     {
       "source": "GOV.UK — Online and distance selling for businesses",
@@ -21,22 +17,22 @@
   ],
   "check": "deterministic",
   "pass_when": [
-    "At least one option works without typing a card number.",
-    "The options are shown by the cart or earlier."
+    "At least one option spares people from typing in card details.",
+    "People can see how they can pay before they order."
   ],
   "fail_when": [
-    "Cards only.",
-    "Options are learned only at the last step."
+    "Typing in a card is the only way to pay.",
+    "Ways to pay show up only after the order is placed."
   ],
   "severity": "major",
   "container": "multi_step_flows",
   "card": "pay_for_an_order",
   "facet": "paying_is_hard",
   "leaf": "offer_ways_to_pay",
-  "overview": "Cards plus a wallet people know.",
+  "overview": "Cards plus a wallet, shown before the order.",
   "apply_when": "Choosing and showing payment options.",
   "not_when": "Invoices between businesses.",
-  "agent_hint": "Show the logos by the cart button, and order the options by country.",
-  "description": "Google's study of shop sites found people expect services such as PayPal and Apple Pay, which save them from filling in forms. Stripe offers the main ones in one element and sorts them by where the customer is. UK rules ask shops to show how customers can pay.",
+  "agent_hint": "Put the wallet button above the card fields.",
+  "description": "Google says a wallet button above the card fields saves people from typing in payment details and addresses. UK rules ask shops to say how customers can pay before they order.",
   "do_not_claim": "Which services to pick in each country. That this is legal advice, or that it applies outside the regions named in the sources."
 }

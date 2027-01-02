@@ -3,35 +3,39 @@
   "category": "Mobile apps",
   "segment": "Mobile apps",
   "title": "scan or choose instead of typing",
-  "name": "The camera and lists do the typing — WeChat, Google",
-  "rule": "Offer a scan for cards, codes and documents, and a list for anything with few answers. Typing stays possible.",
+  "name": "People pick or autofill more than they type — Google, Android, UK government, Google Cloud",
+  "rule": "Save people from typing on a phone, where it leads to mistakes. Let the phone fill in saved details, and offer choices to tap and search suggestions.",
   "citation": [
     {
-      "source": "WeChat, Tencent — Mini Program design guide",
-      "url": "https://developers.weixin.qq.com/miniprogram/en/design/"
+      "source": "Google, Android — Autofill",
+      "url": "https://developer.android.com/identity/autofill"
     },
     {
-      "source": "Google, ML Kit — Code scanner",
-      "url": "https://developers.google.com/ml-kit/code-scanner"
+      "source": "UK government — Using chatbots and webchat",
+      "url": "https://www.gov.uk/guidance/using-chatbots-and-webchat-tools"
+    },
+    {
+      "source": "Google Cloud — Conversational search: user experience guide",
+      "url": "https://docs.cloud.google.com/retail/conversational_search_backup/conversational-commerce-ux-guide"
     }
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "A card or code can be scanned.",
-    "Typing is there when the scan fails."
+    "The phone can fill in details it has saved.",
+    "Common answers and searches can be tapped."
   ],
   "fail_when": [
-    "A 16-digit code to type from a box."
+    "A form or search where everything must be typed."
   ],
   "severity": "major",
   "container": "forms_and_input",
   "card": "tap_and_type",
   "facet": "typing_is_slow_on_a_phone",
   "leaf": "scan_instead_of_typing",
-  "overview": "Scan it, pick it, or type it last.",
-  "apply_when": "Cards, tickets, parcels, serial numbers and forms.",
+  "overview": "Fill it or pick it before typing it.",
+  "apply_when": "Forms, searches and chats on a phone.",
   "not_when": "Short words people know by heart.",
-  "agent_hint": "Find the longest thing people type and remove it.",
-  "description": "WeChat says phone typing is slow and full of mistakes, and points to the camera and to choices. Google has a scanner that needs no camera permission.",
-  "do_not_claim": "Keeping typing as a way out is our addition."
+  "agent_hint": "Find the longest thing people type, then fill it in or offer choices.",
+  "description": "Android says typing is prone to errors, mostly on phones, and that autofill cuts typing. UK government guidance suggests buttons to choose options without typing. Google Cloud shows a list of suggested, popular and recent searches.",
+  "do_not_claim": "Anything the copied text does not say."
 }

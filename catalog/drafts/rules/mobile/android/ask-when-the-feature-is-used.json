@@ -3,8 +3,8 @@
   "category": "Mobile apps",
   "segment": "Mobile apps",
   "title": "ask when the feature is used",
-  "name": "Ask for access when the feature is used, not at the start — Google",
-  "rule": "Ask for access at the moment someone uses the feature that needs it, and say in one sentence what it's for.",
+  "name": "Ask for access when the feature is used, not at the start — Google, Android, Google, web.dev",
+  "rule": "Ask for access at the moment someone uses the feature that needs it, not when the app starts. Say why it's needed before the system's question appears.",
   "citation": [
     {
       "source": "Google, Android — Core app quality",
@@ -35,7 +35,7 @@
   "overview": "At the moment of need, with a reason.",
   "apply_when": "Camera, location, contacts, microphone, files.",
   "not_when": "Apps that are useless without it, such as a camera app.",
-  "agent_hint": "Show why, then the system's question. Always offer “Not now”.",
-  "description": "Android asks for permission requests in context and never at startup. Google's web guide compares asking on load to a shop asking for private details at the door.",
+  "agent_hint": "Show why, then the system's question. Always let people cancel.",
+  "description": "Android's quality list wants permissions asked when the feature is used, not at startup, and its permissions guide says to explain why first. Google's web guide says to ask after people act, when they can see why and what they gain.",
   "do_not_claim": "Which access your app needs."
 }

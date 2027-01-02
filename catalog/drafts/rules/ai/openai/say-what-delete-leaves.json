@@ -3,28 +3,24 @@
   "category": "AI products",
   "segment": "AI products",
   "title": "say what delete leaves",
-  "name": "“Delete” says what it doesn't delete — OpenAI, Google, Anthropic",
-  "rule": "When people delete a chat or a memory, or turn memory off, say what stays: old chats, copies, and for how long.",
+  "name": "“Delete” says what it doesn't delete — Google, GitHub",
+  "rule": "When people delete something, say what stays, and for how long.",
   "citation": [
     {
-      "source": "OpenAI — ChatGPT: memory",
-      "url": "https://help.openai.com/en/articles/8590148-memory-faq"
+      "source": "Google — Workspace: delete or remove a user",
+      "url": "https://support.google.com/a/answer/33314"
     },
     {
-      "source": "Google — Gemini: privacy",
-      "url": "https://support.google.com/gemini/answer/13594961"
-    },
-    {
-      "source": "Anthropic — Claude: chat search and memory",
-      "url": "https://support.claude.com/en/articles/11817273"
+      "source": "GitHub — Deleting a repository",
+      "url": "https://docs.github.com/en/repositories/creating-and-managing-repositories/deleting-a-repository"
     }
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "What stays is named, with a time."
+    "What stays is named, with a time if it's kept for a while."
   ],
   "fail_when": [
-    "“Memory off”, while the old notes are still used."
+    "Something is deleted, and nothing says what is kept."
   ],
   "severity": "blocker",
   "container": "feedback_and_status",
@@ -32,9 +28,9 @@
   "facet": "it_remembers_too_much",
   "leaf": "say_what_delete_leaves",
   "overview": "Say what stays, and until when.",
-  "apply_when": "Deleting, and turning memory off.",
+  "apply_when": "Deleting chats, files, projects and accounts.",
   "not_when": "Nothing.",
   "agent_hint": "Write one line: what goes, what stays, until when.",
-  "description": "OpenAI, Anthropic and Google all say on their help pages that some things stay after deleting. Saying it on the button's own screen would reach more people.",
-  "do_not_claim": "Putting it on the screen itself is our step beyond the sources."
+  "description": "Google says a deleted user's files are saved for 20 days. GitHub says copies of a deleted public repository stay. GitLab keeps who started an AI session and when, and says its activity was deleted.",
+  "do_not_claim": "Anything the copied text does not say."
 }

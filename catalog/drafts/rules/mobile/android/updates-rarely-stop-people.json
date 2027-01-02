@@ -3,8 +3,8 @@
   "category": "Mobile apps",
   "segment": "Mobile apps",
   "title": "updates rarely stop people",
-  "name": "An update rarely stops what people are doing — Google",
-  "rule": "Let updates download while people go on. Stop them only when the old version can't work or isn't safe, and say why.",
+  "name": "An update rarely stops what people are doing — Google, Android",
+  "rule": "Let updates download while people go on using the app. Make people stop and update only when the update is critical to how the app works.",
   "citation": [
     {
       "source": "Google, Android — In-app updates",
@@ -13,7 +13,7 @@
   ],
   "check": "deterministic",
   "pass_when": [
-    "Most updates can wait."
+    "People can go on using the app while most updates download."
   ],
   "fail_when": [
     "A full-screen “Update now” for a new icon."
@@ -27,6 +27,6 @@
   "apply_when": "Apps with regular releases.",
   "not_when": "Web apps.",
   "agent_hint": "Offer “Restart to update” after the task.",
-  "description": "Android has two ways: one in the background, and a full screen one for critical updates.",
+  "description": "Android has two ways: an update that downloads while people use the app, and a full-screen one for updates critical to how the app works.",
   "do_not_claim": "How long to support old versions."
 }

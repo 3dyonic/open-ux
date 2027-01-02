@@ -3,16 +3,12 @@
   "category": "Shopping",
   "segment": "Shopping",
   "title": "last button says pay",
-  "name": "The last button says that it charges you — European Union, GOV.UK, Google",
-  "rule": "The button that places the order says so: “Pay $48” or “Order and pay”. The total is right beside it. Earlier buttons never charge.",
+  "name": "The last button says that it charges you — European Union, Google",
+  "rule": "The button that places the order says so, such as “Order and pay” or “Pay”. The total is right beside it.",
   "citation": [
     {
       "source": "European Union — E-commerce and distance selling",
       "url": "https://europa.eu/youreurope/business/selling-in-eu/selling-goods-services/ecommerce-distance-selling/index_en.htm"
-    },
-    {
-      "source": "GOV.UK — Online and distance selling for businesses",
-      "url": "https://www.gov.uk/online-and-distance-selling-for-businesses"
     },
     {
       "source": "Google — Google Pay: UX best practices",
@@ -21,7 +17,7 @@
   ],
   "check": "deterministic",
   "pass_when": [
-    "The final button uses the word pay or buy.",
+    "The final button says that it means paying.",
     "The total sits next to it."
   ],
   "fail_when": [
@@ -35,7 +31,7 @@
   "overview": "Say pay, next to the total.",
   "apply_when": "Labelling checkout buttons.",
   "not_when": "Saving a card without charging it: say that instead.",
-  "agent_hint": "Label it “Pay” with the amount. Call earlier steps by where they lead.",
-  "description": "EU guidance says the button must show its function and gives “Order & Pay” as an example. UK guidance suggests “pay now”. Google Pay shows “Pay” instead of “Continue” when it charges at once.",
-  "do_not_claim": "That the amount has to be inside the button; that is our advice. That this is legal advice, or that it applies outside the regions named in the sources."
+  "agent_hint": "Label it “Pay” or “Order and pay”, and put the total with all extra charges next to it.",
+  "description": "EU guidance says the button must clearly show its function, gives “Order & Pay” as an example, and wants the total price near it. Google Pay shows “Pay” instead of “Continue” when it charges at once.",
+  "do_not_claim": "That this is legal advice, or that it applies outside the regions named in the sources."
 }

@@ -3,8 +3,8 @@
   "category": "Marketing sites",
   "segment": "Marketing sites",
   "title": "no is as easy as yes",
-  "name": "Saying no to cookies is as easy as yes — GOV.UK Design System, European Union",
-  "rule": "“Accept” and “Reject” sit side by side with the same weight. Nothing optional is set before a yes. The choice can be changed from any page.",
+  "name": "People can say no to cookies, and change their mind — GOV.UK Design System, European Union",
+  "rule": "Give people both an “Accept” and a “Reject” button. Set nothing optional until they accept. Make changing their mind as easy as accepting was.",
   "citation": [
     {
       "source": "GOV.UK Design System — Cookie banner",
@@ -17,21 +17,21 @@
   ],
   "check": "deterministic",
   "pass_when": [
-    "Both take one click.",
-    "Nobody is tracked before choosing."
+    "“Accept” and “Reject” are both buttons in the first message.",
+    "No optional cookie is set before people accept."
   ],
   "fail_when": [
-    "“Accept all” in color, “Manage options” in grey."
+    "“Accept all” and “Manage options”, with no way to reject."
   ],
   "severity": "blocker",
   "container": "forms_and_input",
   "card": "say_yes_or_no",
   "facet": "yes_is_easier_than_no",
   "leaf": "make_no_easy",
-  "overview": "Two equal buttons, and a way back.",
+  "overview": "A yes button, a no button, and a way back.",
   "apply_when": "Sites with tracking, ads or optional cookies.",
   "not_when": "Sites that use only what they need to work.",
-  "agent_hint": "Count the clicks for yes and for no.",
-  "description": "GOV.UK builds both buttons in and sets nothing optional first. The EU says taking back a yes must be as easy as giving it.",
+  "agent_hint": "Count the clicks to accept, then the clicks to take it back.",
+  "description": "GOV.UK's banner has both an accept and a reject button. The EU says to set cookies that need consent only after a yes, and that taking back a yes must be as easy as giving it.",
   "do_not_claim": "The EU page speaks of taking consent back. Equal buttons come from GOV.UK. Rules differ by country."
 }

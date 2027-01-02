@@ -3,13 +3,9 @@
   "category": "Marketing sites",
   "segment": "Marketing sites",
   "title": "few plans side by side",
-  "name": "A few plans, side by side — Stripe, GitHub Primer Brand",
-  "rule": "Show up to four plans next to each other. Each says who it's for, its price, and what it adds. The same things are in the same order in each.",
+  "name": "A few plans, shown together — GitHub Primer Brand",
+  "rule": "Show no more than four plans side by side. In each list, you can mark what is included and what is not.",
   "citation": [
-    {
-      "source": "Stripe — Pricing table",
-      "url": "https://docs.stripe.com/payments/checkout/pricing-table"
-    },
     {
       "source": "GitHub Primer Brand — Pricing options",
       "url": "https://primer.style/brand/components/PricingOptions"
@@ -17,21 +13,20 @@
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "People can say which is theirs in under a minute.",
-    "A longer table sits below for those who want it."
+    "There are four plans or fewer."
   ],
   "fail_when": [
-    "Seven plans named after metals."
+    "Seven plans in one row."
   ],
   "severity": "major",
   "container": "layout_and_data_display",
   "card": "compare_plans_and_prices",
   "facet": "plans_are_hard_to_compare",
   "leaf": "keep_plans_few",
-  "overview": "Four at most, same order, who it's for.",
+  "overview": "Four at most, with what's in and what's out.",
   "apply_when": "Pricing pages and plan pickers.",
   "not_when": "A single product at one price.",
-  "agent_hint": "Write one line per plan: “For people who…”",
-  "description": "Stripe's pricing table and GitHub's marketing design system both stop at four.",
+  "agent_hint": "Count the plans. Then mark each feature as included or not.",
+  "description": "GitHub's pricing component holds four plans at most, and can list included and excluded features for each.",
   "do_not_claim": "Four is where two companies stop, not a tested limit."
 }

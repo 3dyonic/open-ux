@@ -3,31 +3,36 @@
   "category": "SaaS",
   "segment": "SaaS",
   "title": "a record shows its state first",
-  "name": "A record opens on what it is, its state and what to do — AWS Cloudscape",
-  "rule": "The top shows name, state and main actions. Details follow in groups, with tabs only when there are separate tasks. Related records are links.",
+  "name": "A record's details and actions sit on one page — Microsoft, Ant Design",
+  "rule": "Let people read and act on a record on the same page. Put the actions they need all the time next to what they change, and move the rare ones somewhere else, such as a menu.",
   "citation": [
     {
-      "source": "AWS Cloudscape — Resource details",
-      "url": "https://cloudscape.design/patterns/resource-management/details/"
+      "source": "Microsoft — Windows: commanding basics",
+      "url": "https://learn.microsoft.com/en-us/windows/apps/design/basics/commanding-basics"
+    },
+    {
+      "source": "Ant Design — Stay on the Page",
+      "url": "https://ant.design/docs/spec/stay"
     }
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "State and main action show without scrolling.",
-    "Each record has its own address."
+    "People can read and act on the record on the same page.",
+    "Common actions are in view, and rare ones are kept apart from them, such as in a menu."
   ],
   "fail_when": [
-    "Twenty fields in the order they were added to the database."
+    "A common action needs a trip to another page.",
+    "So many buttons that the details get lost."
   ],
   "severity": "major",
   "container": "actions_and_decisions",
   "card": "work_on_a_record",
   "facet": "one_record_is_hard_to_read",
   "leaf": "lay_out_a_record",
-  "overview": "Name, state, action, then groups.",
+  "overview": "Common actions in view, rare ones in a menu.",
   "apply_when": "Pages for a customer, order, ticket or project.",
-  "not_when": "Quick looks: use a side panel.",
-  "agent_hint": "Put what people check most at the top, and history at the bottom.",
-  "description": "Cloudscape gives each record a page with actions, says to show everything at once if possible, and uses tabs for separate tasks.",
-  "do_not_claim": "The order of groups for your users. State first is our reading."
+  "not_when": "Quick looks at part of a record.",
+  "agent_hint": "Count how often each action is used. Show the top few and move the rest to a menu.",
+  "description": "Microsoft says actions placed near what they affect are easy to use, and that too many overwhelm people. Ant Design says to solve most problems on the same page, because a new page breaks people's flow.",
+  "do_not_claim": "The order of groups for your users."
 }

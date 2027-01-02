@@ -3,39 +3,32 @@
   "category": "Shopping",
   "segment": "Shopping",
   "title": "search suggests and forgives typos",
-  "name": "Search suggests as people type, and forgives typos — Shopify, VTEX FastStore, Google",
-  "rule": "Product search offers suggestions while people type, and still finds products when a word is misspelled.",
+  "name": "Search suggests as people type, and fixes typos — Google Cloud",
+  "rule": "Show suggestions under the search box while people type, such as likely and popular searches. When a word is misspelled, suggest the right spelling there.",
   "citation": [
     {
-      "source": "Shopify — Predictive search",
-      "url": "https://shopify.dev/docs/storefronts/themes/navigation-search/search/predictive-search"
-    },
-    {
-      "source": "VTEX FastStore — Search input",
-      "url": "https://developers.vtex.com/docs/guides/faststore/organisms-search-input"
-    },
-    {
-      "source": "Google — Mobile Principles of Retail Apps and Sites (2016)",
-      "url": "https://www.thinkwithgoogle.com/_qs/documents/98/mobile-retail-apps-and-sites-designing-better-experience-for-shoppers.pdf"
+      "source": "Google Cloud — Conversational search: user experience guide",
+      "url": "https://docs.cloud.google.com/retail/conversational_search_backup/conversational-commerce-ux-guide"
     }
   ],
   "check": "deterministic",
   "pass_when": [
-    "Typing part of a product name brings up matching products or searches.",
-    "A common misspelling still returns the right products."
+    "Typing part of a word brings up suggested searches.",
+    "A common misspelling brings up the right spelling."
   ],
   "fail_when": [
-    "A single typo returns no results."
+    "Nothing appears while people type.",
+    "A typo gets no help."
   ],
   "severity": "major",
   "container": "navigation_and_wayfinding",
   "card": "find_a_product",
   "facet": "search_gives_nothing_back",
   "leaf": "help_people_search",
-  "overview": "Suggestions while typing, and tolerance for typos.",
+  "overview": "Suggestions while typing, and help with typos.",
   "apply_when": "Designing a shop's search box and results.",
   "not_when": "Very small shops where all products fit on one page.",
-  "agent_hint": "Show products and searches under the box as people type. Test with misspelled product names.",
-  "description": "Shopify's predictive search matches even with typos. FastStore's search input exists to show suggestions. Google's study of shop sites found people expect search to work as well as Google, with spelling correction and suggestions.",
+  "agent_hint": "Show suggested, popular and recent searches under the box. Test with misspelled product names.",
+  "description": "Google Cloud's guide for shop search describes a list under the search box with suggested, popular and recent searches, and spelling corrections in the same list.",
   "do_not_claim": "That better search raises sales; tests of search changes averaged almost no effect."
 }

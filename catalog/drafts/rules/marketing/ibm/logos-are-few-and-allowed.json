@@ -3,40 +3,36 @@
   "category": "Marketing sites",
   "segment": "Marketing sites",
   "title": "logos are few and allowed",
-  "name": "A few logos people know, used with a yes — HubSpot, IBM Carbon, Google Ads",
-  "rule": "Show a handful of customers your visitors will recognise, at even size, with permission. Say what they are: customers, partners or press.",
+  "name": "Logos look equal, and none claims false backing — IBM Carbon, UK CMA",
+  "rule": "In a row of customer or partner logos, give each one equal visual weight, under a heading. Never suggest an organization backs you when it doesn't.",
   "citation": [
-    {
-      "source": "HubSpot — Landing page best practices",
-      "url": "https://blog.hubspot.com/marketing/landing-page-best-practices"
-    },
     {
       "source": "IBM Carbon — Logo grid",
       "url": "https://www.ibm.com/standards/carbon/components/logo-grid/"
     },
     {
-      "source": "Google Ads — Misrepresentation",
-      "url": "https://support.google.com/adspolicy/answer/6020955"
+      "source": "UK CMA — Unfair commercial practices guidance (CMA207), invitations to purchase",
+      "url": "https://www.gov.uk/government/publications/unfair-commercial-practices-cma207/unfair-commercial-practices"
     }
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "A heading says what the logos mean.",
-    "Each company said yes."
+    "The row has a heading, and no logo looks bigger than the rest.",
+    "No logo suggests an approval or backing the organization didn't give."
   ],
   "fail_when": [
-    "Forty logos in a moving strip.",
-    "A logo from one free trial."
+    "Every logo is stretched to full width, so some shout.",
+    "The logo of an organization that never approved you."
   ],
   "severity": "minor",
   "container": "layout_and_data_display",
   "card": "believe_the_claims",
   "facet": "claims_with_nothing_behind_them",
   "leaf": "choose_logos_well",
-  "overview": "Few, known, allowed, and labelled.",
+  "overview": "Even, under a heading, and true.",
   "apply_when": "Logo rows on homepages and campaign pages.",
   "not_when": "Nothing.",
-  "agent_hint": "Ask which three would mean something to this visitor.",
-  "description": "HubSpot says one or two strong proof points beat a wall of them. Carbon shows how to keep logos even. Google bans hinting at backing you don't have.",
-  "do_not_claim": "The permission line is ours, drawn from the rules on testimonials."
+  "agent_hint": "Center each logo in the same size box, and adjust by eye. Check each claim is true.",
+  "description": "Carbon's logo group has a heading and evens out the logos by weight, width and height. UK guidance bans false claims that a public or private body has approved you.",
+  "do_not_claim": "Anything the copied text does not say."
 }

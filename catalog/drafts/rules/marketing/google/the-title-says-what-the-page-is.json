@@ -4,7 +4,7 @@
   "segment": "Marketing sites",
   "title": "the title says what the page is",
   "name": "The page title says what this page is — Google Search",
-  "rule": "Each page has its own short title that describes it, plus the company name. It matches the main heading.",
+  "rule": "Each page has its own short title that describes what is on it, plus the site name.",
   "citation": [
     {
       "source": "Google Search — Title links",
@@ -14,11 +14,11 @@
   "check": "llm_judgment",
   "pass_when": [
     "Two pages never share a title.",
-    "The title makes sense on its own in search results."
+    "The title describes what is on the page."
   ],
   "fail_when": [
     "“Home”.",
-    "The slogan alone."
+    "Every page is titled “Cheap products for sale”."
   ],
   "severity": "minor",
   "container": "navigation_and_wayfinding",
@@ -29,6 +29,6 @@
   "apply_when": "Every public page.",
   "not_when": "Nothing.",
   "agent_hint": "Read the title alone. Would a stranger know what's inside?",
-  "description": "Google asks for descriptive, concise titles and warns against vague ones.",
+  "description": "Google asks for a distinct, descriptive and concise title on each page, warns against vague ones like “Home”, and suggests adding the site name.",
   "do_not_claim": "Google may still show a different title in its results."
 }

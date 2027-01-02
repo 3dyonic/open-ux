@@ -3,40 +3,35 @@
   "category": "Shopping",
   "segment": "Shopping",
   "title": "sale price shows both prices",
-  "name": "A sale price shows the old price too, and the old price was real — Google, Shopify, US Federal Trade Commission",
-  "rule": "A sale shows the original price, the new price and the saving together. The original is a price the shop really charged.",
+  "name": "The old price in a sale was real — US Federal Trade Commission, ASA and CAP, UK",
+  "rule": "When a sale shows an old price beside the new one, the old price is one the shop really charged, regularly and for a fair length of time. Keep proof of it.",
   "citation": [
-    {
-      "source": "Google — Mobile Principles of Retail Apps and Sites (2016)",
-      "url": "https://www.thinkwithgoogle.com/_qs/documents/98/mobile-retail-apps-and-sites-designing-better-experience-for-shoppers.pdf"
-    },
-    {
-      "source": "Shopify — Discounts",
-      "url": "https://shopify.dev/docs/storefronts/themes/pricing-payments/discounts"
-    },
     {
       "source": "US Federal Trade Commission — Guides against deceptive pricing, 16 CFR 233.1",
       "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-233"
+    },
+    {
+      "source": "ASA and CAP, UK — Prices",
+      "url": "https://www.asa.org.uk/advice-online/prices-general.html"
     }
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "Original and sale price sit side by side, with the original crossed out.",
-    "The original price was charged for a real period before the sale."
+    "The product was really on offer at the old price for a fair time before the sale.",
+    "The shop can prove it."
   ],
   "fail_when": [
-    "A “sale” badge shows with only one price.",
-    "The crossed-out price was never charged."
+    "The old price was never offered, or was raised just to be cut."
   ],
   "severity": "major",
   "container": "layout_and_data_display",
   "card": "trust_the_price",
   "facet": "price_is_hard_to_judge",
   "leaf": "show_the_saving",
-  "overview": "Both prices, the saving, and an honest original.",
-  "apply_when": "Showing any reduced price.",
+  "overview": "“Was” means people really paid it.",
+  "apply_when": "Showing an old price beside a reduced one.",
   "not_when": "Prices that simply went down for good.",
-  "agent_hint": "Cross out the old price, put the new one beside it, and write the saving.",
-  "description": "Google's study of shop sites says to show both prices and how much people save. Shopify shows the original price crossed out with the new one. US guidance says the former price must be one the shop really offered for a fair time.",
+  "agent_hint": "Write “was £9.99, now £4.99” only if you can show when £9.99 was the usual price.",
+  "description": "US guidance says the former price must be one the shop really offered, regularly and for a reasonable time. The UK's ASA expects proof that the “was” price was the usual selling price.",
   "do_not_claim": "How long the old price must have been charged: that differs by country. That this is legal advice, or that it applies outside the regions named in the sources."
 }

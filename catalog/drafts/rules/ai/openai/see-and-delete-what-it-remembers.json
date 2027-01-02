@@ -3,39 +3,31 @@
   "category": "AI products",
   "segment": "AI products",
   "title": "see and delete what it remembers",
-  "name": "People can see, fix and delete what it remembers — Anthropic, OpenAI, Google",
-  "rule": "What it remembers is listed in plain words. Each item can be changed or deleted, and memory can be turned off.",
+  "name": "People know when it uses their past, and can reset that — Google Cloud",
+  "rule": "When the AI uses what someone did before, say so. Let people change or reset that personalization.",
   "citation": [
     {
-      "source": "Anthropic — Claude: chat search and memory",
-      "url": "https://support.claude.com/en/articles/11817273"
-    },
-    {
-      "source": "OpenAI — ChatGPT: memory",
-      "url": "https://help.openai.com/en/articles/8590148-memory-faq"
-    },
-    {
-      "source": "Google, People + AI Research — Feedback and control",
-      "url": "https://pair.withgoogle.com/chapter/feedback-controls/"
+      "source": "Google Cloud — Conversational search: user experience guide",
+      "url": "https://docs.cloud.google.com/retail/conversational_search_backup/conversational-commerce-ux-guide"
     }
   ],
   "check": "deterministic",
   "pass_when": [
-    "Every remembered item is readable.",
-    "Deleting one leaves the others."
+    "A result shaped by past activity says so.",
+    "People can change or reset the personalization."
   ],
   "fail_when": [
-    "It knows something, and nobody can find where."
+    "It uses something from the past, and nobody can see why or reset it."
   ],
   "severity": "blocker",
   "container": "feedback_and_status",
   "card": "control_what_it_keeps",
   "facet": "it_remembers_too_much",
   "leaf": "see_and_delete_memory",
-  "overview": "Read it, fix it, delete it, turn it off.",
+  "overview": "Say it uses the past, and allow a reset.",
   "apply_when": "AI that carries anything from one chat to the next.",
   "not_when": "AI that forgets after each chat: say so.",
-  "agent_hint": "Show memory as a list of sentences.",
-  "description": "Anthropic, OpenAI and Google each let people view and delete what is kept. Google's design guide says to always offer a way to see data and ideally edit it.",
+  "agent_hint": "Add a cue such as “Based on your previous searches”, and a reset in settings.",
+  "description": "Google Cloud's guide for shopping assistants says to show when results are based on past searches, and to let people change or reset personalization.",
   "do_not_claim": "The products differ in what a delete covers."
 }

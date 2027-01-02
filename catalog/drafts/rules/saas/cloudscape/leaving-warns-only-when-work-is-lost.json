@@ -3,29 +3,24 @@
   "category": "SaaS",
   "segment": "SaaS",
   "title": "leaving warns only when work is lost",
-  "name": "Leaving a form warns only when work would be lost — AWS Cloudscape, GitLab Pajamas, Linear",
-  "rule": "Warn before leaving only if something was changed and not saved. Long work saves as a draft, with the time it was saved.",
+  "name": "Leaving a form warns when work would be lost — GitHub Primer, GitLab Pajamas",
+  "rule": "Warn people before they leave a form with unsaved changes. Save long writing as a draft, and show when it was last saved.",
   "citation": [
     {
-      "source": "AWS Cloudscape — Unsaved changes",
-      "url": "https://cloudscape.design/patterns/general/unsaved-changes/"
+      "source": "GitHub Primer — Saving",
+      "url": "https://primer.style/product/ui-patterns/saving/"
     },
     {
       "source": "GitLab Pajamas — Saving and feedback",
       "url": "https://design.gitlab.com/patterns/saving-and-feedback"
-    },
-    {
-      "source": "Linear — Select issues",
-      "url": "https://linear.app/docs/select-issues"
     }
   ],
   "check": "deterministic",
   "pass_when": [
-    "No change, no warning.",
-    "A draft can be found again later."
+    "Leaving with unsaved changes brings up a warning.",
+    "The draft shows when it was last saved."
   ],
   "fail_when": [
-    "A warning on every exit.",
     "A closed tab loses an hour of writing."
   ],
   "severity": "major",
@@ -36,7 +31,7 @@
   "overview": "Warn when it matters, or keep a draft.",
   "apply_when": "Forms, editors and builders.",
   "not_when": "Pages that save as you go.",
-  "agent_hint": "Write “Draft saved 1 min ago”, and list drafts in one place.",
-  "description": "Cloudscape warns only when there are changes. Pajamas saves drafts with a time. Linear keeps drafts across devices.",
+  "agent_hint": "Warn only if something changed. Write “Draft saved 1 min ago” beside the text.",
+  "description": "GitHub Primer suggests a warning when people leave a form with unsaved changes. GitLab shows that a draft is saved, with the time.",
   "do_not_claim": "That people read the warning."
 }

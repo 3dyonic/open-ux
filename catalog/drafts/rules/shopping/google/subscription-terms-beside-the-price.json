@@ -3,40 +3,37 @@
   "category": "Shopping",
   "segment": "Shopping",
   "title": "subscription terms beside the price",
-  "name": "A subscription says what it costs, how often, and how it ends — Google, US Congress",
-  "rule": "Beside the price, say how much is charged, how often, when a trial turns paid and how to cancel. Repeat it by the pay button, before card details.",
+  "name": "A subscription says what it costs, how often, and how it ends — US Congress, UK CMA",
+  "rule": "Show all the main terms clearly before asking for card details, with the full price for each period. Make it simple to stop the charges.",
   "citation": [
-    {
-      "source": "Google — Merchant Center: subscription cost",
-      "url": "https://support.google.com/merchants/answer/7437904"
-    },
     {
       "source": "US Congress — Online subscriptions law, 15 U.S.C. 8403",
       "url": "https://www.law.cornell.edu/uscode/text/15/8403"
     },
     {
-      "source": "Google — Play policy: subscriptions",
-      "url": "https://support.google.com/googleplay/android-developer/answer/9900533"
+      "source": "UK CMA — Price transparency guidance (CMA209)",
+      "url": "https://www.gov.uk/government/publications/price-transparency-cma209/providing-clear-and-accurate-information-about-prices-summary"
     }
   ],
   "check": "deterministic",
   "pass_when": [
-    "Price, period, renewal and how to cancel are beside the price.",
-    "A one-time purchase is clearly separate."
+    "The full price per period is clear.",
+    "All the main terms come before card details.",
+    "Stopping the charges is simple."
   ],
   "fail_when": [
-    "“Free trial” with the later price in small print.",
-    "Subscribe is picked by default and not pointed out."
+    "The later price is in text that is hard to read.",
+    "The terms show only after card details are entered."
   ],
   "severity": "blocker",
   "container": "multi_step_flows",
   "card": "pay_for_an_order",
   "facet": "subscription_is_a_trap",
   "leaf": "state_the_terms",
-  "overview": "Amount, period, renewal, exit.",
+  "overview": "Price per period and how to cancel, before the card.",
   "apply_when": "Selling anything that charges again.",
   "not_when": "One-time purchases.",
-  "agent_hint": "Write “$18 every month. Cancel any time in your account” under the price.",
-  "description": "Google asks for the subscription price and period on the page, with each option kept separate. US law requires all key terms before card details are taken, and clear consent.",
+  "agent_hint": "Write the price, the period and how to cancel as plain text ahead of the card form.",
+  "description": "US law requires all main terms to be clear before billing details are taken, and a simple way to stop the charges. The UK regulator says to show the full price for each month.",
   "do_not_claim": "Every country's rules on renewals and reminders. That this is legal advice, or that it applies outside the regions named in the sources."
 }

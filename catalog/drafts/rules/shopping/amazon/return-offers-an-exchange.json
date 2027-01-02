@@ -3,32 +3,35 @@
   "category": "Shopping",
   "segment": "Shopping",
   "title": "return offers an exchange",
-  "name": "A return offers an exchange, not only a refund — Amazon",
-  "rule": "When someone returns a product, offer another size, color or a replacement beside the refund. The refund stays just as easy to pick.",
+  "name": "A return can end in a replacement — Adobe Commerce, GOV.UK",
+  "rule": "When someone returns a product, let them ask for a replacement as well as a refund. If a fault shows up later, offer a repair or a replacement.",
   "citation": [
     {
-      "source": "Amazon — Refund timelines",
-      "url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=GKQNFKFK5CF3C54B"
+      "source": "Adobe Commerce — Returns",
+      "url": "https://experienceleague.adobe.com/en/docs/commerce-admin/stores-sales/order-management/returns/returns"
+    },
+    {
+      "source": "GOV.UK — Accepting returns and giving refunds",
+      "url": "https://www.gov.uk/accepting-returns-and-giving-refunds"
     }
   ],
   "check": "deterministic",
   "pass_when": [
-    "Exchange and refund sit side by side.",
-    "The new item's stock and date show before choosing."
+    "The return form offers a replacement as well as a refund.",
+    "A faulty item can be reported for repair or replacement."
   ],
   "fail_when": [
-    "Only store credit is offered.",
-    "Refund is hidden behind the exchange."
+    "People who want the same item again have to return it and place a new order."
   ],
   "severity": "minor",
   "container": "feedback_and_status",
   "card": "follow_or_return_an_order",
   "facet": "way_back_is_hidden",
   "leaf": "offer_an_exchange",
-  "overview": "Swap or refund, equally easy.",
+  "overview": "A replacement as well as money back.",
   "apply_when": "Designing the return steps.",
   "not_when": "Goods that can't be swapped, such as one-offs.",
-  "agent_hint": "Ask what people want: another size, the same again, or the money back.",
-  "description": "Amazon offers a replacement or an exchange in place of a refund for some items.",
-  "do_not_claim": "That exchanges keep sales. Keeping the refund equally easy is our addition."
+  "agent_hint": "Ask in the return form what people want: a replacement or a refund. Add repair for faulty items.",
+  "description": "Adobe Commerce lets shops accept returns for replacement or refund. UK rules say a shop may have to repair or replace an accepted item that turns out to be faulty.",
+  "do_not_claim": "That exchanges keep sales."
 }

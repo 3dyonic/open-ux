@@ -3,35 +3,31 @@
   "category": "Shopping",
   "segment": "Shopping",
   "title": "personal picks say why",
-  "name": "Personal picks say what they are based on — Amazon, eBay",
-  "rule": "A row of personal picks says what it is based on, such as what you looked at, and links to a way to change or remove picks.",
+  "name": "People can see what personal picks are based on, and change them — Google Cloud",
+  "rule": "Tell people what personal picks are based on, such as their previous searches. Let them change or reset personalization.",
   "citation": [
     {
-      "source": "Amazon — Recommendations",
-      "url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=GE4KRSZ4KAZZB4BV"
-    },
-    {
-      "source": "eBay — Recommender systems at eBay",
-      "url": "https://www.ebay.ie/help/account/recommender-services-ebay/recommender-systems-ebay?id=5415"
+      "source": "Google Cloud — Conversational search: user experience guide",
+      "url": "https://docs.cloud.google.com/retail/conversational_search_backup/conversational-commerce-ux-guide"
     }
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "The row's title or a link beside it says why these products are shown.",
-    "People can remove a pick or change the settings."
+    "People can read what the picks are based on.",
+    "People can change or reset the personalization."
   ],
   "fail_when": [
-    "A row says “For you” and nothing explains it."
+    "Nothing explains where the picks come from."
   ],
   "severity": "minor",
   "container": "navigation_and_wayfinding",
   "card": "find_a_product",
   "facet": "something_is_in_the_way",
   "leaf": "explain_personal_picks",
-  "overview": "Say why it was picked, and let people change it.",
-  "apply_when": "Showing recommended or recently viewed products.",
-  "not_when": "Rows everyone sees, such as new arrivals: name them as that.",
-  "agent_hint": "Title the row by its reason, for example “Because you viewed running shoes”.",
-  "description": "Amazon and eBay both publish what their picks are based on. Amazon helps people remove items from their recommendations, and eBay lets people adjust how their activity is used. Neither says how the row itself should be worded: that part is ours.",
+  "overview": "Say what picks are based on, and let people change it.",
+  "apply_when": "Showing recommended products.",
+  "not_when": "Rows everyone sees, such as new arrivals.",
+  "agent_hint": "Use a heading such as “Based on your previous searches”, with a link to change or reset it.",
+  "description": "Google Cloud's guide for shop search says to use clear cues such as “recommended based on previous searches”, and to let people change or reset personalization.",
   "do_not_claim": "That Amazon or eBay word each row this way, or that explaining picks raises sales."
 }

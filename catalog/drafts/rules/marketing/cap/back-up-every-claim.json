@@ -3,33 +3,25 @@
   "category": "Marketing sites",
   "segment": "Marketing sites",
   "title": "back up every claim",
-  "name": "Every claim has something behind it — ASA and CAP, Google Ads, Google, Shopify",
-  "rule": "A claim that can be checked has proof, held before it goes live and shown near the claim. If there's none, say something smaller that's true.",
+  "name": "Every claim has something behind it — ASA and CAP, UK, Google",
+  "rule": "Hold proof of any claim that can be checked before it goes live. For claims about performance, name the source. If there’s no proof, don’t make the claim.",
   "citation": [
     {
       "source": "ASA and CAP, UK — Substantiation",
       "url": "https://www.asa.org.uk/advice-online/substantiation.html"
     },
     {
-      "source": "Google Ads — Misrepresentation",
-      "url": "https://support.google.com/adspolicy/answer/6020955"
-    },
-    {
       "source": "Google — Developer style guide: excessive claims",
       "url": "https://developers.google.com/style/excessive-claims"
-    },
-    {
-      "source": "Shopify — Value proposition",
-      "url": "https://www.shopify.com/blog/value-proposition"
     }
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "The number has a source and a date.",
-    "The link to it is next to the claim."
+    "The proof was on file before the page went live.",
+    "Performance claims name their source."
   ],
   "fail_when": [
-    "“#1 platform” with no footnote."
+    "“#1 platform” with nothing to prove it."
   ],
   "severity": "blocker",
   "container": "layout_and_data_display",
@@ -39,7 +31,7 @@
   "overview": "Proof first, claim second.",
   "apply_when": "Numbers, rankings, speed, savings and health or green claims.",
   "not_when": "Plain opinion that nobody would take as fact.",
-  "agent_hint": "Mark each claim and write its proof beside it.",
-  "description": "UK advertising rules want the proof in hand before publishing. Google's writing guide says to avoid “best” and name the source of any performance figure.",
+  "agent_hint": "Mark each claim and write its proof and source beside it.",
+  "description": "UK advertising rules want documents that prove a claim before it is published. Google’s writing guide says to name the source of any performance claim.",
   "do_not_claim": "Rules differ by country. Showing the proof on the page goes further than the UK rule."
 }

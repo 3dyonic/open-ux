@@ -3,11 +3,11 @@
   "category": "Marketing sites",
   "segment": "Marketing sites",
   "title": "people can stop the movement",
-  "name": "People can stop anything that moves — W3C, Google",
-  "rule": "Anything that moves by itself for more than five seconds has a pause button. People who asked their device for less motion get a still version. Sound never starts by itself.",
+  "name": "People can stop anything that moves — W3C, Google, web.dev",
+  "rule": "Give people a way to pause, stop or hide anything that moves by itself for more than five seconds. People who asked their device for less motion get a version with less movement.",
   "citation": [
     {
-      "source": "W3C — Pause, stop, hide",
+      "source": "W3C — Understanding WCAG 2.2, 2.2.2 Pause, Stop, Hide",
       "url": "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html"
     },
     {
@@ -17,21 +17,21 @@
   ],
   "check": "deterministic",
   "pass_when": [
-    "A pause button sits on moving banners and background video.",
-    "The page works with reduced motion on."
+    "Moving banners and background video can be paused, stopped or hidden.",
+    "With reduced motion on, the page moves less."
   ],
   "fail_when": [
-    "A carousel that turns while people are reading."
+    "A carousel that keeps turning and can't be stopped."
   ],
   "severity": "blocker",
   "container": "layout_and_data_display",
   "card": "remember_the_experience",
   "facet": "the_show_hides_the_message",
   "leaf": "let_people_stop_it",
-  "overview": "Pause button, still version, no surprise sound.",
+  "overview": "A way to stop it, and a calmer version.",
   "apply_when": "Carousels, background video, moving logos and scroll effects.",
   "not_when": "Movement shorter than five seconds.",
   "agent_hint": "Switch on reduced motion on your own device and look.",
-  "description": "The W3C requires a way to stop movement. Google shows how to serve a calmer version.",
-  "do_not_claim": "The W3C allows sound under three seconds. We're stricter."
+  "description": "The W3C requires a way to pause, stop or hide movement that lasts more than five seconds. Google shows how to serve a version with less motion.",
+  "do_not_claim": "The W3C allows sound under three seconds."
 }

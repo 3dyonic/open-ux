@@ -4,7 +4,7 @@
   "segment": "SaaS",
   "title": "a bulk change is reviewed first",
   "name": "A change to many records is reviewed before it runs — Atlassian",
-  "rule": "Before changing many records, show what will change, on how many, and if people will be emailed. Then ask to confirm. Keep what people entered if some fail.",
+  "rule": "Before changing many records, let people choose whether emails go out, show the changes for review, then ask to confirm.",
   "citation": [
     {
       "source": "Atlassian — Edit many work items at once",
@@ -13,21 +13,21 @@
   ],
   "check": "deterministic",
   "pass_when": [
-    "The review lists fields and count.",
+    "The changes are shown before the confirm button.",
     "Emails can be turned off."
   ],
   "fail_when": [
-    "200 people get an email each because one field changed."
+    "The change runs on all records with no review."
   ],
   "severity": "blocker",
   "container": "actions_and_decisions",
   "card": "work_on_a_record",
   "facet": "one_change_hits_many_records",
   "leaf": "review_a_bulk_change",
-  "overview": "What, how many, who hears about it.",
+  "overview": "Choose emails, review, then confirm.",
   "apply_when": "Bulk edit, delete, move or send.",
   "not_when": "Bulk actions that undo in one click.",
-  "agent_hint": "End with “48 updated, 2 failed” and a link to the two.",
-  "description": "Jira has people review a bulk operation, then confirm, and choose if emails go out.",
-  "do_not_claim": "The final report and keeping entries are our additions."
+  "agent_hint": "Put the email choice before the review, and the confirm button on the review itself.",
+  "description": "Jira lets people turn off emails for a bulk change, has them review it, then asks them to confirm. It says turning off emails avoids too many notifications.",
+  "do_not_claim": "Anything the copied text does not say."
 }

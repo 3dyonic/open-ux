@@ -3,8 +3,8 @@
   "category": "Mobile apps",
   "segment": "Mobile apps",
   "title": "a no still leaves a working app",
-  "name": "Saying no still leaves a working app — Google",
-  "rule": "After a no, everything else keeps working. The feature offers another way, such as typing an address, and says where to change the answer.",
+  "name": "Saying no still leaves a working app — Google, Android",
+  "rule": "After a no, everything that can work keeps working. Show which feature is limited and why, and don't press people to change their mind.",
   "citation": [
     {
       "source": "Google, Android — Request permissions",
@@ -17,21 +17,22 @@
   ],
   "check": "deterministic",
   "pass_when": [
-    "The app opens and works with every access refused.",
-    "There is a way around."
+    "The app opens and works as far as it can with every access refused.",
+    "The limited feature says what is missing and why."
   ],
   "fail_when": [
-    "A screen that can't be closed until access is given."
+    "A screen that can't be closed until access is given.",
+    "The app asks again and again after a no."
   ],
   "severity": "blocker",
   "container": "feedback_and_status",
   "card": "allow_access_and_alerts",
   "facet": "the_app_asks_too_much",
   "leaf": "work_without_access",
-  "overview": "Another way, and a path to change.",
+  "overview": "Keep working, say what's limited, don't nag.",
   "apply_when": "Every access request.",
   "not_when": "Access the whole app depends on.",
-  "agent_hint": "For location, offer a postcode. For contacts, offer typing an email.",
-  "description": "Android says not to block people, and to let them go on without the feature.",
-  "do_not_claim": "The way around for each feature is ours to design."
+  "agent_hint": "Refuse every access request, then try the whole app.",
+  "description": "Android says to keep as much of the app working as possible, name the features that don't work, and not pressure people to reconsider. Its location guide says people who decline background access should be able to go on using the app.",
+  "do_not_claim": "Anything the copied text does not say."
 }

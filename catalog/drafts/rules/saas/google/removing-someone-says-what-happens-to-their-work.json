@@ -3,16 +3,12 @@
   "category": "SaaS",
   "segment": "SaaS",
   "title": "removing someone says what happens to their work",
-  "name": "Before someone is removed, say what happens to their work — Google, Slack, GitHub",
-  "rule": "Removing a person says what they lose, who gets their work, and how long it can be undone. Hand over their records first.",
+  "name": "Before someone is removed, say what happens to their work — Google, GitHub",
+  "rule": "Before removing a person, let an admin move their work to someone else, because what isn't moved may be deleted. Keep a set time in which the person can be brought back.",
   "citation": [
     {
       "source": "Google — Workspace: delete or remove a user",
       "url": "https://support.google.com/a/answer/33314"
-    },
-    {
-      "source": "Slack — Deactivate a member",
-      "url": "https://slack.com/help/articles/204475027"
     },
     {
       "source": "GitHub — Removing a member",
@@ -21,11 +17,11 @@
   ],
   "check": "deterministic",
   "pass_when": [
-    "A new owner can be picked in the same step.",
-    "Suspending is offered beside deleting."
+    "Work can be moved to someone else before the person is removed.",
+    "A removed person can be brought back for a set time."
   ],
   "fail_when": [
-    "Their scheduled reports stop and nobody knows why."
+    "Their files are deleted, and there was no chance to move them first."
   ],
   "severity": "blocker",
   "container": "navigation_and_wayfinding",
@@ -35,7 +31,7 @@
   "overview": "What they lose, who takes over, how to undo.",
   "apply_when": "Removing members, staff or guests.",
   "not_when": "People leaving a shared file.",
-  "agent_hint": "List what they own, with “Move to…” for each.",
-  "description": "Google deletes what isn't transferred and keeps some for 20 days. Slack keeps messages and files. GitHub cancels invites the person sent.",
+  "agent_hint": "List what they own, with “Move to…” for each. Offer to suspend them instead of deleting.",
+  "description": "Google deletes what isn't transferred, and lets admins restore a person for 20 days. GitHub saves membership data for three months and restores it if the person rejoins.",
   "do_not_claim": "What law says about keeping personal data."
 }

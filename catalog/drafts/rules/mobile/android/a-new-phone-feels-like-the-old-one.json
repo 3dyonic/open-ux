@@ -3,22 +3,22 @@
   "category": "Mobile apps",
   "segment": "Mobile apps",
   "title": "a new phone feels like the old one",
-  "name": "A new phone picks up where the old one stopped — Google",
-  "rule": "After moving to a new phone, people are still signed in, with their settings and data. If something can't move, the app says what and how to get it back.",
+  "name": "A new phone picks up where the old one stopped — Google, Android",
+  "rule": "After moving to a new phone, people are still signed in, with their settings and data.",
   "citation": [
     {
       "source": "Google, Android — What a great user experience looks like",
       "url": "https://developer.android.com/quality/user-experience"
     },
     {
-      "source": "Google, Android — Restore credentials",
-      "url": "https://developer.android.com/identity/sign-in/restore-credentials"
+      "source": "Google, Android — Core app quality",
+      "url": "https://developer.android.com/docs/quality-guidelines/core-app-quality"
     }
   ],
   "check": "deterministic",
   "pass_when": [
-    "Setup isn't shown again.",
-    "Drafts kept only on the old phone are named before the move."
+    "People open the app already signed in.",
+    "Their settings and data are there."
   ],
   "fail_when": [
     "The app opens as if they never used it."
@@ -32,6 +32,6 @@
   "apply_when": "Every app with an account, settings or saved things.",
   "not_when": "Banking apps, which may ask people to sign in again.",
   "agent_hint": "Move a test phone's backup and open the app.",
-  "description": "Android asks apps to keep sign-in, data and settings on a new device, and has a way to sign people in silently.",
-  "do_not_claim": "Android only. We couldn't cite the iPhone's way."
+  "description": "Android asks apps to keep sign-in, data and settings on a new device. Its quality checklist asks apps to restore accounts and sign-in automatically.",
+  "do_not_claim": "Android only."
 }

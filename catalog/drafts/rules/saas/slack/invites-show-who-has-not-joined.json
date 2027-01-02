@@ -3,13 +3,9 @@
   "category": "SaaS",
   "segment": "SaaS",
   "title": "invites show who has not joined",
-  "name": "An invite shows its role, when it ends and who hasn't joined — Slack, GitHub",
-  "rule": "Inviting takes several emails at once and a role. A list shows who hasn't accepted, when the invite ends, and a button to send it again.",
+  "name": "An invite has a role and an end date, and can be sent again — GitHub",
+  "rule": "Let people choose a role when they invite someone. Say how long an invite lasts. List the ones that ran out, with a way to send them again or cancel them.",
   "citation": [
-    {
-      "source": "Slack — Invite new members",
-      "url": "https://slack.com/help/articles/201330256"
-    },
     {
       "source": "GitHub — Inviting people",
       "url": "https://docs.github.com/en/organizations/managing-membership-in-your-organization/inviting-users-to-join-your-organization"
@@ -18,20 +14,20 @@
   "check": "deterministic",
   "pass_when": [
     "Role is chosen before sending.",
-    "Waiting invites can be resent or withdrawn."
+    "Invites that ran out can be sent again or canceled."
   ],
   "fail_when": [
-    "An invite ends and nobody is told."
+    "An invite runs out and there is no way to send it again."
   ],
   "severity": "major",
   "container": "multi_step_flows",
   "card": "set_up_a_workspace",
   "facet": "nothing_is_set_up_yet",
   "leaf": "invite_the_team",
-  "overview": "Role first, then a list of who is waiting.",
+  "overview": "Role first, then a list of invites that ran out.",
   "apply_when": "Adding people to a workspace.",
   "not_when": "Accounts created by a company directory.",
-  "agent_hint": "Show “Sent 3 days ago, ends in 4” beside each name.",
-  "description": "Slack's invites last 30 days and admins can resend them. GitHub's end after seven, and ask for a role.",
+  "agent_hint": "Say how long the invite lasts beside the send button. Let people resend or cancel several at once.",
+  "description": "GitHub asks for a role when inviting, ends invites after 7 days, and lets people retry or cancel those that ran out, one by one or together.",
   "do_not_claim": "How long an invite should last: the two disagree."
 }

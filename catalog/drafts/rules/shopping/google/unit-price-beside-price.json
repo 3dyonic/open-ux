@@ -3,35 +3,32 @@
   "category": "Shopping",
   "segment": "Shopping",
   "title": "unit price beside price",
-  "name": "Goods sold by weight or size show a unit price — Google, Shopify",
-  "rule": "Food, drink, cosmetics and other goods sold by weight, volume or length show the price per unit beside the price, on cards and on the page.",
+  "name": "Goods cut or made to size show a price per unit — UK CMA",
+  "rule": "When the total depends on how much people order, such as fabric by the metre, show the price per unit clearly. Put anything else they need to work out the total next to it, just as easy to see.",
   "citation": [
     {
-      "source": "Google — Merchant Center: unit pricing",
-      "url": "https://support.google.com/merchants/answer/6324455"
-    },
-    {
-      "source": "Shopify — Unit pricing",
-      "url": "https://shopify.dev/docs/storefronts/themes/pricing-payments/unit-pricing"
+      "source": "UK CMA — Price transparency guidance (CMA209)",
+      "url": "https://www.gov.uk/government/publications/price-transparency-cma209/providing-clear-and-accurate-information-about-prices-summary"
     }
   ],
   "check": "deterministic",
   "pass_when": [
-    "The price per kilo, liter or meter sits beside the price.",
-    "Similar products use the same unit."
+    "The price per unit is shown clearly.",
+    "Any other charge needed for the total is next to it."
   ],
   "fail_when": [
-    "Two pack sizes can only be compared by doing the math."
+    "“Price on request”, with no price per metre.",
+    "The price per unit is in small print."
   ],
   "severity": "minor",
   "container": "layout_and_data_display",
   "card": "trust_the_price",
   "facet": "price_is_hard_to_judge",
   "leaf": "show_the_unit_price",
-  "overview": "Price per unit, next to the price.",
-  "apply_when": "Selling food, perfume, flooring, office supplies or anything in several pack sizes.",
-  "not_when": "One-off items, such as a chair.",
-  "agent_hint": "Add “$4.20 / kg” under the price, with one unit per category.",
-  "description": "Google says the unit price lets people see the exact cost per unit, and that the EU, UK, Australia and New Zealand require it for some goods. Shopify supports unit prices for each product option.",
+  "overview": "A clear price per unit when size sets the total.",
+  "apply_when": "Goods sold by length, area or amount, or made to measure.",
+  "not_when": "Goods with one fixed price, such as a chair.",
+  "agent_hint": "Write “£25 per metre” as the main price, with delivery on the next line.",
+  "description": "The UK CMA's example is made-to-measure curtains: the total can't be worked out yet, so the ad shows £25 per metre clearly, with delivery right below.",
   "do_not_claim": "Which goods need it: that is set by each country. That this is legal advice, or that it applies outside the regions named in the sources."
 }

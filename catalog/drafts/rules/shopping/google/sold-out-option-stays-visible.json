@@ -3,44 +3,34 @@
   "category": "Shopping",
   "segment": "Shopping",
   "title": "sold out option stays visible",
-  "name": "A sold-out option stays visible and says so — Google Merchant Center, Google, IBM Carbon, GOV.UK Design System",
-  "rule": "A sold-out size or color stays in the picker, cannot be chosen, and is labelled sold out in words.",
+  "name": "An option that is unavailable stays visible and says why — USWDS",
+  "rule": "If an option exists but can’t be had right now, such as an appointment date, you can show it turned off instead of hiding it. When you do, say why it can’t be chosen.",
   "citation": [
     {
-      "source": "Google Merchant Center — Availability",
-      "url": "https://support.google.com/merchants/answer/6324448"
+      "source": "USWDS — Form templates; Text input",
+      "url": "https://designsystem.digital.gov/templates/form-templates/"
     },
     {
-      "source": "Google — Mobile Principles of Retail Apps and Sites (2016)",
-      "url": "https://www.thinkwithgoogle.com/_qs/documents/98/mobile-retail-apps-and-sites-designing-better-experience-for-shoppers.pdf"
-    },
-    {
-      "source": "IBM Carbon — Disabled states",
-      "url": "https://carbondesignsystem.com/patterns/disabled-states/"
-    },
-    {
-      "source": "GOV.UK Design System — Button, disabled buttons",
-      "url": "https://design-system.service.gov.uk/components/button/"
+      "source": "USWDS — Button",
+      "url": "https://designsystem.digital.gov/components/button/"
     }
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "Every sold-out option is still listed.",
-    "Each one says it is sold out in text, and assistive technology can reach it."
+    "Each option that is turned off says why it can’t be chosen."
   ],
   "fail_when": [
-    "A sold-out option disappears from the picker.",
-    "Gray styling is the only sign that an option is sold out."
+    "An option is grey, with no reason given."
   ],
   "severity": "major",
   "container": "layout_and_data_display",
   "card": "judge_a_product",
   "facet": "choice_is_gone_without_a_word",
   "leaf": "show_what_is_sold_out",
-  "overview": "Sold-out options stay in view, turned off and named.",
-  "apply_when": "Designing a size, color or other variant picker with stock.",
+  "overview": "Unavailable options stay in view, with a reason.",
+  "apply_when": "Pickers for dates, sizes or other options that can run out.",
   "not_when": "A whole product that is gone for good, or an option that never existed.",
-  "agent_hint": "Keep the option, turn it off with aria-disabled, and write \"Sold out\" in its label.",
-  "description": "Google lets shops turn off single options in the picker to show they are unavailable. Google's study of shop apps and sites found people get frustrated when they can't tell whether a size is out of stock or never existed. Carbon notes that a hidden option is one the person does not know exists. GOV.UK warns that a disabled look has poor contrast and confuses some people, so the words carry the message.",
+  "agent_hint": "Keep the option in the picker, turn it off and add a word such as “Sold out”.",
+  "description": "USWDS says a disabled state can show that an option exists but is unavailable, such as an appointment date. It also says to explain why something is unavailable.",
   "do_not_claim": "That any of these measured sales, or that they say which alternative to offer."
 }

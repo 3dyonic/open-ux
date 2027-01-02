@@ -3,15 +3,15 @@
   "category": "Mobile apps",
   "segment": "Mobile apps",
   "title": "the keyboard fits the field",
-  "name": "The keyboard fits the field, and the phone fills in the rest — Google",
-  "rule": "Each field brings up the right keyboard: numbers, email, phone. Names, addresses, cards and codes can be filled in by the phone.",
+  "name": "The keyboard fits the field, and the phone fills in the rest — Google, Android, web.dev",
+  "rule": "Each field brings up the right keyboard: numbers, email, phone. Names, addresses and cards can be filled in automatically from saved details.",
   "citation": [
     {
       "source": "Google, Android — Specify the input method",
       "url": "https://developer.android.com/develop/ui/views/touch-and-input/keyboard-input/style"
     },
     {
-      "source": "Google, web.dev — Payment and address forms",
+      "source": "web.dev — Payment and address form best practices",
       "url": "https://web.dev/articles/payment-and-address-form-best-practices"
     },
     {
@@ -36,6 +36,6 @@
   "apply_when": "Any form on a phone.",
   "not_when": "Long writing.",
   "agent_hint": "Set the input type and the autofill name on every field.",
-  "description": "Android lets each field name its keyboard. Google's web guide says the same and lists autofill values.",
+  "description": "Android says each text field must name its input type so the right keyboard shows. Google's web guide gives the types for email and phone. Android's autofill saves people from typing things again and cuts mistakes.",
   "do_not_claim": "How much time it saves."
 }

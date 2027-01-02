@@ -3,39 +3,30 @@
   "category": "Marketing sites",
   "segment": "Marketing sites",
   "title": "one goal per campaign page",
-  "name": "A campaign page has one goal — HubSpot, Shopify, Wix",
-  "rule": "A page made for one campaign asks for one thing, and repeats it. A homepage can offer several ways on, with one clearly first.",
+  "name": "A page has one main button — GOV.UK Design System",
+  "rule": "Give a page one main call to action. More than one weakens them all and makes it harder to know what to do next.",
   "citation": [
     {
-      "source": "HubSpot — Landing page best practices",
-      "url": "https://blog.hubspot.com/marketing/landing-page-best-practices"
-    },
-    {
-      "source": "Shopify — Landing pages",
-      "url": "https://www.shopify.com/blog/landing-page"
-    },
-    {
-      "source": "Wix — Landing page best practices",
-      "url": "https://www.wix.com/blog/landing-page-best-practices"
+      "source": "GOV.UK Design System — Button, disabled buttons",
+      "url": "https://design-system.service.gov.uk/components/button/"
     }
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "You can name the one goal.",
-    "Any second button looks quieter."
+    "One button on the page clearly stands out as the main one."
   ],
   "fail_when": [
-    "Download, subscribe, book and follow, all on one screen."
+    "Download, subscribe, book and follow all look equally important."
   ],
   "severity": "major",
   "container": "actions_and_decisions",
   "card": "take_the_next_step",
   "facet": "too_many_ways_to_go",
   "leaf": "keep_one_goal",
-  "overview": "One ask on a campaign page. One clear first on a homepage.",
-  "apply_when": "Campaign pages and homepages.",
+  "overview": "One main ask per page.",
+  "apply_when": "Campaign pages and other pages that ask people to act.",
   "not_when": "Nothing.",
-  "agent_hint": "Cover all buttons but one. Does the page still work?",
-  "description": "HubSpot, Shopify, Wix and Mailchimp all say one goal. Shopify adds that a homepage is different.",
-  "do_not_claim": "Mailchimp puts a number on it, with no study we could check. We leave the number out."
+  "agent_hint": "Pick the main action, give it the main button style, and tone down or remove the rest.",
+  "description": "GOV.UK says more than one main call to action reduces their impact and makes it harder for people to know what to do next.",
+  "do_not_claim": "Anything the copied text does not say."
 }

@@ -1,0 +1,346 @@
+{
+ "every_job": [
+  {
+   "question": "Where do I look first?",
+   "rationale": "visual_hierarchy"
+  },
+  {
+   "question": "What belongs to what?",
+   "rationale": "gestalt_grouping"
+  },
+  {
+   "question": "Can I read this without effort?",
+   "rationale": "text_legibility"
+  },
+  {
+   "question": "What can I press?",
+   "rationale": "affordance"
+  }
+ ],
+ "jobs": [
+  {
+   "card": "find_a_product",
+   "came_with": "Do they have what I’m looking for?",
+   "then_asks": [
+    "Which of these are worth opening?",
+    "I picked a filter. What happened to the rest?",
+    "Nothing came up. Now what?"
+   ]
+  },
+  {
+   "card": "judge_a_product",
+   "came_with": "Is this the right one for me?",
+   "then_asks": [
+    "Will my size fit?",
+    "What does it really look like?",
+    "When can I have it?"
+   ]
+  },
+  {
+   "card": "trust_the_price",
+   "came_with": "What will I really pay?",
+   "then_asks": [
+    "Is this a real discount?",
+    "Who am I buying from?",
+    "Do I have to decide now?"
+   ]
+  },
+  {
+   "card": "pay_for_an_order",
+   "came_with": "Will I get it on time, and what does it cost in total?",
+   "then_asks": [
+    "Do I have to make an account?",
+    "My card was refused. Did I pay or not?",
+    "I made a mistake. Can I still change it?"
+   ]
+  },
+  {
+   "card": "follow_or_return_an_order",
+   "came_with": "Where is my order?",
+   "then_asks": [
+    "It’s late. What now?",
+    "How do I send this back, and what does it cost me?",
+    "When do I get my money?"
+   ]
+  },
+  {
+   "card": "set_up_a_workspace",
+   "came_with": "How do I get something useful out of this today?",
+   "then_asks": [
+    "Do I have to do all of this now?",
+    "Can I bring in what I already have?",
+    "What does it look like when it’s working?"
+   ]
+  },
+  {
+   "card": "find_my_work",
+   "came_with": "What needs me now?",
+   "then_asks": [
+    "What changed since I was last here?",
+    "Where is the one I’m looking for?",
+    "Can this wait?"
+   ]
+  },
+  {
+   "card": "work_on_a_record",
+   "came_with": "Did it save?",
+   "then_asks": [
+    "What exactly will this change, and for how many?",
+    "Who else will notice?",
+    "That was wrong. Can I undo it?"
+   ]
+  },
+  {
+   "card": "see_how_things_stand",
+   "came_with": "Are we doing well or not?",
+   "then_asks": [
+    "Compared to what?",
+    "Can I trust this number?",
+    "What should I do about it?"
+   ]
+  },
+  {
+   "card": "run_the_account",
+   "came_with": "Who can do what in here?",
+   "then_asks": [
+    "Who will this change affect?",
+    "What will it cost, and when?",
+    "Could I lock someone out?"
+   ]
+  },
+  {
+   "card": "start_using_an_app",
+   "came_with": "What does this do for me?",
+   "then_asks": [
+    "Can I try it before I sign up?",
+    "What do I do first?",
+    "Why are you asking me this?"
+   ]
+  },
+  {
+   "card": "allow_access_and_alerts",
+   "came_with": "Why do you need this?",
+   "then_asks": [
+    "What happens if I say no?",
+    "Can I change my mind later?",
+    "Will you bother me?"
+   ]
+  },
+  {
+   "card": "get_around_on_a_phone",
+   "came_with": "Where am I?",
+   "then_asks": [
+    "How do I go back?",
+    "Where do I find the other thing?",
+    "Can I reach that with my thumb?"
+   ]
+  },
+  {
+   "card": "tap_and_type",
+   "came_with": "Did it take my tap?",
+   "then_asks": [
+    "Do I really have to type all this?",
+    "What is wrong with what I typed?",
+    "I hit the wrong thing. Can I get back?"
+   ]
+  },
+  {
+   "card": "fit_the_phone",
+   "came_with": "Can I read this with my text size?",
+   "then_asks": [
+    "Can I use this with one hand?",
+    "Why is part of it cut off?",
+    "Does it still work when I turn my phone?"
+   ]
+  },
+  {
+   "card": "pay_in_the_app",
+   "came_with": "What do I pay today, and what later?",
+   "then_asks": [
+    "Can I go on without paying?",
+    "How do I stop it?",
+    "I already paid. Why is it asking again?"
+   ]
+  },
+  {
+   "card": "see_it_without_opening",
+   "came_with": "What’s the latest?",
+   "then_asks": [
+    "How old is this?",
+    "Can other people see it?",
+    "What happens if I tap it?"
+   ]
+  },
+  {
+   "card": "stop_and_come_back",
+   "came_with": "Is what I did still there?",
+   "then_asks": [
+    "Did it send?",
+    "Where was I?",
+    "I have no signal. What can I still do?"
+   ]
+  },
+  {
+   "card": "put_ai_where_it_helps",
+   "came_with": "What can it do for me here?",
+   "then_asks": [
+    "Is this from AI?",
+    "How do I make it go away?",
+    "Is it quicker than doing it myself?"
+   ]
+  },
+  {
+   "card": "ask_for_something",
+   "came_with": "What can I ask?",
+   "then_asks": [
+    "Did it understand me?",
+    "Why is the answer not what I meant?",
+    "How do I ask better without starting over?"
+   ]
+  },
+  {
+   "card": "let_it_work",
+   "came_with": "What is it doing now?",
+   "then_asks": [
+    "How long will this take?",
+    "That’s the wrong way. How do I stop it?",
+    "What has it changed so far?"
+   ]
+  },
+  {
+   "card": "trust_the_answer",
+   "came_with": "Is this right?",
+   "then_asks": [
+    "Where did it get this?",
+    "Which part should I check?",
+    "What does it not know?"
+   ]
+  },
+  {
+   "card": "fix_what_it_did",
+   "came_with": "What did it change?",
+   "then_asks": [
+    "Can I get back what I had?",
+    "Can it redo just this bit?",
+    "Who can help me if it can’t?"
+   ]
+  },
+  {
+   "card": "decide_what_it_may_do",
+   "came_with": "What exactly will it do if I say yes?",
+   "then_asks": [
+    "Can this be undone?",
+    "Do I have to say yes every time?",
+    "How do I take this permission back?"
+   ]
+  },
+  {
+   "card": "leave_it_running",
+   "came_with": "Did it run, and did it work?",
+   "then_asks": [
+    "What did it do while I was away?",
+    "When does it run next?",
+    "How do I pause it?"
+   ]
+  },
+  {
+   "card": "control_what_it_keeps",
+   "came_with": "What does it know about me?",
+   "then_asks": [
+    "Who can see this?",
+    "How do I make it forget?",
+    "How much do I have left?"
+   ]
+  },
+  {
+   "card": "arrive_on_the_page",
+   "came_with": "Is this what I clicked on?",
+   "then_asks": [
+    "What is this?",
+    "Is there something in my way?",
+    "Where do I go from here?"
+   ]
+  },
+  {
+   "card": "understand_the_offer",
+   "came_with": "What is it?",
+   "then_asks": [
+    "Is it for someone like me?",
+    "What do I get that I don’t have now?",
+    "How does it work?"
+   ]
+  },
+  {
+   "card": "recognise_the_brand",
+   "came_with": "Who is this?",
+   "then_asks": [
+    "Is this the same company as in the ad?",
+    "Do I like how they talk to me?",
+    "How are they different from the others?"
+   ]
+  },
+  {
+   "card": "remember_the_experience",
+   "came_with": "What is this about?",
+   "then_asks": [
+    "Do I have to wait for this?",
+    "Can I make it stop moving?",
+    "What will I remember tomorrow?"
+   ]
+  },
+  {
+   "card": "believe_the_claims",
+   "came_with": "Who says so?",
+   "then_asks": [
+    "How do they know?",
+    "Did it work for someone like me?",
+    "What are they not telling me?"
+   ]
+  },
+  {
+   "card": "compare_plans_and_prices",
+   "came_with": "Which one is for me?",
+   "then_asks": [
+    "What will it really cost me each month?",
+    "What do I miss if I take the cheaper one?",
+    "What happens when the trial ends?"
+   ]
+  },
+  {
+   "card": "take_the_next_step",
+   "came_with": "What happens when I press this?",
+   "then_asks": [
+    "How long will it take?",
+    "Why do you need my phone number?",
+    "Did it arrive, and when will you answer?"
+   ]
+  },
+  {
+   "card": "say_yes_or_no",
+   "came_with": "What am I agreeing to?",
+   "then_asks": [
+    "Where is no?",
+    "What do I lose if I say no?",
+    "Can I change this later?"
+   ]
+  },
+  {
+   "card": "set_type_and_color",
+   "came_with": "Can I read this?",
+   "then_asks": [
+    "Can I read it outside, in the sun?",
+    "What does this color mean?",
+    "Where does this line go on?"
+   ]
+  },
+  {
+   "card": "keep_only_what_helps",
+   "came_with": "Do I need this?",
+   "then_asks": [
+    "Haven’t I read this already?",
+    "Where is the thing I came for?",
+    "Is this true?"
+   ]
+  }
+ ]
+}

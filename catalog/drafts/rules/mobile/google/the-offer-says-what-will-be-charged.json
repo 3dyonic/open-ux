@@ -3,36 +3,39 @@
   "category": "Mobile apps",
   "segment": "Mobile apps",
   "title": "the offer says what will be charged",
-  "name": "The offer says exactly what will be charged — Google Play, US law",
-  "rule": "Before the last tap, show the price people will be charged, how often, when it renews, and what happens when a trial ends. The real charge is the biggest number.",
+  "name": "The offer says what will be charged before the last tap — US Congress, European Union, UK CMA",
+  "rule": "Before people give their card details, state all the terms. Next to the pay button, show the total price, the shortest time they are bound, and how to end it. For a fixed term, show the full cost or the number of months.",
   "citation": [
     {
-      "source": "Google Play — Subscriptions",
-      "url": "https://support.google.com/googleplay/android-developer/answer/9900533"
+      "source": "US Congress — Online subscriptions law, 15 U.S.C. 8403",
+      "url": "https://www.law.cornell.edu/uscode/text/15/8403"
     },
     {
-      "source": "US law — Online subscriptions (15 USC 8403)",
-      "url": "https://www.law.cornell.edu/uscode/text/15/8403"
+      "source": "European Union — E-commerce and distance selling",
+      "url": "https://europa.eu/youreurope/business/selling-in-eu/selling-goods-services/ecommerce-distance-selling/index_en.htm"
+    },
+    {
+      "source": "UK CMA — Price transparency guidance (CMA209)",
+      "url": "https://www.gov.uk/government/publications/price-transparency-cma209/providing-clear-and-accurate-information-about-prices-summary"
     }
   ],
   "check": "deterministic",
   "pass_when": [
-    "A yearly plan shows the yearly price largest.",
-    "The trial's end and first charge are next to the button."
+    "The total, the shortest term and how to end it are next to the pay button.",
+    "A 12-month plan shows the full cost, or the monthly price with the number of months."
   ],
   "fail_when": [
-    "“Only $3 a month”, with $36 today in small print.",
-    "A plan named “Free trial”."
+    "“Only $3 a month”, and the 12-month term is in small print."
   ],
   "severity": "blocker",
   "container": "actions_and_decisions",
   "card": "pay_in_the_app",
   "facet": "the_offer_is_not_clear",
   "leaf": "say_what_will_be_charged",
-  "overview": "The real charge, biggest, before the tap.",
-  "apply_when": "Offers, trials and plan screens in an app.",
+  "overview": "Total, term and way out, before the tap.",
+  "apply_when": "Subscriptions, trials and plan screens.",
   "not_when": "One-time purchases: show the price and what it buys.",
-  "agent_hint": "Write one sentence: today you pay X, then X every Y until you cancel.",
-  "description": "Google Play refuses apps whose offer hides the full charge or renewal. US law asks for clear terms before taking billing details.",
-  "do_not_claim": "Store rules change, so check the current text. Apple's store has its own rules, which we don't cite."
+  "agent_hint": "Write one sentence next to the button: you pay X each month for Y months, and can end it by Z.",
+  "description": "US law asks for clear terms before taking billing details, and consent before charging. EU rules want the total price, the shortest term and how to end the contract near the pay button. The UK CMA says a fixed term must show the full cost, or the monthly price with the number of months.",
+  "do_not_claim": "Store rules change, so check the current text."
 }

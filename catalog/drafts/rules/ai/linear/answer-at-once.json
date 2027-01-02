@@ -3,26 +3,25 @@
   "category": "AI products",
   "segment": "AI products",
   "title": "answer at once",
-  "name": "It shows it heard you straight away — Linear, AWS Cloudscape",
-  "rule": "As soon as a request is sent, something says it arrived and work has started. That sign stays until the first words or result appear.",
+  "name": "It shows that it's working on a request — GitHub Primer, Google Cloud",
+  "rule": "When an answer takes more than a second, show that the AI is working on it, such as with moving dots. Replace that sign with the answer, or with an error.",
   "citation": [
     {
-      "source": "Linear — Agent interaction guidelines",
-      "url": "https://linear.app/developers/aig"
+      "source": "GitHub Primer — Loading",
+      "url": "https://primer.style/product/ui-patterns/loading/"
     },
     {
-      "source": "AWS Cloudscape — Loading states",
-      "url": "https://cloudscape.design/patterns/genai/genai-loading-states/"
+      "source": "Google Cloud — Conversational search: user experience guide",
+      "url": "https://docs.cloud.google.com/retail/conversational_search_backup/conversational-commerce-ux-guide"
     }
   ],
   "check": "deterministic",
   "pass_when": [
-    "A sign of life shows at once.",
-    "It stays until something else replaces it."
+    "A sign such as moving dots shows while the answer is on its way.",
+    "It is replaced by the answer or an error."
   ],
   "fail_when": [
-    "The message sits there and nothing moves.",
-    "The spinner stops before the answer starts."
+    "The message sits there and nothing moves."
   ],
   "severity": "major",
   "container": "feedback_and_status",
@@ -30,9 +29,9 @@
   "facet": "it_works_in_silence",
   "leaf": "show_it_has_started",
   "overview": "Silence reads as broken.",
-  "apply_when": "Every request.",
+  "apply_when": "Every request that takes more than a second.",
   "not_when": "Answers that arrive in under a second: a flash of loading is worse than none.",
-  "agent_hint": "Keep the sign until the first word.",
-  "description": "Linear asks for instant, quiet feedback. Cloudscape says hiding the sign early makes people think it failed.",
+  "agent_hint": "Show moving dots, then swap them for the answer or the error.",
+  "description": "GitHub Primer says that without a sign of loading, people may think it failed, and to replace the sign with content or an error. It shows nothing for waits under a second. Google Cloud says a typing animation reassures people that the system is working.",
   "do_not_claim": "No source sets a limit in seconds for the first sign."
 }

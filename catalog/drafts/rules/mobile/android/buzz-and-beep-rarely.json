@@ -3,22 +3,18 @@
   "category": "Mobile apps",
   "segment": "Mobile apps",
   "title": "buzz and beep rarely",
-  "name": "Buzzing and sound are rare, and can be turned off — Google, Samsung One UI",
-  "rule": "Use a short buzz or sound for moments that matter, such as a payment going through or an error. Always show it on the screen as well. Scrolling and typing stay quiet unless the phone says otherwise.",
+  "name": "Buzzes are few, and stronger only when it matters — Google, Android",
+  "rule": "Keep buzzes few. Important events, such as sending a form, can buzz more strongly; for frequent ones, such as scrolling, keep it very subtle.",
   "citation": [
     {
       "source": "Google, Android — Haptics principles",
       "url": "https://developer.android.com/develop/ui/views/haptics/haptics-principles"
-    },
-    {
-      "source": "Samsung One UI — Sound",
-      "url": "https://developer.samsung.com/one-ui/sound-and-haptic/sound.html"
     }
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "Everything works on silent.",
-    "The phone's own sound settings win."
+    "Scrolling gives a very light buzz, or none.",
+    "Important events feel stronger than everyday ones."
   ],
   "fail_when": [
     "Every tap buzzes."
@@ -28,10 +24,10 @@
   "card": "fit_the_phone",
   "facet": "it_ignores_how_the_phone_is_set",
   "leaf": "use_sound_and_vibration_sparingly",
-  "overview": "Rare, short, and never the only sign.",
-  "apply_when": "Payments, errors, timers and games.",
+  "overview": "Few, and light for everyday actions.",
+  "apply_when": "Apps that use vibration for taps, scrolling or sending.",
   "not_when": "Alarms and calls.",
   "agent_hint": "Use the app for ten minutes and count the buzzes.",
-  "description": "Android says less is more, because people turn it all off. Samsung says to use sound only when needed.",
+  "description": "Android says less is more, because too much buzzing makes people turn it all off. Frequent events should be very subtle, and important ones stronger.",
   "do_not_claim": "None."
 }

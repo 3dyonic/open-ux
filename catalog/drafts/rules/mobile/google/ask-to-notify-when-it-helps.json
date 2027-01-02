@@ -3,8 +3,8 @@
   "category": "Mobile apps",
   "segment": "Mobile apps",
   "title": "ask to notify when it helps",
-  "name": "Ask to send notifications when the benefit is clear — Google",
-  "rule": "Ask after someone does something worth hearing about, such as placing an order. Say what will be sent.",
+  "name": "Ask to send notifications when the benefit is clear — Google, web.dev, Google, Android",
+  "rule": "Ask for permission to notify at a moment when the benefit is clear, such as right after an order. Say what will be sent and why it helps.",
   "citation": [
     {
       "source": "Google, web.dev — Push permission UX",
@@ -17,7 +17,7 @@
   ],
   "check": "deterministic",
   "pass_when": [
-    "The request follows an action.",
+    "The request comes when its benefit is clear.",
     "It names what will be sent."
   ],
   "fail_when": [
@@ -32,6 +32,6 @@
   "apply_when": "Any app that notifies.",
   "not_when": "Apps whose point is the alert, such as an alarm.",
   "agent_hint": "After an order: “Tell you when it ships?”",
-  "description": "Google's web guide suggests asking when the benefit is obvious, such as after a purchase. Android suggests waiting until people know the app.",
+  "description": "Google’s web guide says to ask when the benefit is obvious, such as after a purchase. Android says to ask in context, so it’s clear what the notifications are for.",
   "do_not_claim": "How many people will say yes."
 }

@@ -3,8 +3,8 @@
   "category": "Mobile apps",
   "segment": "Mobile apps",
   "title": "an intro can be skipped",
-  "name": "An intro is short, and can be skipped at any point — Google, Microsoft Fluent",
-  "rule": "If there is an intro, “Skip” and “Log in” show on every screen of it. It has three screens at most, shows once, and can be found again later.",
+  "name": "An intro is short, and can be skipped at any point — Google, Android, Google, Material Design",
+  "rule": "If there is an intro, keep a clear way to skip it or log in on screen the whole time. Show three benefits at most, and only to people who are new.",
   "citation": [
     {
       "source": "Google, Android — Authentication and onboarding",
@@ -13,30 +13,27 @@
     {
       "source": "Google, Material Design — Onboarding (version 1, no longer updated)",
       "url": "https://m1.material.io/growth-communications/onboarding.html"
-    },
-    {
-      "source": "Microsoft Fluent — Onboarding",
-      "url": "https://fluent2.microsoft.design/onboarding"
     }
   ],
   "check": "deterministic",
   "pass_when": [
-    "Skip is on the first screen and stays.",
+    "A way to skip or log in is on every screen of the intro.",
+    "It shows three benefits at most.",
     "People who come back never see it."
   ],
   "fail_when": [
     "Five slides with only “Next”.",
-    "The intro returns after an update."
+    "People who come back see the intro again."
   ],
   "severity": "blocker",
   "container": "multi_step_flows",
   "card": "start_using_an_app",
   "facet": "the_first_visit_asks_too_much",
   "leaf": "let_people_skip_the_intro",
-  "overview": "Three at most, always a way out, shown once.",
+  "overview": "Three at most, always a way out, only for new people.",
   "apply_when": "Apps that open with a walkthrough.",
   "not_when": "Steps required by law or for safety.",
-  "agent_hint": "Put it under Help for anyone who wants it later.",
-  "description": "Android asks for a clear way to skip or log in at all times. Material's older guide stops at three benefits and hides the intro from people who come back. Fluent says to let people leave and return to it.",
+  "agent_hint": "Check every intro screen for “Skip” and “Log in”.",
+  "description": "Android asks for a clear way to skip or log in at all times. Material's older guide stops at three benefits and hides the intro from people who come back.",
   "do_not_claim": "That an intro helps. The guides ask first if you need one."
 }

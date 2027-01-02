@@ -3,31 +3,35 @@
   "category": "Shopping",
   "segment": "Shopping",
   "title": "pay in parts shows the terms",
-  "name": "Paying in parts shows the amount and the terms — Shopify",
-  "rule": "Show pay-in-parts beside the full price, never in its place, with the size of each payment and a link to all terms.",
+  "name": "Monthly payments show what they add up to — UK CMA, European Union",
+  "rule": "When people pay monthly over a fixed time, show the price of the whole contract, or the monthly price with the number of months. Include taxes and extra charges.",
   "citation": [
     {
-      "source": "Shopify — Shop Pay Installments",
-      "url": "https://shopify.dev/docs/storefronts/themes/pricing-payments/installments"
+      "source": "UK CMA — Price transparency guidance (CMA209)",
+      "url": "https://www.gov.uk/government/publications/price-transparency-cma209/providing-clear-and-accurate-information-about-prices-summary"
+    },
+    {
+      "source": "European Union — Pricing and payments",
+      "url": "https://europa.eu/youreurope/citizens/consumers/shopping/pricing-payments/index_en.htm"
     }
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "The full price is as visible as the part payment.",
-    "Amount, number of payments and any interest are one click away."
+    "The whole price shows, or the monthly price with the number of months.",
+    "Taxes and extra charges are included."
   ],
   "fail_when": [
-    "“$12” in large type and “x 12” in small."
+    "“£70 a month”, with no word on how many months."
   ],
   "severity": "major",
   "container": "multi_step_flows",
   "card": "pay_for_an_order",
   "facet": "subscription_is_a_trap",
   "leaf": "explain_paying_in_parts",
-  "overview": "Full price first, then the parts, then the terms.",
-  "apply_when": "Offering installments or pay later.",
-  "not_when": "Subscriptions: they have their own rule.",
-  "agent_hint": "Write “$120, or 4 payments of $30” with a link to the terms.",
-  "description": "Shopify's banner sits near the product price and under the cart total, and opens the amounts and required disclosures.",
+  "overview": "The whole price, or how many months.",
+  "apply_when": "Offering anything paid for monthly over a fixed time.",
+  "not_when": "Rolling plans people can cancel at any time.",
+  "agent_hint": "Write it out: “£70 a month for 12 months”, with the total beside it.",
+  "description": "The UK CMA asks for the whole contract price, or the monthly price with the number of months. The EU says people must be clearly told the total price, with taxes and extra charges.",
   "do_not_claim": "That paying in parts is good for buyers, or which disclosures your country requires. That this is legal advice, or that it applies outside the regions named in the sources."
 }

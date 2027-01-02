@@ -3,25 +3,24 @@
   "category": "Mobile apps",
   "segment": "Mobile apps",
   "title": "a slip can be undone",
-  "name": "A slip can be undone on the spot — Google, Samsung One UI",
-  "rule": "After deleting, sending to the archive or moving, a short line at the bottom says what happened and offers Undo.",
+  "name": "A slip can be undone on the spot — Google, Android, Ant Design",
+  "rule": "After people delete something, show a short message that confirms it and offers Undo.",
   "citation": [
     {
       "source": "Google, Android — Snackbar",
       "url": "https://developer.android.com/develop/ui/compose/components/snackbar"
     },
     {
-      "source": "Samsung One UI — Toasts and snack bars",
-      "url": "https://developer.samsung.com/one-ui/comp/toast.html"
+      "source": "Ant Design — Stay on the Page",
+      "url": "https://ant.design/docs/spec/stay"
     }
   ],
   "check": "deterministic",
   "pass_when": [
-    "Undo is there for a few seconds at least.",
-    "Things deleted can also be found later."
+    "The message confirms the delete and has an Undo button."
   ],
   "fail_when": [
-    "“Are you sure?” before every small action."
+    "Something is deleted with no message and no way back."
   ],
   "severity": "major",
   "container": "feedback_and_status",
@@ -29,9 +28,9 @@
   "facet": "people_get_interrupted",
   "leaf": "undo_a_slip",
   "overview": "Do it, say it, offer Undo.",
-  "apply_when": "Small actions that can be taken back.",
+  "apply_when": "Deleting things that can be brought back.",
   "not_when": "Payments and anything that can't be undone: ask first.",
   "agent_hint": "Delete something by accident, on purpose.",
-  "description": "Android and Samsung both use a short line with a button for this.",
+  "description": "Android shows a short message at the bottom after an email or message is deleted, with Undo. Ant Design prefers a message with an undo button to a box that asks people to confirm.",
   "do_not_claim": "How long it stays is not settled: people who read slowly need more time."
 }

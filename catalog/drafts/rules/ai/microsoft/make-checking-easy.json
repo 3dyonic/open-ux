@@ -3,39 +3,36 @@
   "category": "AI products",
   "segment": "AI products",
   "title": "make checking easy",
-  "name": "Checking an answer is quicker than redoing it — Microsoft, GitLab Pajamas, GitHub",
-  "rule": "The parts worth checking, such as numbers, names and dates, can be compared with their source side by side. The higher the stakes, the more the page asks for a look.",
+  "name": "Answers are easy to check — Microsoft, GitLab Pajamas",
+  "rule": "Show the sources behind an AI answer. Before a high-risk action, such as deleting files, show what it will do and let people review it.",
   "citation": [
     {
-      "source": "Microsoft — Overreliance on AI",
-      "url": "https://learn.microsoft.com/en-us/ai/playbook/technology-guidance/overreliance-on-ai/overreliance-on-ai"
+      "source": "Microsoft — Windows: responsible AI",
+      "url": "https://learn.microsoft.com/en-us/windows/ai/rai"
     },
     {
       "source": "GitLab Pajamas — AI-human interaction",
       "url": "https://design.gitlab.com/patterns/ai-human-interaction"
-    },
-    {
-      "source": "GitHub — Review output from Copilot",
-      "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/review-copilot-output"
     }
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "The original can be seen beside the answer.",
-    "High-stakes results ask for a check before use."
+    "The answer names its sources.",
+    "A high-risk action shows a review step first."
   ],
   "fail_when": [
-    "Checking means starting again by hand."
+    "An answer gives no sources.",
+    "A high-risk action runs with no review."
   ],
   "severity": "major",
   "container": "layout_and_data_display",
   "card": "trust_the_answer",
   "facet": "it_sounds_right_but_is_not",
   "leaf": "make_checking_easy",
-  "overview": "If checking is hard, people won't.",
+  "overview": "Show sources, and review risky actions first.",
   "apply_when": "Summaries, extracted data and anything acted on.",
   "not_when": "Low-stakes suggestions.",
-  "agent_hint": "Put the source beside the value.",
-  "description": "Microsoft says people accept wrong answers mostly because mistakes are hard to spot, and asks for easy checking. GitLab asks for a nudge to verify near the content. GitHub asks for a thorough review of AI work.",
-  "do_not_claim": "The side-by-side view is our suggestion."
+  "agent_hint": "Put the source with the answer, and a review step before risky actions.",
+  "description": "Microsoft lists citing sources as a way to be open about an AI feature, and asks to show serious actions before they run. GitLab asks for a review step before high-risk actions.",
+  "do_not_claim": "Anything the copied text does not say."
 }

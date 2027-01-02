@@ -3,12 +3,16 @@
   "category": "Color",
   "segment": "Color",
   "title": "text contrast 4 5 to 1",
-  "name": "Text contrast 4.5:1 — WCAG",
+  "name": "Text contrast 4.5:1 — WCAG 2.2, W3C",
   "rule": "Text has a contrast ratio of at least 4.5:1, or 3:1 for large text.",
   "citation": [
     {
       "source": "WCAG 2.2 — 1.4.3 Contrast (Minimum) (AA)",
       "url": "https://www.w3.org/TR/WCAG22/#contrast-minimum"
+    },
+    {
+      "source": "W3C — Contrast",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"
     }
   ],
   "check": "deterministic",
@@ -23,9 +27,9 @@
   "card": "set_type_and_color",
   "facet": "text_or_controls_fade",
   "leaf": "keep_enough_contrast",
-  "overview": "Text stands out from its background by at least 4.5:1, or 3:1 when large.",
+  "overview": "At least 4.5:1, or 3:1 for large text.",
   "apply_when": "Choosing text and background colors.",
   "not_when": "Logos, decoration and text in inactive controls, which are exempt.",
   "agent_hint": "Measure every text and background pair, including text on brand colors.",
-  "description": "WCAG asks for at least 4.5:1 between text and its background, and 3:1 for large text. Logos, pure decoration and inactive controls are exempt."
+  "description": "WCAG asks for at least 4.5:1 between text and its background, and 3:1 for large text. W3C explains that larger, thicker text is easier to read at lower contrast. Logos, decoration and inactive controls are exempt."
 }

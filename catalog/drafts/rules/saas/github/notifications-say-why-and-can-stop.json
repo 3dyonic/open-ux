@@ -3,8 +3,8 @@
   "category": "SaaS",
   "segment": "SaaS",
   "title": "notifications say why and can stop",
-  "name": "A notification says why you got it, and how to stop — GitHub, IBM Carbon, Slack",
-  "rule": "Notify people about what is assigned to them, mentions them or waits for them. Each one says why it came and has a way to stop it. Let people choose where and when.",
+  "name": "A notification says why you got it, and how to stop — GitHub, IBM Carbon, GitLab Pajamas",
+  "rule": "Send notifications only where necessary. Each one says why it came and can be stopped. Let people choose how and when they hear from you.",
   "citation": [
     {
       "source": "GitHub — About notifications",
@@ -15,14 +15,14 @@
       "url": "https://carbondesignsystem.com/patterns/notification-pattern/"
     },
     {
-      "source": "Slack — Notifications",
-      "url": "https://slack.com/help/articles/201355156"
+      "source": "GitLab Pajamas — Notifications",
+      "url": "https://design.gitlab.com/patterns/notifications"
     }
   ],
   "check": "deterministic",
   "pass_when": [
-    "The reason is in the message.",
-    "Topic, channel and hours can be set."
+    "The reason is shown with the notification.",
+    "People can stop one topic without stopping all."
   ],
   "fail_when": [
     "Everyone hears about everything.",
@@ -37,6 +37,6 @@
   "apply_when": "Any product that sends notifications.",
   "not_when": "Security and billing notices people can't turn off.",
   "agent_hint": "Start narrow: assigned, mentioned, waiting. Let people add more.",
-  "description": "GitHub lets people leave one conversation or change types. Carbon asks for preferences and restraint. Slack adds hours.",
-  "do_not_claim": "How many a day is too many. Giving the reason in each message is our step further."
+  "description": "GitHub labels each notification with its reason and lets people leave one conversation or change the types. Carbon says to send them only where necessary. GitLab says emails should follow people's choice of how and when.",
+  "do_not_claim": "How many a day is too many."
 }

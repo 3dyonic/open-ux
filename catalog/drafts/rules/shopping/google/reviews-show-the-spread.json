@@ -3,17 +3,9 @@
   "category": "Shopping",
   "segment": "Shopping",
   "title": "reviews show the spread",
-  "name": "Reviews show the spread, and can be sorted and filtered — Google, VTEX FastStore, Adobe Commerce",
-  "rule": "Show the average, the number of reviews and how many gave each score. Let people sort and filter, including to the worst ones.",
+  "name": "The average rating shows with each product and opens the reviews — Adobe Commerce",
+  "rule": "Show the average rating with each product in the list, and link it to the reviews.",
   "citation": [
-    {
-      "source": "Google — Mobile Principles of Retail Apps and Sites (2016)",
-      "url": "https://www.thinkwithgoogle.com/_qs/documents/98/mobile-retail-apps-and-sites-designing-better-experience-for-shoppers.pdf"
-    },
-    {
-      "source": "VTEX FastStore — Rating",
-      "url": "https://developers.vtex.com/docs/guides/faststore/molecules-rating"
-    },
     {
       "source": "Adobe Commerce — Product reviews",
       "url": "https://experienceleague.adobe.com/en/docs/commerce-admin/marketing/merchandising/product-reviews/product-reviews"
@@ -21,22 +13,21 @@
   ],
   "check": "deterministic",
   "pass_when": [
-    "Average, count and spread are all visible.",
-    "People can sort by newest, highest and lowest."
+    "Each product with reviews shows its average rating in the list.",
+    "The rating opens the reviews."
   ],
   "fail_when": [
-    "Only an average shows.",
-    "There is no way to reach the lowest scores."
+    "A rating with no way to read the reviews."
   ],
   "severity": "major",
   "container": "layout_and_data_display",
   "card": "judge_a_product",
   "facet": "reviews_cannot_be_trusted",
   "leaf": "show_reviews_usefully",
-  "overview": "Average, count, spread, sort and filter.",
-  "apply_when": "Designing ratings on product pages.",
-  "not_when": "Products with no reviews: say so, don't show zero stars.",
-  "agent_hint": "Put the average and count by the title. Put a bar per score above the reviews.",
-  "description": "Google's study of shop sites says to show how ratings spread and let people sort and filter to get the real story. FastStore and Adobe Commerce both show the average for each product.",
+  "overview": "The average in the list, one click to the reviews.",
+  "apply_when": "Designing product lists and product pages with ratings.",
+  "not_when": "Products with no reviews yet.",
+  "agent_hint": "Put the stars on the product card, and make them a link to the reviews.",
+  "description": "Adobe Commerce shows the average rating for each product in the catalog, with stars that link to the reviews.",
   "do_not_claim": "That showing bad reviews raises sales; no open test of that was found."
 }

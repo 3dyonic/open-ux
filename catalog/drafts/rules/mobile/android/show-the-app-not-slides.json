@@ -3,35 +3,32 @@
   "category": "Mobile apps",
   "segment": "Mobile apps",
   "title": "show the app not slides",
-  "name": "The real app does the explaining, not slides about it — Google",
-  "rule": "Open on the app itself, with real or sample content, before reaching for slides. Use an intro only when the idea is new to people.",
+  "name": "The real app does the explaining, not slides about it — Google, Android",
+  "rule": "Add a walkthrough only if the app truly needs one, and always give a clear way to skip it. To get people to sign up, consider showing a preview of real content instead of a series of slides.",
   "citation": [
     {
       "source": "Google, Android — Authentication and onboarding",
       "url": "https://developer.android.com/design/ui/mobile/guides/patterns/onboarding"
-    },
-    {
-      "source": "Google, Material Design — Onboarding (version 1, no longer updated)",
-      "url": "https://m1.material.io/growth-communications/onboarding.html"
     }
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "The first screen shows real content.",
-    "An intro says what people gain, not where the buttons are."
+    "Any walkthrough has a clear way to skip it that stays on screen.",
+    "A walkthrough is there only because the app needs one."
   ],
   "fail_when": [
-    "Slides that repeat what the store page said."
+    "A walkthrough can't be skipped.",
+    "Slides explain what a small hint in the app could show."
   ],
   "severity": "major",
   "container": "multi_step_flows",
   "card": "start_using_an_app",
   "facet": "the_first_visit_asks_too_much",
   "leaf": "show_the_real_thing",
-  "overview": "Start in the app. Explain only what's new.",
+  "overview": "Start in the app. Add slides only if needed.",
   "apply_when": "Any new app.",
   "not_when": "Apps that connect to a device or need setup to do anything.",
-  "agent_hint": "Ask: would someone who knows similar apps be lost? If not, drop the intro.",
-  "description": "Android asks teams to question whether a walkthrough is needed and suggests real content over fixed slides. Material's older guide says people have already installed the app and don't need more marketing.",
+  "agent_hint": "Ask: would people be lost without the walkthrough? If not, drop it and use small tips in place.",
+  "description": "Android says a preview of real content may persuade more than slides, asks teams to question whether a walkthrough is needed, and wants a clear way to skip it. Material's older guide has a model where people land right in the app.",
   "do_not_claim": "That slides always fail."
 }

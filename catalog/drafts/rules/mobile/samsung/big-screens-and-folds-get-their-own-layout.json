@@ -3,22 +3,26 @@
   "category": "Mobile apps",
   "segment": "Mobile apps",
   "title": "big screens and folds get their own layout",
-  "name": "Tablets and foldables get a layout of their own — Samsung One UI",
-  "rule": "On a wide screen, show two things side by side, such as the list and the item. When a phone is opened or closed, people stay at the same place with the same text typed.",
+  "name": "Tablets and foldables get a layout of their own — Google, Android",
+  "rule": "Change the layout for wide screens: move the bottom bar to the side, and don't let settings stretch across the full width. Folding or unfolding a phone keeps people where they were.",
   "citation": [
     {
-      "source": "Samsung One UI — Large screens",
-      "url": "https://developer.samsung.com/one-ui/largescreen-and-foldable/intro.html"
+      "source": "Google, Android — Layout and navigation patterns",
+      "url": "https://developer.android.com/design/ui/mobile/guides/layout-and-content/layout-and-nav-patterns"
     },
     {
-      "source": "Samsung One UI — Foldables",
-      "url": "https://developer.samsung.com/one-ui/largescreen-and-foldable/designing_for_foldable.html"
+      "source": "Google, Android — Core app quality",
+      "url": "https://developer.android.com/docs/quality-guidelines/core-app-quality"
+    },
+    {
+      "source": "Google, Android — Settings",
+      "url": "https://developer.android.com/design/ui/mobile/guides/patterns/settings"
     }
   ],
   "check": "deterministic",
   "pass_when": [
-    "Nothing is stretched edge to edge.",
-    "Folding keeps the scroll position and the text."
+    "Wide screens use a side bar, not the phone's bottom bar.",
+    "Folding and unfolding loses nothing."
   ],
   "fail_when": [
     "A phone screen blown up to a tablet."
@@ -28,10 +32,10 @@
   "card": "fit_the_phone",
   "facet": "it_only_fits_one_phone",
   "leaf": "use_the_big_screen",
-  "overview": "Two panes when wide, same place when folded.",
+  "overview": "A wide layout, and nothing lost on a fold.",
   "apply_when": "Apps that run on tablets or foldables.",
   "not_when": "Apps made for one fixed device.",
   "agent_hint": "Open and close a foldable in the middle of a form.",
-  "description": "Samsung warns that stretched apps are harder to read, and keeps scroll and text across a fold.",
+  "description": "Android says to use a layout that fits the window size, with side navigation on large screens, and not to let settings stretch to full width. Its quality checklist asks apps to handle folding and unfolding without losing state.",
   "do_not_claim": "Samsung sells foldables. How many of your people have one is worth checking."
 }

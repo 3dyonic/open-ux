@@ -3,22 +3,22 @@
   "category": "Shopping",
   "segment": "Shopping",
   "title": "empty results give a way on",
-  "name": "No results always comes with a way on — IBM Carbon, VTEX FastStore",
-  "rule": "When a search or filter finds nothing, say so, say what to change, and offer at least one link or button to keep going.",
+  "name": "No results always comes with a way on — IBM Carbon, Google Cloud",
+  "rule": "When a search or filter finds nothing, tell people how to change their words or filters, and suggest something close to what they asked for.",
   "citation": [
     {
       "source": "IBM Carbon — Empty states",
       "url": "https://carbondesignsystem.com/patterns/empty-states-pattern/"
     },
     {
-      "source": "VTEX FastStore — Empty state",
-      "url": "https://developers.vtex.com/docs/guides/faststore/organisms-empty-state"
+      "source": "Google Cloud — Conversational search: user experience guide",
+      "url": "https://docs.cloud.google.com/retail/conversational_search_backup/conversational-commerce-ux-guide"
     }
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "The message names the search or filters that found nothing.",
-    "There is at least one action, such as clearing filters or browsing a category."
+    "The message says what to change in the search or filters.",
+    "Something close is suggested."
   ],
   "fail_when": [
     "The page is blank, or says only “0 results”."
@@ -28,10 +28,10 @@
   "card": "find_a_product",
   "facet": "search_gives_nothing_back",
   "leaf": "help_when_nothing_is_found",
-  "overview": "Say what happened and offer the next step.",
-  "apply_when": "Designing empty search, category, cart or wishlist pages.",
+  "overview": "Say what to change and offer something close.",
+  "apply_when": "Designing search and category pages that can come up empty.",
   "not_when": "Pages that failed to load: that is an error, not an empty result.",
-  "agent_hint": "Repeat the search words, then offer: clear filters, check spelling, browse the closest category.",
-  "description": "Carbon says to explain why nothing shows and suggest changing the search or filters. FastStore's own example pairs “Nothing matches with your search” with a button to browse offers.",
+  "agent_hint": "Say which filter to remove or which word to change, then show a few close matches.",
+  "description": "Carbon says people should understand how to change their search words or filters to go on. Google Cloud's shopping guide offers suggestions and alternatives in place of a bare “no results”.",
   "do_not_claim": "Which products to offer in place of the missing ones."
 }

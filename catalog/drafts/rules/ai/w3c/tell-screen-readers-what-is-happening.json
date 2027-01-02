@@ -3,18 +3,22 @@
   "category": "AI products",
   "segment": "AI products",
   "title": "tell screen readers what is happening",
-  "name": "Screen readers hear when it starts, finishes and fails — W3C",
+  "name": "Screen readers hear when it starts, finishes and fails — W3C, IBM Carbon",
   "rule": "Short status messages such as “Working”, “Answer ready” and “Something went wrong” are announced without moving focus.",
   "citation": [
     {
       "source": "W3C — WCAG 2.2: Status messages",
       "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html"
+    },
+    {
+      "source": "IBM Carbon — Loading",
+      "url": "https://carbondesignsystem.com/patterns/loading-pattern/"
     }
   ],
   "check": "deterministic",
   "pass_when": [
-    "Start, finish and failure are each announced once.",
-    "Focus stays in the text box."
+    "Start, finish and failure are each announced.",
+    "Focus stays where it was."
   ],
   "fail_when": [
     "Every word is read out as it appears.",
@@ -29,6 +33,6 @@
   "apply_when": "Any AI answer that appears without a page load.",
   "not_when": "Changes that move focus already.",
   "agent_hint": "Use a status region for the state, not the whole answer.",
-  "description": "WCAG asks that status changes reach assistive technology without taking focus and without needless interruption.",
-  "do_not_claim": "The standard is about status messages in general. Announcing states and not each word is our reading."
+  "description": "W3C asks that status messages reach screen readers without taking focus or interrupting needlessly. Carbon says a screen reader should say when an app is loading, stuck or has failed.",
+  "do_not_claim": "The standard is about status messages in general."
 }

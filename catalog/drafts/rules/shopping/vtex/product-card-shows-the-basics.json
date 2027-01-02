@@ -3,13 +3,9 @@
   "category": "Shopping",
   "segment": "Shopping",
   "title": "product card shows the basics",
-  "name": "A product card shows the picture, name and full price — VTEX FastStore, UK CMA",
-  "rule": "Every product card shows a picture, the product's name and its full price.",
+  "name": "A product with a price says what it is and what it costs in full — UK CMA",
+  "rule": "Wherever a product shows with a price, such as on a product card, say what it is and give the full price, with every charge people can't avoid.",
   "citation": [
-    {
-      "source": "VTEX FastStore — Product card",
-      "url": "https://developers.vtex.com/docs/guides/faststore/molecules-product-card"
-    },
     {
       "source": "UK CMA — Unfair commercial practices guidance (CMA207), invitations to purchase",
       "url": "https://www.gov.uk/government/publications/unfair-commercial-practices-cma207/unfair-commercial-practices"
@@ -17,22 +13,22 @@
   ],
   "check": "deterministic",
   "pass_when": [
-    "Each card has all three without hovering or opening the product.",
-    "The price includes the charges people can't avoid, or says what is missing."
+    "Each card says what the product is.",
+    "The price includes the charges people can't avoid."
   ],
   "fail_when": [
-    "The name or price appears only on hover.",
-    "Two different products have names cut so short they read the same."
+    "A price without a clear word on what it buys.",
+    "A fee everyone must pay shows up only later."
   ],
   "severity": "major",
   "container": "navigation_and_wayfinding",
   "card": "find_a_product",
   "facet": "cards_hide_what_people_compare",
   "leaf": "show_the_basics_on_every_card",
-  "overview": "Picture, name and full price on every card.",
+  "overview": "What it is and the full price on every card.",
   "apply_when": "Designing product cards in a category, search results or a row on Home.",
   "not_when": "Editorial or category tiles that don't stand for one product.",
-  "agent_hint": "Show picture, full name and price first. Add anything else only when it helps tell these products apart, and mark sold-out products in words.",
-  "description": "FastStore's product card usually carries the name, price and image, and has its own out-of-stock style. UK guidance treats giving a product and its price as an invitation to buy, which must include the main characteristics and the total price.",
+  "agent_hint": "Show what the product is and its full price first.",
+  "description": "UK guidance says that giving a product and its price is normally an invitation to buy, which must include the main characteristics and the total price.",
   "do_not_claim": "When to show ratings, colors or delivery dates; no source found settles that. That this is legal advice, or that it applies outside the regions named in the sources."
 }

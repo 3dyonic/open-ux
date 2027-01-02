@@ -3,13 +3,9 @@
   "category": "Mobile apps",
   "segment": "Mobile apps",
   "title": "it can be heard",
-  "name": "The app makes sense when it's read aloud — Samsung One UI, Google, W3C",
-  "rule": "Each button, icon and picture has a short name that says what it does. On, off and selected are spoken too, and things are read in the order people see them.",
+  "name": "The app makes sense when it's read aloud — Google, Android, W3C",
+  "rule": "Each button, icon and field has a label that says what it is for. Screen readers can also get its state, such as on or selected, and hear when it changes.",
   "citation": [
-    {
-      "source": "Samsung One UI — Screen reader",
-      "url": "https://developer.samsung.com/one-ui/accessibility/screen-reader.html"
-    },
     {
       "source": "Google, Android — Accessibility principles",
       "url": "https://developer.android.com/guide/topics/ui/accessibility/principles"
@@ -21,8 +17,8 @@
   ],
   "check": "deterministic",
   "pass_when": [
-    "Icon buttons have names.",
-    "Changes on the screen are announced."
+    "Icon buttons have labels that say what they do.",
+    "A switch reports on or off, and reports the change."
   ],
   "fail_when": [
     "“Button. Button. Image 47.”"
@@ -32,10 +28,10 @@
   "card": "fit_the_phone",
   "facet": "it_ignores_how_the_phone_is_set",
   "leaf": "name_everything",
-  "overview": "Name and state, in the right order.",
+  "overview": "A short name, the state, and any change.",
   "apply_when": "Every screen.",
   "not_when": "Decoration, which should be skipped.",
   "agent_hint": "Turn on the screen reader, close your eyes and do the main task.",
-  "description": "Samsung requires a name, and the state where there is one. Android and the W3C ask for the same.",
+  "description": "Android asks for a useful label on each thing people can use, so a screen reader can announce it. The W3C asks that states, values and changes reach assistive technology.",
   "do_not_claim": "Passing this doesn't prove the app is easy for blind people. Ask them."
 }

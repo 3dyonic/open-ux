@@ -3,40 +3,36 @@
   "category": "AI products",
   "segment": "AI products",
   "title": "ask in step with the risk",
-  "name": "It asks more when the harm could be greater — AWS Cloudscape, GitLab Pajamas, Notion",
-  "rule": "Reading needs no question. Small changes that can be undone need at most one. Sending, paying, deleting or sharing always waits for a clear yes.",
+  "name": "It asks first when the harm could be serious — Microsoft, GitLab Pajamas",
+  "rule": "Before a serious step, such as deleting files or sending sensitive information, show exactly what will happen and wait for a yes. That yes covers only that step: ask again if it changes.",
   "citation": [
     {
-      "source": "AWS Cloudscape — User authorized actions",
-      "url": "https://cloudscape.design/patterns/genai/user-authorized-actions/"
+      "source": "Microsoft — Windows: responsible AI",
+      "url": "https://learn.microsoft.com/en-us/windows/ai/rai"
     },
     {
       "source": "GitLab Pajamas — AI-human interaction",
       "url": "https://design.gitlab.com/patterns/ai-human-interaction"
-    },
-    {
-      "source": "Notion — Notion Agent",
-      "url": "https://www.notion.com/help/notion-agent"
     }
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "Deleting asks for more than reading.",
-    "Nothing that can't be undone runs on old permission."
+    "Deleting or sending shows what will happen and waits for a yes.",
+    "If the step changes, it asks again."
   ],
   "fail_when": [
-    "The same pop-up for everything, so people stop reading.",
-    "It sends the email, then says so."
+    "It deletes the files, then says so.",
+    "One early yes covers everything that follows."
   ],
   "severity": "blocker",
   "container": "actions_and_decisions",
   "card": "decide_what_it_may_do",
   "facet": "it_acts_without_asking",
   "leaf": "match_the_question_to_the_risk",
-  "overview": "More harm, more asking.",
+  "overview": "Show the serious step, then wait for a yes.",
   "apply_when": "AI that can act.",
   "not_when": "AI that only answers.",
-  "agent_hint": "List its actions and sort them by harm first.",
-  "description": "Cloudscape has three levels, up to typed confirmation. GitLab sorts features by chance and size of harm. Notion asks before its agent sends mail.",
-  "do_not_claim": "The four actions that always wait are our list."
+  "agent_hint": "List its actions and mark the ones that delete, send or can't be undone.",
+  "description": "Microsoft says to show a consequential action and its scope before it runs, and to ask again if it changes. GitLab asks for a review step before high-risk actions.",
+  "do_not_claim": "Anything the copied text does not say."
 }

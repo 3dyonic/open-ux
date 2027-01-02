@@ -3,31 +3,35 @@
   "category": "Shopping",
   "segment": "Shopping",
   "title": "country and currency can be changed",
-  "name": "People can change country, language and currency — Shopify",
-  "rule": "If the shop sells in several countries, show the current one in the header or footer and let people change it. Country and language are separate choices.",
+  "name": "People choose their language, and see what another currency costs — Google Search, European Union",
+  "rule": "Don't send people to another language version on a guess. Link to the other versions so they can choose. If you offer to charge in their home currency, say exactly how much extra it costs.",
   "citation": [
     {
-      "source": "Shopify — Country and language selectors",
-      "url": "https://shopify.dev/docs/storefronts/themes/markets/multiple-currencies-languages"
+      "source": "Google Search — Multi-regional and multilingual sites",
+      "url": "https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites"
+    },
+    {
+      "source": "European Union — Pricing and payments",
+      "url": "https://europa.eu/youreurope/citizens/consumers/shopping/pricing-payments/index_en.htm"
     }
   ],
   "check": "deterministic",
   "pass_when": [
-    "The current country and currency are visible.",
-    "Changing them keeps the person on the same product."
+    "Each page links to its other language versions.",
+    "The extra cost of paying in the home currency is shown."
   ],
   "fail_when": [
-    "People are sent to another country's shop and can't go back."
+    "People are sent to another language version and can't choose."
   ],
   "severity": "major",
   "container": "layout_and_data_display",
   "card": "trust_the_price",
   "facet": "price_is_hard_to_judge",
   "leaf": "let_people_change_country",
-  "overview": "Show the guess, let people change it.",
+  "overview": "Let people choose, and show the cost.",
   "apply_when": "Shops that sell in several countries or languages.",
   "not_when": "Shops that sell in one.",
-  "agent_hint": "Write “Ships to Canada, CAD” in the header with a link to change it.",
-  "description": "Shopify says that when a shop has several currencies or languages, customers should be able to choose, with one selector for each. It suggests the header, footer or menu.",
+  "agent_hint": "Link to the same page in each language. Show the currency extra as a percentage.",
+  "description": "Google says not to redirect people by the language you think they speak, and to link to the other versions. EU rules say a trader who offers payment in the home currency must tell people exactly how much extra it costs.",
   "do_not_claim": "That guessing by location is wrong: Shopify does it, and keeps the choice."
 }

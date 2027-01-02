@@ -3,35 +3,31 @@
   "category": "SaaS",
   "segment": "SaaS",
   "title": "settings say who they affect",
-  "name": "A setting says who it affects and who can change it — GitLab Pajamas, IBM Carbon",
-  "rule": "Keep my settings apart from everyone's. Each page says who it affects. A setting locked from above says so, and features link to their own settings.",
+  "name": "Personal and shared settings are kept apart, and locks are explained — GitLab Pajamas",
+  "rule": "Keep personal settings apart from group and admin settings. A setting locked from above says so and why, and features link to their own settings.",
   "citation": [
     {
       "source": "GitLab Pajamas — Settings management",
       "url": "https://design.gitlab.com/patterns/settings-management"
-    },
-    {
-      "source": "IBM Carbon — Global header",
-      "url": "https://carbondesignsystem.com/patterns/global-header/"
     }
   ],
   "check": "deterministic",
   "pass_when": [
-    "“Affects everyone in Acme” is on the page.",
-    "A locked setting names who locked it."
+    "Personal and group settings are in separate areas.",
+    "A locked setting says why it can't be changed, and each feature page links to its settings."
   ],
   "fail_when": [
-    "A person changes the time zone for the whole company by mistake."
+    "A setting is grayed out and nothing says why."
   ],
   "severity": "major",
   "container": "navigation_and_wayfinding",
   "card": "run_the_account",
   "facet": "settings_are_a_maze",
   "leaf": "say_who_a_setting_affects",
-  "overview": "Mine, the team's, the company's: kept apart.",
+  "overview": "Mine, the group's, the admin's: kept apart.",
   "apply_when": "Products with teams.",
   "not_when": "Single-user tools.",
-  "agent_hint": "Two entries: “Your settings” and “Acme settings”.",
-  "description": "Pajamas separates user, project, group and admin settings, wants locks explained, and links features to settings. Carbon splits system-wide settings out.",
+  "agent_hint": "Explain a lock in a tooltip or popover beside the setting. Add a settings icon at the top right of each feature page.",
+  "description": "Pajamas has separate areas for user, project, group and admin settings, wants inherited locks shown and explained, and links feature pages to their settings.",
   "do_not_claim": "How to group within a page: there is a live rule for that."
 }

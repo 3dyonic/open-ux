@@ -4,7 +4,7 @@
   "segment": "SaaS",
   "title": "approver sees what changes",
   "name": "An approver sees what is asked, by whom and what it does — Microsoft, GitHub",
-  "rule": "The request shows who asks, what will change, why, and what happens if nothing is done. Approve, decline and ask are all there.",
+  "rule": "The request shows who asks, what will change, why and when it expires. Approve, decline and comment are all there.",
   "citation": [
     {
       "source": "Microsoft — Entra: approve or deny requests",
@@ -31,7 +31,7 @@
   "overview": "Who, what, why, then the choice.",
   "apply_when": "Access, spending, leave and content approvals.",
   "not_when": "Automatic checks with no person deciding.",
-  "agent_hint": "Lead with the change. Put history and policy below.",
-  "description": "Entra lets approvers open details before deciding. GitHub shows the change and offers comment, approve or request changes.",
-  "do_not_claim": "That more detail gives better decisions. What happens if nothing is done is our addition."
+  "agent_hint": "Keep the details and the answer buttons together, so people can read before they decide.",
+  "description": "Microsoft Entra shows approvers who asks, the reason, the access dates and when the request expires. GitHub lets reviewers comment on the change, approve it or request changes.",
+  "do_not_claim": "That more detail gives better decisions."
 }

@@ -3,26 +3,26 @@
   "category": "SaaS",
   "segment": "SaaS",
   "title": "empty screen gives the first step",
-  "name": "An empty screen says what goes here and how to start — AWS Cloudscape, GitHub Primer",
+  "name": "An empty screen says what goes here and how to start — GitHub Primer, IBM Carbon",
   "rule": "When nothing has been created yet, say what will show here and give one button to create the first one.",
   "citation": [
     {
-      "source": "AWS Cloudscape — Empty states",
-      "url": "https://cloudscape.design/patterns/general/empty-states/"
-    },
-    {
       "source": "GitHub Primer — Empty states",
       "url": "https://primer.style/product/ui-patterns/empty-states/"
+    },
+    {
+      "source": "IBM Carbon — Empty states",
+      "url": "https://carbondesignsystem.com/patterns/empty-states-pattern/"
     }
   ],
   "check": "deterministic",
   "pass_when": [
     "The screen names what belongs here.",
-    "One action creates or imports it."
+    "One action creates the first one."
   ],
   "fail_when": [
     "Only “No data”.",
-    "The same words for “nothing yet” and “nothing matches”."
+    "It says what's missing, but not how to add it."
   ],
   "severity": "major",
   "container": "multi_step_flows",
@@ -33,6 +33,6 @@
   "apply_when": "Empty lists, dashboards and tabs.",
   "not_when": "Search or filters with no match: offer to clear them.",
   "agent_hint": "Write “No invoices yet”, then “Create invoice”.",
-  "description": "Cloudscape says to always give an action, because no way forward confuses people. Primer asks the text to explain the feature.",
+  "description": "Primer says the action on an unused feature should start creating something. Carbon says to explain what will be in the space and the next step, and not to lead people into a dead end.",
   "do_not_claim": "What picture to use, or that empty screens raise use."
 }

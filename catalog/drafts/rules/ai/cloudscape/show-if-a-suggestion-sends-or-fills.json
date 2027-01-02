@@ -3,35 +3,31 @@
   "category": "AI products",
   "segment": "AI products",
   "title": "show if a suggestion sends or fills",
-  "name": "People can tell if picking a suggestion sends it — AWS Cloudscape",
-  "rule": "A suggestion that only fills the box looks different from one that sends at once. Anything people will want to change fills the box.",
+  "name": "Suggested answers look like buttons, and people can always type instead — Google Cloud",
+  "rule": "Give suggested answers their own button style, so they don't look like the text box. Keep the text box open, so people can always type something else.",
   "citation": [
     {
-      "source": "AWS Cloudscape — Support prompts",
-      "url": "https://cloudscape.design/patterns/genai/support-prompts/"
-    },
-    {
-      "source": "AWS Cloudscape — Generative AI chat",
-      "url": "https://cloudscape.design/patterns/genai/generative-AI-chat/"
+      "source": "Google Cloud — Conversational search: user experience guide",
+      "url": "https://docs.cloud.google.com/retail/conversational_search_backup/conversational-commerce-ux-guide"
     }
   ],
   "check": "deterministic",
   "pass_when": [
-    "Fill-in suggestions carry an edit mark.",
-    "Suggestions with blanks never send themselves."
+    "Suggested answers have a button style of their own.",
+    "The text box works while suggestions are on screen."
   ],
   "fail_when": [
-    "A tap sends a half-written request."
+    "People must pick a suggestion to go on."
   ],
   "severity": "major",
   "container": "forms_and_input",
   "card": "ask_for_something",
   "facet": "people_do_not_know_what_to_ask",
   "leaf": "show_what_a_suggestion_does",
-  "overview": "Mark the ones that fill the box.",
-  "apply_when": "Clickable example prompts.",
-  "not_when": "Products where every suggestion behaves the same and says so.",
-  "agent_hint": "If it has a blank in it, don't send it.",
-  "description": "Cloudscape splits suggestions into editable and not editable, and asks for a visible sign before anyone taps.",
+  "overview": "Pick a suggestion or type your own.",
+  "apply_when": "Chats and assistants that offer suggested answers.",
+  "not_when": "AI features with no text box.",
+  "agent_hint": "Show suggestions as buttons beside one text box that is never locked.",
+  "description": "Google Cloud asks for distinct button styles for suggested answers, and one text box that stays active so people can click or type.",
   "do_not_claim": "One design system."
 }

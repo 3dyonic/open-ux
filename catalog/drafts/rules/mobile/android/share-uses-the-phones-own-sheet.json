@@ -3,7 +3,7 @@
   "category": "Mobile apps",
   "segment": "Mobile apps",
   "title": "share uses the phones own sheet",
-  "name": "Sharing uses the phone's own share sheet — Google",
+  "name": "Sharing uses the phone's own share sheet — Google, Android",
   "rule": "“Share” opens the phone's own list of people and apps. Don't build your own.",
   "citation": [
     {
@@ -26,7 +26,7 @@
   "overview": "The phone's list, not yours.",
   "apply_when": "Sharing products, files and links.",
   "not_when": "Sharing inside a team tool: use its own members.",
-  "agent_hint": "Send a link that opens the same thing for someone without the app.",
-  "description": "Android asks apps to use its share sheet and not make their own.",
+  "agent_hint": "Open the system share sheet from the Share button.",
+  "description": "Android asks apps to use its share sheet, so sharing works the same across apps, and not to make their own.",
   "do_not_claim": "That people share more."
 }

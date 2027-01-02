@@ -13,10 +13,10 @@
   ],
   "check": "deterministic",
   "pass_when": [
-    "Paragraph text has a line height of 1.5 or more."
+    "Longer texts have a line height of 1.5 or more."
   ],
   "fail_when": [
-    "Paragraph text has a line height below 1.5."
+    "Longer texts have a line height below 1.5."
   ],
   "severity": "major",
   "container": "layout_and_data_display",

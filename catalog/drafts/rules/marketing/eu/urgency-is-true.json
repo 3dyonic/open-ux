@@ -3,21 +3,25 @@
   "category": "Marketing sites",
   "segment": "Marketing sites",
   "title": "urgency is true",
-  "name": "Hurry only when it's true — European Union",
-  "rule": "Show a deadline or a count only if it's real. When the time is up, the offer ends. Nobody gets a fresh timer by reloading.",
+  "name": "Hurry only when it's true — European Union, Your Europe, UK CMA",
+  "rule": "Show a deadline only if it's real, and never use a fake countdown timer. For a very low price with little stock, say how many there are and how long the offer lasts.",
   "citation": [
     {
-      "source": "European Union — Unfair commercial practices",
+      "source": "European Union, Your Europe — Unfair commercial practices",
       "url": "https://europa.eu/youreurope/citizens/consumers/unfair-treatment/unfair-commercial-practices/index_en.htm"
+    },
+    {
+      "source": "UK CMA — Unfair commercial practices guidance (CMA207), invitations to purchase",
+      "url": "https://www.gov.uk/government/publications/unfair-commercial-practices-cma207/unfair-commercial-practices"
     }
   ],
   "check": "deterministic",
   "pass_when": [
-    "The end date is the same for everyone.",
-    "The count comes from real stock."
+    "The offer really stops on the date shown.",
+    "A low-price offer with few items says how many there are."
   ],
   "fail_when": [
-    "A ten-minute timer that starts again."
+    "A countdown timer that restarts when it runs out."
   ],
   "severity": "blocker",
   "container": "layout_and_data_display",
@@ -27,7 +31,7 @@
   "overview": "Real date, real count, or nothing.",
   "apply_when": "Sales, launches, events and limited places.",
   "not_when": "Nothing.",
-  "agent_hint": "Reload the page and look at the timer.",
-  "description": "The EU names fake countdown timers as a trick that is not allowed. Shopify's own advice still suggests limited-time offers, which are fine when true.",
-  "do_not_claim": "One source page. Other countries have similar rules we haven't cited."
+  "agent_hint": "Ask what happens when the timer reaches zero.",
+  "description": "The EU says it is unfair to claim an offer is limited in time when it isn't, names fake countdown timers as a trick, and says sellers must tell people how many items there are and how long offers last. The UK CMA gives a countdown clock that restarts as an example of a banned practice.",
+  "do_not_claim": "One source page."
 }

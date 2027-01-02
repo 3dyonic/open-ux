@@ -3,22 +3,26 @@
   "category": "AI products",
   "segment": "AI products",
   "title": "a stray key cannot approve",
-  "name": "A stray key can't say yes — AWS Cloudscape",
-  "rule": "On a risky request the yes button isn't focused or highlighted in advance. An unanswered request expires, nothing runs, and it says so.",
+  "name": "No answer is never a yes — Microsoft",
+  "rule": "A request nobody answers expires, and the person who asked is told so they can ask again. A yes covers only the action that was shown: if it changes, ask again.",
   "citation": [
     {
-      "source": "AWS Cloudscape — User authorized actions",
-      "url": "https://cloudscape.design/patterns/genai/user-authorized-actions/"
+      "source": "Microsoft — Entra: approve or deny requests",
+      "url": "https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-request-approve"
+    },
+    {
+      "source": "Microsoft — Windows: responsible AI",
+      "url": "https://learn.microsoft.com/en-us/windows/ai/rai"
     }
   ],
   "check": "deterministic",
   "pass_when": [
-    "Enter does nothing until someone picks.",
-    "An expired request says nothing was done."
+    "An expired request tells the person who asked that it expired.",
+    "If the action changes after a yes, the person is asked again."
   ],
   "fail_when": [
-    "Someone hits Enter while typing and approves a payment.",
-    "No reply counts as a yes."
+    "A request with no answer goes ahead as if someone had said yes.",
+    "One yes is used for a different action."
   ],
   "severity": "major",
   "container": "actions_and_decisions",
@@ -26,9 +30,9 @@
   "facet": "it_acts_without_asking",
   "leaf": "no_yes_by_accident",
   "overview": "No answer is a no.",
-  "apply_when": "Approvals that interrupt other work.",
+  "apply_when": "Requests that wait for someone's approval.",
   "not_when": "Low-risk questions.",
-  "agent_hint": "Put focus on the heading, not the button.",
-  "description": "Cloudscape warns against preselecting the yes, and has unanswered requests expire.",
+  "agent_hint": "Give each request an end time, and tie the yes to the exact action shown.",
+  "description": "Microsoft's access requests expire when no approver answers, and the person is told to ask again. Its AI guidance ties each approval to one action and asks again if that action changes.",
   "do_not_claim": "One source."
 }

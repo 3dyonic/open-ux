@@ -3,13 +3,9 @@
   "category": "AI products",
   "segment": "AI products",
   "title": "start from the problem",
-  "name": "AI is there because it beats the simpler way — Google, GitLab Pajamas",
-  "rule": "Name the problem and what people do today. Use AI only if it does that clearly better than a plain rule, filter or button.",
+  "name": "Start from the problem, and try a simple rule before AI — GitLab Pajamas",
+  "rule": "Start from what people need, not from AI. Check if a simple “if this, then that” rule could solve it before you add AI.",
   "citation": [
-    {
-      "source": "Google, People + AI Research — User needs",
-      "url": "https://pair.withgoogle.com/chapter/user-needs/"
-    },
     {
       "source": "GitLab Pajamas — AI-human interaction",
       "url": "https://design.gitlab.com/patterns/ai-human-interaction"
@@ -32,6 +28,6 @@
   "apply_when": "Any idea for an AI feature.",
   "not_when": "Nothing.",
   "agent_hint": "Write the non-AI version first and compare.",
-  "description": "Google says a simple rule often works as well or better, and is easier to explain. GitLab says to ask how we might help, not whether we can use AI.",
+  "description": "GitLab says to ask how we might help people, not whether we can use AI, and to consider fixed rules before adding it.",
   "do_not_claim": "Neither says how much better AI has to be."
 }

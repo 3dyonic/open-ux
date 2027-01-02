@@ -3,35 +3,36 @@
   "category": "Marketing sites",
   "segment": "Marketing sites",
   "title": "pictures show the thing",
-  "name": "Pictures show the real thing or what it does — HubSpot, Alibaba.com",
-  "rule": "Show the product, the place or the result. If it's hard to picture, draw how it works. A picture that could sit on any site goes.",
+  "name": "Pictures fit the message and show what people get — GitLab Pajamas, ASA and CAP, UK",
+  "rule": "Use photos that relate to the content, with real people, objects and places, and no people who are plainly acting. When a price is next to a product picture, show the version sold at that price.",
   "citation": [
     {
-      "source": "HubSpot — Landing page best practices",
-      "url": "https://blog.hubspot.com/marketing/landing-page-best-practices"
+      "source": "GitLab Pajamas — Brand photography",
+      "url": "https://design.gitlab.com/brand-design/photography"
     },
     {
-      "source": "Alibaba.com — 6 keys to success",
-      "url": "https://activity.alibaba.com/ggs/success_on_alibaba.html"
+      "source": "ASA and CAP, UK — Prices",
+      "url": "https://www.asa.org.uk/advice-online/prices-general.html"
     }
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "Someone can guess the product from the picture.",
-    "Key words are text, not part of the image."
+    "Each photo relates to the text beside it.",
+    "The product in the picture is the one sold at the price shown."
   ],
   "fail_when": [
-    "Two strangers shaking hands."
+    "The picture shows the top model, and the price is for the basic one.",
+    "People in the photo are plainly acting."
   ],
   "severity": "major",
   "container": "layout_and_data_display",
   "card": "understand_the_offer",
   "facet": "nobody_gets_it",
   "leaf": "show_the_thing",
-  "overview": "The thing itself, or what it changes.",
+  "overview": "Real, relevant, and the model on sale.",
   "apply_when": "Top pictures, feature sections and product shots.",
   "not_when": "Patterns and backgrounds that carry no message.",
-  "agent_hint": "Cover the text. Does the picture still say something?",
-  "description": "HubSpot says pictures carry the message and aren't decoration. Alibaba.com wants clear photos from many angles.",
+  "agent_hint": "For each photo, name the sentence it supports. Check the model in the picture against the price.",
+  "description": "GitLab asks for photos that are relevant to the content and show real people, objects and landscapes, and warns against people who are obviously acting. UK ad guidance says not to picture a top model with the price of a lower one.",
   "do_not_claim": "Neither says photos beat drawings."
 }

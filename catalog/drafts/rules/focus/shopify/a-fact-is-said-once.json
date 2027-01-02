@@ -3,26 +3,29 @@
   "category": "Focus",
   "segment": "Focus",
   "title": "a fact is said once",
-  "name": "A fact is said once — Shopify, Microsoft",
-  "rule": "Say each fact once, where people need it to decide. Repeat it only where it can change, such as a total after a new quantity, or right before they agree to pay.",
+  "name": "A fact is said once — Ant Design, USWDS, Google, Android",
+  "rule": "Don't repeat what people can already see or know. If two parts of a page carry the same content or links, keep one.",
   "citation": [
     {
-      "source": "Shopify — Product content principles",
-      "url": "https://shopify.dev/docs/apps/design/content"
+      "source": "Ant Design — Copywriting",
+      "url": "https://ant.design/docs/spec/copywriting"
     },
     {
-      "source": "Microsoft — Top 10 tips for style and voice",
-      "url": "https://learn.microsoft.com/en-us/style-guide/top-10-tips-style-voice"
+      "source": "USWDS — Identifier",
+      "url": "https://designsystem.digital.gov/components/identifier/"
+    },
+    {
+      "source": "Google, Android — Notifications design",
+      "url": "https://developer.android.com/design/ui/mobile/guides/home-screen/notifications"
     }
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "Each price, date and condition has one home on the page.",
-    "A later mention adds something new."
+    "The same links or facts don't show up in two parts of the page."
   ],
   "fail_when": [
-    "The same terms sit in the cards, in a table and in the questions below.",
-    "A review step repeats a summary that never left the screen."
+    "The same links sit in two footers, one above the other.",
+    "A title repeats the name right above it."
   ],
   "severity": "major",
   "container": "layout_and_data_display",
@@ -32,7 +35,7 @@
   "overview": "One fact, one place.",
   "apply_when": "Every page with more than one section.",
   "not_when": "Totals and terms people must see again before paying or deleting.",
-  "agent_hint": "List every fact on the page. Where one shows up twice, keep the better place.",
-  "description": "Shopify says not to present the same content in different ways on one page. Microsoft says to give just enough to decide with confidence, and to cut the rest.",
+  "agent_hint": "List every fact on the page. Where one shows up twice, keep one.",
+  "description": "Ant Design says not to repeat facts people already know. USWDS says to remove duplicate links when adding a second footer block. Android says not to put the app's name in a notification title, because the header already shows it.",
   "do_not_claim": "That a page must be short. That repeating a price before payment is wrong: some laws require it."
 }

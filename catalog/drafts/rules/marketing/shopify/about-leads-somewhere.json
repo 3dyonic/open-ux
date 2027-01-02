@@ -3,30 +3,30 @@
   "category": "Marketing sites",
   "segment": "Marketing sites",
   "title": "about leads somewhere",
-  "name": "The About page leads somewhere — Shopify",
-  "rule": "End the About page with one useful next step: see the product, talk to someone, or see open jobs.",
+  "name": "A marketing page ends with the main action — GitHub Primer Brand",
+  "rule": "Close a marketing page with a short summary and its main action, so the story doesn't just stop.",
   "citation": [
     {
-      "source": "Shopify — About us pages",
-      "url": "https://www.shopify.com/blog/how-to-write-an-about-us-page"
+      "source": "GitHub Primer Brand — CTA banner",
+      "url": "https://primer.style/brand/components/CTABanner"
     }
   ],
   "check": "deterministic",
   "pass_when": [
-    "There's a clear link at the end."
+    "The bottom of the page has a short summary and the main action."
   ],
   "fail_when": [
-    "The story ends and so does the page."
+    "The story ends with nowhere to go."
   ],
   "severity": "minor",
   "container": "layout_and_data_display",
   "card": "believe_the_claims",
   "facet": "nobody_knows_who_is_behind_it",
   "leaf": "lead_on_from_about",
-  "overview": "Story, then a next step.",
-  "apply_when": "About, team and mission pages.",
+  "overview": "Story, then the main action.",
+  "apply_when": "Marketing pages, such as About, team and mission pages.",
   "not_when": "Nothing.",
-  "agent_hint": "Ask what a convinced reader would want next.",
-  "description": "Shopify lists a clear next step as part of a good About page.",
+  "agent_hint": "End with one short line and the same main button as the top of the page.",
+  "description": "GitHub's marketing design system puts a banner at the bottom of the page to close the journey, sum up the page and repeat the main actions.",
   "do_not_claim": "One source, and it writes for shops."
 }

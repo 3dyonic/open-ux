@@ -3,36 +3,36 @@
   "category": "Mobile apps",
   "segment": "Mobile apps",
   "title": "back does what people expect",
-  "name": "Back goes back one step and never loses work — Google, WeChat",
-  "rule": "The phone's own Back closes what is open, then goes one screen back. It keeps what people typed. Don't block it.",
+  "name": "Back goes back one step and never loses work — Google, Android, GOV.UK Design System",
+  "rule": "Back, on the phone or in the browser, goes to the previous screen and keeps what people typed. In an Android app, don't add a back button of your own.",
   "citation": [
     {
       "source": "Google, Android — Core app quality",
       "url": "https://developer.android.com/docs/quality-guidelines/core-app-quality"
     },
     {
-      "source": "WeChat, Tencent — Mini Program design guide",
-      "url": "https://developers.weixin.qq.com/miniprogram/en/design/"
+      "source": "GOV.UK Design System — Question pages",
+      "url": "https://design-system.service.gov.uk/patterns/question-pages/"
     }
   ],
   "check": "deterministic",
   "pass_when": [
-    "Back closes a sheet before leaving the screen.",
+    "Back goes to the previous screen.",
     "Typed text survives."
   ],
   "fail_when": [
-    "Back leaves the app in the middle of a form.",
-    "A second, custom back button."
+    "Going back empties a half-filled form.",
+    "An Android app adds its own on-screen back button."
   ],
   "severity": "blocker",
   "container": "navigation_and_wayfinding",
   "card": "get_around_on_a_phone",
   "facet": "hard_to_get_around_with_one_hand",
   "leaf": "make_back_work",
-  "overview": "Close, then step back, lose nothing.",
-  "apply_when": "Every screen.",
-  "not_when": "Live payment in progress: explain the wait.",
+  "overview": "One step back, nothing lost.",
+  "apply_when": "Every screen of an app, and forms on the web.",
+  "not_when": "Right after a payment or a finished application: Back should not repeat it.",
   "agent_hint": "Test Back on each screen, with something half filled in.",
-  "description": "Android asks apps to support the standard Back and swipe, with no custom back prompts, and to prevent loss.",
+  "description": "Android asks apps to support the standard Back, add no custom back button, and prevent losing data when people go back. GOV.UK says Back should lead to the previous page as people last saw it.",
   "do_not_claim": "How other systems handle it: this is from Android."
 }

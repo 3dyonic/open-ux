@@ -3,25 +3,21 @@
   "category": "Marketing sites",
   "segment": "Marketing sites",
   "title": "the main thing shows fast",
-  "name": "The main thing shows within 2.5 seconds — Google, HubSpot",
-  "rule": "The headline or main picture is on the screen in 2.5 seconds or less, for at least three visits in four, on phones as well as computers.",
+  "name": "The main thing shows within 2.5 seconds — Google, web.dev",
+  "rule": "The largest picture or block of text on the first screen shows in 2.5 seconds or less, in at least three visits out of four. Measure phones and computers separately.",
   "citation": [
     {
       "source": "Google, web.dev — Largest Contentful Paint",
       "url": "https://web.dev/articles/lcp"
-    },
-    {
-      "source": "HubSpot — Landing page best practices",
-      "url": "https://blog.hubspot.com/marketing/landing-page-best-practices"
     }
   ],
   "check": "deterministic",
   "pass_when": [
-    "Measured on real visits.",
-    "The top picture is not the slowest thing on the page."
+    "At least 75% of visits show the main thing within 2.5 seconds.",
+    "Phones and computers are measured separately."
   ],
   "fail_when": [
-    "A background video has to load before the headline shows."
+    "The main picture takes four seconds to show on a phone."
   ],
   "severity": "major",
   "container": "navigation_and_wayfinding",
@@ -32,6 +28,6 @@
   "apply_when": "Every public page.",
   "not_when": "Nothing.",
   "agent_hint": "Load the headline first. Give video a still picture.",
-  "description": "Google sets the number. HubSpot and Shopify say people won't wait for a slow page.",
+  "description": "Google sets the mark at 2.5 seconds for the largest image, text block or video on screen. It measures at the 75th percentile of page loads, split by mobile and desktop.",
   "do_not_claim": "The number is Google's target, not a promise of more sales."
 }

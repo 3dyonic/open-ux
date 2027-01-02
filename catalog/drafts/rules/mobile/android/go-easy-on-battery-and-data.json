@@ -3,25 +3,26 @@
   "category": "Mobile apps",
   "segment": "Mobile apps",
   "title": "go easy on battery and data",
-  "name": "The app goes easy on battery and data — Google, Netflix",
-  "rule": "Send and fetch in batches, and leave big downloads for Wi-Fi. If the app plays video or syncs a lot, people can choose how much data it uses.",
+  "name": "The app goes easy on battery and data — Google, Android, Google, web.dev",
+  "rule": "Send and fetch in batches, and let what can wait wait for Wi-Fi or charging. Download files on your own only if people turned that on, and show the file size on mobile data.",
   "citation": [
     {
       "source": "Google, Android — Regular updates and battery",
       "url": "https://developer.android.com/develop/connectivity/minimize-effect-regular-updates"
     },
     {
-      "source": "Netflix — Control how much data Netflix uses",
-      "url": "https://help.netflix.com/en/node/43701"
+      "source": "Google, web.dev — Offline UX guidelines",
+      "url": "https://web.dev/articles/offline-ux-design-guidelines"
     }
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "Large downloads ask first on mobile data.",
-    "There's a setting to save data, in hours or megabytes."
+    "Background updates wait for Wi-Fi or charging when they can.",
+    "Files download by themselves only if people turned that on."
   ],
   "fail_when": [
-    "The app fetches every few seconds in the background."
+    "The app fetches every few seconds in the background.",
+    "A big file downloads on mobile data with no word on its size."
   ],
   "severity": "major",
   "container": "layout_and_data_display",
@@ -32,6 +33,6 @@
   "apply_when": "Video, maps, photos, music and sync.",
   "not_when": "Calls and live tracking that people started.",
   "agent_hint": "Look at the phone's own battery page after a day.",
-  "description": "Android names network requests as a major drain and says to batch them. Netflix shows what each data setting means in hours.",
-  "do_not_claim": "Netflix is one example. “Ask first” is ours."
+  "description": "Android says to group requests and wait for charging or an unmetered network. Google's web.dev says to download files automatically only if people asked for it in settings, and to show the file size on a data plan.",
+  "do_not_claim": "Netflix is one example."
 }

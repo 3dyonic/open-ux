@@ -3,39 +3,39 @@
   "category": "Marketing sites",
   "segment": "Marketing sites",
   "title": "say the commitment by the price",
-  "name": "How long people are tied in is next to the price — ASA and CAP, Stripe, European Union",
-  "rule": "Next to “free” or the price, say what happens after: the date it renews, how much it costs then, and how to cancel. Remind people before it does.",
+  "name": "People know the real cost and how long they're tied in — ASA and CAP, UK, UK CMA, European Union, Your Europe",
+  "rule": "Say the real cost and any minimum term right with the price, such as “£70 a month for 12 months”. Don't call something free when people have to pay.",
   "citation": [
     {
       "source": "ASA and CAP, UK — Prices",
       "url": "https://www.asa.org.uk/advice-online/prices-general.html"
     },
     {
-      "source": "Stripe — Compliance for trials and promotions",
-      "url": "https://docs.stripe.com/billing/subscriptions/trials/manage-trial-compliance"
+      "source": "UK CMA — Price transparency guidance (CMA209)",
+      "url": "https://www.gov.uk/government/publications/price-transparency-cma209/providing-clear-and-accurate-information-about-prices-summary"
     },
     {
-      "source": "European Union — Unfair commercial practices",
+      "source": "European Union, Your Europe — Unfair commercial practices",
       "url": "https://europa.eu/youreurope/citizens/consumers/unfair-treatment/unfair-commercial-practices/index_en.htm"
     }
   ],
   "check": "deterministic",
   "pass_when": [
-    "All three facts are by the button.",
-    "A reminder goes out before the first charge."
+    "Any minimum term is stated up front, with the price.",
+    "Nothing people pay for is called free."
   ],
   "fail_when": [
-    "“Start free”, with the renewal in the terms."
+    "A monthly price that doesn't mention the 12-month minimum."
   ],
   "severity": "blocker",
   "container": "layout_and_data_display",
   "card": "compare_plans_and_prices",
   "facet": "the_real_price_is_hidden",
   "leaf": "say_the_commitment",
-  "overview": "When, how much, how to stop.",
-  "apply_when": "Free trials, first-month offers and subscriptions.",
+  "overview": "The real cost and the minimum term.",
+  "apply_when": "Free offers, first-month offers and subscriptions.",
   "not_when": "One-time payments.",
-  "agent_hint": "Write the sentence people will need on renewal day.",
-  "description": "UK rules want any commitment stated. Stripe points to card companies' rules on trials and sends a reminder seven days before.",
-  "do_not_claim": "The exact three facts are our wording."
+  "agent_hint": "List what people commit to, then check it's said with the price.",
+  "description": "A UK ruling went against a monthly price that hid a 12-month minimum. UK guidance says to show the number of months or the total for the contract. The EU says a paid service can't be presented as free.",
+  "do_not_claim": "Anything the copied text does not say."
 }

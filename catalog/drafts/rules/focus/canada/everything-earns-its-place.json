@@ -3,12 +3,12 @@
   "category": "Focus",
   "segment": "Focus",
   "title": "everything earns its place",
-  "name": "Every section and step earns its place — Government of Canada, Microsoft",
-  "rule": "Keep a section, a step or a confirmation only if the task fails without it. Put the thing people came for first, and details that help only some people one tap away.",
+  "name": "Everything on the page earns its place — Microsoft",
+  "rule": "Give people just enough to decide with confidence, and cut the rest. Put the most important thing where it's easiest to notice, and make choices and next steps obvious.",
   "citation": [
     {
-      "source": "Government of Canada — Canada.ca Content Style Guide",
-      "url": "https://design.canada.ca/style-guide/"
+      "source": "Microsoft — Style guide: brand voice",
+      "url": "https://learn.microsoft.com/en-us/style-guide/brand-voice-above-all-simple-human"
     },
     {
       "source": "Microsoft — Top 10 tips for style and voice",
@@ -17,22 +17,22 @@
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "The main choice and its button come before the background.",
-    "Taking out any section would leave someone stuck."
+    "The most important thing is in the most noticeable spot.",
+    "The next step is easy to see."
   ],
   "fail_when": [
-    "Every rule in the reference became a section.",
-    "People confirm the same thing twice."
+    "Details nobody needs to decide.",
+    "The main choice comes after the background."
   ],
   "severity": "major",
   "container": "layout_and_data_display",
   "card": "keep_only_what_helps",
   "facet": "the_page_says_too_much",
   "leaf": "cut_what_does_not_help",
-  "overview": "If nobody would miss it, take it out.",
-  "apply_when": "Every page and flow, once the first version stands.",
+  "overview": "Just enough to decide, and no more.",
+  "apply_when": "Every page, once the first version stands.",
   "not_when": "Warnings, costs and terms people need, even when they are unwelcome.",
   "agent_hint": "Before you finish, remove one section at a time and ask who would get stuck. If nobody would, leave it out.",
-  "description": "Canada’s guide says to leave out details people don’t need for their task, and to keep extras only when they support the main content. Microsoft asks writers to prune every excess word.",
-  "do_not_claim": "That fewer steps are always better. The sources are about content; using them for steps and confirmations is our reading."
+  "description": "Microsoft says to put the most important thing in the most noticeable spot, make next steps obvious, give people just enough information to decide, and prune every excess word.",
+  "do_not_claim": "That fewer steps are always better."
 }

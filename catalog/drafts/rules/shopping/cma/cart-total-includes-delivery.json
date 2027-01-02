@@ -3,17 +3,9 @@
   "category": "Shopping",
   "segment": "Shopping",
   "title": "cart total includes delivery",
-  "name": "The cart total already includes delivery — VTEX FastStore, Google, UK CMA",
+  "name": "The cart total already includes delivery — UK CMA",
   "rule": "The cart shows a running total that includes delivery. When there is a choice of delivery, it uses the cheapest option until the buyer picks another.",
   "citation": [
-    {
-      "source": "VTEX FastStore — Order summary",
-      "url": "https://developers.vtex.com/docs/guides/faststore/molecules-order-summary"
-    },
-    {
-      "source": "Google — Mobile Principles of Retail Apps and Sites (2016)",
-      "url": "https://www.thinkwithgoogle.com/_qs/documents/98/mobile-retail-apps-and-sites-designing-better-experience-for-shoppers.pdf"
-    },
     {
       "source": "UK CMA — Price transparency guidance (CMA209)",
       "url": "https://www.gov.uk/government/publications/price-transparency-cma209/providing-clear-and-accurate-information-about-prices-summary"
@@ -21,8 +13,8 @@
   ],
   "check": "either",
   "pass_when": [
-    "The cart total includes a delivery cost, shown as its own line.",
-    "The total updates when items or delivery change."
+    "The cart total includes delivery, and the delivery cost is shown.",
+    "The cheapest delivery is used until the buyer picks another."
   ],
   "fail_when": [
     "The cart shows only a subtotal, and delivery is added at checkout."
@@ -36,6 +28,6 @@
   "apply_when": "Designing a cart, mini cart or order summary.",
   "not_when": "Orders with nothing to deliver, or where delivery can't be priced yet: then say how it is worked out.",
   "agent_hint": "Show items, delivery and total. Start with the cheapest delivery and label it.",
-  "description": "FastStore's order summary carries the total, the delivery cost and discounts. Google's study of shop apps and sites found people expect delivery cost to show as early as possible. UK guidance offers a running total with delivery as a way for shops to comply, and says to include the cheapest delivery until the customer chooses.",
+  "description": "The UK regulator says shops may comply by showing delivery fees and a running total that includes them through the whole purchase. It says to include the cheapest delivery until the customer chooses another.",
   "do_not_claim": "That showing delivery early raises sales; a ticket site earned more by hiding fees. That this is legal advice, or that it applies outside the regions named in the sources."
 }

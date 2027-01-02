@@ -3,8 +3,8 @@
   "category": "Mobile apps",
   "segment": "Mobile apps",
   "title": "setup questions change something",
-  "name": "Setup asks only what changes what people see — Google",
-  "rule": "Ask only questions whose answers change the app right away. Keep them on one screen, with fewer than ten choices, and let people skip. Learn the rest from use.",
+  "name": "Setup asks only what changes what people see — Google, Material Design, Google, Android",
+  "rule": "Ask only questions whose answers clearly change the app, and learn the rest from use. Keep fewer than ten choices on a screen, and let people skip.",
   "citation": [
     {
       "source": "Google, Material Design — Onboarding (version 1, no longer updated)",
@@ -17,8 +17,8 @@
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "Each answer changes the next screen.",
-    "Skip gives sensible defaults."
+    "Each answer changes what people see.",
+    "Every question can be skipped."
   ],
   "fail_when": [
     "“How did you hear about us?” before the app opens."
@@ -32,6 +32,6 @@
   "apply_when": "Apps that adjust to taste, goals or level.",
   "not_when": "Apps that work the same for everyone.",
   "agent_hint": "Say what each answer is for: “Pick topics to fill your feed”.",
-  "description": "Material's older guide asks for choices with a clear effect, fewer than ten on a screen, and no questions the app could learn by itself. Android says to collect only critical information.",
-  "do_not_claim": "That asking brings people back. Skipping with defaults is our addition."
+  "description": "Material’s older guide asks for choices with a clear effect, fewer than ten on a screen, and no questions the app could learn from normal use. Android asks for a way to skip and resume later.",
+  "do_not_claim": "That asking brings people back."
 }

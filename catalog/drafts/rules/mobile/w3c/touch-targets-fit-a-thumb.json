@@ -3,16 +3,16 @@
   "category": "Mobile apps",
   "segment": "Mobile apps",
   "title": "touch targets fit a thumb",
-  "name": "Things to tap are big enough and apart — Google, W3C",
+  "name": "Things to tap are big enough and apart — Google, web.dev, Google, Android, W3C",
   "rule": "Make everything people tap at least 48 by 48 units, with about 8 between. Small icons get invisible space around them.",
   "citation": [
     {
-      "source": "Google, Android — Core app quality",
-      "url": "https://developer.android.com/docs/quality-guidelines/core-app-quality"
-    },
-    {
       "source": "Google, web.dev — Accessible tap targets",
       "url": "https://web.dev/articles/accessible-tap-targets"
+    },
+    {
+      "source": "Google, Android — Core app quality",
+      "url": "https://developer.android.com/docs/quality-guidelines/core-app-quality"
     },
     {
       "source": "W3C — WCAG 2.2: Target size",
@@ -21,8 +21,7 @@
   ],
   "check": "deterministic",
   "pass_when": [
-    "Targets are 48 by 48 with space between.",
-    "Nothing is under 24 by 24."
+    "Targets are 48 by 48, with about 8 between."
   ],
   "fail_when": [
     "Delete and Edit icons touch each other."
@@ -36,6 +35,6 @@
   "apply_when": "Buttons, icons, links in lists.",
   "not_when": "Links inside a sentence.",
   "agent_hint": "Keep the icon small and enlarge the area around it.",
-  "description": "Android and web.dev both ask for 48. WCAG sets 24 as the least, counting the space around.",
+  "description": "Android and web.dev both ask for 48, and web.dev for about 8 between. WCAG sets 24 by 24 as the least, unless there is enough space around.",
   "do_not_claim": "That 48 suits everyone: more is better for gloves and shaky hands."
 }

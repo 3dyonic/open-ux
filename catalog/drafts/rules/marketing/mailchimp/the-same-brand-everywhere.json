@@ -3,39 +3,35 @@
   "category": "Marketing sites",
   "segment": "Marketing sites",
   "title": "the same brand everywhere",
-  "name": "It's the same brand in every place — Mailchimp, Shopify, HubSpot",
-  "rule": "Logo, colors, type and picture style are the same on the site, in emails, in ads and inside the product. They come from one written guide.",
+  "name": "It's the same brand in every place — Google, Android, GitLab Pajamas",
+  "rule": "Use one art style everywhere your product appears, and use color the same way throughout. Keep pictures consistent by following one set of guidelines.",
   "citation": [
     {
-      "source": "Mailchimp — Brand consistency",
-      "url": "https://mailchimp.com/resources/brand-consistency/"
+      "source": "Google, Android — What a great user experience looks like",
+      "url": "https://developer.android.com/quality/user-experience"
     },
     {
-      "source": "Shopify — Brand identity",
-      "url": "https://www.shopify.com/blog/brand-identity"
-    },
-    {
-      "source": "HubSpot — Branding",
-      "url": "https://blog.hubspot.com/marketing/branding"
+      "source": "GitLab Pajamas — Brand photography",
+      "url": "https://design.gitlab.com/brand-design/photography"
     }
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "An email and the page it opens look related.",
-    "There's one guide, and the page follows it."
+    "Every place the product appears shares one style.",
+    "Pictures follow the same guidelines."
   ],
   "fail_when": [
-    "A playful ad that opens a grey corporate page."
+    "Two screens of one product look like they come from different companies."
   ],
   "severity": "major",
   "container": "layout_and_data_display",
   "card": "recognise_the_brand",
   "facet": "says_it_differently_everywhere",
   "leaf": "stay_the_same_everywhere",
-  "overview": "One guide, every place.",
+  "overview": "One style, every place, rules written down.",
   "apply_when": "Anything that carries the brand.",
   "not_when": "A partner's site, where their rules win.",
-  "agent_hint": "Lay the ad, email, page and product side by side.",
-  "description": "Mailchimp, Shopify and HubSpot all tie sameness to being recognised and trusted.",
-  "do_not_claim": "The sales figures these companies quote for consistency are weak. We don't use them."
+  "agent_hint": "Put the product's screens and pages side by side and compare them.",
+  "description": "Android asks for an original style, applied the same way across every part of a product. GitLab has written rules for images, because sameness makes its brand stronger.",
+  "do_not_claim": "The sales figures these companies quote for consistency are weak."
 }

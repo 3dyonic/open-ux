@@ -4,7 +4,7 @@
   "segment": "Marketing sites",
   "title": "people choose the language",
   "name": "People choose the country and language — Google Search",
-  "rule": "Suggest a country or language, but never move people to another version on your own. A link to the other versions is on every page.",
+  "rule": "Don't move people to another language version based on a guess. Put links on every page so they can choose their country or language.",
   "citation": [
     {
       "source": "Google Search — Multi-regional and multilingual sites",
@@ -14,20 +14,20 @@
   "check": "deterministic",
   "pass_when": [
     "A shared link opens the version that was shared.",
-    "The switch keeps people on the same page."
+    "Every page links to the other versions."
   ],
   "fail_when": [
-    "A traveller gets the site in a language they can't read, with no way back."
+    "A traveller is sent to a language they can't read, with no link to change it."
   ],
   "severity": "major",
   "container": "navigation_and_wayfinding",
   "card": "arrive_on_the_page",
   "facet": "something_is_in_the_way",
   "leaf": "let_people_choose_the_language",
-  "overview": "Suggest, don't push.",
+  "overview": "Offer the choice, don't make it.",
   "apply_when": "Sites in more than one language or country.",
   "not_when": "Sites in one language.",
-  "agent_hint": "Show a small “See this in English” line.",
-  "description": "Google says not to redirect people by a guess about their language, and to link to the other versions.",
-  "do_not_claim": "“Keeps people on the same page” is our addition."
+  "agent_hint": "Open a page from another country and see which version you get.",
+  "description": "Google says not to redirect people by a guess about their language. It suggests links on all pages to choose a region or language.",
+  "do_not_claim": "Anything the copied text does not say."
 }

@@ -3,29 +3,21 @@
   "category": "Shopping",
   "segment": "Shopping",
   "title": "say what the order is based on",
-  "name": "The list says how it is ordered and can be re-ordered — eBay, European Union, European Commission",
-  "rule": "A product list says what its order is based on, labels paid places, and lets people change the order.",
+  "name": "A list says what its order is based on and labels ads — European Union, Your Europe",
+  "rule": "Say what the order of search results is based on, and label paid places “Sponsored” or “Ad”.",
   "citation": [
-    {
-      "source": "eBay — Recommender systems at eBay",
-      "url": "https://www.ebay.ie/help/account/recommender-services-ebay/recommender-systems-ebay?id=5415"
-    },
     {
       "source": "European Union, Your Europe — Unfair commercial practices",
       "url": "https://europa.eu/youreurope/citizens/consumers/unfair-treatment/unfair-commercial-practices/index_en.htm"
-    },
-    {
-      "source": "European Commission — Behavioural study on the transparency of online platforms (2018)",
-      "url": "https://commission.europa.eu/publications/behavioural-study-transparency-online-platforms-2018_en"
     }
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "The current order is named next to the list.",
-    "Paid places are labelled, and at least one other order can be chosen."
+    "People can read what the order is based on.",
+    "Every paid place is labelled."
   ],
   "fail_when": [
-    "The list is in an unexplained order such as \"Featured\".",
+    "Nothing says what the order is based on.",
     "A paid place looks like any other result."
   ],
   "severity": "major",
@@ -33,10 +25,10 @@
   "card": "find_a_product",
   "facet": "list_is_hard_to_narrow",
   "leaf": "narrow_and_order_the_list",
-  "overview": "The order of a list is named, honest and changeable.",
+  "overview": "The order is explained, and ads are labelled.",
   "apply_when": "Designing a category page, search results or marketplace list.",
   "not_when": "Lists where order carries no advantage, such as a short fixed set.",
-  "agent_hint": "Write \"Sorted by: Most popular\" as a control, and explain any order that isn't self-evident.",
-  "description": "eBay names its default order \"Best Match\", explains what goes into it, and puts a control beside the results to change it. A European Commission study recommends making the ordering criteria apparent and letting people re-order by several. It found first place raised the chance of being picked by 47%. EU guidance requires sponsored results to be labelled and platforms to explain the ranking.",
+  "agent_hint": "Explain the order next to the results, and label paid places “Sponsored” or “Ad”.",
+  "description": "EU rules require paid results to carry a label such as “Sponsored” or “Ad”, and platforms to explain what the ranking is based on.",
   "do_not_claim": "Which order a shop should start with; no source settles that."
 }

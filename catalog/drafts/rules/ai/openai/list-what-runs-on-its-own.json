@@ -3,39 +3,35 @@
   "category": "AI products",
   "segment": "AI products",
   "title": "list what runs on its own",
-  "name": "Everything that runs on its own is in one list, with a pause — OpenAI, Google, Notion",
-  "rule": "One page lists every scheduled or automatic task, when it runs next, and lets people edit, pause or delete each.",
+  "name": "AI work that runs on its own is in one list and can be stopped — GitLab Pajamas, GitHub",
+  "rule": "Show the AI tasks that run on their own in one list, and let people open, pause, change or cancel each one.",
   "citation": [
     {
-      "source": "OpenAI — ChatGPT: scheduled tasks",
-      "url": "https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt"
+      "source": "GitLab Pajamas — AI-human interaction",
+      "url": "https://design.gitlab.com/patterns/ai-human-interaction"
     },
     {
-      "source": "Google — Gemini: schedules",
-      "url": "https://support.google.com/gemini/answer/16316416"
-    },
-    {
-      "source": "Notion — Custom agents",
-      "url": "https://www.notion.com/help/custom-agents"
+      "source": "GitHub — Managing agent sessions",
+      "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/manage-and-track-agents"
     }
   ],
   "check": "deterministic",
   "pass_when": [
-    "Pause keeps the settings.",
-    "The next run is shown."
+    "Every running AI task is in the list.",
+    "Each one can be paused or stopped."
   ],
   "fail_when": [
-    "A task keeps running and nobody remembers setting it up."
+    "An AI task runs and is not in the list."
   ],
   "severity": "blocker",
   "container": "feedback_and_status",
   "card": "leave_it_running",
   "facet": "it_runs_while_nobody_watches",
   "leaf": "list_and_pause",
-  "overview": "One list, each with a pause.",
-  "apply_when": "Scheduled tasks and agents that start themselves.",
+  "overview": "One list, and a way to stop each task.",
+  "apply_when": "Agents and automated AI tasks that run in the background.",
   "not_when": "One-time requests.",
-  "agent_hint": "Show the next run and a pause on every row.",
-  "description": "OpenAI and Google both have one page to edit, pause or delete schedules, and Google says a pause isn't a delete.",
+  "agent_hint": "Make the list reachable from every page, with a stop button on each task.",
+  "description": "GitLab gives people full control over automated AI work: viewing, pausing, canceling or changing it. GitHub lists agent sessions in a panel on every page, each with a Stop button.",
   "do_not_claim": "Both are product help pages."
 }

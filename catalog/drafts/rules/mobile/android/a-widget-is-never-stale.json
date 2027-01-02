@@ -3,8 +3,8 @@
   "category": "Mobile apps",
   "segment": "Mobile apps",
   "title": "a widget is never stale",
-  "name": "A widget is never out of date or empty — Google",
-  "rule": "Show when it was last updated if that matters, and let people refresh. Signed out or empty, it says what it would show and offers one tap to start.",
+  "name": "A widget stays up to date and is useful before sign-in — Google, Android",
+  "rule": "Let people refresh the widget if its data can change before it updates, and update it right after they do something in it or in the app. Before sign-in, it shows what it is for or a button to start.",
   "citation": [
     {
       "source": "Google, Android — Widget quality",
@@ -13,21 +13,22 @@
   ],
   "check": "deterministic",
   "pass_when": [
-    "After people do something in it, it changes at once.",
-    "Errors show on the widget."
+    "After people do something in it or in the app, it changes.",
+    "Before sign-in it shows its use or a button to start."
   ],
   "fail_when": [
-    "Yesterday's weather with no date."
+    "Yesterday's weather with no way to refresh.",
+    "An empty box before sign-in."
   ],
   "severity": "major",
   "container": "feedback_and_status",
   "card": "see_it_without_opening",
   "facet": "it_shows_too_little_or_too_late",
   "leaf": "keep_a_widget_fresh",
-  "overview": "Fresh, dated, and useful even when empty.",
+  "overview": "Up to date, and useful before sign-in.",
   "apply_when": "Any widget with changing content.",
   "not_when": "Clocks and plain shortcuts.",
   "agent_hint": "Add the widget before signing in and look at it.",
-  "description": "Android's quality list marks a widget as low quality if it is often out of date, and asks for something useful before sign-in.",
-  "do_not_claim": "One source so far. Showing the time of the last update is ours."
+  "description": "Android's quality list asks for a manual refresh when data changes faster than the widget. It marks down widgets that don't update after an action, and asks for a use case or a button before sign-in.",
+  "do_not_claim": "One source so far."
 }

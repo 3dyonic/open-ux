@@ -3,8 +3,8 @@
   "category": "Mobile apps",
   "segment": "Mobile apps",
   "title": "ask for ratings and installs between tasks",
-  "name": "Ask for a rating or install between tasks, and take no for an answer — Google",
-  "rule": "Ask only when a task is finished, never in the middle. One tap closes it, and it stays away.",
+  "name": "Ask for installs and ratings at a good moment, and not often — Google, Android, Google, web.dev",
+  "rule": "Keep install prompts out of the way of a task: right after people finish one is a good moment. Let people close them, and remember it. Ask for a rating only after enough use, not often, and with no questions before it.",
   "citation": [
     {
       "source": "Google, Android — In-app reviews",
@@ -17,11 +17,11 @@
   ],
   "check": "deterministic",
   "pass_when": [
-    "It never covers a task.",
-    "A no is remembered."
+    "An install prompt never gets in the way of a task, and doesn't keep coming back once closed.",
+    "The rating card shows only after people have used the app for a while."
   ],
   "fail_when": [
-    "“Enjoying the app?” before the rating card.",
+    "“Do you like the app?” before the rating card.",
     "An install banner over the Buy button."
   ],
   "severity": "minor",
@@ -29,10 +29,10 @@
   "card": "stop_and_come_back",
   "facet": "people_get_interrupted",
   "leaf": "ask_for_favors_politely",
-  "overview": "After the task, once, easy to refuse.",
-  "apply_when": "Ratings, install banners, surveys.",
+  "overview": "After the task, not often, easy to close.",
+  "apply_when": "Ratings and install prompts.",
   "not_when": "Updates people need for safety.",
-  "agent_hint": "Show it on the “done” screen.",
-  "description": "Google's store rules limit how often apps may ask, ban questions before the rating card, and say not to add a button for it. The web guide keeps install offers out of tasks.",
+  "agent_hint": "Show the install prompt on the “done” screen.",
+  "description": "Android says to ask for a rating after enough use, not too often, and with no questions before the card. Google's web guide keeps install prompts out of what people are doing, and lets them be closed and remembered.",
   "do_not_claim": "That asking later brings better ratings."
 }

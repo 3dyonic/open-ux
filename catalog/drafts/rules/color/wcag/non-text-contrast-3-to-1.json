@@ -3,7 +3,7 @@
   "category": "Color",
   "segment": "Color",
   "title": "non text contrast 3 to 1",
-  "name": "Control and graphic contrast 3:1 — WCAG",
+  "name": "Control and graphic contrast 3:1 — WCAG 2.2",
   "rule": "Visual information needed to identify controls, their states and meaningful graphics has a contrast ratio of at least 3:1 against adjacent colors.",
   "citation": [
     {
@@ -23,7 +23,7 @@
   "card": "set_type_and_color",
   "facet": "text_or_controls_fade",
   "leaf": "keep_enough_contrast",
-  "overview": "The parts people need to recognize a control stand out by at least 3:1.",
+  "overview": "Parts that identify a control stand out at 3:1 or more.",
   "apply_when": "Choosing colors for borders, icons, states and charts.",
   "not_when": "Inactive controls, or graphics whose look is essential.",
   "agent_hint": "Check field borders, icons, focus and selected states, not only text.",

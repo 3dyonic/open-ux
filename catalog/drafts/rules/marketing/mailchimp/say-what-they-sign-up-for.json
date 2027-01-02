@@ -3,35 +3,31 @@
   "category": "Marketing sites",
   "segment": "Marketing sites",
   "title": "say what they sign up for",
-  "name": "People know what emails they'll get — Mailchimp, European Union",
-  "rule": "Say what you'll send and how often. Nothing is ticked in advance, and asking for a guide isn't a yes to a newsletter. Confirm by email when it matters.",
+  "name": "Contact details are checked with a code, not typed twice — Google, web.dev",
+  "rule": "To make sure an email or phone number is right, send a code to it and go on once people respond. Don't make them type it twice.",
   "citation": [
     {
-      "source": "Mailchimp — About double opt-in",
-      "url": "https://mailchimp.com/help/about-double-opt-in/"
-    },
-    {
-      "source": "European Union — Online privacy and cookies",
-      "url": "https://europa.eu/youreurope/business/dealing-with-customers/data-protection/online-privacy/index_en.htm"
+      "source": "Google, web.dev — Sign-up form best practices",
+      "url": "https://web.dev/articles/sign-up-form-best-practices"
     }
   ],
   "check": "llm_judgment",
   "pass_when": [
-    "What and how often is beside the field.",
-    "Two different things get two different choices."
+    "A code is sent to the address or number people entered.",
+    "Sign-up goes on only after they respond."
   ],
   "fail_when": [
-    "A hidden line says you agree to marketing."
+    "A “Confirm your email” field that asks for the same address again."
   ],
   "severity": "major",
   "container": "forms_and_input",
   "card": "say_yes_or_no",
   "facet": "yes_is_easier_than_no",
   "leaf": "say_what_they_get",
-  "overview": "What, how often, and a separate yes.",
-  "apply_when": "Newsletter boxes, downloads and accounts.",
-  "not_when": "Messages about something they bought.",
-  "agent_hint": "Write the first email, then check that the form promised it.",
-  "description": "Mailchimp offers a second step that confirms the address. The EU wants clear information and a specific yes.",
-  "do_not_claim": "The EU line is about cookies. Using it for email is our reading. The “how often” part is ours."
+  "overview": "Send a code instead of asking twice.",
+  "apply_when": "Sign-ups where the contact details must be right.",
+  "not_when": "Forms where a mistyped address does no harm.",
+  "agent_hint": "Sign up with a mistyped address. Does sign-up stop?",
+  "description": "Google's sign-up guide says not to double up fields, and to send a confirmation code and go on once the person responds.",
+  "do_not_claim": "The EU line is about cookies."
 }

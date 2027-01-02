@@ -3,18 +3,22 @@
   "category": "Shopping",
   "segment": "Shopping",
   "title": "sold out offers an alert",
-  "name": "A sold-out product offers an email when it is back — VTEX FastStore",
-  "rule": "When a product or option is sold out but will return, show an email field in place of the buy button, and say what the email will be used for.",
+  "name": "A sold-out product offers an alert and similar items — Google, web.dev, Google Cloud",
+  "rule": "When a product is out of stock, say so clearly, offer to tell people when it is back, and suggest similar products.",
   "citation": [
     {
-      "source": "VTEX FastStore — Out of stock",
-      "url": "https://developers.vtex.com/docs/guides/faststore/organisms-out-of-stock"
+      "source": "Google, web.dev — Push permission UX",
+      "url": "https://web.dev/articles/push-notifications-permissions-ux"
+    },
+    {
+      "source": "Google Cloud — Conversational search: user experience guide",
+      "url": "https://docs.cloud.google.com/retail/conversational_search_backup/conversational-commerce-ux-guide"
     }
   ],
   "check": "deterministic",
   "pass_when": [
-    "The sold-out page has a way to be told.",
-    "The message names the exact option."
+    "The page says the product is out of stock.",
+    "People can ask to be told when it is back."
   ],
   "fail_when": [
     "A dead end: “Sold out” and nothing else."
@@ -26,8 +30,8 @@
   "leaf": "offer_a_back_in_stock_alert",
   "overview": "Sold out, with a way to hear when it's back.",
   "apply_when": "Products that will be restocked.",
-  "not_when": "Products gone for good: suggest similar ones.",
-  "agent_hint": "Write “Tell me when M is back”, and use the address only for that.",
-  "description": "FastStore's out-of-stock part tells people the product is out and offers to notify them by email.",
-  "do_not_claim": "That alerts lead to sales. Using the address only for this is our advice."
+  "not_when": "Products gone for good: only suggest similar ones.",
+  "agent_hint": "Write “Out of stock”, then a “Notify me” button, then a few similar products.",
+  "description": "Google's guide on notifications names an out-of-stock item as a good moment to offer an alert. Google Cloud's shopping guide shows stock clearly, suggests similar items and offers back-in-stock notices.",
+  "do_not_claim": "That alerts lead to sales."
 }

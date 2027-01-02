@@ -3,12 +3,16 @@
   "category": "Typography",
   "segment": "Page text",
   "title": "line length max 75 characters",
-  "name": "No more than 75 characters per line — GOV.UK",
-  "rule": "Keep lines of text to no more than 75 characters.",
+  "name": "No more than 75 characters per line — GOV.UK Design System, Google, Android",
+  "rule": "Keep lines of body text to no more than 75 characters, counting spaces.",
   "citation": [
     {
       "source": "GOV.UK Design System — Layout",
       "url": "https://design-system.service.gov.uk/styles/layout/"
+    },
+    {
+      "source": "Google, Android — Core app quality",
+      "url": "https://developer.android.com/docs/quality-guidelines/core-app-quality"
     }
   ],
   "check": "deterministic",
@@ -27,5 +31,5 @@
   "apply_when": "Setting the width of body text or a reading column.",
   "not_when": "Tables and other content that needs the full width.",
   "agent_hint": "Put main content in a two-thirds column so lines stay under 75 characters.",
-  "description": "GOV.UK recommends a two-thirds column for most pages, which usually means no more than 75 characters per line. Canada.ca sets a tighter limit and USWDS a looser one."
+  "description": "GOV.UK recommends a two-thirds column for most pages, which usually means no more than 75 characters per line. Android asks apps for 45 to 75. USWDS allows up to 90, with 66 as a good target for long texts."
 }
