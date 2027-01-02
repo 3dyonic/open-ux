@@ -98,7 +98,7 @@ def test_start_works_for_every_part_and_hands_out_no_links(trial: TrialCatalog) 
         for row in pack["3_decisions"]["list"]:
             page = {key: row.pop(key) for key in ("example", "more") if key in row}
             assert len(json.dumps(page)) < 600, row["id"]
-        assert len(json.dumps(pack)) < 6500, part
+        assert len(json.dumps(pack)) < 7000, part
 
 
 def test_start_names_the_parts_when_one_is_unknown(trial: TrialCatalog) -> None:
@@ -211,3 +211,36 @@ def test_the_person_sees_the_pack_as_a_card_or_as_text() -> None:
     assert not re.search(r"https?://|www\.", json.dumps(rules))
     # This client never said it can show cards, so the agent is asked to show the list.
     assert all(r["question"] in result.structured_content["6_show"]["rules"] for r in rules)
+
+
+@needs_browser
+def test_every_rule_gets_an_answer_the_page_can_back(trial: TrialCatalog, tmp_path: Path) -> None:
+    other = "judge_a_product.say_about_shipping_order_taken"
+    ask = {"decided": [{"what": "One page."}], "given": [PRICE, other]}
+
+    def hand_over(rules: dict[str, Any]) -> dict[str, Any]:
+        page, tests = _files(tmp_path, tests={**TESTS, "rules": rules})
+        return asyncio.run(note(trial, page=page, tests=tests, **ask))
+
+    assert hand_over({PRICE: {"shows": ["Total", "€39.90"]}})["open"] == [other]
+    assert hand_over({PRICE: {"shows": ["€39.90"]}, other: {"skip": ""}})["open"] == [other]
+    missing = hand_over({PRICE: {"shows": ["€39.90", "€5.90"]}, other: {"skip": "Ships now."}})
+    assert not missing["ready"] and PRICE in missing["open"][0] and "€5.90" in missing["open"][0]
+    done = hand_over({PRICE: {"shows": ["Total", "€39.90"]}, other: {"skip": "Ships now."}})
+    assert done["ready"], done
+    assert [(r["status"], r["text"]) for r in done["results"]["rules"]] == [("found", "Total €39.90"), ("skip", "Ships now.")]
+
+
+@needs_browser
+def test_the_server_remembers_which_rules_it_gave(tmp_path: Path) -> None:
+    async def call() -> Any:
+        page, tests = _files(tmp_path)
+        async with Client(create_trial_mcp()) as client:
+            before = await client.call_tool("look", {"page": page, "tests": tests})
+            told = (await client.call_tool("start", DELIVERY)).structured_content["3_decisions"]["list"]
+            after = await client.call_tool("look", {"page": page, "tests": tests})
+            return before.structured_content, [r["id"] for r in told], after.structured_content
+
+    before, told, after = asyncio.run(call())
+    assert before["ok"] and not after["ok"]
+    assert after["rules_not_answered"] == told

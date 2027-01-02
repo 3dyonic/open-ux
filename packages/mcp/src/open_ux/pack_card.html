@@ -9,7 +9,7 @@
 body{margin:0;color:var(--ink);font:16px/1.5 "IBM Plex Sans",ui-sans-serif,system-ui,sans-serif}
 .card{max-width:720px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .top{background:var(--clay);padding:10px 20px;font-size:14px;display:flex;align-items:center;gap:8px}
-.top i{width:10px;height:10px;background:var(--pip);border-radius:50%}
+.top i{width:10px;height:10px;background:var(--pip);border-radius:50%;flex:none}
 details{border-top:1px solid var(--line)}
 summary{padding:12px 20px;min-height:48px;cursor:pointer;font-weight:600}
 summary:hover{background:var(--paper)}
@@ -27,6 +27,11 @@ small{display:block;font-size:14px;color:var(--muted)}
 .pages{border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .page{padding:16px}
 .page>:last-child{margin-bottom:0}
+.row{border-top:1px solid var(--line);padding:16px 20px}
+.row p{margin:0 0 4px}.row .q{font-weight:600}
+.state{display:inline-block;font-size:14px;font-weight:600;border-radius:4px;padding:1px 8px;margin:0 0 8px;background:var(--paper);border:1px solid var(--line)}
+.state.found{background:#e7f6ec;border-color:#1A7F37;color:#14602A}
+.row .say{margin:12px 0 0}
 button{font:inherit;text-align:left;width:100%;border:0;border-top:1px solid var(--line);background:#fff;color:var(--ink);padding:12px 16px;min-height:48px;cursor:pointer}
 button:hover{background:var(--paper)}
 button[aria-current]{background:var(--clay);font-weight:600}
@@ -110,7 +115,36 @@ function draw(rules) {
   $("card").hidden = !rules.length;
 }
 
-// MCP Apps: say hello to the chat app, then wait for the result of start.
+const STATE = { found: "Found on the page", unseen: "Can’t be seen on the page", skip: "Skipped" };
+function results({ rules, tried, known }) {
+  const count = (s) => rules.filter((r) => r.status === s).length;
+  $("count").textContent = `${rules.length} ${rules.length === 1 ? "rule" : "rules"}: ${[["found", "found on the page"], ["unseen", "can’t be seen"], ["skip", "skipped"]].filter(([s]) => count(s)).map(([s, say]) => `${count(s)} ${say}`).join(", ")}`;
+  const rows = rules.map((r) => {
+    const row = el("div", "", "row");
+    const say = el("p", r.status === "found" ? `“${r.text}”` : r.text, "say");
+    say.prepend(el("small", r.status === "found" ? "The page says" : "Your agent says"));
+    row.append(el("span", STATE[r.status], `state ${r.status}`), el("p", r.question, "q"), el("p", r.rule), el("small", r.source), say);
+    return row;
+  });
+  const list = (title, items, open) => {
+    const d = el("details");
+    d.open = open;
+    const body = el("div", "", "in");
+    const ul = el("ul");
+    ul.append(...items.map((t) => el("li", t)));
+    body.append(ul);
+    d.append(el("summary", title), body);
+    return d;
+  };
+  const more = [];
+  if (known.length) more.push(list("Known problems", known, true));
+  if (tried.length) more.push(list(`${tried.length} things tried on the page that work`, tried, false));
+  const hint = el("div", "Found means these words are on the page. Whether they do what the rule asks is yours to judge.", "row");
+  $("rules").replaceChildren(hint, ...rows, ...more);
+  $("card").hidden = !rules.length;
+}
+
+// MCP Apps: say hello to the chat app, then wait for the result of start or note.
 const send = (message) => parent.postMessage({ jsonrpc: "2.0", ...message }, "*");
 const tell = (method, params = {}) => send({ method, params });
 addEventListener("message", ({ source, data }) => {
@@ -118,8 +152,11 @@ addEventListener("message", ({ source, data }) => {
   if (data.id === 1 && data.result) {
     tell("ui/notifications/initialized");
     new ResizeObserver(() => tell("ui/notifications/size-changed", { height: Math.ceil(document.documentElement.getBoundingClientRect().height) })).observe(document.documentElement);
-  } else if (data.method === "ui/notifications/tool-result") draw(data.params?._meta?.["open-ux/rules"] ?? []);
-  else if (data.method && data.id !== undefined) send({ id: data.id, result: {} });
+  } else if (data.method === "ui/notifications/tool-result") {
+    const meta = data.params?._meta ?? {};
+    if (meta["open-ux/results"]) results(meta["open-ux/results"]);
+    else draw(meta["open-ux/rules"] ?? []);
+  } else if (data.method && data.id !== undefined) send({ id: data.id, result: {} });
 });
 send({ id: 1, method: "ui/initialize", params: { protocolVersion: "2026-01-26", appInfo: { name: "Open UX pack", version: "1" }, appCapabilities: {} } });
 </script>

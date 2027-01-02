@@ -3,7 +3,7 @@
   "category": "Shopping",
   "segment": "Shopping",
   "title": "delivery date and cost before buying",
-  "name": "Delivery cost shows with the price, and the time before ordering — UK CMA, GOV.UK",
+  "name": "Delivery cost shows with the price, and the time before ordering — UK CMA, GOV.UK, European Union",
   "rule": "Include delivery people must pay for in the product’s total price. If you can’t know it yet, such as when it depends on where people live, say just as clearly how to work it out. Before they order, say how long delivery takes.",
   "citation": [
     {
@@ -17,10 +17,6 @@
     {
       "source": "European Union — Pricing and payments",
       "url": "https://europa.eu/youreurope/citizens/consumers/shopping/pricing-payments/index_en.htm"
-    },
-    {
-      "source": "European Union, Your Europe — Shipping and delivery",
-      "url": "https://europa.eu/youreurope/citizens/consumers/shopping/shipping-delivery/index_en.htm"
     }
   ],
   "check": "deterministic",

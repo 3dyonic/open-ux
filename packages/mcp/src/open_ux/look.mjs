@@ -187,6 +187,21 @@ const apart = (page, pairs) =>
     });
   }, pairs);
 
+// A rule the page says it follows: do all its words show together in one block? Gives that block's text.
+const together = (page, rules) =>
+  page.evaluate((rules) => {
+    const flat = (s) => (s || "").replace(/[\s\u00a0]+/g, " ").trim();
+    const norm = (s) => flat(s).replace(/[’‘]/g, "'").toLowerCase();
+    const shown = (e) => e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && e.getClientRects().length;
+    const text = (e) => flat([e.innerText, ...[e, ...e.querySelectorAll("input,textarea")].map((x) => x.value)].filter(Boolean).join(" "));
+    const all = [...document.querySelectorAll("body *")].filter((e) => shown(e) && !e.matches("script,style,option") && e.getBoundingClientRect().height <= 320);
+    return rules.flatMap(([id, words]) => {
+      const hits = all.filter((e) => words.every((w) => norm(text(e)).includes(norm(w))));
+      const box = hits.find((e) => !hits.some((o) => o !== e && e.contains(o)));
+      return box ? [[id, text(box).slice(0, 160)]] : [];
+    });
+  }, rules);
+
 async function open(browser, url, size) {
   const page = await browser.newPage({ viewport: SIZES[size], hasTouch: size === "phone", reducedMotion: "reduce" });
   page.errors = [];
@@ -254,10 +269,15 @@ const STEPS = {
   },
 };
 
-async function walk(browser, url, test, size, shoot, pairs) {
+async function walk(browser, url, test, size, shoot, pairs, rules) {
   const page = await open(browser, url, size);
   const cost = { size, seconds: 0, presses: 0, keys: 0, add(s) { this.seconds += s; } };
-  const out = { test: test.say, pictures: [] };
+  const out = { test: test.say, pictures: [], found: {} };
+  const find = async () => {
+    const open = rules.filter(([id]) => !(id in out.found));
+    if (open.length) Object.assign(out.found, Object.fromEntries(await together(page, open).catch(() => [])));
+  };
+  await find();
   const keep = async (when) => out.pictures.push({ wrong: when !== "at the end", say: `${test.say} (${when})`, png: (await page.screenshot()).toString("base64") });
   for (const [i, step] of test.steps.entries()) {
     const kind = Object.keys(STEPS).find((k) => k in step);
@@ -272,6 +292,7 @@ async function walk(browser, url, test, size, shoot, pairs) {
       out.failed = `step ${i + 1}: ${wrong}`;
       break;
     }
+    await find();
   }
   if (!out.failed && page.errors.length) out.failed = `script error: ${page.errors[0]}`;
   out.apart = await apart(page, pairs).catch(() => []);
@@ -487,6 +508,7 @@ async function main(args) {
   const shots = args.includes("--shots") ? args.splice(args.indexOf("--shots"), 2)[1] : null;
   const [file, testFile] = args;
   const plan = testFile ? JSON.parse(readFileSync(testFile, "utf8")) : { tests: [] };
+  const rules = Object.entries(plan.rules ?? {}).filter(([, r]) => r?.shows?.length).map(([id, r]) => [id, [r.shows].flat()]);
   const main = plan.screen === "desktop" ? "desktop" : "phone";
   // Over http, not file://, so that saving in the browser behaves as it will for people.
   const root = dirname(resolve(file));
@@ -514,11 +536,13 @@ async function main(args) {
   };
   const [a, b, pressed, keys, moved, lost, enter, missing, ...tests] = await Promise.all([
     read(main), read(other), pressEverything(browser, url, main), keyboard(browser, url), shift(browser, url, main), reload(browser, url, main), enterKey(browser, url, main), firstView(browser, url, main, plan.first ?? []),
-    ...plan.tests.map((t) => walk(browser, url, t, t.screen ?? main, shots, plan.together ?? [])),
+    ...plan.tests.map((t) => walk(browser, url, t, t.screen ?? main, shots, plan.together ?? [], rules)),
   ]);
   if (shots && tests.length) await sheet(browser, [a, b], tests, main, `${shots}/states.png`);
+  const found = Object.assign({}, ...tests.map((t) => t.found));
+  const unseen = rules.filter(([id]) => !(id in found)).map(([id, words]) => `${id}: no block on the page shows ${words.map((w) => `"${w}"`).join(" and ")} together`);
   const split = [...new Set(tests.flatMap((t) => t.apart))];
-  tests.forEach((t) => (delete t.pictures, delete t.apart));
+  tests.forEach((t) => (delete t.pictures, delete t.apart, delete t.found));
   await browser.close();
   server.close();
   const problems = [];
@@ -531,8 +555,8 @@ async function main(args) {
     }
   const failed = tests.filter((t) => t.failed);
   const gaps = uncovered(plan);
-  const ok = !failed.length && !problems.length && !gaps.length && !missing.length && !split.length;
-  console.log(JSON.stringify({ ok, ...(gaps.length && { nobody_asks: gaps }), ...(missing.length && { not_in_first_view: missing }), ...(split.length && { torn_apart: split.slice(0, 8) }), failed_tests: failed, problems, passed: tests.filter((t) => !t.failed).map((t) => (t.effort ? `${t.test} (${t.effort.presses} presses, ${t.effort.typed} characters, about ${t.effort.seconds} s)` : t.test)), size: { [main]: { screens_long: a.screens, fields: a.fields }, [other]: { screens_long: b.screens } }, pressed: `${pressed.pressed} of ${pressed.of} buttons` }, null, 1));
+  const ok = !failed.length && !problems.length && !gaps.length && !missing.length && !split.length && !unseen.length;
+  console.log(JSON.stringify({ ok, ...(gaps.length && { nobody_asks: gaps }), ...(missing.length && { not_in_first_view: missing }), ...(split.length && { torn_apart: split.slice(0, 8) }), ...(unseen.length && { rules_not_shown: unseen }), ...(rules.length && { rules_found: found }), failed_tests: failed, problems, passed: tests.filter((t) => !t.failed).map((t) => (t.effort ? `${t.test} (${t.effort.presses} presses, ${t.effort.typed} characters, about ${t.effort.seconds} s)` : t.test)), size: { [main]: { screens_long: a.screens, fields: a.fields }, [other]: { screens_long: b.screens } }, pressed: `${pressed.pressed} of ${pressed.of} buttons` }, null, 1));
   process.exit(ok ? 0 : 1);
 }
 main(process.argv.slice(2)).catch((e) => (console.error(String(e.message ?? e)), process.exit(2)));

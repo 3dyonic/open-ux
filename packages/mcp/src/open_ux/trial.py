@@ -11,6 +11,7 @@ import json
 import math
 import re
 from collections import Counter
+from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Annotated, Any
@@ -67,6 +68,11 @@ TESTS = {
         "which mislead on their own (a number that may change, a price without its fee, a "
         "verdict, a choice or a failure without its reason)? Wherever 'when' shows, drafts of messages too, 'also' has to be in "
         "the same block."
+    ),
+    "rules": (
+        'Every id under 3_decisions, once: {id: {"shows": [words the page shows in one block that '
+        'do what the rule says]}}, or {"skip": why it does not fit this request}, or {"unseen": '
+        "what you did, when a page can't show it}. The person gets to see these."
     ),
     "ask": (
         'Two to four: [{"ask": what only the client can settle, short, "page_says": words}]. '
@@ -284,7 +290,7 @@ def start(trial: TrialCatalog, *, parts: list[str], request: str) -> dict[str, A
         },
         "2_tests": TESTS,
         "3_decisions": {
-            "about": "LLMs often get these wrong. Use what fits this request, skip the rest.",
+            "about": "LLMs often get these wrong. Follow each one that fits this request. Answer for all of them under rules.",
             "list": [_decision(q) for q in decisions],
         },
         "4_habits": HABITS,
@@ -292,7 +298,19 @@ def start(trial: TrialCatalog, *, parts: list[str], request: str) -> dict[str, A
     }
 
 
-async def look(page: str, tests: str, pictures: str | None = None) -> dict[str, Any]:
+def _answers(tests: str) -> dict[str, dict[str, Any]]:
+    """What the LLM says it did with each rule: exactly one of shows, unseen or skip."""
+    rows = json.loads(Path(tests).read_text(encoding="utf-8")).get("rules") or {}
+    return {
+        id: row
+        for id, row in rows.items()
+        if isinstance(row, dict) and len(row) == 1 and any(row.get(key) for key in ("shows", "unseen", "skip"))
+    }
+
+
+async def look(
+    page: str, tests: str, pictures: str | None = None, *, given: Sequence[str] = ()
+) -> dict[str, Any]:
     command = ["node", str(LOOK), page, tests, *(["--shots", pictures] if pictures else [])]
     for path in (page, tests):
         if not Path(path).is_file():
@@ -307,7 +325,34 @@ async def look(page: str, tests: str, pictures: str | None = None) -> dict[str, 
         return {"ok": False, "note": f"The page did not settle within {LOOK_TIMEOUT} seconds."}
     if process.returncode not in (0, 1):
         return {"ok": False, "note": f"Could not look at it: {err.decode()[:300]}"}
-    return json.loads(out)
+    seen = json.loads(out)
+    answers = _answers(tests)
+    if silent := [id for id in given if id not in answers]:
+        seen = {"ok": False, "rules_not_answered": silent, **{k: v for k, v in seen.items() if k != "ok"}}
+    return seen
+
+
+def _results(trial: TrialCatalog, tests: str, seen: dict[str, Any], explained: dict[str, str]) -> dict[str, Any]:
+    """What became of each rule, what was tried and what is still wrong: for the person."""
+    rules = []
+    for id, answer in _answers(tests).items():
+        if id not in trial.questions:
+            continue
+        question = trial.questions[id]
+        first = _lines(question)[0]
+        row = {"question": question["question"], "rule": first["text"], "source": _sources(first)}
+        if "shows" in answer:
+            rules.append({**row, "status": "found", "text": seen["rules_found"][id]})
+        else:
+            [(status, text)] = answer.items()
+            rules.append({**row, "status": status, "text": text})
+    return {"rules": rules, "tried": seen["passed"], "known": list(explained.values())}
+
+
+def _results_text(results: dict[str, Any]) -> str:
+    """The results card in a few lines, for chats that can't show one."""
+    say = {"found": "on the page", "unseen": "can't be seen on the page, the agent says", "skip": "skipped, the agent says"}
+    return "\n".join(f"- **{r['question']}** {say[r['status']]}: {r['text']} *({r['source']})*" for r in results["rules"])
 
 
 def _open_problems(seen: dict[str, Any], explained: dict[str, str]) -> list[str]:
@@ -331,15 +376,18 @@ async def note(
     tests: str,
     decided: list[dict[str, str]],
     explained: dict[str, str] | None = None,
+    given: Sequence[str] = (),
 ) -> dict[str, Any]:
     """The note for the person. Sources come from the catalog by id, never from the caller."""
     explained = explained or {}
     unknown = [row["id"] for row in decided if row.get("id") and row["id"] not in trial.questions]
     if unknown or not decided:
         return {"ready": False, "fix": f"Send decided. Ids not in the catalog: {unknown}."}
-    seen = await look(page, tests)
+    seen = await look(page, tests, given=given)
     if "note" in seen:
         return {"ready": False, "fix": seen["note"]}
+    if rules := [*seen.get("rules_not_answered", []), *seen.get("rules_not_shown", [])]:
+        return {"ready": False, "fix": "Follow these rules on the page, or say under rules why you skip them.", "open": rules}
     if still := _open_problems(seen, explained):
         return {"ready": False, "fix": "Still failing. Fix it, or say why in explained.", "open": still}
     lines = []
@@ -368,6 +416,7 @@ async def note(
     return {
         "ready": True,
         "note": text,
+        "results": _results(trial, tests, seen, explained),
         **({"left_out": left_out} if left_out else {}),
         "before_you_send": {
             "do": "A line with a source may say no more than the source does. If one does, reword it or drop its id, and call note again.",
@@ -379,6 +428,7 @@ async def note(
 def create_trial_mcp(settings: Settings | None = None) -> FastMCP:
     trial = load_trial(settings)
     mcp = FastMCP(name="Open UX trial", instructions=INSTRUCTIONS, version=__version__)
+    given: list[str] = []  # the rules the last start handed out: look and note want an answer for each
     groups: dict[str, list[str]] = {}
     for name in trial.parts:
         groups.setdefault(name.split(".")[0], []).append(name.split(".")[1])
@@ -388,7 +438,7 @@ def create_trial_mcp(settings: Settings | None = None) -> FastMCP:
 
     @mcp.resource(CARD_URI, name="Pack card", app=AppConfig(prefers_border=False))
     def pack_card() -> str:
-        """Shows the person the rules their agent was given."""
+        """Shows the person the rules their agent was given, and later what became of each."""
         return CARD.read_text(encoding="utf-8")
 
     @mcp.tool(name="start", app=AppConfig(resource_uri=CARD_URI))
@@ -402,6 +452,7 @@ def create_trial_mcp(settings: Settings | None = None) -> FastMCP:
     ) -> ToolResult:
         """Before you design: whose worries to answer, how to test for them, and what LLMs get wrong here."""
         pack = start(trial, parts=parts, request=request)
+        given[:] = [row["id"] for row in pack.get("3_decisions", {}).get("list", [])]
         rules = card(trial, pack)
         if rules and not ctx.client_supports_extension(UI_EXTENSION_ID):
             pack["6_show"] = {"do": "Show the person this list before you design.", "rules": _as_text(rules)}
@@ -424,10 +475,11 @@ def create_trial_mcp(settings: Settings | None = None) -> FastMCP:
         ] = None,
     ) -> dict[str, Any]:
         """Opens the page, walks your tests, presses every button and measures. Repeat until ok."""
-        return await look(page, tests, pictures)
+        return await look(page, tests, pictures, given=given)
 
-    @mcp.tool(name="note")
+    @mcp.tool(name="note", app=AppConfig(resource_uri=CARD_URI))
     async def note_tool(
+        ctx: Context,
         page: Annotated[str, page_field],
         tests: Annotated[str, tests_field],
         decided: Annotated[
@@ -438,10 +490,12 @@ def create_trial_mcp(settings: Settings | None = None) -> FastMCP:
             dict[str, str] | None,
             Field(description="A test or problem you leave failing, to why."),
         ] = None,
-    ) -> dict[str, Any]:
+    ) -> ToolResult:
         """The short note you hand over with the page. Looks once more, and adds the sources itself."""
-        return await note(
-            trial, page=page, tests=tests, decided=decided, explained=explained
-        )
+        done = await note(trial, page=page, tests=tests, decided=decided, explained=explained, given=given)
+        results = done.pop("results", None)
+        if results and results["rules"] and not ctx.client_supports_extension(UI_EXTENSION_ID):
+            done["show"] = {"do": "Show the person this list under the note.", "rules": _results_text(results)}
+        return ToolResult(structured_content=done, meta={"open-ux/results": results})
 
     return mcp
