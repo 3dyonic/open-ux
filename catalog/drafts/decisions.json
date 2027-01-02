@@ -1068,26 +1068,46 @@
     {
       "id": "pay_for_an_order.ways_pay_offer",
       "job": "pay_for_an_order",
-      "question": "Which ways to pay do we offer, and where?",
+      "question": "Which ways to pay do we offer?",
       "choices": [
         {
-          "choice": "A wallet as well as a card, above the address and card form",
+          "choice": "A wallet such as Google Pay as well as a card, and we say so before people place the order",
           "verdict": "do",
           "rules": [
-            "google.several-ways-to-pay",
+            "google.several-ways-to-pay"
+          ]
+        },
+        {
+          "choice": "Other ways",
+          "verdict": "do_when",
+          "rules": [
+            "google.several-ways-to-pay"
+          ],
+          "when": "it's an invoice between businesses"
+        },
+        {
+          "choice": "A card form as the only way, or ways to pay that show up after the order",
+          "verdict": "avoid",
+          "rules": [
+            "google.several-ways-to-pay"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pay_for_an_order.wallet_button_go",
+      "job": "pay_for_an_order",
+      "question": "Where does the wallet button go?",
+      "choices": [
+        {
+          "choice": "Above the address and card form. If pressing it charges straight away, the final total shows first",
+          "verdict": "do",
+          "rules": [
             "google.fast-pay-comes-first"
           ]
         },
         {
-          "choice": "Show the final total before the wallet button",
-          "verdict": "do_when",
-          "rules": [
-            "google.fast-pay-comes-first"
-          ],
-          "when": "pressing it charges straight away"
-        },
-        {
-          "choice": "Put the wallet later",
+          "choice": "Later",
           "verdict": "do_when",
           "rules": [
             "google.fast-pay-comes-first"
@@ -1095,10 +1115,10 @@
           "when": "the shop needs details a wallet can't give"
         },
         {
-          "choice": "A card form as the only way",
+          "choice": "Below a form people already filled in",
           "verdict": "avoid",
           "rules": [
-            "google.several-ways-to-pay"
+            "google.fast-pay-comes-first"
           ]
         }
       ]
