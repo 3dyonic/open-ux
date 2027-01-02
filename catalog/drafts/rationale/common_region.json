@@ -1,0 +1,56 @@
+{
+  "id": "common_region",
+  "title": "Shared border or line",
+  "claim": "Things inside one border, or joined by a line, are seen as one group.",
+  "ask": "Is there a border or a line around things that don't belong together, or none where it is needed?",
+  "used_for": "Cards, panels and lines that hold related things together.",
+  "not_for": "A box around every item: when everything has a border, the border groups nothing. That is our inference.",
+  "keywords": [
+    "gestalt",
+    "common region",
+    "connectedness",
+    "card",
+    "border",
+    "divider",
+    "line"
+  ],
+  "constructs": [
+    "common region",
+    "connectedness"
+  ],
+  "provenance": {
+    "primary": "Palmer 1992; Palmer and Rock 1994"
+  },
+  "explainer": {
+    "body": "A border or a connecting line is added from outside the items, and it still makes people see them as a group. In this study people counted dots more precisely when the dots were grouped this way.",
+    "limits": "People counted squares and dots, not interfaces. Using it for cards and panels is our extension.",
+    "work": [
+      {
+        "source": "Pan et al. (2021), Grouping strategies in numerosity perception between intrinsic and extrinsic grouping cues, Scientific Reports",
+        "url": "https://doi.org/10.1038/s41598-021-96944-x",
+        "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8413425/",
+        "license": "CC BY 4.0",
+        "passages": [
+          "both extrinsic and intrinsic grouping cues improved enumeration precision",
+          "the extrinsic principles are based on relationships among elements and other extrinsic elements that induce them to group (e.g., connectedness or common region)"
+        ]
+      }
+    ]
+  },
+  "links": {
+    "job": [
+      {
+        "card": "design_a_form",
+        "leaf": "group_related_inputs"
+      },
+      {
+        "card": "find_a_product",
+        "leaf": "show_the_basics_on_every_card"
+      }
+    ],
+    "rule": [],
+    "applies_to": [
+      "content_card"
+    ]
+  }
+}

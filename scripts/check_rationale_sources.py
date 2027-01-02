@@ -11,7 +11,8 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-RECORDS = Path(__file__).resolve().parents[1] / "catalog" / "rationale"
+CATALOG = Path(__file__).resolve().parents[1] / "catalog"
+FOLDERS = {"live": CATALOG / "rationale", "drafts": CATALOG / "drafts" / "rationale"}
 API = "https://www.ebi.ac.uk/europepmc/webservices/rest/{}/fullTextXML"
 CROSSREF = "https://api.crossref.org/works/{}"
 
@@ -24,7 +25,7 @@ def fetch(url: str, tries: int = 4) -> str:
     """The service returns occasional 500s, so retry before reporting."""
     for attempt in range(tries):
         try:
-            with urllib.request.urlopen(url, timeout=20) as response:
+            with urllib.request.urlopen(url, timeout=90) as response:
                 return response.read().decode("utf-8")
         except OSError:
             if attempt == tries - 1:
@@ -34,15 +35,17 @@ def fetch(url: str, tries: int = 4) -> str:
 
 
 def states_license(xml: str, work: dict) -> bool:
-    """Older papers name CC BY without a version, so ask the publisher's Crossref record."""
+    """Older papers name CC BY without a version, so ask Crossref, then the publisher's page."""
     wanted = f"creativecommons.org/licenses/by/{work['license'].removeprefix('CC BY ')}"
     if wanted in xml:
         return True
     try:
         record = json.loads(fetch(CROSSREF.format(work["url"].removeprefix("https://doi.org/"))))
+        if any(wanted in row.get("URL", "") for row in record["message"].get("license", [])):
+            return True
+        return wanted in fetch(work["url"])
     except OSError:
         return False
-    return any(wanted in row.get("URL", "") for row in record["message"].get("license", []))
 
 
 def check(job: tuple[str, dict]) -> list[str]:
@@ -65,9 +68,12 @@ def check(job: tuple[str, dict]) -> list[str]:
 
 
 def main() -> int:
+    """Pass `live` or `drafts` to check one folder; the default is both."""
+    wanted = sys.argv[1:] or list(FOLDERS)
     jobs = [
         (path.stem, work)
-        for path in sorted(RECORDS.glob("*.json"))
+        for name in wanted
+        for path in sorted(FOLDERS[name].glob("*.json"))
         for work in json.loads(path.read_text(encoding="utf-8"))["explainer"]["work"]
     ]
     with ThreadPoolExecutor(4) as pool:

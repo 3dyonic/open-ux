@@ -1,0 +1,54 @@
+{
+  "id": "size_illusion",
+  "title": "Neighbors change how big something looks",
+  "claim": "The same thing can look larger or smaller depending on what is around it.",
+  "ask": "Do things that should look the same size still look it, next to what surrounds them?",
+  "used_for": "Icons, logos and dots that sit inside or beside other shapes.",
+  "not_for": "Exact corrections in pixels; the effect changes with size and distance.",
+  "keywords": [
+    "spacing",
+    "illusion",
+    "Ebbinghaus",
+    "size",
+    "icon",
+    "logo"
+  ],
+  "constructs": [
+    "size contrast"
+  ],
+  "provenance": {
+    "primary": "Ebbinghaus 1902; Titchener 1901"
+  },
+  "explainer": {
+    "body": "A circle ringed by other circles is judged against them. In most of the tested set-ups it looked smaller than it was.",
+    "limits": "The effect was small, at most about a tenth of the size, and absent in a third of the set-ups. Only circles were tested.",
+    "work": [
+      {
+        "source": "Knol et al. (2015), Quantifying the Ebbinghaus figure effect: target size, context size, and target-context distance determine the presence and direction of the illusion, Frontiers in Psychology",
+        "url": "https://doi.org/10.3389/fpsyg.2015.01679",
+        "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4631937/",
+        "license": "CC BY 4.0",
+        "passages": [
+          "by surrounding the target with small or big circles, the target will appear bigger or smaller, respectively",
+          "The illusion magnitude ranged from zero to (exceptionally) 10% of the target size"
+        ]
+      }
+    ]
+  },
+  "links": {
+    "job": [
+      {
+        "card": "compose_a_data_display",
+        "leaf": "chart_has_a_story"
+      },
+      {
+        "card": "believe_the_claims",
+        "leaf": "choose_logos_well"
+      }
+    ],
+    "rule": [],
+    "applies_to": [
+      "chart"
+    ]
+  }
+}

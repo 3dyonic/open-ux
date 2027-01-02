@@ -1,0 +1,55 @@
+{
+  "id": "interruption",
+  "title": "Picking up after an interruption",
+  "claim": "After an interruption people are slower and make more mistakes, and they use what they see to find their place again.",
+  "ask": "If someone looks away and comes back, can they see where they were and what is left?",
+  "used_for": "Long forms, multi-step work and anything done on a phone.",
+  "not_for": "Keeping people from leaving.",
+  "keywords": [
+    "memory",
+    "interruption",
+    "resume",
+    "come back",
+    "progress",
+    "draft"
+  ],
+  "constructs": [
+    "task resumption",
+    "reconstruction"
+  ],
+  "provenance": {
+    "primary": "Altmann and Trafton 2002"
+  },
+  "explainer": {
+    "body": "People lose the thread. In this study accuracy fell as the interruption got longer.",
+    "limits": "People followed moving shapes and were interrupted for up to 30 seconds. A page left for a day is our extension.",
+    "work": [
+      {
+        "source": "Labonté and Vachon (2021), Resuming a Dynamic Task Following Increasingly Long Interruptions: The Role of Working Memory and Reconstruction, Frontiers in Psychology",
+        "url": "https://doi.org/10.3389/fpsyg.2021.659451",
+        "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8247645/",
+        "license": "CC BY 4.0",
+        "passages": [
+          "Task interruptions are often detrimental to the execution of an ongoing activity, for instance by lengthening decision time and increasing the likelihood of errors",
+          "accuracy decreased as interruption length increased"
+        ]
+      }
+    ]
+  },
+  "links": {
+    "job": [
+      {
+        "card": "build_a_multi_step_flow",
+        "leaf": "show_step_progress"
+      },
+      {
+        "card": "stop_and_come_back",
+        "leaf": "keep_the_place"
+      }
+    ],
+    "rule": [],
+    "applies_to": [
+      "progress"
+    ]
+  }
+}

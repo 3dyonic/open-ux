@@ -1,0 +1,49 @@
+{
+  "id": "trust_calibration",
+  "title": "Trusting AI the right amount",
+  "claim": "People often trust a computer's answer more than they should, unless they can see how sure it is and why.",
+  "ask": "Can people tell when this answer might be wrong, before they act on it?",
+  "used_for": "AI answers, suggestions and anything worked out automatically.",
+  "not_for": "Getting people to trust AI more.",
+  "keywords": [
+    "trust",
+    "AI",
+    "automation bias",
+    "confidence",
+    "uncertainty",
+    "explanation"
+  ],
+  "constructs": [
+    "trust calibration",
+    "automation bias"
+  ],
+  "provenance": {
+    "primary": "Lee and See 2004"
+  },
+  "explainer": {
+    "body": "The aim is the right amount of trust, not more of it. Showing the reason and the doubt helps people judge when to check.",
+    "limits": "This is an expert view written for military decisions, not an experiment. It proposes these steps and does not measure them on everyday apps.",
+    "work": [
+      {
+        "source": "Tomsett et al. (2020), Rapid Trust Calibration through Interpretable and Uncertainty-Aware AI, Patterns",
+        "url": "https://doi.org/10.1016/j.patter.2020.100049",
+        "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7660448/",
+        "license": "CC BY 4.0",
+        "passages": [
+          "It occurs when humans accept computer outputs in place of their own thinking and judgment, leading them to place too much trust in algorithmic outputs",
+          "what is communicated should include explanations for the AI's outputs (providing interpretability) and the AI's level of uncertainty"
+        ]
+      }
+    ]
+  },
+  "links": {
+    "job": [
+      {
+        "card": "trust_the_answer",
+        "leaf": "say_how_sure_it_is"
+      }
+    ],
+    "rule": [],
+    "applies_to": []
+  }
+}

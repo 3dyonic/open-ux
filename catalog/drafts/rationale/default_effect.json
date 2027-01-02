@@ -1,0 +1,57 @@
+{
+  "id": "default_effect",
+  "title": "People keep what is already chosen",
+  "claim": "An option that is already selected gets picked more often than it would be otherwise.",
+  "ask": "Is what we chose beforehand what this person would want?",
+  "used_for": "Safe starting values that suit most people and can be seen and changed.",
+  "not_for": "Ticking extras, sharing or marketing in advance. It works, which is why it harms people there.",
+  "keywords": [
+    "choosing",
+    "default",
+    "preselected",
+    "opt-out",
+    "checkbox",
+    "nudge"
+  ],
+  "constructs": [
+    "default effect",
+    "status quo"
+  ],
+  "provenance": {
+    "primary": "Johnson and Goldstein 2003"
+  },
+  "explainer": {
+    "body": "Changing takes effort, and a preselected option can look like advice.",
+    "limits": "It does not work the same everywhere. It depends on the situation and on what people already prefer.",
+    "work": [
+      {
+        "source": "Giuliani et al. (2023), The joint effect of framing and defaults on choice behavior, Psychological Research",
+        "url": "https://doi.org/10.1007/s00426-022-01726-3",
+        "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10192178/",
+        "license": "CC BY 4.0",
+        "passages": [
+          "The default effect is the tendency to prefer a preselected alternative over other non-preselected given options, without facilitating nor incentivizing the choice",
+          "the default effect does not work the same way all the time as initially hypothesized"
+        ]
+      }
+    ]
+  },
+  "links": {
+    "job": [
+      {
+        "card": "design_a_form",
+        "leaf": "choose_control_for_choice"
+      },
+      {
+        "card": "trust_the_price",
+        "leaf": "add_nothing_unasked"
+      }
+    ],
+    "rule": [],
+    "applies_to": [
+      "radio",
+      "checkbox",
+      "switch"
+    ]
+  }
+}

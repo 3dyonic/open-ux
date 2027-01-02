@@ -1,0 +1,136 @@
+{
+  "topics": [
+    {
+      "id": "gestalt",
+      "title": "Gestalt: what belongs together",
+      "ask": "What do I see as one thing?",
+      "rationales": [
+        "gestalt_grouping",
+        "common_region",
+        "good_continuation",
+        "figure_ground",
+        "closure"
+      ]
+    },
+    {
+      "id": "hierarchy",
+      "title": "Hierarchy: what comes first",
+      "ask": "Where do I look first?",
+      "rationales": [
+        "visual_hierarchy",
+        "color_standout"
+      ]
+    },
+    {
+      "id": "spacing",
+      "title": "Spacing and eye illusions",
+      "ask": "Does it look right, not only measure right?",
+      "rationales": [
+        "ordered_space",
+        "visual_balance",
+        "size_illusion",
+        "length_illusion"
+      ]
+    },
+    {
+      "id": "reading",
+      "title": "Reading",
+      "ask": "Can I read this without effort?",
+      "rationales": [
+        "text_legibility",
+        "visual_crowding"
+      ]
+    },
+    {
+      "id": "color",
+      "title": "Color",
+      "ask": "Does the color help me, whoever I am?",
+      "rationales": [
+        "text_contrast",
+        "color_vision_deficiency",
+        "color_meaning"
+      ]
+    },
+    {
+      "id": "memory",
+      "title": "Memory and effort",
+      "ask": "How much do I have to keep in my head?",
+      "rationales": [
+        "working_memory_capacity",
+        "cognitive_load",
+        "interruption"
+      ]
+    },
+    {
+      "id": "choosing",
+      "title": "Choosing",
+      "ask": "What will I pick, and why?",
+      "rationales": [
+        "hick",
+        "default_effect",
+        "loss"
+      ]
+    },
+    {
+      "id": "acting",
+      "title": "Acting",
+      "ask": "What can I do here, and can I do it easily?",
+      "rationales": [
+        "fitts",
+        "affordance",
+        "gulf_of_execution"
+      ]
+    },
+    {
+      "id": "feedback",
+      "title": "Feedback",
+      "ask": "What is happening, and did it work?",
+      "rationales": [
+        "gulf_of_evaluation",
+        "waiting"
+      ]
+    },
+    {
+      "id": "trusting",
+      "title": "Trusting",
+      "ask": "Can I believe this?",
+      "rationales": [
+        "trust_looks",
+        "trust_others",
+        "trust_calibration"
+      ]
+    }
+  ],
+  "left_out": [
+    {
+      "topic": "reading",
+      "idea": "Line length",
+      "why": "The open paper we read says results are mixed."
+    },
+    {
+      "topic": "memory",
+      "idea": "Recognizing is easier than remembering",
+      "why": "Searched; no open paper we found says it plainly."
+    },
+    {
+      "topic": "spacing",
+      "idea": "A slanted line passing behind a bar looks out of line",
+      "why": "Has an open paper, but it rarely matters on a page."
+    },
+    {
+      "topic": "trusting",
+      "idea": "Admitting a mistake",
+      "why": "The open paper we read compares a friend-like chatbot with a servant-like one, not owning up."
+    },
+    {
+      "topic": "hierarchy",
+      "idea": "Position: what sits at the top is seen first",
+      "why": "Not searched yet."
+    },
+    {
+      "topic": "acting",
+      "idea": "Thumb reach",
+      "why": "Not searched yet."
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "id": "ordered_space",
+  "title": "Order beats clutter",
+  "claim": "Finding something takes longer as a page gets fuller, and a regular layout keeps that cost down.",
+  "ask": "If this page gets twice as full, will people still find their way in it?",
+  "used_for": "Grids, even gaps and steady positions on full pages.",
+  "not_for": "Removing what people need. Order helps them search what has to be there.",
+  "keywords": [
+    "spacing",
+    "clutter",
+    "grid",
+    "whitespace",
+    "layout",
+    "density"
+  ],
+  "constructs": [
+    "clutter",
+    "spatial regularity"
+  ],
+  "provenance": {
+    "primary": "Rosenholtz et al. 2007"
+  },
+  "explainer": {
+    "body": "In a full scene with a grid, people's eyes moved from the clutter to the target more often, and wandered less, than in a random one.",
+    "limits": "People looked for a folder in a drawn office. The grid did not help them spot the target first; it helped once they were searching. Results also changed with how much the target stood out.",
+    "work": [
+      {
+        "source": "Wang and Gao (2026), Stage-Specific Effects of Spatial Organization on Visual Search Under Clutter: Behavioral and Eye-Movement Evidence, Journal of Eye Movement Research",
+        "url": "https://doi.org/10.3390/jemr19050106",
+        "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13706149/",
+        "license": "CC BY 4.0",
+        "passages": [
+          "The search became slower as visual clutter increased, but the cost was not uniform across layouts.",
+          "Spatial regularity therefore seems to limit later search costs by making attentional reallocation and gaze-path correction more efficient"
+        ]
+      }
+    ]
+  },
+  "links": {
+    "job": [
+      {
+        "card": "compose_the_layout",
+        "leaf": "keep_the_page_scannable"
+      },
+      {
+        "card": "find_my_work",
+        "leaf": "show_what_needs_attention"
+      }
+    ],
+    "rule": [],
+    "applies_to": [
+      "table"
+    ]
+  }
+}

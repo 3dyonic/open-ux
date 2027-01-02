@@ -1,0 +1,53 @@
+{
+  "id": "visual_balance",
+  "title": "The center you see is not the center you measure",
+  "claim": "People judge balance by where the visual weight sits, not by the middle of the frame.",
+  "ask": "Does it look centered and balanced, or does it only measure that way?",
+  "used_for": "Centering icons and uneven shapes by eye, and weighing a heavy picture against text.",
+  "not_for": "A promise that a balanced page is liked more; in this study liking depended on other things too.",
+  "keywords": [
+    "spacing",
+    "optical alignment",
+    "centering",
+    "balance",
+    "illusion",
+    "icon"
+  ],
+  "constructs": [
+    "visual weight",
+    "balance"
+  ],
+  "provenance": {
+    "primary": "Arnheim 1954"
+  },
+  "explainer": {
+    "body": "Every shape has some visual weight. A measure of how far the center of that weight lies from the real center predicted well how balanced people said a picture was.",
+    "limits": "The pictures were simple black shapes. Centering a play icon or a logo by eye is our extension.",
+    "work": [
+      {
+        "source": "Hübner and Fillinger (2016), Comparison of Objective Measures for Predicting Perceptual Balance and Visual Aesthetic Preference, Frontiers in Psychology",
+        "url": "https://doi.org/10.3389/fpsyg.2016.00335",
+        "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4786554/",
+        "license": "CC BY 4.0",
+        "passages": [
+          "represents the center of perceptual “mass” in a picture and its deviation from the geometric center",
+          "DCM scores accounted better for balance ratings than APB scores"
+        ]
+      }
+    ]
+  },
+  "links": {
+    "job": [
+      {
+        "card": "compose_the_layout",
+        "leaf": "keep_the_page_scannable"
+      },
+      {
+        "card": "recognise_the_brand",
+        "leaf": "be_recognisable"
+      }
+    ],
+    "rule": [],
+    "applies_to": []
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "closure",
+  "title": "Filling in the gaps",
+  "claim": "People see a whole shape even when parts of it are missing or hidden.",
+  "ask": "When something is cut off or left out, will people still see the whole?",
+  "used_for": "Simplified icons, and a card cut off at the edge that shows there is more.",
+  "not_for": "Hiding something and trusting people to guess it is there.",
+  "keywords": [
+    "gestalt",
+    "closure",
+    "completion",
+    "icon",
+    "cut off",
+    "carousel"
+  ],
+  "constructs": [
+    "closure",
+    "amodal completion"
+  ],
+  "provenance": {
+    "primary": "Koffka 1935"
+  },
+  "explainer": {
+    "body": "The brain fills in gaps, so a few pieces can be enough to see the complete figure. It also completes things that are partly covered by something else.",
+    "limits": "The first paper tests computer models and restates what is known about people. The second is an argument, not an experiment. Neither shows that people will scroll because a card is cut off.",
+    "work": [
+      {
+        "source": "Zhang et al. (2026), Finding Closure: A Closer Look at the Gestalt Law of Closure in Convolutional Neural Networks, Computational Brain & Behavior",
+        "url": "https://doi.org/10.1007/s42113-025-00251-x",
+        "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13035581/",
+        "license": "CC BY 4.0",
+        "passages": [
+          "The human brain has an inherent ability to fill in gaps to perceive figures as complete wholes, even when parts are missing or fragmented"
+        ]
+      },
+      {
+        "source": "Nanay (2018), The Importance of Amodal Completion in Everyday Perception, i-Perception",
+        "url": "https://doi.org/10.1177/2041669518788887",
+        "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6083800/",
+        "license": "CC BY 4.0",
+        "passages": [
+          "When we see a cat behind a picket fence, our perceptual system represents those parts of the cat that are occluded by the picket fence"
+        ]
+      }
+    ]
+  },
+  "links": {
+    "job": [
+      {
+        "card": "compose_the_layout",
+        "leaf": "keep_the_page_scannable"
+      }
+    ],
+    "rule": [],
+    "applies_to": []
+  }
+}

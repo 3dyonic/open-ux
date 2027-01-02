@@ -1,0 +1,50 @@
+{
+  "id": "good_continuation",
+  "title": "Following a line",
+  "claim": "Things lined up along a path are seen as one continuous line.",
+  "ask": "Do the edges line up, so the eye can run down them without jumping?",
+  "used_for": "Aligned edges, columns of labels and values, and rows that continue off the screen.",
+  "not_for": "Making people read faster; that was not measured.",
+  "keywords": [
+    "gestalt",
+    "good continuation",
+    "alignment",
+    "edge",
+    "column",
+    "grid"
+  ],
+  "constructs": [
+    "good continuation",
+    "collinearity"
+  ],
+  "provenance": {
+    "primary": "Wertheimer 1923"
+  },
+  "explainer": {
+    "body": "When separate pieces point the same way along a path, people join them into one line.",
+    "limits": "The pieces were small striped patches in a lab, not text or buttons. Applying it to aligned edges on a page is our extension.",
+    "work": [
+      {
+        "source": "Volberg et al. (2013), Top-Down Control in Contour Grouping, PLoS ONE",
+        "url": "https://doi.org/10.1371/journal.pone.0054085",
+        "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3542329/",
+        "license": "CC BY 4.0",
+        "passages": [
+          "Human observers tend to group oriented line segments into full contours if they follow the Gestalt rule of 'good continuation'"
+        ]
+      }
+    ]
+  },
+  "links": {
+    "job": [
+      {
+        "card": "compose_the_layout",
+        "leaf": "keep_the_page_scannable"
+      }
+    ],
+    "rule": [],
+    "applies_to": [
+      "table"
+    ]
+  }
+}

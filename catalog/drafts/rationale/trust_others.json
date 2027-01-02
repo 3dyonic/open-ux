@@ -1,0 +1,53 @@
+{
+  "id": "trust_others",
+  "title": "Bad reviews get the most attention",
+  "claim": "People look longer at negative reviews than at positive ones, and can't tell which are fake.",
+  "ask": "Can people see the bad reviews too, and how we know a review is real?",
+  "used_for": "Reviews, ratings and quotes from customers.",
+  "not_for": "Hiding bad reviews, or showing only them.",
+  "keywords": [
+    "trust",
+    "reviews",
+    "social proof",
+    "negativity",
+    "ratings",
+    "fake"
+  ],
+  "constructs": [
+    "negativity bias",
+    "social proof"
+  ],
+  "provenance": {
+    "primary": "Cialdini 1984; Baumeister et al. 2001"
+  },
+  "explainer": {
+    "body": "What goes wrong for others tells people more about their risk. And since they can't spot fake reviews themselves, the page has to vouch for them.",
+    "limits": "An eye-tracking study of shoppers in one setting; the effect was strongest in women. The reason why is our reading.",
+    "work": [
+      {
+        "source": "Chen et al. (2022), The Impact of Online Reviews on Consumers’ Purchasing Decisions: Evidence From an Eye-Tracking Study, Frontiers in Psychology",
+        "url": "https://doi.org/10.3389/fpsyg.2022.865702",
+        "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9216200/",
+        "license": "CC BY 4.0",
+        "passages": [
+          "consumers’ attention to negative comments was significantly greater than that to positive comments, especially for female consumers",
+          "consumers were not able to identify false comments"
+        ]
+      }
+    ]
+  },
+  "links": {
+    "job": [
+      {
+        "card": "judge_a_product",
+        "leaf": "show_reviews_usefully"
+      },
+      {
+        "card": "believe_the_claims",
+        "leaf": "use_real_quotes"
+      }
+    ],
+    "rule": [],
+    "applies_to": []
+  }
+}

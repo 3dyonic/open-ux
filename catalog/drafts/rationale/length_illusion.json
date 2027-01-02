@@ -1,0 +1,50 @@
+{
+  "id": "length_illusion",
+  "title": "Upright looks longer than flat",
+  "claim": "A vertical line looks longer than a horizontal line of the same length.",
+  "ask": "Does anything that should look equal in height and width look too tall?",
+  "used_for": "Plus signs, squares and equal gaps above and beside something.",
+  "not_for": "Comparing bars in one chart, which all run the same way.",
+  "keywords": [
+    "spacing",
+    "illusion",
+    "vertical-horizontal",
+    "length",
+    "gap",
+    "chart"
+  ],
+  "constructs": [
+    "vertical-horizontal illusion"
+  ],
+  "provenance": {
+    "primary": "Fick 1851; Künnapas 1955"
+  },
+  "explainer": {
+    "body": "Our field of view is wider than it is tall, so an upright line comes closer to its edge and seems longer.",
+    "limits": "Two lines in the shape of an upside-down T were tested. The effect depended on the angle and the size, and was weaker for small ones. Equal gaps on a page were not tested.",
+    "work": [
+      {
+        "source": "Chouinard et al. (2017), Eye-Tracking Reveals that the Strength of the Vertical-Horizontal Illusion Increases as the Retinal Image Becomes More Stable with Fixation, Frontiers in Human Neuroscience",
+        "url": "https://doi.org/10.3389/fnhum.2017.00143",
+        "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5364142/",
+        "license": "CC BY 4.0",
+        "passages": [
+          "Although both lines are of equal length, the vertical line appears longer than the horizontal one",
+          "a vertical line appears longer than a horizontal line of the same length"
+        ]
+      }
+    ]
+  },
+  "links": {
+    "job": [
+      {
+        "card": "compose_a_data_display",
+        "leaf": "chart_has_a_story"
+      }
+    ],
+    "rule": [],
+    "applies_to": [
+      "chart"
+    ]
+  }
+}

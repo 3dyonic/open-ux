@@ -1,0 +1,52 @@
+{
+  "id": "trust_looks",
+  "title": "Looks come first in trust",
+  "claim": "How a page looks affects whether people trust it, before they have read much.",
+  "ask": "Does anything look broken, careless or unlike the rest?",
+  "used_for": "Landing pages, prices and payment, where people decide whether to go on.",
+  "not_for": "Making something untrustworthy look safe.",
+  "keywords": [
+    "trust",
+    "first impression",
+    "aesthetics",
+    "credibility",
+    "polish"
+  ],
+  "constructs": [
+    "aesthetics",
+    "trust"
+  ],
+  "provenance": {
+    "primary": "Fogg et al. 2003"
+  },
+  "explainer": {
+    "body": "People judge quickly, and looks are part of what they go by.",
+    "limits": "The quote restates earlier work on health websites. The effects this study measured were small, so looks help but don't carry trust alone.",
+    "work": [
+      {
+        "source": "Denison-Day et al. (2023), The Role of Aesthetics in Intentions to Use Digital Health Interventions, PLOS Digital Health",
+        "url": "https://doi.org/10.1371/journal.pdig.0000274",
+        "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10286978/",
+        "license": "CC BY 4.0",
+        "passages": [
+          "improved website aesthetics can lead to greater levels of website trust in early judgements",
+          "the actual effect sizes of the aesthetic, TAM and trust facets, while statistically significant, were relatively small"
+        ]
+      }
+    ]
+  },
+  "links": {
+    "job": [
+      {
+        "card": "arrive_on_the_page",
+        "leaf": "keep_the_promise"
+      },
+      {
+        "card": "pay_for_an_order",
+        "leaf": "show_it_is_safe"
+      }
+    ],
+    "rule": [],
+    "applies_to": []
+  }
+}

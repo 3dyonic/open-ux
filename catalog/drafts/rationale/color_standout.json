@@ -1,0 +1,50 @@
+{
+  "id": "color_standout",
+  "title": "One odd color draws the eye",
+  "claim": "A single thing in a different color pulls attention, even when it isn't what people are looking for.",
+  "ask": "Does the strongest color sit on what matters most, and only there?",
+  "used_for": "One strong color for the main action, and keeping it off everything else.",
+  "not_for": "Saying what a color means (color_meaning), or proof that a colored button sells more.",
+  "keywords": [
+    "hierarchy",
+    "color",
+    "salience",
+    "pop-out",
+    "primary action",
+    "badge"
+  ],
+  "constructs": [
+    "color contrast",
+    "salience"
+  ],
+  "provenance": {
+    "primary": "Treisman and Gelade 1980; Theeuwes 1992"
+  },
+  "explainer": {
+    "body": "People searching for a shape were slower when something else had its own color. The odd color caught them although it did not help. So a strong color in the wrong place costs time.",
+    "limits": "The displays were simple shapes. The pull got weaker when the shapes were mixed or the colors stayed the same each time, so a busy or familiar page may weaken it too.",
+    "work": [
+      {
+        "source": "Adam et al. (2021), Classic Visual Search Effects in an Additional Singleton Task: An Open Dataset, Journal of Cognition",
+        "url": "https://doi.org/10.5334/joc.182",
+        "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8323537/",
+        "license": "CC BY 4.0",
+        "passages": [
+          "participants are captured by a salient but irrelevant color singleton, as indexed by slower response times when a color singleton distractor is present versus absent"
+        ]
+      }
+    ]
+  },
+  "links": {
+    "job": [
+      {
+        "card": "design_actions_and_ctas",
+        "leaf": "pick_primary_action"
+      }
+    ],
+    "rule": [],
+    "applies_to": [
+      "button"
+    ]
+  }
+}

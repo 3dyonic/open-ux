@@ -1,0 +1,53 @@
+{
+  "id": "figure_ground",
+  "title": "Figure and background",
+  "claim": "Areas that are small, closed and rounded outward tend to look like the thing in front, and the rest like background.",
+  "ask": "Is it clear at a glance what is in front and what is behind?",
+  "used_for": "Dialogs, menus and selected items that must stand in front of the page.",
+  "not_for": "Dimming a page as decoration.",
+  "keywords": [
+    "gestalt",
+    "figure-ground",
+    "foreground",
+    "background",
+    "overlay",
+    "dialog"
+  ],
+  "constructs": [
+    "enclosure",
+    "convexity",
+    "size"
+  ],
+  "provenance": {
+    "primary": "Rubin 1915"
+  },
+  "explainer": {
+    "body": "People have to decide which area is the thing and which is the background. Closed areas were seen as the thing in 92% of cases, and areas that bulge outward in 87%.",
+    "limits": "People judged plain shapes, and there were few of them. Applying it to dialogs and menus is our extension.",
+    "work": [
+      {
+        "source": "van Ham et al. (2026), Gestalt laws enhance the representation of figures over backgrounds in the visual cortex and influence contrast perception, Scientific Reports",
+        "url": "https://doi.org/10.1038/s41598-026-45730-8",
+        "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13061894/",
+        "license": "CC BY 4.0",
+        "passages": [
+          "image regions that are small, symmetric, enclosed and convex are more likely to be perceived as figures than image regions that are not",
+          "92% of the enclosed regions and 87% of the convex regions were perceived as figures"
+        ]
+      }
+    ]
+  },
+  "links": {
+    "job": [
+      {
+        "card": "choose_an_overlay",
+        "leaf": "pick_modal_only_when_blocking"
+      }
+    ],
+    "rule": [],
+    "applies_to": [
+      "modal",
+      "drawer"
+    ]
+  }
+}

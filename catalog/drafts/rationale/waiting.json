@@ -1,0 +1,56 @@
+{
+  "id": "waiting",
+  "title": "Waiting",
+  "claim": "How long a wait feels depends on how much attention people give to time.",
+  "ask": "While people wait, can they see that something is happening and how long it may take?",
+  "used_for": "Loading, sending and long jobs.",
+  "not_for": "An excuse for being slow. A shorter wait comes first.",
+  "keywords": [
+    "feedback",
+    "waiting",
+    "loading",
+    "progress",
+    "spinner",
+    "delay"
+  ],
+  "constructs": [
+    "perceived waiting time"
+  ],
+  "provenance": {
+    "primary": "Zakay and Block 1997"
+  },
+  "explainer": {
+    "body": "People who watch the time feel it pass more slowly, and get annoyed when a wait is longer than they expected.",
+    "limits": "The study compared moving figures on a loading screen, with questionnaires. Both quotes restate earlier work. That a progress bar helps is a rule to cite elsewhere, not something this shows.",
+    "work": [
+      {
+        "source": "Zhang et al. (2023), To switch or not? Effects of spokes-character urgency during the social app loading process and app type on user switching intention, Frontiers in Psychology",
+        "url": "https://doi.org/10.3389/fpsyg.2023.1110808",
+        "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10299737/",
+        "license": "CC BY 4.0",
+        "passages": [
+          "Perceived waiting time is affected by the extent of a user’s attention to time information",
+          "Users tend to experience negative emotions when they perceive that the loading time of an app exceeds a certain expected threshold"
+        ]
+      }
+    ]
+  },
+  "links": {
+    "job": [
+      {
+        "card": "compose_feedback",
+        "leaf": "announce_system_status"
+      },
+      {
+        "card": "let_it_work",
+        "leaf": "show_it_has_started"
+      }
+    ],
+    "rule": [],
+    "applies_to": [
+      "loading_indicator",
+      "progress",
+      "skeleton"
+    ]
+  }
+}
