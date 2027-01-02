@@ -11,12 +11,13 @@ const LINE = '#cbbba8'
 const FILE = /[^"\\\s]*open-ux-[^"\\\s]*\/(?:the-pack|harness-verdict)\.html/
 const OWN = /<script type="application\/json" id="own">([\s\S]*?)<\/script>/
 
-const STATE: Record<string, string> = {
-  found: 'Found on the page',
-  unseen: 'Can’t be seen on the page',
-  looks: 'Your agent looked',
-  skip: 'Skipped',
-}
+// The groups of the verdict, in the order shown.
+const GROUPS = [
+  ['found', 'On the page'],
+  ['looks', 'Your agent looked'],
+  ['unseen', 'Can’t be seen on the page'],
+  ['skip', 'Skipped'],
+] as const
 const say = (n: number, one: string) => `${n} ${one}${n === 1 ? '' : 's'}`
 const plain = (id: string) => id.replaceAll('_', ' ')
 
@@ -66,10 +67,9 @@ const componentText = (c: Component) =>
   )
 const checkedText = (r: Checked) =>
   join(
-    `**${r.status === 'found' ? '✓ ' : ''}${text(STATE[r.status] ?? r.status)}: ${text(r.question)}**`,
-    r.rule && text(r.rule),
+    `**${r.status === 'found' ? 'The page says' : 'Your agent says'}**\n\n${text(r.text)}`,
+    r.rule && `**The rule**\n\n${text(r.rule)}`,
     `*${text(r.source)}*`,
-    r.status === 'found' ? `The page says: “${text(r.text)}”` : `Your agent says: ${text(r.text)}`,
   )
 
 export const register: Register = on => {
@@ -140,19 +140,6 @@ export const register: Register = on => {
     const asked = card['open-ux/asked']
     const pack = card['open-ux/pack']
     const results = card['open-ux/results']
-    const count = (status: string) => results?.rules.filter(r => r.status === status).length ?? 0
-    const counts = (
-      [
-        ['found', 'found on the page'],
-        ['unseen', 'can’t be seen'],
-        ['looks', 'looked at'],
-        ['skip', 'skipped'],
-      ] as const
-    )
-      .filter(([status]) => count(status))
-      .map(([status, words]) => `${count(status)} ${words}`)
-      .join(', ')
-
     return (
       <Box flexDirection="column" gap="md">
         {asked && frame('The ask', [<Text>{asked}</Text>])}
@@ -180,18 +167,22 @@ export const register: Register = on => {
           )}
         {results &&
           frame(`Harness verdict: passed${results.known.length ? `, with ${say(results.known.length, 'known problem')}` : ''}`, [
-            <Markdown
-              text={join(
-                `Of ${results.rules.length} rules and questions: ${counts}.`,
-                'Found means these words are on the page. Whether they do what the rule asks is yours to judge.',
-              )}
-            />,
-            ...results.rules.map(r => <Markdown text={checkedText(r)} />),
             ...(results.known.length ? [<Markdown text={list('Known problems', results.known.map(text)) || ''} />] : []),
+            ...GROUPS.flatMap(([status, title]) => {
+              const rows = results.rules.filter(r => r.status === status)
+
+              return section(
+                `${title}: ${rows.length}`,
+                rows.flatMap((r, i) => fold(`${status}-${i}`, r.question, () => checkedText(r))),
+                status === 'found' ? 'The words are there. Whether they do what the rule asks is yours to judge.' : '',
+              )
+            }),
             ...(results.tried.length
-              ? fold('tried', `${say(results.tried.length, 'thing')} tried on the page that work`, () =>
-                  results.tried.map(t => `- ${text(t)}`).join('\n'),
-                )
+              ? section('Tried on the page', [
+                  ...fold('tried', `${say(results.tried.length, 'thing')} people will do or ask, all work`, () =>
+                    results.tried.map(t => `- ${text(t)}`).join('\n'),
+                  ),
+                ])
               : []),
           ])}
       </Box>

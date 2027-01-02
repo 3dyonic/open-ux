@@ -67,6 +67,8 @@ test('start and note each place a card that opens', async ($, on) => {
 
     const end = await at(placed[1]!)
     expect(Boolean(await end.find({ type: 'Text', text: /Harness verdict: passed/ }))).toBe(true)
+    expect(Boolean(await end.find({ type: 'Markdown', text: /€5.90/ }))).toBe(false)
+    await end.press({ key: 'found-0' })
     expect(Boolean(await end.find({ type: 'Markdown', text: /€5.90/ }))).toBe(true)
     await end.unmount()
   }
