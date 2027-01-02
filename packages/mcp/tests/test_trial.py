@@ -20,6 +20,7 @@ from open_ux.trial import (
     TrialCatalog,
     _lines,
     _sources,
+    component,
     create_trial_mcp,
     example,
     load_trial,
@@ -95,10 +96,12 @@ def test_start_works_for_every_part_and_hands_out_no_links(trial: TrialCatalog) 
         pack = start(trial, parts=[part], request="Make it clear")
         assert not re.search(r"https?://|www\.", json.dumps(pack)), part
         # Examples have their own room: one short page per rule, the rest only as hints.
-        for row in pack["3_decisions"]["list"]:
-            page = {key: row.pop(key) for key in ("example", "more") if key in row}
-            assert len(json.dumps(page)) < 600, row["id"]
-        assert len(json.dumps(pack)) < 7000, part
+        for row in pack["3_decisions"]["list"] + pack["4_layout"]["rules"]:
+            page = {key: row.pop(key) for key in ("example", "more", "why") if key in row}
+            assert len(json.dumps(page)) < 1000, row["id"]
+        assert len(json.dumps(pack.pop("4_layout"))) < 2500, part
+        assert len(json.dumps(pack.pop("5_components", []))) < 2500, part
+        assert len(json.dumps(pack)) < 7200, part
 
 
 def test_start_names_the_parts_when_one_is_unknown(trial: TrialCatalog) -> None:
@@ -168,7 +171,7 @@ def test_trial_is_a_separate_local_server(live_catalog: Path) -> None:
         async with Client(server) as client:
             return {tool.name for tool in await client.list_tools()}
 
-    assert asyncio.run(names(create_trial_mcp())) == {"start", "example", "look", "note"}
+    assert asyncio.run(names(create_trial_mcp())) == {"start", "example", "component", "look", "note"}
     for hosted in (False, True):
         assert not {"start", "look", "note"} & asyncio.run(names(create_mcp(hosted=hosted)))
 
@@ -206,13 +209,15 @@ def test_the_person_sees_the_pack_as_a_card_or_as_text() -> None:
     assert "profile=mcp-app" in page.mime_type
     assert not re.search(r"https?://|www\.", page.text)
     assert result.meta["open-ux/asked"] == DELIVERY["request"]
-    assert DELIVERY["request"] in result.structured_content["6_show"]["rules"]
-    rules = result.meta["open-ux/rules"]
-    told = result.structured_content["3_decisions"]["list"]
+    assert DELIVERY["request"] in result.structured_content["8_show"]["rules"]
+    shown = result.meta["open-ux/pack"]
+    told = result.structured_content["3_decisions"]["list"] + result.structured_content["4_layout"]["rules"]
+    rules = shown["rules"] + shown["layout"]
+    assert shown["look_for"] and shown["components"]
     assert [r["question"] for r in rules] == [r["question"] for r in told]
-    assert not re.search(r"https?://|www\.", json.dumps(rules))
+    assert not re.search(r"https?://|www\.", json.dumps(shown))
     # This client never said it can show cards, so the agent is asked to show the list.
-    assert all(r["question"] in result.structured_content["6_show"]["rules"] for r in rules)
+    assert all(r["question"] in result.structured_content["8_show"]["rules"] for r in rules)
 
 
 @needs_browser
@@ -239,10 +244,32 @@ def test_the_server_remembers_which_rules_it_gave(tmp_path: Path) -> None:
         page, tests = _files(tmp_path)
         async with Client(create_trial_mcp()) as client:
             before = await client.call_tool("look", {"page": page, "tests": tests})
-            told = (await client.call_tool("start", DELIVERY)).structured_content["3_decisions"]["list"]
+            pack = (await client.call_tool("start", DELIVERY)).structured_content
+            layout = pack["4_layout"]
+            told = [*pack["3_decisions"]["list"], *layout["rules"], *layout["look_for"]]
             after = await client.call_tool("look", {"page": page, "tests": tests})
             return before.structured_content, [r["id"] for r in told], after.structured_content
 
     before, told, after = asyncio.run(call())
     assert before["ok"] and not after["ok"]
     assert after["rules_not_answered"] == told
+
+
+def test_the_pack_covers_layout_components_and_why(trial: TrialCatalog) -> None:
+    pack = start(trial, **DELIVERY)
+    assert all(row["ask"].endswith("?") and "(" in row["why"] for row in pack["4_layout"]["look_for"])
+    assert len(pack["4_layout"]["rules"]) == 2
+    components = [row["id"] for row in pack["5_components"]["list"]]
+    assert components[0] == "button"
+    assert component(trial, "button")["accessibility"] and "ids" in component(trial, "nope")
+    for part in trial.parts.values():
+        assert set(part.get("components", [])) <= set(trial.components), part["id"]
+
+
+def test_what_they_say_no_to_is_not_asked_about(trial: TrialCatalog) -> None:
+    def pickup(request: str) -> bool:
+        rows = start(trial, parts=["e_commerce.product_page", "e_commerce.checkout"], request=request)["3_decisions"]["list"]
+        return any("pickup" in row["question"].lower() for row in rows)
+
+    assert pickup("Plants, pickup at our places.")
+    assert not pickup("Plants, no pickup.")

@@ -13,6 +13,9 @@ body{margin:0;color:var(--ink);font:16px/1.5 "IBM Plex Sans",ui-sans-serif,syste
 .top{background:var(--clay);padding:10px 20px;font-size:14px;display:flex;align-items:center;gap:8px}
 .top i{width:10px;height:10px;background:var(--pip);border-radius:50%;flex:none}
 details{border-top:1px solid var(--line)}
+h2{font-size:18px;line-height:1.3;margin:0;padding:24px 20px 12px;border-top:1px solid var(--line)}
+.top+div>h2:first-child{border-top:0;padding-top:16px}
+.about{font-size:14px;color:var(--muted);padding:0 20px;margin:-8px 0 12px}
 summary{padding:12px 20px;min-height:48px;cursor:pointer;font-weight:600}
 summary:hover{background:var(--paper)}
 .in{padding:0 20px 20px}
@@ -101,35 +104,73 @@ function pages(examples) {
   return box;
 }
 
-function draw(rules) {
-  $("count").textContent = `The pack: Open UX gave your agent ${rules.length} ${rules.length === 1 ? "rule" : "rules"}`;
-  $("rules").replaceChildren(
-    ...rules.map((rule, i) => {
-      const d = el("details");
-      d.name = "rules"; // one open at a time
-      d.open = i === 0;
-      const body = el("div", "", "in");
-      if (rule.do) body.append(el("p", rule.do.text, "do"), ...rule.do.sources.map(quote));
-      if (rule.options) body.append(lines("Any of these", rule.options));
-      if (rule.unless) body.append(lines("It can differ", rule.unless));
-      if (rule.avoid) body.append(lines("Avoid", rule.avoid));
-      if (rule.examples.length) body.append(pages(rule.examples));
-      d.append(el("summary", rule.question), body);
-      return d;
-    }),
-  );
-  $("card").hidden = !rules.length;
+// One line that opens: a rule or a component. One open at a time within a card.
+function fold(title, body, open) {
+  const d = el("details");
+  d.name = "pack";
+  d.open = open;
+  d.append(el("summary", title), body);
+  return d;
 }
 
-const STATE = { found: "Found on the page", unseen: "Can’t be seen on the page", skip: "Skipped" };
+function ruleBody(rule) {
+  const body = el("div", "", "in");
+  if (rule.do) body.append(el("p", rule.do.text, "do"), ...rule.do.sources.map(quote));
+  if (rule.options) body.append(lines("Any of these", rule.options));
+  if (rule.unless) body.append(lines("It can differ", rule.unless));
+  if (rule.avoid) body.append(lines("Avoid", rule.avoid));
+  if (rule.why) body.append(el("p", "Why it works", "label"), quote(rule.why));
+  if (rule.examples.length) body.append(pages(rule.examples));
+  return body;
+}
+
+function componentBody(c) {
+  const body = el("div", "", "in");
+  const part = (title, text) => text && body.append(el("p", title, "label"), el("p", text));
+  const list = (title, items) => {
+    if (!items.length) return;
+    const ul = el("ul");
+    ul.append(...items.map((t) => el("li", t)));
+    body.append(el("p", title, "label"), ul);
+  };
+  part("Use it when", c.apply_when);
+  part("Not when", c.not_when);
+  list("Often mixed up with", c.vs.map((v) => `${v.id.replaceAll("_", " ")}: ${v.why}`));
+  list("States", (c.variants.state ?? []).map((v) => `${v.id.replaceAll("_", " ")}: ${v.overview}`));
+  list("Accessibility", (c.accessibility ?? []).map((v) => v.overview));
+  list("Keyboard", (c.keyboard ?? []).map((v) => v.overview));
+  return body;
+}
+
+function draw(pack) {
+  const say = (n, one, more) => `${n} ${n === 1 ? one : more}`;
+  const count = pack.rules.length + pack.layout.length;
+  $("count").textContent = `The pack: ${say(count, "rule", "rules")}, ${say(pack.look_for.length, "layout question", "layout questions")}, ${say(pack.components.length, "component", "components")}`;
+  const section = (title, about, rows) => (rows.length ? [el("h2", title), ...(about ? [el("p", about, "about")] : []), ...rows] : []);
+  $("rules").replaceChildren(
+    ...section("Rules for this screen", "", pack.rules.map((r, i) => fold(r.question, ruleBody(r), i === 0))),
+    ...section("Layout", "Rules first, then questions to ask when looking at the page.", [
+      ...pack.layout.map((r) => fold(r.question, ruleBody(r), false)),
+      ...pack.look_for.map((r) => {
+        const body = el("div", "", "in");
+        body.append(el("p", "Why it matters", "label"), quote(r.why));
+        return fold(r.ask, body, false);
+      }),
+    ]),
+    ...section("Components to consider", "Our own guide, not from a source.", pack.components.map((c) => fold(c.title, componentBody(c), false))),
+  );
+  $("card").hidden = !pack.rules.length;
+}
+
+const STATE = { found: "Found on the page", unseen: "Can’t be seen on the page", looks: "Your agent looked", skip: "Skipped" };
 function results({ rules, tried, known }) {
   const count = (s) => rules.filter((r) => r.status === s).length;
-  $("count").textContent = `Harness verdict: passed${known.length ? `, with ${known.length} known ${known.length === 1 ? "problem" : "problems"}` : ""}. ${rules.length} ${rules.length === 1 ? "rule" : "rules"}: ${[["found", "found on the page"], ["unseen", "can’t be seen"], ["skip", "skipped"]].filter(([s]) => count(s)).map(([s, say]) => `${count(s)} ${say}`).join(", ")}`;
+  $("count").textContent = `Harness verdict: passed${known.length ? `, with ${known.length} known ${known.length === 1 ? "problem" : "problems"}` : ""}. Of ${rules.length} rules and questions: ${[["found", "found on the page"], ["unseen", "can’t be seen"], ["looks", "looked at"], ["skip", "skipped"]].filter(([s]) => count(s)).map(([s, say]) => `${count(s)} ${say}`).join(", ")}`;
   const rows = rules.map((r) => {
     const row = el("div", "", "row");
     const say = el("p", r.status === "found" ? `“${r.text}”` : r.text, "say");
     say.prepend(el("small", r.status === "found" ? "The page says" : "Your agent says"));
-    row.append(el("span", STATE[r.status], `state ${r.status}`), el("p", r.question, "q"), el("p", r.rule), el("small", r.source), say);
+    row.append(el("span", STATE[r.status], `state ${r.status}`), el("p", r.question, "q"), ...(r.rule ? [el("p", r.rule)] : []), el("small", r.source), say);
     return row;
   });
   const list = (title, items, open) => {
@@ -163,7 +204,7 @@ addEventListener("message", ({ source, data }) => {
     $("asked").textContent = meta["open-ux/asked"] ?? "";
     $("ask").hidden = !meta["open-ux/asked"];
     if (meta["open-ux/results"]) results(meta["open-ux/results"]);
-    else draw(meta["open-ux/rules"] ?? []);
+    else if (meta["open-ux/pack"]) draw(meta["open-ux/pack"]);
   } else if (data.method && data.id !== undefined) send({ id: data.id, result: {} });
 });
 send({ id: 1, method: "ui/initialize", params: { protocolVersion: "2026-01-26", appInfo: { name: "Open UX pack", version: "1" }, appCapabilities: {} } });

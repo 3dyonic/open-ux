@@ -1,6 +1,7 @@
 """Local trial: worries become tests, tests shape the screen, the screen gets looked at.
 
 `start` gives the worry grid and only the sourced decisions an LLM tends to get wrong.
+`component` gives a component's whole record.
 `example` gives the other pages of a rule: one situation each, with right and wrong.
 `look` opens the finished page, walks the tests and measures what gets in the way.
 `note` writes what the person gets to read, from checked data. Nothing is stored or hosted.
@@ -37,6 +38,11 @@ CARD_URI = "ui://open-ux/pack.html"
 MISS = {"same": 0.0, "part": 0.5, "miss": 1.0, "against": 1.0}
 ANY = 2.0  # what a decision is worth when the request shares no word with it
 MAX_QUESTIONS = 6
+LAYOUT = "compose_the_layout"  # fits every screen, so no part lists it
+MAX_LAYOUT = 2
+MAX_COMPONENTS = 5
+# The topics about how a screen looks. The pack asks the first question of each.
+LOOKS = ("gestalt", "hierarchy", "spacing", "reading", "color")
 EMPTY = frozenset(
     "home page screen shop about after also because been before being both could does doing don't down each every from give gives "
     "have having here into just keep keeps know like made make makes many more most much must need needs "
@@ -46,6 +52,10 @@ EMPTY = frozenset(
 )
 SAME_POINT = 0.5  # a second decision on the same stuck point is worth half
 
+COMPONENTS = (
+    "Our own guide, not a source. Use the ones that fit. Before you build one, call component: it has "
+    "its states, keyboard and accessibility."
+)
 WORRIES = (
     "Before you draw: who does this screen touch, also those who never see it (who receives it, "
     "answers for it, gets told)? For each, write what they would worry about or ask (1) before "
@@ -72,7 +82,8 @@ TESTS = {
     "rules": (
         'Every id under 3_decisions, once: {id: {"shows": [words the page shows in one block that '
         'do what the rule says]}}, or {"skip": why it does not fit this request}, or {"unseen": '
-        "what you did, when a page can't show it}. The person gets to see these."
+        "what you did, when a page can't show it}. Every id under 4_layout look_for too: "
+        '{"looks": what you see in the pictures}. The person gets to see these.'
     ),
     "ask": (
         'Two to four: [{"ask": what only the client can settle, short, "page_says": words}]. '
@@ -114,7 +125,7 @@ BUILD = (
 INSTRUCTIONS = (
     "Open UX (local trial). Three calls, in this order: start (worries to answer, and the sourced "
     "decisions an LLM tends to get wrong; when a hint under more fits your case better, get that "
-    "page with example), look (opens your finished page and tests it), note "
+    "page with example; component gives a whole component), look (opens your finished page and tests it), note "
     "(writes what you hand to the person). Never present your own judgment as a source's."
 )
 
@@ -125,6 +136,10 @@ class TrialCatalog:
     stuck: list[dict[str, Any]]
     questions: dict[str, dict[str, Any]]
     gaps: dict[str, dict[str, Any]]
+    rationales: dict[str, dict[str, Any]]
+    reasons: dict[str, str]  # rule id -> the rationale that explains it
+    looks: list[str]
+    components: dict[str, dict[str, Any]]
 
 
 def _read(path: Path) -> Any:
@@ -134,7 +149,9 @@ def _read(path: Path) -> Any:
 
 
 def load_trial(settings: Settings | None = None) -> TrialCatalog:
-    drafts = (settings or Settings.load(hosted=False)).catalog_path / "drafts"
+    catalog = (settings or Settings.load(hosted=False)).catalog_path
+    drafts = catalog / "drafts"
+    topics = {row["id"]: row for row in _read(drafts / "rationale_topics.json")["topics"]}
     return TrialCatalog(
         parts={
             f"{c['id']}.{row['id']}": row
@@ -144,6 +161,10 @@ def load_trial(settings: Settings | None = None) -> TrialCatalog:
         stuck=_read(drafts / "stuck_points.json")["stuck_points"],
         questions={row["id"]: row for row in _read(drafts / "decisions.json")["decisions"]},
         gaps=_read(drafts / "llm_gaps.json")["answers"],
+        rationales={f.stem: _read(f) for d in (catalog, drafts) for f in sorted((d / "rationale").glob("*.json"))},
+        reasons={id: links[0]["rationale"] for id, links in _read(drafts / "rule_reasons.json")["rules"].items()},
+        looks=[topics[topic]["rationales"][0] for topic in LOOKS],
+        components={f.stem: _read(f) for f in sorted((catalog / "components").glob("*.json"))},
     )
 
 
@@ -163,7 +184,7 @@ def _closeness(trial: TrialCatalog, points: list[dict[str, Any]], request: str) 
         w for q in trial.questions.values() for w in _words(" ".join([q["question"], *(x["text"] for x in _lines(q))]))
     )
     rare = {w: math.log(1 + len(trial.questions) / n) for w, n in seen_in.items()}
-    asked = _words(request)
+    asked = _words(re.sub(r"\b(?:no|not|without)\s+\w+", " ", request.lower()))  # "no pickup" is not about pickup
     close = {}
     for point in points:
         for qid in point["questions"]:
@@ -209,6 +230,53 @@ def _say(line: dict[str, Any]) -> str:
     return f"{line['text']}{when} [{_sources(line)}]"
 
 
+def _paper(rationale: dict[str, Any]) -> dict[str, str]:
+    """Why it works, in the paper's own words."""
+    quotes = [(words, work["source"]) for work in rationale["explainer"]["work"] for words in work["passages"]]
+    # A passage cut inside brackets reads broken: take the first whole one.
+    words, source = next((q for q in quotes if q[0].count("(") == q[0].count(")")), quotes[0])
+    return {"words": words, "source": source}
+
+
+def _why(trial: TrialCatalog, question: dict[str, Any]) -> dict[str, str] | None:
+    found = next((trial.reasons[rule] for rule in question["rules"] if rule in trial.reasons), None)
+    return _paper(trial.rationales[found]) if found else None
+
+
+def _in_short(paper: dict[str, str]) -> str:
+    return f"“{paper['words']}” ({paper['source'].split(', ')[0]})"
+
+
+def _told(trial: TrialCatalog, question: dict[str, Any]) -> dict[str, Any]:
+    why = _why(trial, question)
+    return {**_decision(question), **({"why": _in_short(why)} if why else {})}
+
+
+def _layout(trial: TrialCatalog) -> list[dict[str, Any]]:
+    """The layout decisions LLMs miss and that hurt most. They fit every screen."""
+    rows = [q for q in trial.questions.values() if q["job"] == LAYOUT and q["id"] in trial.gaps]
+    worth = {q["id"]: MISS[trial.gaps[q["id"]]["got"]] * trial.gaps[q["id"]]["weight"] for q in rows}
+    return sorted(rows, key=lambda q: -worth[q["id"]])[:MAX_LAYOUT]
+
+
+def _components(trial: TrialCatalog, names: Sequence[str | None]) -> list[dict[str, Any]]:
+    ids = dict.fromkeys(id for name in names if name for id in trial.parts[name].get("components", []))
+    return [
+        {
+            "id": id,
+            "use_when": row["apply_when"],
+            "not_when": row["not_when"],
+            "mixed_up_with": {other["id"]: other["why"] for other in row["vs"]},
+        }
+        for id in list(ids)[:MAX_COMPONENTS]
+        for row in [trial.components[id]]
+    ]
+
+
+def component(trial: TrialCatalog, id: str) -> dict[str, Any]:
+    return trial.components.get(id) or {"note": "No such component.", "ids": [*trial.components]}
+
+
 def _decision(question: dict[str, Any]) -> dict[str, Any]:
     row: dict[str, Any] = {"id": question["id"], "question": question["question"]}
     if "do" in question:
@@ -239,30 +307,43 @@ def example(trial: TrialCatalog, *, id: str, page: int) -> dict[str, Any]:
     return {"note": "No such page.", "pages": [{"page": p["page"], "hint": p["hint"]} for p in pages]}
 
 
-def card(trial: TrialCatalog, started: dict[str, Any]) -> list[dict[str, Any]]:
-    """What the person sees: the same decisions, with the sources' words and every page."""
+def card(trial: TrialCatalog, started: dict[str, Any]) -> dict[str, list[dict[str, Any]]]:
+    """What the person sees: the same pack, with the sources' words and every page."""
 
     def line(row: dict[str, Any]) -> dict[str, Any]:
         quotes = [{"source": src["source"], **({"words": src["words"]} if "words" in src else {})} for src in row["sources"]]
         return {"text": row["text"], **({"when": row["when"]} if "when" in row else {}), "sources": quotes}
 
-    rules = []
-    for told in started.get("3_decisions", {}).get("list", []):
+    def rule_of(told: dict[str, Any]) -> dict[str, Any]:
         question = trial.questions[told["id"]]
         rule: dict[str, Any] = {"question": question["question"], "examples": question.get("examples", [])}
         if "do" in question:
             rule["do"] = line(question["do"])
         rule |= {key: [line(x) for x in question[key]] for key in ("options", "unless", "avoid") if key in question}
-        rules.append(rule)
-    return rules
+        if why := _why(trial, question):
+            rule["why"] = why
+        return rule
+
+    if "3_decisions" not in started:
+        return {"rules": [], "layout": [], "look_for": [], "components": []}
+    layout = started["4_layout"]
+    return {
+        "rules": [rule_of(told) for told in started["3_decisions"]["list"]],
+        "layout": [rule_of(told) for told in layout["rules"]],
+        "look_for": [{"ask": row["ask"], "why": _paper(trial.rationales[row["id"]])} for row in layout["look_for"]],
+        "components": [trial.components[row["id"]] for row in started.get("5_components", {}).get("list", [])],
+    }
 
 
-def _as_text(rules: list[dict[str, Any]]) -> str:
+def _as_text(pack: dict[str, list[dict[str, Any]]]) -> str:
     """The pack in a few lines, for chats that can't show a card."""
     rows = []
-    for rule in rules:
+    for rule in pack["rules"] + pack["layout"]:
         first = rule.get("do") or rule["options"][0]
         rows.append(f"- **{rule['question']}** {first['text']} *({_sources(first)})*")
+    rows += [f"- **{row['ask']}** *({row['why']['source']})*" for row in pack["look_for"]]
+    if pack["components"]:
+        rows.append("- **Components to consider** " + ", ".join(row["title"] for row in pack["components"]))
     return "\n".join(rows)
 
 
@@ -281,6 +362,7 @@ def start(trial: TrialCatalog, *, parts: list[str], request: str) -> dict[str, A
     points = [p for p in trial.stuck if p["job"] in jobs]
     close = _closeness(trial, points, request)
     decisions = _rank(trial, points, close)
+    components = _components(trial, names)
     told = {q["id"] for q in decisions}
     asked = [q for q in sorted(close, key=lambda q: -close[q]) if close[q] and q not in told]
     return {
@@ -291,20 +373,29 @@ def start(trial: TrialCatalog, *, parts: list[str], request: str) -> dict[str, A
         "2_tests": TESTS,
         "3_decisions": {
             "about": "LLMs often get these wrong. Follow each one that fits this request. Answer for all of them under rules.",
-            "list": [_decision(q) for q in decisions],
+            "list": [_told(trial, q) for q in decisions],
         },
-        "4_habits": HABITS,
-        "5_build": BUILD,
+        "4_layout": {
+            "rules": [_told(trial, q) for q in _layout(trial)],
+            "look_for": [
+                {"id": id, "ask": row["ask"], "why": _in_short(_paper(row))}
+                for id in trial.looks
+                for row in [trial.rationales[id]]
+            ],
+        },
+        **({"5_components": {"about": COMPONENTS, "list": components}} if components else {}),
+        "6_habits": HABITS,
+        "7_build": BUILD,
     }
 
 
 def _answers(tests: str) -> dict[str, dict[str, Any]]:
-    """What the LLM says it did with each rule: exactly one of shows, unseen or skip."""
+    """What the LLM says it did with each rule: exactly one of shows, unseen, looks or skip."""
     rows = json.loads(Path(tests).read_text(encoding="utf-8")).get("rules") or {}
     return {
         id: row
         for id, row in rows.items()
-        if isinstance(row, dict) and len(row) == 1 and any(row.get(key) for key in ("shows", "unseen", "skip"))
+        if isinstance(row, dict) and len(row) == 1 and any(row.get(key) for key in ("shows", "unseen", "looks", "skip"))
     }
 
 
@@ -336,11 +427,13 @@ def _results(trial: TrialCatalog, tests: str, seen: dict[str, Any], explained: d
     """What became of each rule, what was tried and what is still wrong: for the person."""
     rules = []
     for id, answer in _answers(tests).items():
-        if id not in trial.questions:
+        if question := trial.questions.get(id):
+            first = _lines(question)[0]
+            row = {"question": question["question"], "rule": first["text"], "source": _sources(first)}
+        elif look_for := trial.rationales.get(id):
+            row = {"question": look_for["ask"], "rule": "", "source": _paper(look_for)["source"]}
+        else:
             continue
-        question = trial.questions[id]
-        first = _lines(question)[0]
-        row = {"question": question["question"], "rule": first["text"], "source": _sources(first)}
         if "shows" in answer:
             rules.append({**row, "status": "found", "text": seen["rules_found"][id]})
         else:
@@ -351,7 +444,7 @@ def _results(trial: TrialCatalog, tests: str, seen: dict[str, Any], explained: d
 
 def _results_text(results: dict[str, Any]) -> str:
     """The results card in a few lines, for chats that can't show one."""
-    say = {"found": "on the page", "unseen": "can't be seen on the page, the agent says", "skip": "skipped, the agent says"}
+    say = {"found": "on the page", "unseen": "can't be seen on the page, the agent says", "looks": "the agent looked", "skip": "skipped, the agent says"}
     return "\n".join(f"- **{r['question']}** {say[r['status']]}: {r['text']} *({r['source']})*" for r in results["rules"])
 
 
@@ -452,11 +545,14 @@ def create_trial_mcp(settings: Settings | None = None) -> FastMCP:
     ) -> ToolResult:
         """Before you design: whose worries to answer, how to test for them, and what LLMs get wrong here."""
         pack = start(trial, parts=parts, request=request)
-        given[:] = [row["id"] for row in pack.get("3_decisions", {}).get("list", [])]
-        rules = card(trial, pack)
-        if rules and not ctx.client_supports_extension(UI_EXTENSION_ID):
-            pack["6_show"] = {"do": "Show the person this list before you design.", "rules": f"The ask: {request.strip()}\n{_as_text(rules)}"}
-        return ToolResult(structured_content=pack, meta={"open-ux/asked": request.strip(), "open-ux/rules": rules})
+        layout = pack.get("4_layout", {"rules": [], "look_for": []})
+        given[:] = [
+            row["id"] for row in [*pack.get("3_decisions", {}).get("list", []), *layout["rules"], *layout["look_for"]]
+        ]
+        shown = card(trial, pack)
+        if shown["rules"] and not ctx.client_supports_extension(UI_EXTENSION_ID):
+            pack["8_show"] = {"do": "Show the person this list before you design.", "rules": f"The ask: {request.strip()}\n{_as_text(shown)}"}
+        return ToolResult(structured_content=pack, meta={"open-ux/asked": request.strip(), "open-ux/pack": shown})
 
     @mcp.tool(name="example")
     def example_tool(
@@ -465,6 +561,13 @@ def create_trial_mcp(settings: Settings | None = None) -> FastMCP:
     ) -> dict[str, Any]:
         """Another situation for a decision from start: what to do there, with right and wrong."""
         return example(trial, id=id, page=page)
+
+    @mcp.tool(name="component")
+    def component_tool(
+        id: Annotated[str, Field(description="The component's id, from start, or any other you consider.")],
+    ) -> dict[str, Any]:
+        """A component's whole record: when to use it, variants, states, accessibility and keyboard."""
+        return component(trial, id)
 
     @mcp.tool(name="look")
     async def look_tool(

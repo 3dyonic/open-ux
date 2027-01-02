@@ -22,6 +22,11 @@
       "find_a_product",
       "orient_in_the_place",
       "compose_search"
+     ],
+     "components": [
+      "search",
+      "content_card",
+      "link"
      ]
     },
     {
@@ -32,6 +37,14 @@
       "orient_in_the_place",
       "compose_search",
       "choose_an_overlay"
+     ],
+     "components": [
+      "content_card",
+      "search",
+      "checkbox",
+      "drawer",
+      "pagination",
+      "empty_state"
      ]
     },
     {
@@ -42,6 +55,13 @@
       "trust_the_price",
       "design_a_form",
       "choose_an_overlay"
+     ],
+     "components": [
+      "button",
+      "radio",
+      "select",
+      "accordion",
+      "toast"
      ]
     },
     {
@@ -52,6 +72,12 @@
       "trust_the_price",
       "design_a_form",
       "protect_destructive_and_leave"
+     ],
+     "components": [
+      "button",
+      "select",
+      "toast",
+      "empty_state"
      ]
     },
     {
@@ -63,6 +89,14 @@
       "design_a_form",
       "handle_form_errors",
       "build_a_multi_step_flow"
+     ],
+     "components": [
+      "button",
+      "text_field",
+      "radio",
+      "autocomplete",
+      "error_summary",
+      "progress"
      ]
     },
     {
@@ -72,6 +106,12 @@
       "follow_or_return_an_order",
       "orient_in_the_place",
       "compose_a_data_display"
+     ],
+     "components": [
+      "progress",
+      "table",
+      "alert",
+      "link"
      ]
     },
     {
@@ -82,6 +122,13 @@
       "design_a_form",
       "handle_form_errors",
       "build_a_multi_step_flow"
+     ],
+     "components": [
+      "radio",
+      "checkbox",
+      "file_upload",
+      "progress",
+      "error_summary"
      ]
     }
    ]
