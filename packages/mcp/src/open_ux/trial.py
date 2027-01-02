@@ -24,6 +24,7 @@ from open_ux.settings import Settings
 MAX_PARTS = 3
 MAX_DECISIONS = 6
 MAX_NOTE_WORDS = 150
+MIN_LINES = 2  # the note is cut from the end of each list, never below this
 LOOK = Path(__file__).with_name("look.mjs")
 LOOK_TIMEOUT = 120
 # How likely an LLM without us gets it wrong, from drafts/llm_gaps.json.
@@ -82,7 +83,8 @@ HABITS = [
     "Every field costs people. Leave it out, or say next to it why you need it.",
     "After an action, say what happened, who was told and what comes next. Asked is not done.",
     "Put the reason beside the verdict, and the doubt beside the number.",
-    "What people typed, chose or did survives a reload and a second action. Never card details.",
+    "What people typed, chose or did survives a reload and a second action. Never card details. Any "
+    "change can be undone, not only the last one.",
     "Where something waits for people, give them the means to do it (a message ready to send, who "
     "to ask), not only a box to say it is done. Each such thing can also be asked and waiting.",
     "Every list of choices has a way out for what fits none of them. A choice that costs people if "
@@ -93,8 +95,8 @@ HABITS = [
 ]
 BUILD = (
     "Build it, then call look with the page, the tests and a folder for pictures. Fix and look "
-    "again until ok is true. Then open one picture, states.png: the first view and the screens "
-    "the tests reached. As the client with ten seconds: what would they send back? Does a "
+    "again until ok is true. Then open one picture, states.png: it has both sizes, the whole page "
+    "and the screens your tests reached. As the client with ten seconds: what would they send back? Does a "
     "heading, count or button still say the old thing? Did errors break the layout? Fix what you "
     "find, look once more, and call note."
 )
@@ -287,7 +289,7 @@ async def note(
         return {"ready": False, "fix": seen["note"]}
     if still := _open_problems(seen, explained):
         return {"ready": False, "fix": "Still failing. Fix it, or say why in explained.", "open": still}
-    lines = ["**What I decided for the people using it**"]
+    lines = []
     compare = {}
     for row in decided:
         source = ""
@@ -296,16 +298,24 @@ async def note(
             source = f" *({_sources(_lines(question)[0])})*"
             compare[row["what"]] = [line["text"] for line in _lines(question)]
         lines.append(f"- {row['what'].strip()}{source}")
-    lines += ["", "**Yours to decide**", *_asks(tests)]
-    lines += [f"- Known problem: {why.strip()}" for why in explained.values()]
-    lines += ["", f"I opened the page and tried {len(seen['passed'])} things people will do or ask. They work."]
-    text = "\n".join(lines)
-    count = len(re.sub(r"[*-]", " ", text).split())
-    if count > MAX_NOTE_WORDS:
-        return {"ready": False, "fix": f"{count} words, {MAX_NOTE_WORDS} at most. Keep what matters."}
+    asks = _asks(tests)
+    known = [f"- Known problem: {why.strip()}" for why in explained.values()]
+    tried = f"I opened the page and tried {len(seen['passed'])} things people will do or ask. They work."
+    left_out: list[str] = []
+    while True:
+        text = "\n".join(
+            ["**What I decided for the people using it**", *lines, "", "**Yours to decide**", *asks, *known, "", tried]
+        )
+        count = len(re.sub(r"[*-]", " ", text).split())
+        if count <= MAX_NOTE_WORDS:
+            break
+        if len(asks) <= MIN_LINES and len(lines) <= MIN_LINES:
+            return {"ready": False, "fix": f"{count} words, {MAX_NOTE_WORDS} at most. Keep what matters."}
+        left_out.append((asks if len(asks) >= len(lines) else lines).pop())
     return {
         "ready": True,
         "note": text,
+        **({"left_out": left_out} if left_out else {}),
         "before_you_send": {
             "do": "A line with a source may say no more than the source does. If one does, reword it or drop its id, and call note again.",
             "sources_say": compare,
@@ -339,7 +349,7 @@ def create_trial_mcp(settings: Settings | None = None) -> FastMCP:
         page: Annotated[str, page_field],
         tests: Annotated[str, tests_field],
         pictures: Annotated[
-            str | None, Field(description="Folder for pictures of the first view and whole page.")
+            str | None, Field(description="Folder for states.png (the one to open) and both final screenshots.")
         ] = None,
     ) -> dict[str, Any]:
         """Opens the page, walks your tests, presses every button and measures. Repeat until ok."""
@@ -351,7 +361,7 @@ def create_trial_mcp(settings: Settings | None = None) -> FastMCP:
         tests: Annotated[str, tests_field],
         decided: Annotated[
             list[dict[str, str]],
-            Field(description="Three to five: {what: plain words, id: decision id if sourced}."),
+            Field(description="Three to five, most important first: {what: under ten plain words, id: decision id if sourced}."),
         ],
         explained: Annotated[
             dict[str, str] | None,

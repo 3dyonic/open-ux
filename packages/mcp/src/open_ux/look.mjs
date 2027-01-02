@@ -11,6 +11,7 @@ const SIZES = { phone: { width: 390, height: 844 }, desktop: { width: 1280, heig
 const MAX_BUTTONS = 30;
 const MAX_PER_PROBE = 4;
 const WORKERS = 4;
+const MAX_SCREENS = 7;
 const MIN_TESTS = 6;
 const MOMENTS = ["before", "during", "wrong", "after"];
 const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg" };
@@ -249,7 +250,7 @@ async function walk(browser, url, test, size, shoot, pairs) {
   const page = await open(browser, url, size);
   const cost = { size, seconds: 0, presses: 0, keys: 0, add(s) { this.seconds += s; } };
   const out = { test: test.say, pictures: [] };
-  const keep = async (when) => out.pictures.push({ say: `${test.say} (${when})`, png: (await page.screenshot()).toString("base64") });
+  const keep = async (when) => out.pictures.push({ wrong: when !== "at the end", say: `${test.say} (${when})`, png: (await page.screenshot()).toString("base64") });
   for (const [i, step] of test.steps.entries()) {
     const kind = Object.keys(STEPS).find((k) => k in step);
     let wrong;
@@ -439,14 +440,18 @@ function browserTools() {
   throw new Error("look needs Playwright: npm install -g playwright && npx playwright install chromium");
 }
 
-// The last screen of every test side by side, so contradictions show.
-async function sheet(browser, first, tests, size, path) {
+// Everything worth looking at in one picture: what went wrong, where the tests ended, both screen sizes.
+async function sheet(browser, [near, far], tests, size, path) {
   const seen = new Set();
-  const pictures = [{ say: "First view", png: first }, ...tests.flatMap((t) => t.pictures)].filter((p) => !seen.has(p.png) && seen.add(p.png));
+  const fresh = (p) => !seen.has(p.png) && seen.add(p.png);
+  const reached = tests.flatMap((t) => t.pictures);
+  const wrong = reached.filter((p) => p.wrong);
+  const shown = [{ say: "First view", png: near.first }, ...wrong, ...reached.filter((p) => !p.wrong)].filter(fresh).slice(0, MAX_SCREENS);
+  const pictures = [...shown, { say: "Whole page", png: near.whole }, { say: `First view, ${size === "phone" ? "desktop" : "phone"}`, png: far.first }];
   const w = size === "phone" ? 300 : 620;
   const page = await browser.newPage({ viewport: { width: size === "phone" ? 1260 : 1290, height: 400 } });
   const safe = (s) => s.replace(/[&<>]/g, (c) => `&#${c.charCodeAt(0)};`);
-  await page.setContent(`<body style="margin:10px;display:flex;flex-wrap:wrap;gap:10px;font:600 14px sans-serif;background:#ccc">${pictures.map((p) => `<figure style="margin:0;width:${w}px"><figcaption>${safe(p.say)}</figcaption><img style="width:100%" src="data:image/png;base64,${p.png}"></figure>`).join("")}`);
+  await page.setContent(`<body style="margin:10px;display:flex;flex-wrap:wrap;gap:10px;font:600 14px sans-serif;background:#ccc">${pictures.map((p) => `<figure style="margin:0;width:${w}px"><figcaption>${safe(p.say)}</figcaption><img style="max-width:100%;max-height:${size === "phone" ? 900 : 800}px;display:block" src="data:image/png;base64,${p.png}"></figure>`).join("")}`);
   await page.waitForTimeout(200);
   await page.screenshot({ path, fullPage: true });
   await page.close();
@@ -493,8 +498,8 @@ async function main(args) {
     r.errors = page.errors;
     if (shots) {
       mkdirSync(shots, { recursive: true });
-      await page.screenshot({ path: `${shots}/${size}-first.png` });
-      await page.screenshot({ path: `${shots}/${size}-all.png`, fullPage: true });
+      r.first = (await page.screenshot()).toString("base64");
+      r.whole = (await page.screenshot({ path: `${shots}/${size}.png`, fullPage: true })).toString("base64");
     }
     await page.close();
     return r;
@@ -503,7 +508,7 @@ async function main(args) {
     read(main), read(other), pressEverything(browser, url, main), keyboard(browser, url), shift(browser, url, main), reload(browser, url, main), enterKey(browser, url, main), firstView(browser, url, main, plan.first ?? []),
     ...plan.tests.map((t) => walk(browser, url, t, t.screen ?? main, shots, plan.together ?? [])),
   ]);
-  if (shots && tests.length) await sheet(browser, readFileSync(`${shots}/${main}-first.png`).toString("base64"), tests, main, `${shots}/states.png`);
+  if (shots && tests.length) await sheet(browser, [a, b], tests, main, `${shots}/states.png`);
   const split = [...new Set(tests.flatMap((t) => t.apart))];
   tests.forEach((t) => (delete t.pictures, delete t.apart));
   await browser.close();
