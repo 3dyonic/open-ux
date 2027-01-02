@@ -111,7 +111,7 @@ TESTS = {
     ),
     "rules": (
         'First read, then follow: answer every id under 3_decisions and 4_layout, once, before you build. '
-        '{id: {"shows": [words the page shows in one block that do what the rule says]}}, or {"looks": how your '
+        '{id: {"shows": [words the page shows close together that do what the rule says]}}, or {"looks": how your '
         'page does it, for what is seen and not said: all of look_reads and look_for}, or {"unseen": '
         "what you did, when a page can't show it}, or {\"skip\": why it does not fit this request}. "
         "The person gets to see these."

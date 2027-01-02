@@ -262,18 +262,33 @@ const apart = (page, pairs) =>
     });
   }, pairs);
 
-// A rule the page says it follows: do all its words show together in one block? Gives that block's text.
+// A rule the page says it follows: do all its words show close together, as people see it? Gives those texts.
 const together = (page, rules) =>
   page.evaluate((rules) => {
     const flat = (s) => (s || "").replace(/[\s\u00a0]+/g, " ").trim();
     const norm = (s) => flat(s).replace(/[’‘]/g, "'").toLowerCase();
     const shown = (e) => e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && e.getClientRects().length;
     const text = (e) => flat([e.innerText, ...[e, ...e.querySelectorAll("input,textarea")].map((x) => x.value)].filter(Boolean).join(" "));
-    const all = [...document.querySelectorAll("body *")].filter((e) => shown(e) && !e.matches("script,style,option") && e.getBoundingClientRect().height <= 320);
+    const all = [...document.querySelectorAll("body *")].filter((e) => shown(e) && !e.matches("script,style,option"));
+    const smallest = (word) => {
+      const hits = all.filter((e) => norm(text(e)).includes(norm(word)));
+      return hits.filter((e) => !hits.some((o) => o !== e && e.contains(o)));
+    };
+    const span = (els) => {
+      const at = els.map((e) => e.getBoundingClientRect());
+      return Math.max(...at.map((r) => r.bottom)) - Math.min(...at.map((r) => r.top));
+    };
     return rules.flatMap(([id, words]) => {
-      const hits = all.filter((e) => words.every((w) => norm(text(e)).includes(norm(w))));
-      const box = hits.find((e) => !hits.some((o) => o !== e && e.contains(o)));
-      return box ? [[id, text(box).slice(0, 160)]] : [];
+      const [first, ...rest] = words.map(smallest);
+      for (const start of first) {
+        // From each place the first words show, the nearest place of each of the others.
+        const spot = rest.reduce((els, hits) => (els && hits.length ? [...els, hits.reduce((a, b) => (span([...els, b]) < span([...els, a]) ? b : a))] : null), [start]);
+        if (!spot || span(spot) > 320) continue;
+        const outer = [...new Set(spot)].filter((e, _, els) => !els.some((o) => o !== e && o.contains(e)));
+        outer.sort((a, b) => (a.compareDocumentPosition(b) & 4 ? -1 : 1));
+        return [[id, outer.map(text).join(" … ").slice(0, 160)]];
+      }
+      return [];
     });
   }, rules);
 
@@ -617,7 +632,7 @@ async function main(args) {
   ]);
   if (shots && tests.length) await sheet(browser, [a, b], tests, main, `${shots}/states.png`);
   const found = Object.assign({}, ...tests.map((t) => t.found));
-  const unseen = rules.filter(([id]) => !(id in found)).map(([id, words]) => `${id}: no block on the page shows ${words.map((w) => `"${w}"`).join(" and ")} together`);
+  const unseen = rules.filter(([id]) => !(id in found)).map(([id, words]) => `${id}: nowhere does the page show ${words.map((w) => `"${w}"`).join(" and ")} close together`);
   const split = [...new Set(tests.flatMap((t) => t.apart))];
   // Both sizes as the page opens, and where each test ended: the spot furthest from the rule counts.
   const advice = {};
