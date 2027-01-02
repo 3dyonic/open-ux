@@ -1188,20 +1188,20 @@
       "question": "How do we show a price paid every month?",
       "choices": [
         {
-          "choice": "The whole contract price, or the monthly price with the number of months, taxes and charges included",
+          "choice": "Before card details: all the main terms, the full price for each period with taxes and charges, and a simple way to stop",
           "verdict": "do",
+          "rules": [
+            "google.subscription-terms-beside-the-price",
+            "shopify.pay-in-parts-shows-the-terms"
+          ]
+        },
+        {
+          "choice": "Also the whole contract price, or the monthly price with the number of months",
+          "verdict": "do_when",
           "rules": [
             "shopify.pay-in-parts-shows-the-terms"
           ],
           "when": "it runs for a fixed time"
-        },
-        {
-          "choice": "All the main terms and the full price for each period, before asking for card details, and a simple way to stop",
-          "verdict": "do_when",
-          "rules": [
-            "google.subscription-terms-beside-the-price"
-          ],
-          "when": "it goes on until they stop it"
         },
         {
           "choice": "\"£70 a month\" with no word on how long",
@@ -1424,14 +1424,6 @@
           "rules": [
             "shopify.setup-is-a-short-checklist"
           ]
-        },
-        {
-          "choice": "Only what is still missing for them",
-          "verdict": "do_when",
-          "rules": [
-            "shopify.setup-is-a-short-checklist"
-          ],
-          "when": "they are joining a workspace that is already set up"
         },
         {
           "choice": "Steps they don't need yet",
@@ -2463,6 +2455,14 @@
           ]
         },
         {
+          "choice": "A summarized table",
+          "verdict": "do_when",
+          "rules": [
+            "nsw.chart-anatomy-title-insight-table"
+          ],
+          "when": "the data set is medium"
+        },
+        {
           "choice": "A summary and a download",
           "verdict": "do_when",
           "rules": [
@@ -2745,7 +2745,7 @@
       "question": "When do we deal with privacy and security in a data product?",
       "choices": [
         {
-          "choice": "From the first release: a written privacy assessment, clear consent, and data that identifies people kept apart",
+          "choice": "From the first release: security designed and tested, a written privacy assessment, clear consent, and data that identifies people kept apart",
           "verdict": "do",
           "rules": [
             "nsw.privacy-by-design-pia-security-day-one"
@@ -3356,7 +3356,7 @@
       "question": "How do people stop a subscription?",
       "choices": [
         {
-          "choice": "In a simple way. Where the law gives time to back out, as in the EU, that is easy to find and as easy as signing up",
+          "choice": "In a simple way. Where the law gives time to back out, as in the EU, backing out is easy to find and as easy as signing up",
           "verdict": "do",
           "rules": [
             "google.cancel-from-inside-the-app"
@@ -3471,7 +3471,7 @@
       "question": "Which way to pay comes first in an app?",
       "choices": [
         {
-          "choice": "The phone's wallet, above the card fields. If it charges right away, show the final total first, on a button that says \"Pay\"",
+          "choice": "The phone's wallet, above the card fields. If it charges right away, show the final total before the wallet opens, and the button says \"Pay\"",
           "verdict": "do",
           "rules": [
             "google.pay-with-what-is-on-the-phone"
@@ -4972,7 +4972,7 @@
       "question": "When does the AI have to ask first?",
       "choices": [
         {
-          "choice": "Before anything serious, such as deleting files or sending private information",
+          "choice": "Before anything serious, such as deleting files or sending private information. Each yes covers only what was shown",
           "verdict": "do",
           "rules": [
             "cloudscape.ask-in-step-with-the-risk",
@@ -8150,9 +8150,9 @@
       ]
     },
     {
-      "id": "design_actions_and_ctas.button_other_than_save_turned",
+      "id": "design_actions_and_ctas.button_turned_off",
       "job": "design_actions_and_ctas",
-      "question": "May a button, other than Save, be turned off?",
+      "question": "May a button be turned off?",
       "choices": [
         {
           "choice": "No, in public services and questions. Keep it on and explain when people press it",
@@ -8162,7 +8162,7 @@
           ]
         },
         {
-          "choice": "Yes, with a visible reason and a label people can still read",
+          "choice": "Only Save, with a visible reason and a label people can still read",
           "verdict": "do_when",
           "rules": [
             "govuk.dont-use-disabled-buttons"
