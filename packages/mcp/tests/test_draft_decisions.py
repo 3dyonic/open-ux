@@ -79,3 +79,20 @@ def test_texts_are_short_and_carry_no_links(live_catalog: Path) -> None:
             for text in (row["question"], line["text"], line.get("when", ""), *names):
                 assert len(text.split()) <= 34, text
                 assert not re.search(r"https?:|www\.|nielsen|nn/g", text, re.I), text
+
+
+def test_examples_are_pages_backed_by_the_source(live_catalog: Path) -> None:
+    proof = _read(live_catalog / "drafts/proof.json")["rules"]
+    for row in _file(live_catalog)["decisions"]:
+        pages = row.get("examples", [])
+        assert [p["page"] for p in pages] == list(range(1, len(pages) + 1)), row["id"]
+        assert len({p["hint"] for p in pages}) == len(pages), row["id"]
+        names = {src["source"] for line in _lines(row) for src in line["sources"]}
+        saved = [p["text"] for r in row["rules"] for p in proof.get(r, []) if p["source"] in names]
+        for page in pages:
+            assert set(page) == {"page", "hint", "do", "words", "right", "wrong"}, row["id"]
+            quoted = [page["words"], *(e["words"] for e in page["right"] + page["wrong"] if "words" in e)]
+            for words in quoted:
+                assert any(words in text for text in saved), words
+            assert all(e["why"] for e in page["wrong"]), row["id"]
+        assert not pages or pages[0]["right"], row["id"]

@@ -566,7 +566,10 @@
    "question": "Which charges belong in the price people see?",
    "kind": "rule",
    "rules": [
-    "cma.full-price-before-buying"
+    "cma.full-price-before-buying",
+    "cma.cart-total-includes-delivery",
+    "google.delivery-date-and-cost-before-buying",
+    "google.adding-confirms-and-stays"
    ],
    "do": {
     "text": "All the ones they can't avoid, including delivery",
@@ -601,6 +604,45 @@
        "words": "Providing them separately will not normally be enough to comply with the law."
       }
      ]
+    }
+   ],
+   "examples": [
+    {
+     "page": 1,
+     "hint": "One delivery fee for the whole order",
+     "do": "Show the fee, and a running total that includes it",
+     "words": "prominently showing the delivery fees you charge and providing a running total, including those fees",
+     "right": [
+      {
+       "show": "Monitor £100, headphones £50, delivery £5, total £155",
+       "words": "The basket shows a running total of the items selected (monitor £100, headphones £50) and a mandatory delivery charge of £5, reflected in the total price of £155."
+      },
+      {
+       "show": "€34 + €5.90 delivery, total €39.90"
+      }
+     ],
+     "wrong": [
+      {
+       "show": "Only €39.90",
+       "why": "Looks like the price per plant"
+      }
+     ]
+    },
+    {
+     "page": 2,
+     "hint": "People choose between delivery options",
+     "do": "Count the cheapest one until they pick another",
+     "words": "include the cheapest delivery option until the customer chooses a different one",
+     "right": [],
+     "wrong": []
+    },
+    {
+     "page": 3,
+     "hint": "You can't know the fee yet",
+     "do": "Give enough to work it out, as prominent as the price",
+     "words": "If you don’t know what the charge will be, you must include enough information in the invitation to purchase to enable the consumer to calculate the total price and this information should be presented with the same prominence as the headline price.",
+     "right": [],
+     "wrong": []
     }
    ]
   },
