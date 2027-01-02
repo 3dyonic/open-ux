@@ -28,6 +28,15 @@ LOOK = Path(__file__).with_name("look.mjs")
 LOOK_TIMEOUT = 120
 # How likely an LLM without us gets it wrong, from drafts/llm_gaps.json.
 MISS = {"same": 0.0, "part": 0.5, "miss": 1.0, "against": 1.0}
+ANY = 2.0  # what a decision is worth when the request shares no word with it
+MAX_QUESTIONS = 6
+EMPTY = frozenset(
+    "home page screen shop about after also because been before being both could does doing don't down each every from give gives "
+    "have having here into just keep keeps know like made make makes many more most much must need needs "
+    "never next nothing once only other over people person same should show shows some something still "
+    "such take takes than that their them then there these they thing things this those three time times "
+    "under until very want wants were what when where which while will with without would your".split()
+)
 SAME_POINT = 0.5  # a second decision on the same stuck point is worth half
 
 WORRIES = (
@@ -38,7 +47,7 @@ WORRIES = (
     "silent, from at least two people and all four moments. Answer each one at the spot where it "
     "comes up, in the fewest words. If only the client knows the answer, the page "
     "still answers: show the one that serves people best, and list it under ask. Silence is the "
-    "worst answer."
+    "worst answer. people_also_ask is from our catalog: take what fits."
 )
 TESTS = {
     "do": "Write this to a file before you build the page. Words are matched as they show.",
@@ -49,8 +58,8 @@ TESTS = {
     ),
     "together": (
         '[{"when": words, "also": [words, or other wording]}]. Go through the facts one by one: '
-        "which mislead on their own (a number that may change, a price without its fee, a failure "
-        "without its reason)? Wherever 'when' shows, drafts of messages too, 'also' has to be in "
+        "which mislead on their own (a number that may change, a price without its fee, a "
+        "verdict, a choice or a failure without its reason)? Wherever 'when' shows, drafts of messages too, 'also' has to be in "
         "the same block."
     ),
     "ask": (
@@ -74,6 +83,8 @@ HABITS = [
     "After an action, say what happened, who was told and what comes next. Asked is not done.",
     "Put the reason beside the verdict, and the doubt beside the number.",
     "What people typed, chose or did survives a reload and a second action. Never card details.",
+    "Where something waits for people, give them the means to do it (a message ready to send, who "
+    "to ask), not only a box to say it is done. Each such thing can also be asked and waiting.",
     "What is urgent comes before what is big. Nothing that waits for them hides under 'fine'.",
     "Short beats complete: cut each block the tests don't need.",
 ]
@@ -125,33 +136,43 @@ def _lines(question: dict[str, Any]) -> list[dict[str, Any]]:
 
 
 def _words(text: str) -> set[str]:
-    return {w[:6] for w in re.findall(r"[a-z]{4,}", text.lower())}
+    """Word stems that carry a subject: 'gifts' and 'gift' count as one, 'their' not at all."""
+    return {w.rstrip("s")[:6] for w in re.findall(r"[a-z]{4,}", text.lower()) if w not in EMPTY}
 
 
-def _rank(trial: TrialCatalog, points: list[dict[str, Any]], request: str) -> list[dict[str, Any]]:
+def _closeness(trial: TrialCatalog, points: list[dict[str, Any]], request: str) -> dict[str, float]:
+    """How much each question is about what was asked. Rare words count more, the question's own twice."""
+    seen_in = Counter(
+        w for q in trial.questions.values() for w in _words(" ".join([q["question"], *(x["text"] for x in _lines(q))]))
+    )
+    rare = {w: math.log(1 + len(trial.questions) / n) for w, n in seen_in.items()}
+    asked = _words(request)
+    close = {}
+    for point in points:
+        for qid in point["questions"]:
+            if question := trial.questions.get(qid):
+                title = _words(question["question"]) & asked
+                body = _words(" ".join(x["text"] for x in _lines(question))) & asked
+                close[qid] = sum(rare[w] for w in title) * 2 + sum(rare[w] for w in body - title)
+    return close
+
+
+def _rank(
+    trial: TrialCatalog, points: list[dict[str, Any]], close: dict[str, float]
+) -> list[dict[str, Any]]:
     """Greedy pick: likely missed x how much it hurts x how specific to this part x how close to the ask."""
     shared = Counter(job for row in trial.parts.values() for job in row["jobs"])
-    texts = {
-        qid: _words(" ".join([p["text"], q["question"], *(x["text"] for x in _lines(q))]))
-        for p in points
-        for qid in p["questions"]
-        if (q := trial.questions.get(qid))
-    }
-    seen_in = Counter(word for words in texts.values() for word in words)
-    asked = _words(request)
-
-    def close(qid: str) -> float:
-        rare = [math.log(1 + len(texts) / seen_in[w]) for w in texts[qid] & asked]
-        return 0.5 + sum(rare)
-
     left = {
         qid: (
-            MISS[gap["got"]] * gap["weight"] * math.log(len(trial.parts) / shared[p["job"]]) * close(qid),
+            MISS[gap["got"]]
+            * gap["weight"]
+            * math.log(len(trial.parts) / shared[p["job"]])
+            * (ANY + close[qid]),
             p["id"],
         )
         for p in points
         for qid in p["questions"]
-        if qid in texts and (gap := trial.gaps.get(qid)) and gap["weight"] > 1 and MISS[gap["got"]]
+        if qid in close and (gap := trial.gaps.get(qid)) and gap["weight"] > 1 and MISS[gap["got"]]
     }
     picked: list[dict[str, Any]] = []
     used: Counter[str] = Counter()
@@ -194,12 +215,19 @@ def start(trial: TrialCatalog, *, parts: list[str], request: str) -> dict[str, A
         return {"note": f"Send one to {MAX_PARTS} of these names.", "parts": near or [*trial.parts]}
     jobs = {job for name in names if name for job in trial.parts[name]["jobs"]}
     points = [p for p in trial.stuck if p["job"] in jobs]
+    close = _closeness(trial, points, request)
+    decisions = _rank(trial, points, close)
+    told = {q["id"] for q in decisions}
+    asked = [q for q in sorted(close, key=lambda q: -close[q]) if close[q] and q not in told]
     return {
-        "1_worries": WORRIES,
+        "1_worries": {
+            "do": WORRIES,
+            "people_also_ask": [trial.questions[q]["question"] for q in asked[:MAX_QUESTIONS]],
+        },
         "2_tests": TESTS,
         "3_decisions": {
             "about": "LLMs often get these wrong. Use what fits this request, skip the rest.",
-            "list": [_decision(q) for q in _rank(trial, points, request)],
+            "list": [_decision(q) for q in decisions],
         },
         "4_habits": HABITS,
         "5_build": BUILD,
