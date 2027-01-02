@@ -86,7 +86,7 @@ TESTS = {
         "the same block."
     ),
     "rules": (
-        'Every id under 3_decisions, once: {id: {"shows": [words the page shows in one block that '
+        'Every id under 3_decisions and 4_layout rules, once: {id: {"shows": [words the page shows in one block that '
         'do what the rule says]}}, or {"skip": why it does not fit this request}, or {"unseen": '
         "what you did, when a page can't show it}. Every id under 4_layout look_for too: "
         '{"looks": what you see in the pictures}. The person gets to see these.'

@@ -51,7 +51,8 @@ test('start and note each place a card that opens', async ($, on) => {
     const at = (id: string) =>
       $.ui.mount({ plugin: 'open-ux-cards', component: 'Placed', requestId: id, surface, props: { id, plugin: 'open-ux-cards' } } as never)
     const ui = await at(placed[0]!)
-    const has = async (text: RegExp) => Boolean(await ui.find({ type: 'Text', text }))
+    const has = async (text: RegExp) =>
+      Boolean((await ui.find({ type: 'Text', text })) ?? (await ui.find({ type: 'Markdown', text })))
     expect(await has(/A plant shop page/)).toBe(true)
     expect(await has(/The pack: 2 rules, 1 layout question, 1 component/)).toBe(true)
     expect(await has(/Before they buy/)).toBe(true)
@@ -66,7 +67,7 @@ test('start and note each place a card that opens', async ($, on) => {
 
     const end = await at(placed[1]!)
     expect(Boolean(await end.find({ type: 'Text', text: /Harness verdict: passed/ }))).toBe(true)
-    expect(Boolean(await end.find({ type: 'Text', text: /€5.90/ }))).toBe(true)
+    expect(Boolean(await end.find({ type: 'Markdown', text: /€5.90/ }))).toBe(true)
     await end.unmount()
   }
 })
