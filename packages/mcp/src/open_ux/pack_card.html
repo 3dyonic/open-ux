@@ -39,6 +39,7 @@ button[aria-current]{background:var(--clay);font-weight:600}
 </style>
 <article class="card" id="card" hidden>
   <div class="top"><i></i><span id="count"></span></div>
+  <div class="row" id="ask" hidden><p class="label">The ask</p><p id="asked"></p></div>
   <div id="rules"></div>
 </article>
 <script>
@@ -154,6 +155,8 @@ addEventListener("message", ({ source, data }) => {
     new ResizeObserver(() => tell("ui/notifications/size-changed", { height: Math.ceil(document.documentElement.getBoundingClientRect().height) })).observe(document.documentElement);
   } else if (data.method === "ui/notifications/tool-result") {
     const meta = data.params?._meta ?? {};
+    $("asked").textContent = meta["open-ux/asked"] ?? "";
+    $("ask").hidden = !meta["open-ux/asked"];
     if (meta["open-ux/results"]) results(meta["open-ux/results"]);
     else draw(meta["open-ux/rules"] ?? []);
   } else if (data.method && data.id !== undefined) send({ id: data.id, result: {} });

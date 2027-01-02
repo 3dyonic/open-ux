@@ -205,6 +205,8 @@ def test_the_person_sees_the_pack_as_a_card_or_as_text() -> None:
     tool, page, result = asyncio.run(call())
     assert "profile=mcp-app" in page.mime_type
     assert not re.search(r"https?://|www\.", page.text)
+    assert result.meta["open-ux/asked"] == DELIVERY["request"]
+    assert DELIVERY["request"] in result.structured_content["6_show"]["rules"]
     rules = result.meta["open-ux/rules"]
     told = result.structured_content["3_decisions"]["list"]
     assert [r["question"] for r in rules] == [r["question"] for r in told]
