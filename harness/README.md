@@ -46,7 +46,7 @@ A set **passes** when all six hold.
 | 2 | Better design | Pairs where ours is picked | At least 5 of 6 |
 | 3 | Evidence based | Sourced lines in the note that don't match the catalog, checked by code | 0 |
 | 4 | Real principles | Checks on the finished screen that still fail and aren't explained in the note | 0 |
-| 5 | Better workflow | Builder tokens, whole set | At most 1.5 times plain |
+| 5 | Better workflow | Builder tokens above what an idle agent uses (93,000 here), whole set | At most 1.5 times plain |
 | 6 | Visible to the user | Notes that say what was decided, where it comes from, and what is still open | 6 of 6, at most 150 words each |
 
 **Done** means two sets in a row pass, with ours picked in at least 10 of 12. One set is not enough:
