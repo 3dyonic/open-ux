@@ -19,18 +19,15 @@
    "links": [
     {
      "rationale": "text_contrast",
-     "rule": "wcag.text-contrast-4-5-to-1",
-     "why": "Faint text shuts out people with low vision first."
+     "rule": "wcag.text-contrast-4-5-to-1"
     },
     {
      "rationale": "color_vision_deficiency",
-     "rule": "wcag.color-not-only-signal",
-     "why": "Red and green can look the same."
+     "rule": "wcag.color-not-only-signal"
     },
     {
      "rationale": "visual_crowding",
-     "rule": "uswds.line-height-min-1-5-long-text",
-     "why": "Lines that touch are hard to tell apart."
+     "rule": "uswds.line-height-min-1-5-long-text"
     }
    ]
   },
@@ -40,13 +37,11 @@
    "links": [
     {
      "rationale": "gulf_of_execution",
-     "rule": "carbon.empty-results-give-a-way-on",
-     "why": "People still want something, and the page gives them nothing to do."
+     "rule": "carbon.empty-results-give-a-way-on"
     },
     {
      "rationale": "working_memory_capacity",
-     "rule": "carbon.applied-filters-show-and-clear",
-     "why": "Nobody should have to remember which filters are on."
+     "rule": "carbon.applied-filters-show-and-clear"
     }
    ]
   },
@@ -56,13 +51,11 @@
    "links": [
     {
      "rationale": "gulf_of_evaluation",
-     "rule": "shopify.choosing-an-option-updates-the-page",
-     "why": "After a choice, people look for proof that it counted."
+     "rule": "shopify.choosing-an-option-updates-the-page"
     },
     {
      "rationale": "working_memory_capacity",
-     "rule": "vtex.comparison-lines-up-the-facts",
-     "why": "Comparing across tabs means remembering facts."
+     "rule": "vtex.comparison-lines-up-the-facts"
     }
    ]
   },
@@ -72,8 +65,7 @@
    "links": [
     {
      "rationale": "cognitive_load",
-     "rule": "cma.cart-total-includes-delivery",
-     "why": "Adding up fees is work the page can do."
+     "rule": "cma.cart-total-includes-delivery"
     }
    ]
   },
@@ -83,13 +75,11 @@
    "links": [
     {
      "rationale": "gulf_of_evaluation",
-     "rule": "google.adding-confirms-and-stays",
-     "why": "Without a sign, people add it again."
+     "rule": "google.adding-confirms-and-stays"
     },
     {
      "rationale": "gulf_of_execution",
-     "rule": "stripe.failed-payment-says-what-to-do",
-     "why": "They still want to pay and need a next step."
+     "rule": "stripe.failed-payment-says-what-to-do"
     }
    ]
   },
@@ -99,13 +89,11 @@
    "links": [
     {
      "rationale": "gulf_of_evaluation",
-     "rule": "google.order-shows-step-date-and-tracking",
-     "why": "People come to find out what state it is in."
+     "rule": "google.order-shows-step-date-and-tracking"
     },
     {
      "rationale": "gulf_of_execution",
-     "rule": "ebay.a-problem-can-be-reported-from-the-order",
-     "why": "Something is wrong, and they need a way to act."
+     "rule": "ebay.a-problem-can-be-reported-from-the-order"
     }
    ]
   },
@@ -115,13 +103,11 @@
    "links": [
     {
      "rationale": "gulf_of_execution",
-     "rule": "cloudscape.empty-screen-gives-the-first-step",
-     "why": "An empty screen offers nothing to do."
+     "rule": "cloudscape.empty-screen-gives-the-first-step"
     },
     {
      "rationale": "cognitive_load",
-     "rule": "shopify.setup-is-a-short-checklist",
-     "why": "Everything is new, so show a little at a time."
+     "rule": "shopify.setup-is-a-short-checklist"
     }
    ]
   },
@@ -131,13 +117,11 @@
    "links": [
     {
      "rationale": "working_memory_capacity",
-     "rule": "gitlab.to-dos-wait-until-done",
-     "why": "A list remembers, so people don’t have to."
+     "rule": "gitlab.to-dos-wait-until-done"
     },
     {
      "rationale": "visual_hierarchy",
-     "rule": "stripe.home-shows-what-needs-you",
-     "why": "What needs them should be the thing they see first."
+     "rule": "stripe.home-shows-what-needs-you"
     }
    ]
   },
@@ -147,13 +131,11 @@
    "links": [
     {
      "rationale": "gulf_of_evaluation",
-     "rule": "cloudscape.a-record-shows-its-state-first",
-     "why": "People need the state before they can act."
+     "rule": "cloudscape.a-record-shows-its-state-first"
     },
     {
      "rationale": "loss",
-     "rule": "microsoft.undo-before-asking-are-you-sure",
-     "why": "What people can get back, they don’t have to fear losing."
+     "rule": "microsoft.undo-before-asking-are-you-sure"
     }
    ]
   },
@@ -163,8 +145,7 @@
    "links": [
     {
      "rationale": "visual_hierarchy",
-     "rule": "microsoft.dashboard-leads-with-the-decision",
-     "why": "The number that matters should be the largest."
+     "rule": "microsoft.dashboard-leads-with-the-decision"
     }
    ]
   },
@@ -174,13 +155,11 @@
    "links": [
     {
      "rationale": "loss",
-     "rule": "google.removing-someone-says-what-happens-to-their-work",
-     "why": "Someone’s work may go, and not come back."
+     "rule": "google.removing-someone-says-what-happens-to-their-work"
     },
     {
      "rationale": "gulf_of_execution",
-     "rule": "cloudscape.no-access-says-why-and-who-can-help",
-     "why": "A closed door needs to say who has the key."
+     "rule": "cloudscape.no-access-says-why-and-who-can-help"
     }
    ]
   },
@@ -190,13 +169,11 @@
    "links": [
     {
      "rationale": "cognitive_load",
-     "rule": "material.teach-a-feature-when-it-is-used",
-     "why": "A tour asks people to learn before they need it."
+     "rule": "material.teach-a-feature-when-it-is-used"
     },
     {
      "rationale": "gulf_of_execution",
-     "rule": "material.the-first-screen-has-something-to-do",
-     "why": "They opened it to do something."
+     "rule": "material.the-first-screen-has-something-to-do"
     }
    ]
   },
@@ -206,8 +183,7 @@
    "links": [
     {
      "rationale": "gulf_of_execution",
-     "rule": "android.a-no-still-leaves-a-working-app",
-     "why": "After a no, there must still be a way forward."
+     "rule": "android.a-no-still-leaves-a-working-app"
     }
    ]
   },
@@ -217,13 +193,11 @@
    "links": [
     {
      "rationale": "fitts",
-     "rule": "android.main-places-sit-at-the-bottom",
-     "why": "The thumb is already there."
+     "rule": "android.main-places-sit-at-the-bottom"
     },
     {
      "rationale": "loss",
-     "rule": "android.back-does-what-people-expect",
-     "why": "One wrong tap shouldn’t cost them their work."
+     "rule": "android.back-does-what-people-expect"
     }
    ]
   },
@@ -233,13 +207,11 @@
    "links": [
     {
      "rationale": "fitts",
-     "rule": "w3c.touch-targets-fit-a-thumb",
-     "why": "Small targets take longer to hit."
+     "rule": "w3c.touch-targets-fit-a-thumb"
     },
     {
      "rationale": "affordance",
-     "rule": "w3c.every-swipe-has-a-button",
-     "why": "A swipe shows no sign that it exists."
+     "rule": "w3c.every-swipe-has-a-button"
     }
    ]
   },
@@ -249,13 +221,11 @@
    "links": [
     {
      "rationale": "fitts",
-     "rule": "samsung.what-you-tap-sits-low",
-     "why": "Far targets take longer to reach."
+     "rule": "samsung.what-you-tap-sits-low"
     },
     {
      "rationale": "text_legibility",
-     "rule": "android.it-works-with-big-text",
-     "why": "Larger text takes less effort to read."
+     "rule": "android.it-works-with-big-text"
     }
    ]
   },
@@ -265,8 +235,7 @@
    "links": [
     {
      "rationale": "fitts",
-     "rule": "google.an-offer-can-be-closed",
-     "why": "A tiny close button is a hard one to hit."
+     "rule": "google.an-offer-can-be-closed"
     }
    ]
   },
@@ -276,13 +245,11 @@
    "links": [
     {
      "rationale": "gulf_of_evaluation",
-     "rule": "android.a-widget-is-never-stale",
-     "why": "Old data gives people the wrong picture."
+     "rule": "android.a-widget-is-never-stale"
     },
     {
      "rationale": "visual_hierarchy",
-     "rule": "android.a-widget-does-one-useful-thing",
-     "why": "At a glance, the largest thing is noticed first."
+     "rule": "android.a-widget-does-one-useful-thing"
     }
    ]
   },
@@ -292,13 +259,11 @@
    "links": [
     {
      "rationale": "working_memory_capacity",
-     "rule": "android.coming-back-finds-things-as-they-were",
-     "why": "After a break, people have forgotten where they were."
+     "rule": "android.coming-back-finds-things-as-they-were"
     },
     {
      "rationale": "gulf_of_execution",
-     "rule": "wechat.a-problem-comes-with-a-way-out",
-     "why": "They need a next step, not only bad news."
+     "rule": "wechat.a-problem-comes-with-a-way-out"
     }
    ]
   },
@@ -308,8 +273,7 @@
    "links": [
     {
      "rationale": "cognitive_load",
-     "rule": "pajamas.pick-the-form-that-fits",
-     "why": "Writing a request can be more work than pressing a button."
+     "rule": "pajamas.pick-the-form-that-fits"
     }
    ]
   },
@@ -319,13 +283,11 @@
    "links": [
     {
      "rationale": "affordance",
-     "rule": "cloudscape.show-if-a-suggestion-sends-or-fills",
-     "why": "People should see what a tap will do."
+     "rule": "cloudscape.show-if-a-suggestion-sends-or-fills"
     },
     {
      "rationale": "gulf_of_execution",
-     "rule": "microsoft.offer-starting-prompts",
-     "why": "An empty box doesn’t show what’s possible."
+     "rule": "microsoft.offer-starting-prompts"
     }
    ]
   },
@@ -335,13 +297,11 @@
    "links": [
     {
      "rationale": "gulf_of_evaluation",
-     "rule": "cloudscape.name-the-step-it-is-on",
-     "why": "A spinner doesn’t say what is happening."
+     "rule": "cloudscape.name-the-step-it-is-on"
     },
     {
      "rationale": "cognitive_load",
-     "rule": "cloudscape.keep-the-details-folded",
-     "why": "A running log is a lot to take in."
+     "rule": "cloudscape.keep-the-details-folded"
     }
    ]
   },
@@ -351,13 +311,11 @@
    "links": [
     {
      "rationale": "cognitive_load",
-     "rule": "microsoft.make-checking-easy",
-     "why": "Checking should cost effort on the facts, not on finding them."
+     "rule": "microsoft.make-checking-easy"
     },
     {
      "rationale": "working_memory_capacity",
-     "rule": "github.show-changes-before-they-land",
-     "why": "Side by side, nobody has to remember the old version."
+     "rule": "github.show-changes-before-they-land"
     }
    ]
   },
@@ -367,13 +325,11 @@
    "links": [
     {
      "rationale": "loss",
-     "rule": "claude-code.undo-what-it-did",
-     "why": "People need to know they can get it back."
+     "rule": "claude-code.undo-what-it-did"
     },
     {
      "rationale": "gulf_of_execution",
-     "rule": "pair.leave-a-way-without-ai",
-     "why": "The job is still there when the AI fails."
+     "rule": "pair.leave-a-way-without-ai"
     }
    ]
   },
@@ -383,13 +339,11 @@
    "links": [
     {
      "rationale": "loss",
-     "rule": "cloudscape.ask-in-step-with-the-risk",
-     "why": "Ask more where more can be lost."
+     "rule": "cloudscape.ask-in-step-with-the-risk"
     },
     {
      "rationale": "gulf_of_evaluation",
-     "rule": "github.take-access-back",
-     "why": "People should see what it can do right now."
+     "rule": "github.take-access-back"
     }
    ]
   },
@@ -399,8 +353,7 @@
    "links": [
     {
      "rationale": "gulf_of_evaluation",
-     "rule": "notion.keep-a-log-people-can-read",
-     "why": "It worked while nobody was looking."
+     "rule": "notion.keep-a-log-people-can-read"
     }
    ]
   },
@@ -410,13 +363,11 @@
    "links": [
     {
      "rationale": "gulf_of_evaluation",
-     "rule": "openai.see-and-delete-what-it-remembers",
-     "why": "What it knows is invisible until it’s shown."
+     "rule": "openai.see-and-delete-what-it-remembers"
     },
     {
      "rationale": "loss",
-     "rule": "openai.say-what-delete-leaves",
-     "why": "People should know what is gone, and what isn’t."
+     "rule": "openai.say-what-delete-leaves"
     }
    ]
   },
@@ -426,8 +377,7 @@
    "links": [
     {
      "rationale": "cognitive_load",
-     "rule": "google.nothing-covers-the-page-on-arrival",
-     "why": "Clearing things away is work nobody came for."
+     "rule": "google.nothing-covers-the-page-on-arrival"
     }
    ]
   },
@@ -437,13 +387,11 @@
    "links": [
     {
      "rationale": "visual_hierarchy",
-     "rule": "microsoft.most-important-first",
-     "why": "The main point should also be the largest."
+     "rule": "microsoft.most-important-first"
     },
     {
      "rationale": "cognitive_load",
-     "rule": "shopify.the-top-says-what-it-is-and-who-for",
-     "why": "Vague words leave people to work it out."
+     "rule": "shopify.the-top-says-what-it-is-and-who-for"
     }
    ]
   },
@@ -453,8 +401,7 @@
    "links": [
     {
      "rationale": "gestalt_grouping",
-     "rule": "gitlab.one-picture-style",
-     "why": "Things that look alike are seen as one family."
+     "rule": "gitlab.one-picture-style"
     }
    ]
   },
@@ -464,8 +411,7 @@
    "links": [
     {
      "rationale": "text_contrast",
-     "rule": "w3c.words-stay-readable-over-pictures",
-     "why": "A busy picture can make the words faint."
+     "rule": "w3c.words-stay-readable-over-pictures"
     }
    ]
   },
@@ -475,13 +421,11 @@
    "links": [
     {
      "rationale": "working_memory_capacity",
-     "rule": "stripe.few-plans-side-by-side",
-     "why": "People compare what they see, not what they remember."
+     "rule": "stripe.few-plans-side-by-side"
     },
     {
      "rationale": "gestalt_grouping",
-     "rule": "cap.say-the-commitment-by-the-price",
-     "why": "What sits by the price is read as part of it."
+     "rule": "cap.say-the-commitment-by-the-price"
     }
    ]
   },
@@ -491,13 +435,11 @@
    "links": [
     {
      "rationale": "gulf_of_evaluation",
-     "rule": "hubspot.say-what-happens-after",
-     "why": "Without an answer, people send it again."
+     "rule": "hubspot.say-what-happens-after"
     },
     {
      "rationale": "affordance",
-     "rule": "google.the-button-says-what-you-get",
-     "why": "People should know what a tap does before they tap."
+     "rule": "google.the-button-says-what-you-get"
     }
    ]
   },
@@ -507,8 +449,7 @@
    "links": [
     {
      "rationale": "visual_hierarchy",
-     "rule": "govuk.no-is-as-easy-as-yes",
-     "why": "A larger yes pulls the eye away from no."
+     "rule": "govuk.no-is-as-easy-as-yes"
     }
    ]
   },
@@ -518,8 +459,7 @@
    "links": [
     {
      "rationale": "cognitive_load",
-     "rule": "canada.everything-earns-its-place",
-     "why": "Every extra section takes effort away from the task."
+     "rule": "canada.everything-earns-its-place"
     }
    ]
   }

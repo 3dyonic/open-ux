@@ -38,7 +38,7 @@ def test_reasons_point_at_real_rationales_and_rules(live_catalog: Path) -> None:
         assert 1 <= len(ids) == len(set(ids)) <= 3, job["card"]
         assert set(ids) <= known, job["card"]
         assert {link["rule"] for link in job["links"]} <= rules[job["card"]], job["card"]
-        assert all(link["why"].strip() for link in job["links"]), job["card"]
+        assert all(set(link) == {"rationale", "rule"} for link in job["links"]), job["card"]
 
 
 def test_a_hint_stays_one_short_line(live_catalog: Path) -> None:

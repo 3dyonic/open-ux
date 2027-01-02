@@ -20,14 +20,14 @@ def test_every_rule_is_judged_once(live_catalog: Path) -> None:
     assert sorted(judged) == sorted(_ids(live_catalog, "rules", "drafts/rules"))
 
 
-def test_reasons_are_real_and_explained(live_catalog: Path) -> None:
+def test_reasons_are_real_and_add_no_words_of_ours(live_catalog: Path) -> None:
     data = _read(live_catalog / "drafts" / "rule_reasons.json")
     known = _ids(live_catalog, "rationale", "drafts/rationale")
     for rid, links in data["rules"].items():
         names = [link["rationale"] for link in links]
         assert 1 <= len(names) == len(set(names)) <= 3, rid
         assert set(names) <= known, rid
-        assert all(link["why"].strip() for link in links), rid
+        assert all(set(link) == {"rationale"} for link in links), rid
     for row in data["none"]:
         assert row["kind"] in {"missing", "not_about_people"}
         assert row["because"].strip() and row["rules"]

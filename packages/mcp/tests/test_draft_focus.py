@@ -1,4 +1,4 @@
-"""Every draft job says what to do first and what to leave out."""
+"""Every draft job says which of its own rules come first."""
 
 from __future__ import annotations
 
@@ -32,5 +32,4 @@ def test_focus_stays_short_and_points_at_its_own_rules(live_catalog: Path) -> No
     for job in _read(live_catalog, "focus.json")["jobs"]:
         assert 3 <= len(set(job["do_first"])) == len(job["do_first"]) <= 5, job["card"]
         assert set(job["do_first"]) <= set(rules[job["card"]]), job["card"]
-        assert 2 <= len(job["leave_out"]) <= 3, job["card"]
-        assert all(item.strip() for item in job["leave_out"]), job["card"]
+        assert set(job) == {"card", "do_first"}, job["card"]
