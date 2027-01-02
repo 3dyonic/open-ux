@@ -1,6 +1,7 @@
 """Local trial: worries become tests, tests shape the screen, the screen gets looked at.
 
 `start` gives the worry grid and only the sourced decisions an LLM tends to get wrong.
+`example` gives the other pages of a rule: one situation each, with right and wrong.
 `look` opens the finished page, walks the tests and measures what gets in the way.
 `note` writes what the person gets to read, from checked data. Nothing is stored or hosted.
 """
@@ -14,7 +15,9 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Annotated, Any
 
-from fastmcp import FastMCP
+from fastmcp import Context, FastMCP
+from fastmcp.apps import UI_EXTENSION_ID, AppConfig
+from fastmcp.tools.base import ToolResult
 from pydantic import Field
 
 from open_ux import __version__
@@ -27,6 +30,8 @@ MAX_NOTE_WORDS = 150
 MIN_LINES = 2  # the note is cut from the end of each list, never below this
 LOOK = Path(__file__).with_name("look.mjs")
 LOOK_TIMEOUT = 120
+CARD = Path(__file__).with_name("pack_card.html")
+CARD_URI = "ui://open-ux/pack.html"
 # How likely an LLM without us gets it wrong, from drafts/llm_gaps.json.
 MISS = {"same": 0.0, "part": 0.5, "miss": 1.0, "against": 1.0}
 ANY = 2.0  # what a decision is worth when the request shares no word with it
@@ -102,7 +107,8 @@ BUILD = (
 )
 INSTRUCTIONS = (
     "Open UX (local trial). Three calls, in this order: start (worries to answer, and the sourced "
-    "decisions an LLM tends to get wrong), look (opens your finished page and tests it), note "
+    "decisions an LLM tends to get wrong; when a hint under more fits your case better, get that "
+    "page with example), look (opens your finished page and tests it), note "
     "(writes what you hand to the person). Never present your own judgment as a source's."
 )
 
@@ -204,7 +210,54 @@ def _decision(question: dict[str, Any]) -> dict[str, Any]:
     for key in ("options", "unless", "avoid"):
         if key in question:
             row[key] = [_say(line) for line in question[key]]
+    if pages := question.get("examples"):
+        row["example"] = _page(pages[0])
+        row["more"] = [{"page": p["page"], "hint": p["hint"]} for p in pages[1:]]
     return row
+
+
+def _page(page: dict[str, Any]) -> dict[str, Any]:
+    """One situation as the LLM gets it: no empty lists, and the quotes stay on the card."""
+    shown = {key: [{k: v for k, v in e.items() if k != "words"} for e in page[key]] for key in ("right", "wrong") if page[key]}
+    return {"page": page["page"], "hint": page["hint"], "do": page["do"], **shown}
+
+
+def example(trial: TrialCatalog, *, id: str, page: int) -> dict[str, Any]:
+    question = trial.questions.get(id)
+    if question is None:
+        return {"note": f"No decision with the id {id}. Use an id from start."}
+    pages = question.get("examples", [])
+    for row in pages:
+        if row["page"] == page:
+            return {"id": id, "question": question["question"], **_page(row)}
+    return {"note": "No such page.", "pages": [{"page": p["page"], "hint": p["hint"]} for p in pages]}
+
+
+def card(trial: TrialCatalog, started: dict[str, Any]) -> list[dict[str, Any]]:
+    """What the person sees: the same decisions, with the sources' words and every page."""
+
+    def line(row: dict[str, Any]) -> dict[str, Any]:
+        quotes = [{"source": src["source"], **({"words": src["words"]} if "words" in src else {})} for src in row["sources"]]
+        return {"text": row["text"], **({"when": row["when"]} if "when" in row else {}), "sources": quotes}
+
+    rules = []
+    for told in started.get("3_decisions", {}).get("list", []):
+        question = trial.questions[told["id"]]
+        rule: dict[str, Any] = {"question": question["question"], "examples": question.get("examples", [])}
+        if "do" in question:
+            rule["do"] = line(question["do"])
+        rule |= {key: [line(x) for x in question[key]] for key in ("options", "unless", "avoid") if key in question}
+        rules.append(rule)
+    return rules
+
+
+def _as_text(rules: list[dict[str, Any]]) -> str:
+    """The pack in a few lines, for chats that can't show a card."""
+    rows = []
+    for rule in rules:
+        first = rule.get("do") or rule["options"][0]
+        rows.append(f"- **{rule['question']}** {first['text']} *({_sources(first)})*")
+    return "\n".join(rows)
 
 
 def _part(trial: TrialCatalog, name: str) -> str | None:
@@ -333,16 +386,34 @@ def create_trial_mcp(settings: Settings | None = None) -> FastMCP:
     page_field = Field(description="Full path of the finished HTML page.")
     tests_field = Field(description="Full path of your tests file.")
 
-    @mcp.tool(name="start")
+    @mcp.resource(CARD_URI, name="Pack card", app=AppConfig(prefers_border=False))
+    def pack_card() -> str:
+        """Shows the person the rules their agent was given."""
+        return CARD.read_text(encoding="utf-8")
+
+    @mcp.tool(name="start", app=AppConfig(resource_uri=CARD_URI))
     def start_tool(
+        ctx: Context,
         parts: Annotated[
             list[str],
             Field(description=f"One to {MAX_PARTS}, as container.part, closest first. {names}"),
         ],
         request: Annotated[str, Field(description="What was asked, with the facts, in short.")],
-    ) -> dict[str, Any]:
+    ) -> ToolResult:
         """Before you design: whose worries to answer, how to test for them, and what LLMs get wrong here."""
-        return start(trial, parts=parts, request=request)
+        pack = start(trial, parts=parts, request=request)
+        rules = card(trial, pack)
+        if rules and not ctx.client_supports_extension(UI_EXTENSION_ID):
+            pack["6_show"] = {"do": "Show the person this list before you design.", "rules": _as_text(rules)}
+        return ToolResult(structured_content=pack, meta={"open-ux/rules": rules})
+
+    @mcp.tool(name="example")
+    def example_tool(
+        id: Annotated[str, Field(description="The decision's id, from start.")],
+        page: Annotated[int, Field(description="The page whose hint fits your case.")],
+    ) -> dict[str, Any]:
+        """Another situation for a decision from start: what to do there, with right and wrong."""
+        return example(trial, id=id, page=page)
 
     @mcp.tool(name="look")
     async def look_tool(

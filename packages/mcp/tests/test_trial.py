@@ -21,6 +21,7 @@ from open_ux.trial import (
     _lines,
     _sources,
     create_trial_mcp,
+    example,
     load_trial,
     look,
     note,
@@ -91,9 +92,13 @@ def test_start_sends_only_what_an_llm_gets_wrong(trial: TrialCatalog) -> None:
 
 def test_start_works_for_every_part_and_hands_out_no_links(trial: TrialCatalog) -> None:
     for part in trial.parts:
-        text = json.dumps(start(trial, parts=[part], request="Make it clear"))
-        assert not re.search(r"https?://|www\.", text), part
-        assert len(text) < 6500, part
+        pack = start(trial, parts=[part], request="Make it clear")
+        assert not re.search(r"https?://|www\.", json.dumps(pack)), part
+        # Examples have their own room: one short page per rule, the rest only as hints.
+        for row in pack["3_decisions"]["list"]:
+            page = {key: row.pop(key) for key in ("example", "more") if key in row}
+            assert len(json.dumps(page)) < 600, row["id"]
+        assert len(json.dumps(pack)) < 6500, part
 
 
 def test_start_names_the_parts_when_one_is_unknown(trial: TrialCatalog) -> None:
@@ -163,7 +168,7 @@ def test_trial_is_a_separate_local_server(live_catalog: Path) -> None:
         async with Client(server) as client:
             return {tool.name for tool in await client.list_tools()}
 
-    assert asyncio.run(names(create_trial_mcp())) == {"start", "look", "note"}
+    assert asyncio.run(names(create_trial_mcp())) == {"start", "example", "look", "note"}
     for hosted in (False, True):
         assert not {"start", "look", "note"} & asyncio.run(names(create_mcp(hosted=hosted)))
 
@@ -172,3 +177,37 @@ def test_trial_needs_the_drafts(monkeypatch: pytest.MonkeyPatch, tmp_path: Path)
     monkeypatch.setenv("OPEN_UX_CATALOG", str(tmp_path))
     with pytest.raises(CatalogError, match="draft catalog"):
         load_trial()
+
+
+PRICE = "trust_the_price.charges_belong_price_see"
+DELIVERY = {
+    "parts": ["e_commerce.product_page"],
+    "request": "A plant costs 34 euro and delivery is 5.90 on every order. Delivery shows up too late.",
+}
+
+
+def test_a_rule_comes_with_its_first_page_and_hints_for_the_rest(trial: TrialCatalog) -> None:
+    told = {row["id"]: row for row in start(trial, **DELIVERY)["3_decisions"]["list"]}[PRICE]
+    assert told["example"]["page"] == 1 and told["example"]["right"] and told["example"]["wrong"]
+    assert [row["page"] for row in told["more"]] == [2, 3] and all(set(r) == {"page", "hint"} for r in told["more"])
+    assert example(trial, id=PRICE, page=2)["hint"] == told["more"][0]["hint"]
+    assert len(example(trial, id=PRICE, page=9)["pages"]) == 3
+    assert "note" in example(trial, id="nope", page=1)
+
+
+def test_the_person_sees_the_pack_as_a_card_or_as_text() -> None:
+    async def call() -> tuple[Any, Any, Any]:
+        async with Client(create_trial_mcp()) as client:
+            tool = next(t for t in await client.list_tools() if t.name == "start")
+            page = await client.read_resource(tool.meta["ui"]["resourceUri"])
+            return tool, page[0], await client.call_tool("start", DELIVERY)
+
+    tool, page, result = asyncio.run(call())
+    assert "profile=mcp-app" in page.mime_type
+    assert not re.search(r"https?://|www\.", page.text)
+    rules = result.meta["open-ux/rules"]
+    told = result.structured_content["3_decisions"]["list"]
+    assert [r["question"] for r in rules] == [r["question"] for r in told]
+    assert not re.search(r"https?://|www\.", json.dumps(rules))
+    # This client never said it can show cards, so the agent is asked to show the list.
+    assert all(r["question"] in result.structured_content["6_show"]["rules"] for r in rules)
