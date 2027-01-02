@@ -1,9 +1,10 @@
-"""Draft decisions: a question people face on a screen, its choices, and the rules behind each."""
+"""Draft decisions: a question people face on a screen, answered as a choice or as a rule."""
 
 from __future__ import annotations
 
 import json
 import re
+from collections.abc import Iterator
 from pathlib import Path
 
 
@@ -20,36 +21,62 @@ def _rules(catalog: Path) -> dict[str, dict]:
     return {rule["id"]: rule for rule in map(_read, files)}
 
 
+def _parts(row: dict) -> list[dict]:
+    """Everything in a decision that has to rest on a rule."""
+    own = [row] if row["kind"] == "rule" else []
+    return own + row.get("options", []) + row.get("unless", []) + row.get("avoid", [])
+
+
+def _used(row: dict) -> set[str]:
+    return {r for part in _parts(row) for r in part.get("rules", []) + part.get("limit_of", [])}
+
+
+def _texts(node: object) -> Iterator[str]:
+    if isinstance(node, dict):
+        for key, value in node.items():
+            if key not in {"id", "job", "kind", "rules", "limit_of"}:
+                yield from _texts(value)
+    elif isinstance(node, list):
+        for value in node:
+            yield from _texts(value)
+    elif isinstance(node, str):
+        yield node
+
+
 def test_every_rule_and_every_job_has_a_decision(live_catalog: Path) -> None:
     rules = _rules(live_catalog)
     rows = _decisions(live_catalog)
-    assert {r for d in rows for c in d["choices"] for r in c["rules"]} == set(rules)
-    assert {d["job"] for d in rows} == {rule["card"] for rule in rules.values()}
+    assert set().union(*map(_used, rows)) == set(rules)
+    assert {row["job"] for row in rows} == {rule["card"] for rule in rules.values()}
+    assert len({row["id"] for row in rows}) == len(rows)
+    assert len({row["question"] for row in rows}) == len(rows)
 
 
 def test_a_decision_rests_on_a_rule_of_its_own_job(live_catalog: Path) -> None:
     rules = _rules(live_catalog)
     for row in _decisions(live_catalog):
-        assert all(choice["rules"] for choice in row["choices"]), row["id"]
-        cards = {rules[r]["card"] for choice in row["choices"] for r in choice["rules"]}
-        assert row["job"] in cards, row["id"]
+        assert row["job"] in {rules[r]["card"] for r in _used(row)}, row["id"]
+        for part in _parts(row):
+            assert bool(part.get("rules")) != bool(part.get("limit_of")), row["id"]
 
 
-def test_one_normal_choice_and_a_when_for_the_others(live_catalog: Path) -> None:
-    rows = _decisions(live_catalog)
-    assert len({d["id"] for d in rows}) == len(rows)
-    for row in rows:
-        assert row["question"].endswith("?"), row["id"]
-        verdicts = [c["verdict"] for c in row["choices"]]
-        assert verdicts.count("do") == 1, row["id"]
-        assert set(verdicts) <= {"do", "do_when", "avoid"}, row["id"]
-        for choice in row["choices"]:
-            if choice["verdict"] == "do_when":
-                assert choice.get("when"), row["id"]
-
-
-def test_choices_are_short_and_carry_no_links(live_catalog: Path) -> None:
+def test_a_choice_has_options_and_a_rule_has_one_answer(live_catalog: Path) -> None:
     for row in _decisions(live_catalog):
-        for text in [row["question"], *(c["choice"] for c in row["choices"])]:
+        assert row["question"].endswith("?"), row["id"]
+        if row["kind"] == "choice":
+            options = row["options"]
+            assert len(options) >= 2, row["id"]
+            assert [bool(o.get("usual")) for o in options].count(True) == 1, row["id"]
+            assert options[0]["usual"] and options[0]["rules"], row["id"]
+            assert all(o["option"] and o["fits"] and o["for_people"] for o in options), row["id"]
+            assert "do" not in row and "unless" not in row, row["id"]
+        else:
+            assert row["kind"] == "rule" and row["do"] and "options" not in row, row["id"]
+            assert all(u["when"] and u["then"] for u in row.get("unless", [])), row["id"]
+
+
+def test_texts_are_short_and_carry_no_links(live_catalog: Path) -> None:
+    for row in _decisions(live_catalog):
+        for text in _texts(row):
             assert len(text.split()) <= 34, text
             assert not re.search(r"https?:|www\.|nielsen|nn/g", text, re.I), text
