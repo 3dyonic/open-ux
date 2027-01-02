@@ -11,6 +11,17 @@ const LINE = '#cbbba8'
 const FILE = /[^"\\\s]*open-ux-[^"\\\s]*\/(?:the-pack|harness-verdict)\.html/
 const OWN = /<script type="application\/json" id="own">([\s\S]*?)<\/script>/
 
+// A slate: its band, its border and the mark before each line. The mark's shape says the same as its color.
+type Tone = { band: string; edge: string; mark: string; color: string }
+const TONES = {
+  found: { band: '#d5eedd', edge: '#1A7F37', mark: '✓', color: 'success' },
+  looks: { band: '#d8e6f6', edge: '#3b73af', mark: '●', color: 'suggestion' },
+  unseen: { band: '#f8e5bd', edge: '#b07a10', mark: '?', color: 'warning' },
+  skip: { band: '#e6e2dc', edge: '#8b8177', mark: '–', color: 'inactive' },
+  known: { band: '#f8d6d6', edge: '#B82A2A', mark: '!', color: 'error' },
+  plain: { band: CLAY, edge: LINE, mark: '', color: 'text' },
+} satisfies Record<string, Tone>
+
 // The groups of the verdict, in the order shown.
 const GROUPS = [
   ['found', 'On the page'],
@@ -103,9 +114,12 @@ export const register: Register = on => {
       await update($, { plugin: 'open-ux-cards', key: 'open', id }, (now = 'rule-0') => (now === key ? '' : key))
     }
 
-    // Every part stands right in the card, one beside the other.
-    const fold = (key: string, title: string, body: () => string, examples: Rule['examples'] = []) => [
-      <Button key={key} plain label={`${open === key ? '▾' : '▸'} ${title}`} onPress={() => toggle(key)} />,
+    // One line that opens. Its parts stand right in the slate, one beside the other.
+    const fold = (key: string, title: string, body: () => string, examples: Rule['examples'] = []) => (tone: Tone) => [
+      <Button key={key} plain label={`${tone.mark} ${title}`.trim()} onPress={() => toggle(key)}>
+        <Text color={tone.color}>{`${open === key ? '▾' : '▸'} ${tone.mark}`.trim()}</Text>
+        {` ${title}`}
+      </Button>,
       ...(open === key
         ? [
             <Markdown text={body()} />,
@@ -123,18 +137,30 @@ export const register: Register = on => {
           ]
         : []),
     ]
+    const divider = () =>
+      e.surface === 'terminal' ? <Text dimColor>{'─'.repeat(40)}</Text> : <Box height={0.1} backgroundColor="promptBorder" />
     const rule = (key: string) => (r: Rule, i: number) =>
       fold(`${key}-${i}`, r.question, () => ruleText(r, page), r.examples)
-    const section = (title: string, rows: JSX.Element[], about = '') =>
-      rows.length > 0 ? [<Markdown text={join(`### ${title}`, about)} />, ...rows] : []
-    const frame = (title: string, body: JSX.Element[]) => (
-      <Box flexDirection="column" borderStyle="round" borderColor={LINE}>
-        <Box backgroundColor={CLAY} paddingX="md" paddingY="xs" gap="sm">
-          <Text color={PIP}>●</Text>
-          <Text color={INK} weight="semibold">{title}</Text>
-        </Box>
-        <Box flexDirection="column" alignItems="stretch" gap="sm" padding="md">{body}</Box>
-      </Box>
+    const slate = (title: string, tone: Tone, rows: ((tone: Tone) => JSX.Element[])[], about = '') =>
+      rows.length > 0
+        ? [
+            <Box flexDirection="column" borderStyle="round" borderColor={tone.edge}>
+              <Box backgroundColor={tone.band} paddingX="md" paddingY="xs">
+                <Text color={INK} weight="semibold">{title}</Text>
+              </Box>
+              <Box flexDirection="column" alignItems="stretch" gap="sm" padding="md">
+                {about && <Text dimColor size="footnote">{about}</Text>}
+                {rows.flatMap((row, i) => [...(i > 0 ? [divider()] : []), ...row(tone)])}
+              </Box>
+            </Box>,
+          ]
+        : []
+    // The card's name, then its slates: no box around them, so nothing in a slate lies deep.
+    const head = (title: string) => (
+      <Text size="heading" weight="semibold">
+        <Text color={PIP}>● </Text>
+        {title}
+      </Text>
     )
 
     const asked = card['open-ux/asked']
@@ -142,49 +168,51 @@ export const register: Register = on => {
     const results = card['open-ux/results']
     return (
       <Box flexDirection="column" gap="md">
-        {asked && frame('The ask', [<Text>{asked}</Text>])}
-        {pack &&
-          frame(
+        {asked && slate('The ask', TONES.plain, [() => [<Text>{asked}</Text>]])}
+        {pack && [
+          head(
             `The pack: ${say(pack.rules.length + pack.layout.length, 'rule')}, ${say(pack.look_for.length, 'layout question')}, ${say(pack.components.length, 'component')}`,
+          ),
+          ...slate('Rules for this screen', TONES.plain, pack.rules.map(rule('rule'))),
+          ...slate(
+            'Layout',
+            { ...TONES.looks, mark: '' },
             [
-              ...section('Rules for this screen', pack.rules.flatMap(rule('rule'))),
-              ...section(
-                'Layout',
-                [
-                  ...pack.layout.flatMap(rule('layout')),
-                  ...pack.look_for.flatMap((r, i) =>
-                    fold(`look-${i}`, r.ask, () => `**Why it matters**\n\n${quote(r.why)}`),
-                  ),
-                ],
-                'Rules first, then questions to ask when looking at the page.',
-              ),
-              ...section(
-                'Components to consider',
-                pack.components.flatMap((c, i) => fold(`component-${i}`, c.title, () => componentText(c))),
-                'Our own guide, not from a source.',
-              ),
+              ...pack.layout.map(rule('layout')),
+              ...pack.look_for.map((r, i) => fold(`look-${i}`, r.ask, () => `**Why it matters**\n\n${quote(r.why)}`)),
             ],
-          )}
-        {results &&
-          frame(`Harness verdict: passed${results.known.length ? `, with ${say(results.known.length, 'known problem')}` : ''}`, [
-            ...(results.known.length ? [<Markdown text={list('Known problems', results.known.map(text)) || ''} />] : []),
-            ...GROUPS.flatMap(([status, title]) => {
-              const rows = results.rules.filter(r => r.status === status)
+            'Rules first, then questions to ask when looking at the page.',
+          ),
+          ...slate(
+            'Components to consider',
+            { ...TONES.skip, mark: '' },
+            pack.components.map((c, i) => fold(`component-${i}`, c.title, () => componentText(c))),
+            'Our own guide, not from a source.',
+          ),
+        ]}
+        {results && [
+          head(
+            `Harness verdict: passed${results.known.length ? `, with ${say(results.known.length, 'known problem')}` : ''}`,
+          ),
+          ...slate('Known problems', TONES.known, results.known.map(k => () => [<Text>{k}</Text>])),
+          ...GROUPS.flatMap(([status, title]) => {
+            const rows = results.rules.filter(r => r.status === status)
 
-              return section(
-                `${title}: ${rows.length}`,
-                rows.flatMap((r, i) => fold(`${status}-${i}`, r.question, () => checkedText(r))),
-                status === 'found' ? 'The words are there. Whether they do what the rule asks is yours to judge.' : '',
-              )
-            }),
-            ...(results.tried.length
-              ? section('Tried on the page', [
-                  ...fold('tried', `${say(results.tried.length, 'thing')} people will do or ask, all work`, () =>
-                    results.tried.map(t => `- ${text(t)}`).join('\n'),
-                  ),
-                ])
-              : []),
-          ])}
+            return slate(
+              `${title}: ${rows.length}`,
+              TONES[status],
+              rows.map((r, i) => fold(`${status}-${i}`, r.question, () => checkedText(r))),
+              status === 'found' ? 'The words are there. Whether they do what the rule asks is yours to judge.' : '',
+            )
+          }),
+          ...slate(
+            `Tried on the page: ${results.tried.length}, all work`,
+            TONES.plain,
+            results.tried.length
+              ? [fold('tried', 'What people will do or ask', () => results.tried.map(t => `- ${text(t)}`).join('\n'))]
+              : [],
+          ),
+        ]}
       </Box>
     )
   })
