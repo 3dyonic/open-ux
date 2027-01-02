@@ -1,0 +1,8 @@
+{
+  "name": "open-ux-cards",
+  "version": "0.1.0",
+  "description": "Shows the Open UX pack and the harness verdict as cards in the chat.",
+  "author": { "name": "3dyonic", "url": "https://github.com/3dyonic" },
+  "license": "MIT",
+  "types": "./types/index.d.ts"
+}
