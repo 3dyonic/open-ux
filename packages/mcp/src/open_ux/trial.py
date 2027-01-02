@@ -26,7 +26,7 @@ NO_SOURCE = "No source yet. Decide yourself, and tell the person it is your own 
 OUR_SUMMARY = "Our summary of the source. Name the source, but do not quote it."
 INSTRUCTIONS = (
     "Open UX (local trial): cited UX decisions for the screen you are building or reviewing. "
-    "Use it in this order. (1) plan(part=…) returns what is still missing: who it is for, where "
+    "Use it in this order. (1) plan() lists the parts; plan(part=…) returns what is still missing: who it is for, where "
     "they get stuck, what is on the screen. Ask the person what you don't know; do not guess. "
     "(2) plan(part, who, stuck, on_screen) returns one pack with the decisions, their sources and "
     "what to look at. (3) Sketch two or three truly different directions, choose one, say why in "
