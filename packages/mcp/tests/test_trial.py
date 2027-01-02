@@ -37,7 +37,9 @@ def _ids(trial: TrialCatalog, part: str) -> list[str]:
 
 def test_plan_asks_before_it_answers(trial: TrialCatalog) -> None:
     assert plan(trial)["missing"] == ["part"]
-    assert "checkout" in plan(trial, part="e_commerce.nowhere")["parts"]["e_commerce"]
+    assert PART in plan(trial, part="e_commerce.nowhere")["parts"]
+    assert plan(trial, part="checkout")["part"] == PART
+    assert len(plan(trial, part="e_commerce")["parts"]) < len(plan(trial)["parts"])
     first = plan(trial, part=PART)
     assert first["ready"] is False and first["missing"] == ["who", "stuck", "on_screen"]
     assert first["stuck_points"][COST] and "date field" in first["things"]
@@ -96,7 +98,12 @@ def test_check_names_what_was_skipped(trial: TrialCatalog) -> None:
         decided={q: "Decided" for q in questions},
         left_open={sid: "Not part of this change" for sid in still},
     )
-    assert done["ready"] and not done["undecided"]
+    assert done["ready"] and "undecided" not in done and "look_everywhere" not in first
+    assert list(still) == list(
+        plan(trial, part=PART, who=WHO, stuck=[COST], on_screen=[])["stages"]["1_understand"][
+            "maybe_also_stuck"
+        ]
+    )
     assert done["look_everywhere"]
     assert check(trial, part=PART, stuck=[], on_screen=[], decided={})["missing"] == ["stuck"]
 

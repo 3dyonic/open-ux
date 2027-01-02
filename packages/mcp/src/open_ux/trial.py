@@ -78,16 +78,17 @@ def load_trial(settings: Settings | None = None) -> TrialCatalog:
     )
 
 
-def _part(trial: TrialCatalog, part: str | None) -> dict[str, Any] | None:
-    for container in trial.containers:
-        for row in container["parts"]:
-            if part == f"{container['id']}.{row['id']}":
-                return row
-    return None
+def _parts(trial: TrialCatalog) -> dict[str, dict[str, Any]]:
+    return {f"{c['id']}.{row['id']}": row for c in trial.containers for row in c["parts"]}
 
 
-def _parts(trial: TrialCatalog) -> dict[str, list[str]]:
-    return {c["id"]: [row["id"] for row in c["parts"]] for c in trial.containers}
+def _part(trial: TrialCatalog, part: str | None) -> tuple[str, dict[str, Any]] | None:
+    """The full name, or the short one when only one part has it."""
+    parts = _parts(trial)
+    if part in parts:
+        return part, parts[part]
+    same = [name for name in parts if name.split(".")[1] == part]
+    return (same[0], parts[same[0]]) if len(same) == 1 else None
 
 
 def _points(trial: TrialCatalog, jobs: list[str]) -> list[dict[str, Any]]:
@@ -131,6 +132,19 @@ def _decision(question: dict[str, Any]) -> dict[str, Any]:
     return row
 
 
+def _short(question: dict[str, Any]) -> dict[str, Any]:
+    """What the sources say, without the quotes the pack already gave."""
+    row: dict[str, Any] = {"id": question["id"]}
+    if "kind" not in question:
+        return {**row, "no_source": True}
+    if "do" in question:
+        row["answer"] = question["do"]["text"]
+    for key in ("options", "unless", "avoid"):
+        if key in question:
+            row[key] = [line["text"] for line in question[key]]
+    return row
+
+
 def _reasons(trial: TrialCatalog, questions: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Papers linked to the picked questions, most shared first. The links are ours."""
     counts = Counter(
@@ -155,12 +169,16 @@ def _reasons(trial: TrialCatalog, questions: list[dict[str, Any]]) -> list[dict[
 
 
 def _unknown(trial: TrialCatalog, part: str | None) -> dict[str, Any]:
-    return {
-        "ready": False,
-        "missing": ["part"],
-        "note": f"No part called {part!r}." if part else "Which part is this? Use container.part.",
-        "parts": _parts(trial),
-    }
+    names = list(_parts(trial))
+    near = [name for name in names if part and part in name.split(".")]
+    note = "Which part is this? Send one of these names."
+    if part:
+        note = f"More than one part fits {part!r}." if near else f"No part called {part!r}."
+    return {"ready": False, "missing": ["part"], "note": note, "parts": near or names}
+
+
+def _left(points: list[dict[str, Any]], on_screen: list[str], done: set[str]) -> dict[str, str]:
+    return _texts([p for p in _on_screen(points, on_screen) if p["id"] not in done])
 
 
 def _bad_stuck(points: list[dict[str, Any]], stuck: list[str]) -> list[str]:
@@ -176,9 +194,10 @@ def plan(
     stuck: list[str] | None = None,
     on_screen: list[str] | None = None,
 ) -> dict[str, Any]:
-    row = _part(trial, part)
-    if row is None:
+    found = _part(trial, part)
+    if found is None:
         return _unknown(trial, part)
+    part, row = found
     points = _points(trial, row["jobs"])
     allowed = [*points, *_points(trial, trial.everywhere)]
     stuck = list(dict.fromkeys(stuck or []))
@@ -213,12 +232,6 @@ def plan(
         return reply
     picked = [point for point in allowed if point["id"] in stuck]
     questions = [trial.questions[qid] for point in picked for qid in point["questions"]]
-    jobs = {point["job"] for point in picked}
-    near = [
-        point
-        for point in _on_screen(points, on_screen or [])
-        if point["job"] in jobs and point["id"] not in stuck
-    ]
     return {
         "ready": True,
         "part": part,
@@ -228,7 +241,7 @@ def plan(
         "stages": {
             "1_understand": {
                 "ask": ["What does a mistake cost them?", "Where are they, and on what screen?"],
-                "maybe_also_stuck": _texts(near),
+                "maybe_also_stuck": _left(points, on_screen or [], set(stuck)),
             },
             "2_decide": [
                 {
@@ -243,7 +256,11 @@ def plan(
                 "look": trial.looks,
                 "reasons": _reasons(trial, questions),
             },
-            "4_check": "Call check with this part, stuck and on_screen, and what you decided.",
+            "4_check": (
+                "Call check with this part, stuck and on_screen. In decided, send each decision id "
+                "with what you decided. In left_open, send each id from maybe_also_stuck that you "
+                "did not handle, with why."
+            ),
         },
         "notes": {"no_source": NO_SOURCE, "source_without_words": OUR_SUMMARY},
     }
@@ -258,9 +275,10 @@ def check(
     decided: dict[str, str],
     left_open: dict[str, str] | None = None,
 ) -> dict[str, Any]:
-    row = _part(trial, part)
-    if row is None:
+    found = _part(trial, part)
+    if found is None:
         return _unknown(trial, part)
+    part, row = found
     points = _points(trial, row["jobs"])
     everywhere = _points(trial, trial.everywhere)
     bad = _bad_stuck([*points, *everywhere], stuck)
@@ -271,25 +289,29 @@ def check(
     wanted = [qid for sid in stuck for qid in trial.stuck[sid]["questions"]]
     told = {qid: text.strip() for qid, text in decided.items() if text.strip()}
     reasons = {sid for sid, why in (left_open or {}).items() if why.strip()}
-    open_points = [p for p in _on_screen(points, on_screen) if p["id"] not in {*stuck, *reasons}]
+    open_points = _left(points, on_screen, {*stuck, *reasons})
     compare = []
     for qid in wanted:
         if qid in told:
-            compare.append({"you_decided": told[qid], **_decision(trial.questions[qid])})
+            compare.append({"you_decided": told[qid], **_short(trial.questions[qid])})
     undecided = {q: trial.questions[q]["question"] for q in wanted if q not in told}
-    reply: dict[str, Any] = {
-        "ready": not undecided and not open_points,
-        "compare": compare,
-        "undecided": undecided,
-        "left_open_without_a_reason": _texts(open_points),
-        "look_everywhere": _texts([p for p in everywhere if p["id"] not in stuck]),
-        "do": (
+    skipped = bool(undecided or open_points)
+    reply: dict[str, Any] = {"ready": not skipped, "compare": compare}
+    if skipped:
+        reply["undecided"] = undecided
+        reply["left_open_without_a_reason"] = open_points
+        reply["do"] = (
+            "Not a failure: these were skipped. Decide them and add them to decided, or add them "
+            "to left_open with why. Then call check again."
+        )
+    else:
+        reply["look_everywhere"] = _texts([p for p in everywhere if p["id"] not in stuck])
+        reply["do"] = (
             "Open the finished screen. For each row in compare, look whether the screen does what "
             "you decided. If you went against a source, tell the person and say why. Then look for "
             "the points in look_everywhere; plan(stuck=[id]) gives the decisions for one."
-        ),
-        "note": "ready means nothing was skipped. It does not mean the design is good.",
-    }
+        )
+        reply["note"] = "ready means nothing was skipped. It does not mean the design is good."
     stray = [qid for qid in told if qid not in wanted]
     if stray:
         reply["not_in_this_pack"] = stray
@@ -304,7 +326,7 @@ def create_trial_mcp(settings: Settings | None = None) -> FastMCP:
     def plan_tool(
         part: Annotated[
             str | None,
-            Field(description="container.part, such as e_commerce.checkout. Omit to see them all."),
+            Field(description="container.part, such as e_commerce.checkout. Omit to see all."),
         ] = None,
         who: Annotated[
             str | None,
