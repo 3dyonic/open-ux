@@ -109,7 +109,8 @@
    "questions": [
     "trust_the_price.total_cart_show",
     "trust_the_price.charges_belong_price_see",
-    "trust_the_price.say_theres_minimum_order_free"
+    "trust_the_price.say_theres_minimum_order",
+    "trust_the_price.say_delivery_free_above_amount"
    ]
   },
   {
@@ -152,7 +153,6 @@
     "pay_for_an_order.happens_after_add_cart",
     "pay_for_an_order.long_cart_stay_filled",
     "pay_for_an_order.still_change_payment_page",
-    "pay_for_an_order.gifts_work",
     "pay_for_an_order.item_cart_sells_out_changes"
    ]
   },
@@ -173,7 +173,8 @@
     "pay_for_an_order.ways_pay_offer",
     "pay_for_an_order.wallet_button_go",
     "pay_for_an_order.say_payment_fails",
-    "pay_for_an_order.show_paying_safe"
+    "pay_for_an_order.show_paying_safe",
+    "pay_for_an_order.ask_billing_address"
    ]
   },
   {
@@ -184,6 +185,28 @@
     "pay_for_an_order.show_price_paid_every_month"
    ],
    "needs_on_screen": "subscription"
+  },
+  {
+   "id": "pay_for_an_order.gift_for_someone_else",
+   "job": "pay_for_an_order",
+   "text": "They're buying a gift for someone else",
+   "questions": [
+    "pay_for_an_order.gifts_work",
+    "pay_for_an_order.gift_message_asks",
+    "pay_for_an_order.gift_receiver_sees_price",
+    "pay_for_an_order.name_phone_gift_parcel"
+   ],
+   "needs_on_screen": "gift"
+  },
+  {
+   "id": "pay_for_an_order.pick_it_up",
+   "job": "pay_for_an_order",
+   "text": "They want to pick it up, not have it delivered",
+   "questions": [
+    "pay_for_an_order.choose_pickup_place",
+    "pay_for_an_order.each_pickup_place_shows"
+   ],
+   "needs_on_screen": "pickup"
   },
   {
    "id": "follow_or_return_an_order.after_paying_hear_nothing",
@@ -711,7 +734,8 @@
     "let_it_work.type_while_ai_works_offers",
     "let_it_work.follow_longer_work_ai_agent",
     "let_it_work.happens_ai_work_fails",
-    "let_it_work.screen_reader_hear_ai"
+    "let_it_work.screen_reader_hear_ai",
+    "let_it_work.list_move_while_results_come"
    ]
   },
   {
@@ -780,6 +804,15 @@
    "text": "The AI can't help and they need a person",
    "questions": [
     "fix_what_it_did.reach_human_bot"
+   ]
+  },
+  {
+   "id": "fix_what_it_did.same_mistake_again",
+   "job": "fix_what_it_did",
+   "text": "The AI makes the same mistake again and again",
+   "questions": [
+    "fix_what_it_did.fix_same_mistake_many_places",
+    "fix_what_it_did.correction_next_time"
    ]
   },
   {

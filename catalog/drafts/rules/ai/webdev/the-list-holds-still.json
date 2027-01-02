@@ -1,0 +1,32 @@
+{
+  "id": "webdev.the-list-holds-still",
+  "category": "AI products",
+  "segment": "AI products",
+  "title": "the list holds still",
+  "name": "The list holds still while results come in — Google, web.dev",
+  "rule": "Don't move what people are reading or about to press when they don't expect it. Right after something they did, a move is generally fine.",
+  "citation": [
+    {
+      "source": "Google, web.dev — Cumulative Layout Shift",
+      "url": "https://web.dev/articles/cls"
+    }
+  ],
+  "check": "deterministic",
+  "container": "feedback_and_status",
+  "card": "let_it_work",
+  "facet": "it_works_in_silence",
+  "pass_when": [
+    "Rows and buttons stay where they are while results come in."
+  ],
+  "fail_when": [
+    "A row moves just as someone presses it."
+  ],
+  "severity": "major",
+  "leaf": "hold_the_list_still",
+  "overview": "Nothing moves under a finger.",
+  "apply_when": "Results that arrive while people read or press.",
+  "not_when": "Changes people asked for themselves.",
+  "agent_hint": "Press a button in a row while results are coming in.",
+  "description": "Google's web.dev: a shift people don't expect makes them lose their place or press the wrong thing. A shift right after their own action is generally fine.",
+  "do_not_claim": "That the page is about AI. It covers every page that changes by itself."
+}

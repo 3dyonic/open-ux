@@ -1,0 +1,37 @@
+{
+  "id": "webdev.billing-starts-as-the-delivery-address",
+  "category": "Shopping",
+  "segment": "Shopping",
+  "title": "billing starts as the delivery address",
+  "name": "The billing address starts as the delivery address — web.dev, Chrome for Developers",
+  "rule": "Set the billing address to the delivery address from the start, and let people change it.",
+  "citation": [
+    {
+      "source": "web.dev — Payment and address form best practices",
+      "url": "https://web.dev/articles/payment-and-address-form-best-practices"
+    },
+    {
+      "source": "Chrome for Developers — Forms",
+      "url": "https://developer.chrome.com/docs/modern-web-guidance/guides/forms/forms"
+    }
+  ],
+  "check": "deterministic",
+  "container": "multi_step_flows",
+  "card": "pay_for_an_order",
+  "facet": "it_goes_to_someone_or_somewhere",
+  "pass_when": [
+    "The billing address is the same as the delivery address until someone changes it.",
+    "A link or a checkbox changes it."
+  ],
+  "fail_when": [
+    "Two full address forms, one after the other."
+  ],
+  "severity": "major",
+  "leaf": "keep_two_addresses_short",
+  "overview": "One address, and a way to give a second.",
+  "apply_when": "Checkouts that need a delivery and a billing address.",
+  "not_when": "Checkouts that need only one address.",
+  "agent_hint": "Count the address fields people see when both addresses are the same.",
+  "description": "Google's web.dev sets billing to the delivery address and links to an edit form. Chrome's guide uses a checkbox.",
+  "do_not_claim": "That this suits gifts: no source here says so."
+}

@@ -32,6 +32,18 @@
     "text": "Orders can have the following gift options: Gift receipt Printed card Gift wrapping Gift message",
     "license": "Apache 2.0",
     "url": "https://experienceleague.adobe.com/en/tools/commerce-storefront/dropins/cart/containers/gift-options/"
+   },
+   {
+    "source": "Adobe Commerce — Words in the cart",
+    "text": "Use gift receipt The receipt and order invoice will not show the price.",
+    "license": "Apache 2.0",
+    "url": "https://experienceleague.adobe.com/en/tools/commerce-storefront/dropins/cart/dictionary/"
+   },
+   {
+    "source": "Adobe Commerce — Words in the cart",
+    "text": "Add a message to the order (optional) To From Gift message Recipient's name Sender's name",
+    "license": "Apache 2.0",
+    "url": "https://experienceleague.adobe.com/en/tools/commerce-storefront/dropins/cart/dictionary/"
    }
   ],
   "alibaba.say-how-the-price-is-made": [
@@ -4181,6 +4193,126 @@
     "license": "CC BY 4.0",
     "url": "https://docs.cloud.google.com/retail/conversational_search_backup/conversational-commerce-ux-guide"
    }
+  ],
+  "adobe.pickup-place-is-easy-to-choose": [
+   {
+    "source": "Adobe Commerce — In-store delivery",
+    "text": "The closest source to the customer address within the configured radius is automatically preselected as a pick-up store.",
+    "license": "MIT",
+    "url": "https://experienceleague.adobe.com/en/docs/commerce-admin/stores-sales/delivery/basic-methods/shipping-in-store-delivery"
+   },
+   {
+    "source": "Adobe Commerce — In-store delivery",
+    "text": "When the customer clicks Select Other, the Select Store search form opens.",
+    "license": "MIT",
+    "url": "https://experienceleague.adobe.com/en/docs/commerce-admin/stores-sales/delivery/basic-methods/shipping-in-store-delivery"
+   },
+   {
+    "source": "Adobe Commerce — In-store delivery",
+    "text": "When the customer enters a postal code or city name in the search field, only stores within the configured distance (radius) to the searched location are displayed in the list. All stores in the list are sorted by the distance to the searched location.",
+    "license": "MIT",
+    "url": "https://experienceleague.adobe.com/en/docs/commerce-admin/stores-sales/delivery/basic-methods/shipping-in-store-delivery"
+   },
+   {
+    "source": "Google Maps Platform — Store finder",
+    "text": "For each store you list, calculate and display the distance from the user's current location, or from the searched location.",
+    "license": "CC BY 4.0",
+    "url": "https://developers.google.com/maps/architecture/ui-kit-store-finder"
+   },
+   {
+    "source": "Google Maps Platform — Locator Plus guide",
+    "text": "this distance is calculated by using the straight line from a user to the location, but this can be misleading. The straight line might be over an impassable river or through busy roads at a time when another location might be more convenient.",
+    "license": "CC BY 4.0",
+    "url": "https://developers.google.com/maps/solutions/store-locator/best-practices"
+   },
+   {
+    "source": "Google Maps Platform — Locator Plus guide",
+    "text": "With rich Place Details such as contact information, hours of operation, ratings, photos, and temporary closure status, people know exactly what to expect when visiting your location.",
+    "license": "CC BY 4.0",
+    "url": "https://developers.google.com/maps/solutions/store-locator/best-practices"
+   }
+  ],
+  "webdev.billing-starts-as-the-delivery-address": [
+   {
+    "source": "web.dev — Payment and address form best practices",
+    "text": "By default, set the billing address to be the same as the delivery address. Reduce visual clutter by providing a link to edit the billing address (or use summary and details elements) rather than displaying the billing address in a form.",
+    "license": "CC BY 4.0",
+    "url": "https://web.dev/articles/payment-and-address-form-best-practices"
+   },
+   {
+    "source": "Chrome for Developers — Forms",
+    "text": "DO provide a \"Same as shipping address\" checkbox when collecting both shipping and billing addresses",
+    "license": "CC BY 4.0",
+    "url": "https://developer.chrome.com/docs/modern-web-guidance/guides/forms/forms"
+   }
+  ],
+  "google.minimums-show-in-the-cart": [
+   {
+    "source": "Adobe Commerce — Sales settings",
+    "text": "Determines the message that appears at the top of the shopping cart when the cart total is less than the minimum order amount.",
+    "license": "MIT",
+    "url": "https://experienceleague.adobe.com/en/docs/commerce-admin/config/sales/sales"
+   },
+   {
+    "source": "Adobe Commerce — Cart configuration",
+    "text": "The Checkout button becomes available only after the minimum order amount is reached.",
+    "license": "MIT",
+    "url": "https://experienceleague.adobe.com/en/docs/commerce-admin/stores-sales/point-of-purchase/cart/cart-configuration"
+   }
+  ],
+  "microsoft.a-correction-can-be-saved": [
+   {
+    "source": "Microsoft — Business Central: reconcile bank accounts with Copilot",
+    "text": "From there, you can select another account. You can do this type of manual correction only when you use the Post Difference to G/L Account flow, not the matching flow.",
+    "license": "CC BY 4.0",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/bank-reconciliation-with-copilot"
+   },
+   {
+    "source": "Microsoft — Business Central: reconcile bank accounts with Copilot",
+    "text": "If you select Save next to a proposal, you can add the mapping to the Text-to-Account Mapping page. Then, the next time that this text appears during matching, it's mapped to the proposed account.",
+    "license": "CC BY 4.0",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/bank-reconciliation-with-copilot"
+   }
+  ],
+  "openrefine.one-fix-covers-the-same-mistake": [
+   {
+    "source": "OpenRefine — Cell editing",
+    "text": "Clustering always requires the user to approve each suggested edit - it will display values it thinks are variations on the same thing, and you can select which version to keep and apply across all the matching cells (or type in your own version).",
+    "license": "CC BY 4.0",
+    "url": "https://openrefine.org/docs/manual/cellediting"
+   },
+   {
+    "source": "OpenRefine — Cell editing",
+    "text": "only the merges you approve will modify your data.",
+    "license": "CC BY 4.0",
+    "url": "https://openrefine.org/docs/manual/cellediting"
+   },
+   {
+    "source": "OpenRefine — Cell editing",
+    "text": "Where editing a single cell or text facet at a time can be time-consuming and difficult, clustering is quick and streamlined.",
+    "license": "CC BY 4.0",
+    "url": "https://openrefine.org/docs/manual/cellediting"
+   }
+  ],
+  "webdev.the-list-holds-still": [
+   {
+    "source": "Google, web.dev — Cumulative Layout Shift",
+    "text": "Layout shifts that occur in response to user interactions (such as clicking or tapping a link, pressing a button, or typing in a search box) are generally fine, as long as the shift occurs close enough to the interaction that the relationship is clear to the user.",
+    "license": "CC BY 4.0",
+    "url": "https://web.dev/articles/cls"
+   },
+   {
+    "source": "Google, web.dev — Cumulative Layout Shift",
+    "text": "Unexpected layout shifts can disrupt the user experience in many ways, from causing them to lose their place while reading if the text moves suddenly, to making them click the wrong link or button.",
+    "license": "CC BY 4.0",
+    "url": "https://web.dev/articles/cls"
+   },
+   {
+    "source": "Google, web.dev — Cumulative Layout Shift",
+    "text": "content that moves gradually and naturally from one position to the next can often help the user better understand what's going on",
+    "license": "CC BY 4.0",
+    "url": "https://web.dev/articles/cls"
+   }
   ]
  },
  "no_free_source": [
@@ -4189,7 +4321,6 @@
   "ebay.save-for-later-without-pressure",
   "google.ads-never-jump-in",
   "google.checkout-is-safe-and-says-so",
-  "google.minimums-show-in-the-cart",
   "google.photos-show-angles-and-zoom",
   "google.pickup-shows-store-and-stock",
   "google.video-gets-to-the-point",
@@ -4434,8 +4565,7 @@
    "Apply the same rule to details people type in themselves."
   ],
   "google.minimums-show-in-the-cart": [
-   "Tell buyers about a minimum order value.",
-   "Say in the cart how much more gets free delivery."
+   "Say how much is missing for free delivery."
   ],
   "google.numbers-say-how-fresh-they-are": [
    "Renew the time after each refresh, so people can tell it worked.",

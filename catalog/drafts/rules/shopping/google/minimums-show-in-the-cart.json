@@ -3,34 +3,34 @@
   "category": "Shopping",
   "segment": "Shopping",
   "title": "minimums show in the cart",
-  "name": "Order minimums show before checkout — VTEX FastStore, Google",
-  "rule": "If an order has a minimum, or delivery is free above an amount, the cart says so and how much is missing.",
+  "name": "Order minimums show in the cart — Adobe Commerce",
+  "rule": "If an order has a minimum, say so at the top of the cart while the total is below it. Checkout opens when the minimum is reached.",
   "citation": [
     {
-      "source": "VTEX FastStore — Cart sidebar",
-      "url": "https://developers.vtex.com/docs/guides/faststore/organisms-cart-sidebar"
+      "source": "Adobe Commerce — Sales settings",
+      "url": "https://experienceleague.adobe.com/en/docs/commerce-admin/config/sales/sales"
     },
     {
-      "source": "Google — Merchant Center: checkout requirements",
-      "url": "https://support.google.com/merchants/answer/9158778"
+      "source": "Adobe Commerce — Cart configuration",
+      "url": "https://experienceleague.adobe.com/en/docs/commerce-admin/stores-sales/point-of-purchase/cart/cart-configuration"
     }
   ],
   "check": "deterministic",
   "pass_when": [
-    "The cart shows the minimum and the amount still missing."
+    "The cart shows the minimum while the total is below it."
   ],
   "fail_when": [
-    "The minimum shows up as an error at checkout."
+    "People can start checkout and only then hear about the minimum."
   ],
   "severity": "major",
   "container": "layout_and_data_display",
   "card": "trust_the_price",
   "facet": "cost_is_a_surprise",
   "leaf": "show_order_minimums",
-  "overview": "Say the minimum, and how far off it is.",
-  "apply_when": "Shops with a minimum order or a free delivery level.",
-  "not_when": "Shops with neither.",
-  "agent_hint": "Write “$12 more for free delivery” above the total.",
-  "description": "Google asks shops to declare any minimum order value. FastStore uses the message bar in its cart for free delivery levels.",
-  "do_not_claim": "That a free delivery level raises the order size."
+  "overview": "Say the minimum at the top of the cart.",
+  "apply_when": "Shops with a minimum order.",
+  "not_when": "Shops without one.",
+  "agent_hint": "Put one cheap item in the cart and look at the top of the page.",
+  "description": "Adobe Commerce shows a message at the top of the cart below the minimum, and the checkout button works only when it is reached.",
+  "do_not_claim": "Anything about a free delivery level: no free source covers it yet."
 }

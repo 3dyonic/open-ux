@@ -1583,7 +1583,8 @@
         "govuk.more-than-a-form",
         "hubspot.pictures-show-the-thing",
         "shopify.delivery-choices-compare-at-a-glance",
-        "vtex.product-card-shows-the-basics"
+        "vtex.product-card-shows-the-basics",
+        "adobe.pickup-place-is-easy-to-choose"
       ]
     },
     {
@@ -1633,7 +1634,8 @@
         "govuk.never-auto-tab-date-fields",
         "govuk.stop-accidental-double-submit",
         "mailchimp.say-what-they-sign-up-for",
-        "suomi.file-hint-and-datetime-fieldset"
+        "suomi.file-hint-and-datetime-fieldset",
+        "webdev.the-list-holds-still"
       ]
     },
     {
@@ -1862,7 +1864,10 @@
         "adobe.gifts-can-be-wrapped-and-signed",
         "amazon.return-offers-an-exchange",
         "shopify.gift-card-asks-who-and-when",
-        "slack.people-can-take-their-data-out"
+        "slack.people-can-take-their-data-out",
+        "webdev.billing-starts-as-the-delivery-address",
+        "microsoft.a-correction-can-be-saved",
+        "openrefine.one-fix-covers-the-same-mistake"
       ]
     },
     {

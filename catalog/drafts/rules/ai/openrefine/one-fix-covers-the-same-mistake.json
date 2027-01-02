@@ -1,0 +1,35 @@
+{
+  "id": "openrefine.one-fix-covers-the-same-mistake",
+  "category": "AI products",
+  "segment": "AI products",
+  "title": "one fix covers the same mistake",
+  "name": "One fix covers the same mistake everywhere — OpenRefine",
+  "rule": "Group the values that look like the same thing. People choose the right one, or type it, and approve the group before it changes.",
+  "citation": [
+    {
+      "source": "OpenRefine — Cell editing",
+      "url": "https://openrefine.org/docs/manual/cellediting"
+    }
+  ],
+  "check": "deterministic",
+  "container": "actions_and_decisions",
+  "card": "fix_what_it_did",
+  "facet": "the_same_mistake_comes_back",
+  "pass_when": [
+    "Values that look alike are shown as a group.",
+    "Nothing changes before someone approves it.",
+    "People can type their own value."
+  ],
+  "fail_when": [
+    "People fix the same mistake one by one.",
+    "Similar items change without anyone approving."
+  ],
+  "severity": "major",
+  "leaf": "fix_all_of_them_at_once",
+  "overview": "Group them, choose one, approve.",
+  "apply_when": "Lists where the same mistake shows up many times.",
+  "not_when": "A mistake that happened once.",
+  "agent_hint": "Make the same mistake in five rows and count the steps to fix them all.",
+  "description": "OpenRefine, a tool for cleaning data, groups values that look alike and changes only the groups people approve.",
+  "do_not_claim": "That OpenRefine is an AI product. It is a data tool, and the pattern is the same."
+}

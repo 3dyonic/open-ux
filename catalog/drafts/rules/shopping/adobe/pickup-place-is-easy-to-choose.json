@@ -1,0 +1,43 @@
+{
+  "id": "adobe.pickup-place-is-easy-to-choose",
+  "category": "Shopping",
+  "segment": "Shopping",
+  "title": "pickup place is easy to choose",
+  "name": "A pickup place is easy to choose — Adobe Commerce, Google Maps Platform",
+  "rule": "Choose the nearest pickup place when the address is known, and let people pick another. They can search by postcode or city, nearest first, and see how far each place is and when it is open.",
+  "citation": [
+    {
+      "source": "Adobe Commerce — In-store delivery",
+      "url": "https://experienceleague.adobe.com/en/docs/commerce-admin/stores-sales/delivery/basic-methods/shipping-in-store-delivery"
+    },
+    {
+      "source": "Google Maps Platform — Store finder",
+      "url": "https://developers.google.com/maps/architecture/ui-kit-store-finder"
+    },
+    {
+      "source": "Google Maps Platform — Locator Plus guide",
+      "url": "https://developers.google.com/maps/solutions/store-locator/best-practices"
+    }
+  ],
+  "check": "deterministic",
+  "container": "multi_step_flows",
+  "card": "pay_for_an_order",
+  "facet": "it_goes_to_someone_or_somewhere",
+  "pass_when": [
+    "The nearest place is chosen when the address is known.",
+    "People can pick another place, by postcode or city.",
+    "Each place shows its distance and opening hours."
+  ],
+  "fail_when": [
+    "A list of places in no clear order.",
+    "No way to change the chosen place."
+  ],
+  "severity": "major",
+  "leaf": "choose_a_pickup_place",
+  "overview": "Nearest first, easy to change, with distance and hours.",
+  "apply_when": "Checkouts that offer a store or a pickup point.",
+  "not_when": "Shops that only deliver to an address.",
+  "agent_hint": "Enter a postcode near a river or a motorway and check the order of the list.",
+  "description": "Adobe Commerce chooses the nearest store from the address and lets people search for another. Google's guides add distance and opening hours, and warn that a straight line can mislead.",
+  "do_not_claim": "That a preselected place is right for a gift: no source here covers gifts."
+}

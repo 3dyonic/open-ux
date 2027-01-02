@@ -4,11 +4,15 @@
   "segment": "Shopping",
   "title": "gifts can be wrapped and signed",
   "name": "An order can be sent as a gift — Adobe Commerce",
-  "rule": "Let people add a message and wrapping, for one item or the whole order, and ask for a gift receipt.",
+  "rule": "Let people add a message and wrapping, for one item or the whole order, and ask for a gift receipt. With a gift receipt, the receipt and the invoice don't show the price.",
   "citation": [
     {
       "source": "Adobe Commerce — Gift options in the cart",
       "url": "https://experienceleague.adobe.com/en/tools/commerce-storefront/dropins/cart/containers/gift-options/"
+    },
+    {
+      "source": "Adobe Commerce — Words in the cart",
+      "url": "https://experienceleague.adobe.com/en/tools/commerce-storefront/dropins/cart/dictionary/"
     }
   ],
   "check": "deterministic",
@@ -22,12 +26,12 @@
   "severity": "minor",
   "container": "multi_step_flows",
   "card": "pay_for_an_order",
-  "facet": "cart_fights_back",
+  "facet": "it_goes_to_someone_or_somewhere",
   "leaf": "send_an_order_as_a_gift",
   "overview": "Message, wrapping and a gift receipt, by item or order.",
   "apply_when": "Shops where people buy for others.",
   "not_when": "Downloads, and goods nobody gives.",
   "agent_hint": "Put item options on the product's line in the cart, and the gift receipt with the order's options.",
   "description": "Adobe Commerce lets shoppers add wrapping and a message to one item or the whole order, and a gift receipt to the order.",
-  "do_not_claim": "That a gift receipt always hides prices: that depends on the shop's setup."
+  "do_not_claim": "That the packing slip hides prices too: the source names only the receipt and the invoice."
 }

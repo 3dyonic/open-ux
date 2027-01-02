@@ -12253,6 +12253,266 @@
      ]
     }
    ]
+  },
+  {
+   "id": "pay_for_an_order.gift_receiver_sees_price",
+   "job": "pay_for_an_order",
+   "question": "Does the person who gets the gift see the price?",
+   "kind": "rule",
+   "rules": [
+    "adobe.gifts-can-be-wrapped-and-signed"
+   ],
+   "do": {
+    "text": "If the buyer chooses a gift receipt, the receipt and the invoice don't show it",
+    "rule": "adobe.gifts-can-be-wrapped-and-signed",
+    "sources": [
+     {
+      "source": "Adobe Commerce — Words in the cart",
+      "words": "Use gift receipt The receipt and order invoice will not show the price."
+     }
+    ]
+   }
+  },
+  {
+   "id": "pay_for_an_order.gift_message_asks",
+   "job": "pay_for_an_order",
+   "question": "What does a gift message ask for?",
+   "kind": "rule",
+   "rules": [
+    "adobe.gifts-can-be-wrapped-and-signed"
+   ],
+   "do": {
+    "text": "The receiver's name, the sender's name and the message. It is optional",
+    "rule": "adobe.gifts-can-be-wrapped-and-signed",
+    "sources": [
+     {
+      "source": "Adobe Commerce — Words in the cart",
+      "words": "Add a message to the order (optional) To From Gift message Recipient's name Sender's name"
+     }
+    ]
+   }
+  },
+  {
+   "id": "pay_for_an_order.choose_pickup_place",
+   "job": "pay_for_an_order",
+   "question": "How do people choose a pickup place?",
+   "kind": "rule",
+   "rules": [
+    "adobe.pickup-place-is-easy-to-choose"
+   ],
+   "do": {
+    "text": "With an address, the nearest one in range is already chosen. They can search for others by postcode or city, nearest first",
+    "rule": "adobe.pickup-place-is-easy-to-choose",
+    "sources": [
+     {
+      "source": "Adobe Commerce — In-store delivery",
+      "words": "The closest source to the customer address within the configured radius is automatically preselected as a pick-up store."
+     },
+     {
+      "source": "Adobe Commerce — In-store delivery",
+      "words": "When the customer clicks Select Other, the Select Store search form opens."
+     },
+     {
+      "source": "Adobe Commerce — In-store delivery",
+      "words": "When the customer enters a postal code or city name in the search field, only stores within the configured distance (radius) to the searched location are displayed in the list. All stores in the list are sorted by the distance to the searched location."
+     }
+    ]
+   },
+   "avoid": [
+    {
+     "text": "Trusting the straight line for \"nearest\": a river or busy roads may be in the way",
+     "rule": "adobe.pickup-place-is-easy-to-choose",
+     "sources": [
+      {
+       "source": "Google Maps Platform — Locator Plus guide",
+       "words": "this distance is calculated by using the straight line from a user to the location, but this can be misleading. The straight line might be over an impassable river or through busy roads at a time when another location might be more convenient."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pay_for_an_order.each_pickup_place_shows",
+   "job": "pay_for_an_order",
+   "question": "What does each pickup place show?",
+   "kind": "rule",
+   "rules": [
+    "adobe.pickup-place-is-easy-to-choose"
+   ],
+   "do": {
+    "text": "How far it is, its opening hours and if it is closed for now",
+    "rule": "adobe.pickup-place-is-easy-to-choose",
+    "sources": [
+     {
+      "source": "Google Maps Platform — Store finder",
+      "words": "For each store you list, calculate and display the distance from the user's current location, or from the searched location."
+     },
+     {
+      "source": "Google Maps Platform — Locator Plus guide",
+      "words": "With rich Place Details such as contact information, hours of operation, ratings, photos, and temporary closure status, people know exactly what to expect when visiting your location."
+     }
+    ]
+   }
+  },
+  {
+   "id": "pay_for_an_order.ask_billing_address",
+   "job": "pay_for_an_order",
+   "question": "Do we ask for a billing address too?",
+   "kind": "rule",
+   "rules": [
+    "webdev.billing-starts-as-the-delivery-address"
+   ],
+   "do": {
+    "text": "It starts the same as the delivery address, with a link or a checkbox to change it",
+    "rule": "webdev.billing-starts-as-the-delivery-address",
+    "sources": [
+     {
+      "source": "web.dev — Payment and address form best practices",
+      "words": "By default, set the billing address to be the same as the delivery address. Reduce visual clutter by providing a link to edit the billing address (or use summary and details elements) rather than displaying the billing address in a form."
+     },
+     {
+      "source": "Chrome for Developers — Forms",
+      "words": "DO provide a \"Same as shipping address\" checkbox when collecting both shipping and billing addresses"
+     }
+    ]
+   },
+   "avoid": [
+    {
+     "text": "Showing the billing address fields before people ask to change them",
+     "rule": "webdev.billing-starts-as-the-delivery-address",
+     "sources": [
+      {
+       "source": "web.dev — Payment and address form best practices",
+       "words": "By default, set the billing address to be the same as the delivery address. Reduce visual clutter by providing a link to edit the billing address (or use summary and details elements) rather than displaying the billing address in a form."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trust_the_price.say_theres_minimum_order",
+   "job": "trust_the_price",
+   "question": "Where do we say there is a minimum order?",
+   "kind": "rule",
+   "rules": [
+    "google.minimums-show-in-the-cart"
+   ],
+   "do": {
+    "text": "At the top of the cart while the total is below it. The checkout button works once it is reached",
+    "rule": "google.minimums-show-in-the-cart",
+    "sources": [
+     {
+      "source": "Adobe Commerce — Sales settings",
+      "words": "Determines the message that appears at the top of the shopping cart when the cart total is less than the minimum order amount."
+     },
+     {
+      "source": "Adobe Commerce — Cart configuration",
+      "words": "The Checkout button becomes available only after the minimum order amount is reached."
+     }
+    ]
+   }
+  },
+  {
+   "id": "fix_what_it_did.fix_same_mistake_many_places",
+   "job": "fix_what_it_did",
+   "question": "How do people fix the same mistake in many places?",
+   "kind": "rule",
+   "rules": [
+    "openrefine.one-fix-covers-the-same-mistake"
+   ],
+   "do": {
+    "text": "Show what looks the same as a group. They pick the right value or type it, and only what they approve changes",
+    "rule": "openrefine.one-fix-covers-the-same-mistake",
+    "sources": [
+     {
+      "source": "OpenRefine — Cell editing",
+      "words": "Clustering always requires the user to approve each suggested edit - it will display values it thinks are variations on the same thing, and you can select which version to keep and apply across all the matching cells (or type in your own version)."
+     },
+     {
+      "source": "OpenRefine — Cell editing",
+      "words": "only the merges you approve will modify your data."
+     }
+    ]
+   },
+   "avoid": [
+    {
+     "text": "Fixing them one at a time",
+     "rule": "openrefine.one-fix-covers-the-same-mistake",
+     "sources": [
+      {
+       "source": "OpenRefine — Cell editing",
+       "words": "Where editing a single cell or text facet at a time can be time-consuming and difficult, clustering is quick and streamlined."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fix_what_it_did.correction_next_time",
+   "job": "fix_what_it_did",
+   "question": "Does a correction count the next time?",
+   "kind": "rule",
+   "rules": [
+    "microsoft.a-correction-can-be-saved"
+   ],
+   "do": {
+    "text": "If they save it: the next time that text comes up, it goes to the saved answer",
+    "rule": "microsoft.a-correction-can-be-saved",
+    "sources": [
+     {
+      "source": "Microsoft — Business Central: reconcile bank accounts with Copilot",
+      "words": "From there, you can select another account. You can do this type of manual correction only when you use the Post Difference to G/L Account flow, not the matching flow."
+     },
+     {
+      "source": "Microsoft — Business Central: reconcile bank accounts with Copilot",
+      "words": "If you select Save next to a proposal, you can add the mapping to the Text-to-Account Mapping page. Then, the next time that this text appears during matching, it's mapped to the proposed account."
+     }
+    ]
+   }
+  },
+  {
+   "id": "let_it_work.list_move_while_results_come",
+   "job": "let_it_work",
+   "question": "May the list move while results come in?",
+   "kind": "rule",
+   "rules": [
+    "webdev.the-list-holds-still"
+   ],
+   "do": {
+    "text": "Generally fine right after something they did themselves, when the link is clear",
+    "rule": "webdev.the-list-holds-still",
+    "sources": [
+     {
+      "source": "Google, web.dev — Cumulative Layout Shift",
+      "words": "Layout shifts that occur in response to user interactions (such as clicking or tapping a link, pressing a button, or typing in a search box) are generally fine, as long as the shift occurs close enough to the interaction that the relationship is clear to the user."
+     }
+    ]
+   },
+   "avoid": [
+    {
+     "text": "An unexpected move: they can lose their place or press the wrong thing",
+     "rule": "webdev.the-list-holds-still",
+     "sources": [
+      {
+       "source": "Google, web.dev — Cumulative Layout Shift",
+       "words": "Unexpected layout shifts can disrupt the user experience in many ways, from causing them to lose their place while reading if the text moves suddenly, to making them click the wrong link or button."
+      }
+     ]
+    }
+   ],
+   "unless": [
+    {
+     "text": "A gradual, natural move from one place to the next",
+     "when": "it helps them see what is going on",
+     "rule": "webdev.the-list-holds-still",
+     "sources": [
+      {
+       "source": "Google, web.dev — Cumulative Layout Shift",
+       "words": "content that moves gradually and naturally from one position to the next can often help the user better understand what's going on"
+      }
+     ]
+    }
+   ]
   }
  ],
  "no_answer_yet": [
@@ -12298,9 +12558,9 @@
    ]
   },
   {
-   "id": "trust_the_price.say_theres_minimum_order_free",
+   "id": "trust_the_price.say_delivery_free_above_amount",
    "job": "trust_the_price",
-   "question": "Where do we say there's a minimum order or free delivery above an amount?",
+   "question": "Where do we say that delivery is free above an amount?",
    "rules": [
     "google.minimums-show-in-the-cart"
    ]
@@ -12423,6 +12683,14 @@
    "question": "What gets the top spot on Home?",
    "rules": [
     "canada.home-lead-stays-still"
+   ]
+  },
+  {
+   "id": "pay_for_an_order.name_phone_gift_parcel",
+   "job": "pay_for_an_order",
+   "question": "Whose name and phone number go on a gift parcel?",
+   "rules": [
+    "adobe.gifts-can-be-wrapped-and-signed"
    ]
   }
  ]

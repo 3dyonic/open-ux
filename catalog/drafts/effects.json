@@ -618,6 +618,18 @@
    "evidence": "none",
    "summary": "No open test found.",
    "findings": []
+  },
+  {
+   "id": "adobe.pickup-place-is-easy-to-choose",
+   "evidence": "none",
+   "summary": "We did not look for a test of this one.",
+   "findings": []
+  },
+  {
+   "id": "webdev.billing-starts-as-the-delivery-address",
+   "evidence": "none",
+   "summary": "We did not look for a test of this one.",
+   "findings": []
   }
  ]
 }

@@ -502,7 +502,10 @@
     "payment options",
     "order review",
     "failed payment",
-    "subscription signup"
+    "subscription signup",
+    "buying a gift",
+    "store or point pickup",
+    "billing address"
    ],
    "reject": [
     {
@@ -520,7 +523,9 @@
     "checkout",
     "payment",
     "wallet",
-    "subscription"
+    "subscription",
+    "gift",
+    "pickup"
    ],
    "facets": [
     {
@@ -549,12 +554,6 @@
        "id": "say_what_changed",
        "guideline_ids": [
         "vtex.cart-says-what-changed"
-       ]
-      },
-      {
-       "id": "send_an_order_as_a_gift",
-       "guideline_ids": [
-        "adobe.gifts-can-be-wrapped-and-signed"
        ]
       }
      ]
@@ -639,6 +638,30 @@
        "id": "explain_paying_in_parts",
        "guideline_ids": [
         "shopify.pay-in-parts-shows-the-terms"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "it_goes_to_someone_or_somewhere",
+     "title": "It goes to someone else, or somewhere else",
+     "leaves": [
+      {
+       "id": "send_an_order_as_a_gift",
+       "guideline_ids": [
+        "adobe.gifts-can-be-wrapped-and-signed"
+       ]
+      },
+      {
+       "id": "choose_a_pickup_place",
+       "guideline_ids": [
+        "adobe.pickup-place-is-easy-to-choose"
+       ]
+      },
+      {
+       "id": "keep_two_addresses_short",
+       "guideline_ids": [
+        "webdev.billing-starts-as-the-delivery-address"
        ]
       }
      ]
@@ -2183,6 +2206,12 @@
        "guideline_ids": [
         "w3c.tell-screen-readers-what-is-happening"
        ]
+      },
+      {
+       "id": "hold_the_list_still",
+       "guideline_ids": [
+        "webdev.the-list-holds-still"
+       ]
       }
      ]
     }
@@ -2296,7 +2325,9 @@
     "regenerate or edit an AI answer",
     "undo an AI action",
     "AI failed or refused",
-    "talk to a human"
+    "talk to a human",
+    "the AI repeats a mistake",
+    "fix many AI results at once"
    ],
    "reject": [
     {
@@ -2309,7 +2340,10 @@
     "edit",
     "undo",
     "feedback",
-    "handoff"
+    "handoff",
+    "similar",
+    "bulk",
+    "rule"
    ],
    "facets": [
     {
@@ -2362,6 +2396,24 @@
        "id": "reach_a_person",
        "guideline_ids": [
         "cfpb.reach-a-person"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "the_same_mistake_comes_back",
+     "title": "The same mistake comes back",
+     "leaves": [
+      {
+       "id": "save_a_correction",
+       "guideline_ids": [
+        "microsoft.a-correction-can-be-saved"
+       ]
+      },
+      {
+       "id": "fix_all_of_them_at_once",
+       "guideline_ids": [
+        "openrefine.one-fix-covers-the-same-mistake"
        ]
       }
      ]

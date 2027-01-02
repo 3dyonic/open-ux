@@ -1,0 +1,33 @@
+{
+  "id": "microsoft.a-correction-can-be-saved",
+  "category": "AI products",
+  "segment": "AI products",
+  "title": "a correction can be saved",
+  "name": "A correction can be saved for next time — Microsoft",
+  "rule": "Let people save an answer, so the same text gets the same answer next time.",
+  "citation": [
+    {
+      "source": "Microsoft — Business Central: reconcile bank accounts with Copilot",
+      "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/bank-reconciliation-with-copilot"
+    }
+  ],
+  "check": "deterministic",
+  "container": "actions_and_decisions",
+  "card": "fix_what_it_did",
+  "facet": "the_same_mistake_comes_back",
+  "pass_when": [
+    "People can save an answer for the next time.",
+    "The saved answer is used when the same text comes up."
+  ],
+  "fail_when": [
+    "People correct the same thing every month."
+  ],
+  "severity": "major",
+  "leaf": "save_a_correction",
+  "overview": "Save it once, and it comes back right.",
+  "apply_when": "AI that sorts or fills in the same kind of item again and again.",
+  "not_when": "Answers that are only used once.",
+  "agent_hint": "Correct an item, save it, then run the same text again.",
+  "description": "In Business Central, people can save a proposed account for a bank line. The next time that text appears, it goes to that account.",
+  "do_not_claim": "That it changes items already sorted: the source only speaks of the next time."
+}
