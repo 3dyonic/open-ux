@@ -87,8 +87,8 @@ HABITS = [
     "change can be undone, not only the last one.",
     "Where something waits for people, give them the means to do it (a message ready to send, who "
     "to ask), not only a box to say it is done. Each such thing can also be asked and waiting.",
-    "Every list of choices has a way out for what fits none of them. A choice that costs people if "
-    "it is wrong is not made for them.",
+    "Every list of choices has a way out for what fits none of them. A usual choice may be made "
+    "for them if it shows and is easy to change. A place, person or category they never picked is not.",
     "An example sits beside an empty field, not in it, where it looks filled in.",
     "What is urgent comes before what is big. Nothing that waits for them hides under 'fine'.",
     "Short beats complete: cut each block the tests don't need.",
